@@ -12,7 +12,7 @@ Traženje stana preko više oglasnika je naporno. Njuškalo ima obavijesti, ali 
 
 ## Za koga
 
-Za bilo koga tko traži stan, zasad u Zagrebu. Kasnije se može proširiti na druge gradove.
+Za bilo koga tko traži stan. Aplikacija od početka računa s više gradova.
 
 ## Što mora imati
 
