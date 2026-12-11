@@ -22,7 +22,11 @@ Za bilo koga tko traži stan. Aplikacija od početka računa s više gradova.
 - Obavijesti na mobitel o novim oglasima.
 - Self-hosting: svatko može podići svoju instancu.
 - Račune: prvi korisnik koji se prijavi je administrator, a administrator otvara račune drugima.
-- MCP, da korisnik može spojiti svog agenta.
+- Dobar REST API.
+
+## Bonus
+
+- MCP. Možda REST API bude dovoljan.
 
 ## Što ne radi
 
