@@ -50,6 +50,10 @@ Snimljeno 11. 12. 2026. Tri vrste aplikacija:
 
 ![CazaHQ](screenshots/10-cazahq.png)
 
+## Njuškalo scraper na Apifyju
+
+Link, autor i kopija README-a: [apify-njuskalo-scraper.md](apify-njuskalo-scraper.md).
+
 ## Open source, self-hosted
 
 **flathunter** (1,1k zvjezdica, AGPL): bot za ImmoScout24, WG-Gesucht, Idealista i druge, obavijesti na Telegram.
