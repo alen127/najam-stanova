@@ -2,6 +2,8 @@
 
 Symfony aplikacija koja oglase za najam stanova iz više oglasnika skuplja na jedno mjesto i olakšava njihovo praćenje, pretragu i usporedbu.
 
+**Tema seminara:** web aplikacije u PHP-u bez SPA frameworka, sa Symfony UX.
+
 Projekt iz kolegija **Napredne tehnike projektiranja web servisa (open source, php)**, TVZ, zimski semestar 2026./27. Nositelj: doc. dr. sc. Alen Šimec. Autor: Alen Bogadi (Grupa 28).
 
 ## Rokovi
