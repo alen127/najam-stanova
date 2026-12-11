@@ -18,6 +18,7 @@ Za bilo koga tko traži stan. Aplikacija od početka računa s više gradova.
 
 - Oglase s Njuškala, Index oglasa i Plavog oglasnika.
 - Novi oglasnik mora se moći lako dodati.
+- Vlastiti sustav za dohvat oglasa, bez ovisnosti o ijednom cloud servisu.
 - Oglase privatnih najmodavaca, ne samo agencija.
 - Obavijesti na mobitel o novim oglasima.
 - Self-hosting: svatko može podići svoju instancu.
