@@ -50,7 +50,7 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 - [ ] **Unit:** `ConfigureSqliteTest` reads the four pragmas back through the app's connection.
   `SchemaTest` creates the schema from the mapping and asserts that the schema diff right after is empty (stays
   trivially green until U2, then guards every later entity).
-- [ ] **Live:** `docker compose exec app bin/console dbal:run-sql 'PRAGMA journal_mode'` prints `wal`.
+- [ ] **Live:** `docker compose exec app bin/console dbal:run-sql --force-fetch 'PRAGMA journal_mode'` prints `wal`.
 - [ ] **Perf:** n/a, no measured path yet.
 
 ## U2: Locations
