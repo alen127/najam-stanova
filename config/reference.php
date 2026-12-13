@@ -191,6 +191,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
  * }
+ * @psalm-type JsonStreamerConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     default_options?: array{
+ *         include_null_properties?: bool|Param, // Encode the properties with null value // Default: false
+ *         cache_variant?: string|Param, // Partition the generated code cache, for property metadata loaders producing several payload shapes
+ *         ...<string, mixed>
+ *     },
+ * }
  * @psalm-type AssetMapperConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     paths?: Param|string|array<scalar|Param|null>,
@@ -425,7 +433,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     html_sanitizer?: mixed,
  *     webhook?: mixed,
  *     remote_event?: mixed,
- *     json_streamer?: mixed,
+ *     json_streamer?: JsonStreamerConfig,
  *     session?: bool|array{ // Session configuration
  *         enabled?: bool|Param, // Resolved at compile time // Default: false
  *         storage_factory_id?: scalar|Param|null, // Defaults to "session.storage.factory.mock_file" when "framework.test" is true, to "session.storage.factory.native" otherwise. // Resolved at compile time // Default: null
@@ -988,6 +996,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
  *     property_info?: PropertyInfoConfig,
+ *     json_streamer?: JsonStreamerConfig,
  *     asset_mapper?: AssetMapperConfig,
  *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
@@ -1008,6 +1017,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
@@ -1030,6 +1040,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
@@ -1051,6 +1062,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,

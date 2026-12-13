@@ -3185,7 +3185,7 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "json_streamer": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/json_streamer"
                     },
                     "session": {
                         "anyOf": [
@@ -4437,6 +4437,49 @@
                     "scoped_clients": []
                 }
             },
+            "json_streamer": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "default_options": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "properties": {
+                                    "include_null_properties": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false,
+                                        "description": "Encode the properties with null value"
+                                    },
+                                    "cache_variant": {
+                                        "$ref": "#/$defs/types/string_null",
+                                        "description": "Partition the generated code cache, for property metadata loaders producing several payload shapes"
+                                    }
+                                },
+                                "additionalProperties": true,
+                                "default": {
+                                    "include_null_properties": false
+                                }
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "default_options": {
+                        "include_null_properties": false
+                    }
+                }
+            },
             "lock": {
                 "anyOf": [
                     {
@@ -5392,6 +5435,9 @@
         "http_client": {
             "$ref": "#/$defs/nodes/http_client"
         },
+        "json_streamer": {
+            "$ref": "#/$defs/nodes/json_streamer"
+        },
         "lock": {
             "$ref": "#/$defs/nodes/lock"
         },
@@ -5444,6 +5490,9 @@
                     "$ref": "#/$defs/nodes/http_client"
                 },
                 "imports": true,
+                "json_streamer": {
+                    "$ref": "#/$defs/nodes/json_streamer"
+                },
                 "lock": {
                     "$ref": "#/$defs/nodes/lock"
                 },
@@ -5504,6 +5553,9 @@
                 },
                 "http_client": {
                     "$ref": "#/$defs/nodes/http_client"
+                },
+                "json_streamer": {
+                    "$ref": "#/$defs/nodes/json_streamer"
                 },
                 "lock": {
                     "$ref": "#/$defs/nodes/lock"
