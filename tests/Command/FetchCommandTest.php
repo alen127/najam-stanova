@@ -9,6 +9,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
@@ -18,6 +19,8 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 final class FetchCommandTest extends KernelTestCase
 {
+    use ClockSensitiveTrait;
+
     /** The newest listing of the saved Zagreb page 1 that is not promoted. */
     private const string NEWEST_ON_PAGE_1 = '2026-12-13 12:19:26';
     /** The newest listing of page 2. The saved pages share two listings, and this one is the oldest of page 1. */
@@ -56,6 +59,18 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
         self::assertSame(100, $this->rows('listing'));
         self::assertSame(1, $this->rows('fetch_response'));
+    }
+
+    public function testTheRunAndItsResponseHaveTheTimeOfTheClock(): void
+    {
+        self::mockTime('2026-12-13 15:00 UTC');
+        $this->answers = [$this->page('zagreb.html')];
+
+        $this->fetch();
+
+        self::assertSame([['2026-12-13 15:00:00', '2026-12-13 15:00:00']], $this->connection->fetchAllNumeric('SELECT started_at, finished_at FROM fetch_run'));
+        self::assertSame([['2026-12-13 15:00:00', '2026-12-13 15:00:00']], $this->connection->fetchAllNumeric('SELECT fetched_at, parsed_at FROM fetch_response'));
+        self::assertSame(100, $this->connection->fetchOne("SELECT COUNT(*) FROM listing WHERE first_seen_at = '2026-12-13 15:00:00'"));
     }
 
     public function testASecondRunStopsAtTheWatermarkAndAddsNoListingTwice(): void

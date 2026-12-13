@@ -8,6 +8,7 @@ use App\Doctrine\Managers;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 /** Fetches pages of the list of one watched place. Every page is stored before it is parsed. */
@@ -22,6 +23,7 @@ final readonly class FetchList
         private ResponseArchive $archive,
         private ApplyResponse $apply,
         private FetchHistory $history,
+        private ClockInterface $clock,
         #[AutowireIterator(SourceAdapter::class)]
         iterable $adapters,
     ) {
@@ -35,20 +37,18 @@ final readonly class FetchList
     /**
      * From page 1 down to the watermark, $pages at most. The watermark moves only when the run reached it or the
      * last page. The first run of a place has none to reach and sets it.
-     *
-     * @param callable(): \DateTimeImmutable $clock
      */
-    public function newest(SourcePlace $place, int $pages, callable $clock): FetchRun
+    public function newest(SourcePlace $place, int $pages): FetchRun
     {
-        return $this->run($place, FetchMode::Newest, 1, $pages, $this->history->watermark($place), $clock);
+        return $this->run($place, FetchMode::Newest, 1, $pages, $this->history->watermark($place));
     }
 
-    /** @param callable(): \DateTimeImmutable $clock */
-    private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark, callable $clock): FetchRun
+    private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark): FetchRun
     {
         $placeId = $place->id ?? throw new \LogicException('The place is not saved.');
-        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $mode, $from, $clock): int {
-            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), $mode, $from, $clock()));
+        $startedAt = $this->clock->now();
+        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $mode, $from, $startedAt): int {
+            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), $mode, $from, $startedAt));
             $em->flush();
 
             return $run->id ?? throw new \LogicException();
@@ -60,9 +60,9 @@ final readonly class FetchList
         $newest = $to = $error = null;
         try {
             for ($page = $from; $page < $from + $pages; ++$page) {
-                $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $clock());
+                $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $this->clock->now());
                 $to = $page;
-                $parsed = ($this->apply)($responseId, $clock());
+                $parsed = ($this->apply)($responseId, $this->clock->now());
                 if (null === $parsed) {
                     continue; // The parser is broken, so the place in the list is unknown. Keep archiving up to the limit.
                 }
@@ -89,9 +89,11 @@ final readonly class FetchList
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];
         }
 
-        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $outcome, $clock, $to, $newest, $error): FetchRun {
+        $finishedAt = $this->clock->now();
+
+        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $outcome, $finishedAt, $to, $newest, $error): FetchRun {
             $run = $em->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId.");
-            $run->finish($outcome, $clock(), $to, $newest, $error);
+            $run->finish($outcome, $finishedAt, $to, $newest, $error);
 
             return $run;
         });

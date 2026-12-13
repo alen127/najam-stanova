@@ -51,7 +51,7 @@ final readonly class FetchCommand
             return Command::FAILURE;
         }
         try {
-            $run = $this->list->newest($place, $pages, static fn (): \DateTimeImmutable => new \DateTimeImmutable());
+            $run = $this->list->newest($place, $pages);
         } finally {
             $lock->release();
         }
