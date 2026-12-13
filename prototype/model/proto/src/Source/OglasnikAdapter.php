@@ -1,0 +1,116 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Source;
+
+use App\Entity\SourcePlace;
+
+final class OglasnikAdapter implements SourceAdapter
+{
+    private const int PAGE_SIZE = 100;
+
+    public function source(): Source
+    {
+        return Source::Oglasnik;
+    }
+
+    public function fetchPage(SourcePlace $place, int $page): RawResponse
+    {
+        throw new \LogicException('The prototype parses saved responses only.');
+    }
+
+    public function parse(RawResponse $response, SourcePlace $place): ParsedPage
+    {
+        if (200 !== $response->status) {
+            throw new SourceBlocked('HTTP '.$response->status);
+        }
+        // The data is in React "flight" chunks, each a JavaScript string literal.
+        $flight = '';
+        foreach (\array_slice(explode('self.__next_f.push([1,"', $response->body), 1) as $part) {
+            $flight .= new Node(json_decode('"'.substr($part, 0, (int) strpos($part, '"])')).'"', flags: \JSON_THROW_ON_ERROR))->string();
+        }
+        preg_match_all('#href="(/stanovi-najam/[^"]*-oglas-(\d+))"#', $response->body, $links);
+        $urls = array_combine($links[2], $links[1]);
+
+        $items = $skipped = [];
+        for ($at = 0; false !== $start = strpos($flight, '"ad":{"id":', $at); $at = $end) {
+            $end = self::endOfObject($flight, $start + 5);
+            try {
+                $ad = new Node(json_decode(substr($flight, $start + 5, $end - $start - 5), true, flags: \JSON_THROW_ON_ERROR), 'ad');
+                $items[] = $this->item($ad, $urls[$ad->at('id')->id()] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
+            } catch (\Throwable $e) {
+                $skipped[] = \sprintf('ad at byte %d: %s', $start, $e->getMessage());
+            }
+        }
+        if ([] === $items && [] === $skipped) {
+            throw new \UnexpectedValueException('No "ad" object in the page.');
+        }
+        preg_match('/"total":(\d+)/', $flight, $total);
+        parse_str((string) parse_url($response->url, \PHP_URL_QUERY), $query);
+        $page = is_numeric($query['page'] ?? null) ? (int) $query['page'] : 1;
+
+        return new ParsedPage($items, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped);
+    }
+
+    private function item(Node $ad, string $path, SourcePlace $searched): ListingData
+    {
+        $params = [];
+        foreach ($ad->at('details')->items() as $group) {
+            foreach ($group->at('params')->items() as $param) {
+                $params[$param->at('slug')->string()] = $param->at('value');
+            }
+        }
+        // `location` is the whole path from the country down, with ids. What follows the searched place is ours to keep.
+        $places = null;
+        foreach ($ad->at('location')->items() as $node) {
+            if (null !== $places) {
+                $places[] = new PlaceRef($node->at('id')->id(), $node->at('name')->string());
+            } elseif ($node->at('id')->id() === $searched->externalId) {
+                $places = [];
+            }
+        }
+        $price = (int) $ad->at('price', 'value')->number();
+        $area = isset($params['re_total_area']) ? $params['re_total_area']->number() : 0.0;
+        $floor = isset($params['re_floor_number']) ? Labels::floor($params['re_floor_number']->string()) : null;
+
+        return new ListingData(
+            externalId: $ad->at('id')->id(),
+            url: 'https://oglasnik.hr'.$path,
+            title: $ad->at('title')->string(),
+            places: $places ?? [],
+            priceEur: $price > 1 ? $price : null,
+            previousPriceEur: null,
+            areaM2: $area > 1 ? $area : null,
+            rooms: isset($params['re_flat_room_number']) ? Labels::rooms($params['re_flat_room_number']->string()) : null,
+            floor: $floor[0] ?? null,
+            floorTo: $floor[1] ?? null,
+            privateSeller: 'privatni korisnik' === $ad->at('user', 'type')->string(),
+            photoUrl: $ad->at('media', 0, 'listing')->stringOrNull(),
+            // `publish` is not the first publication: it equals `sort_date`, or is some hours before it, also on old ids.
+            publishedAt: null,
+            bumpedAt: new \DateTimeImmutable('@'.(int) $ad->at('sort_date')->number()),
+            // "premium" ads lead the page, out of date order.
+            promoted: 'osnovni' !== $ad->at('product')->string(),
+        );
+    }
+
+    /** The position after the object that opens at $start, skipping braces inside strings. */
+    private static function endOfObject(string $json, int $start): int
+    {
+        $depth = 0;
+        for ($i = $start, $length = \strlen($json); $i < $length; ++$i) {
+            if ('"' === $json[$i]) {
+                for (++$i; '"' !== $json[$i]; ++$i) {
+                    '\\' === $json[$i] && ++$i;
+                }
+            } elseif ('{' === $json[$i]) {
+                ++$depth;
+            } elseif ('}' === $json[$i] && 0 === --$depth) {
+                return $i + 1;
+            }
+        }
+
+        throw new \UnexpectedValueException('An "ad" object does not end.');
+    }
+}

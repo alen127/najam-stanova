@@ -1,0 +1,8 @@
+A. CHECK written by hand in the migration
+  after the first migration, diff against the mapping            0 statements (none), CHECK in table: yes, rejects 'facebook': yes
+  next migration adds a nullable column                          1 statements (in place), CHECK in table: yes, rejects 'facebook': yes
+  next migration adds a nullable column with a foreign key       8 statements (rebuilds listing), CHECK in table: no, rejects 'facebook': no
+B. CHECK inside columnDefinition of the mapping
+  after the first migration, diff against the mapping            0 statements (none), CHECK in table: yes, rejects 'facebook': yes
+  next migration adds a nullable column                          1 statements (in place), CHECK in table: yes, rejects 'facebook': yes
+  next migration adds a nullable column with a foreign key       8 statements (rebuilds listing), CHECK in table: no, rejects 'facebook': no

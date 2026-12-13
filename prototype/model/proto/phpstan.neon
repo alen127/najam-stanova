@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - src/
+        - later/
+    bootstrapFiles:
+        - autoload.php
+    tmpDir: var/phpstan
+    doctrine:
+        objectManagerLoader: object-manager.php

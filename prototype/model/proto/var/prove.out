@@ -1,0 +1,99 @@
+== schema, as Doctrine 3.8.0 / DBAL 4.6.0 writes it for SQLite 3.55.0
+CREATE TABLE fetch_run (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, finished_at DATETIME DEFAULT NULL, outcome VARCHAR(16) DEFAULT NULL, error CLOB DEFAULT NULL, newest_bumped_at DATETIME DEFAULT NULL, started_at DATETIME NOT NULL, place_id INTEGER NOT NULL, CONSTRAINT fetch_run_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE INDEX IDX_52279539DA6A219 ON fetch_run (place_id);
+CREATE TABLE location (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, kind VARCHAR(16) NOT NULL, name VARCHAR(255) NOT NULL, ref VARCHAR(255) DEFAULT NULL, parent_id INTEGER DEFAULT NULL, CONSTRAINT location_parent FOREIGN KEY (parent_id) REFERENCES location (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE UNIQUE INDEX UNIQ_5E9E89CB146F3EA3 ON location (ref);
+CREATE INDEX IDX_5E9E89CB727ACA70 ON location (parent_id);
+CREATE TABLE fetch_response (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, fetched_at DATETIME NOT NULL, parsed_at DATETIME DEFAULT NULL, parse_error CLOB DEFAULT NULL, url CLOB NOT NULL, status INTEGER NOT NULL, headers CLOB NOT NULL, body_sha256 VARCHAR(64) NOT NULL, run_id INTEGER NOT NULL, CONSTRAINT fetch_response_run FOREIGN KEY (run_id) REFERENCES fetch_run (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE INDEX IDX_6C80801684E3FEC4 ON fetch_response (run_id);
+CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) NOT NULL, url CLOB NOT NULL, title VARCHAR(255) NOT NULL, price_eur INTEGER DEFAULT NULL, previous_price_eur INTEGER DEFAULT NULL, price_changed_at DATETIME DEFAULT NULL, area_m2 DOUBLE PRECISION DEFAULT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, private_seller BOOLEAN NOT NULL, photo_url CLOB DEFAULT NULL, published_at DATETIME DEFAULT NULL, bumped_at DATETIME NOT NULL, first_seen_at DATETIME NOT NULL, last_seen_at DATETIME NOT NULL, place_id INTEGER NOT NULL, CONSTRAINT listing_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE UNIQUE INDEX UNIQ_CB0048D45F8A7F739F75D7B0 ON listing (source, external_id);
+CREATE INDEX IDX_CB0048D4DA6A219 ON listing (place_id);
+CREATE TABLE source_place (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, mapped BOOLEAN NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) DEFAULT NULL, name VARCHAR(255) NOT NULL, watched BOOLEAN NOT NULL, location_id INTEGER NOT NULL, parent_id INTEGER DEFAULT NULL, CONSTRAINT source_place_location FOREIGN KEY (location_id) REFERENCES location (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT source_place_parent FOREIGN KEY (parent_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE UNIQUE INDEX UNIQ_ED1588F25F8A7F739F75D7B0 ON source_place (source, external_id);
+CREATE INDEX IDX_ED1588F264D218E ON source_place (location_id);
+CREATE INDEX IDX_ED1588F2727ACA70 ON source_place (parent_id);
+
+  ok    the diff right after creating the schema is empty, with the schema editor API on and every foreign key named
+  ok    the connection has foreign keys on, WAL, synchronous NORMAL and a busy timeout of 5 s
+
+== what each list gives for Zagreb: listings with a value, of all listings (the responses as the sites sent them)
+             all skipped  1 place  2 places  priceEur  previousPriceEur  areaM2  rooms  floor  photoUrl  publishedAt  private promoted  parse ms
+oglasnik     100       0        1        98       100                 0     100    100     79       100            0        1        0      35.3
+index         48       0        0        48        48                 7      48     48      0        48           31       33       27       1.6
+njuskalo      30       0        0        30        30                 0      30     17     30        30           30       15        0       1.2
+  ok    floors: "6. - 10. kat" is 6 to 10, "Visoko prizemlje" is 0.5, "Potkrovlje" is 100 and "Penthouse" 101, above every number
+  ok    Index is asked by county for Zagreb and by city for Osijek, from the depth of the place alone
+
+== 08:00, the first run of each site for Zagreb
+  ok    oglasnik: 1 page(s) archived and parsed, outcome capped
+  ok    index: 2 page(s) archived and parsed, outcome capped
+  ok    njuskalo: 1 page(s) archived and parsed, outcome capped
+  ok    178 listings, 4 responses, 4 body files
+  ok    the archived headers have no Set-Cookie
+  ok    first_seen_at and last_seen_at are the time of the response, not of the parsing
+  ok    Index previousPrice seeds previous_price_eur, without a time of change
+
+== locations: nothing is mapped yet
+  ok    the pages named 127 places; each is a row with mapped = false and the location of its parent
+  ok    no location was created, and every listing is in Zagreb
+        the unmapped list is a query: 127 places, by site {"index":47,"njuskalo":29,"oglasnik":51}; the busiest has 25 listings
+
+== a rule maps every place that has the name of exactly one location below its own
+  ok    38 places mapped; 176 of 178 listings are now in a district, and not one listing row or response was touched
+  ok    one location, three sites: Trešnjevka - Jug has listings of all three
+  ok    89 places are left; those below a mapped district followed it without being mapped
+  ok    "Zagreb - Okolica" is no location of ours: left on the list, its listing stays in Zagreb
+  ok    mapped by hand to Zagreb itself, it is off the list
+
+== 09:00, the sites send the same pages
+  ok    oglasnik: caught up after 1 page(s) of 5 allowed
+  ok    index: caught up after 2 page(s) of 5 allowed
+  ok    njuskalo: caught up after 1 page(s) of 5 allowed
+  ok    nothing new, nothing changed but last_seen_at
+  ok    the same names found the same places: no new row, no mapping lost
+  ok    8 responses, still 4 body files: the same body on the same day is one file
+
+== 10:00, Njuškalo changes its format: the parser throws
+  ok    the response is archived and readable, the error is on it
+  ok    the listings are untouched, and the run is no reference for the next one
+
+== 10:30, the parser is fixed and the failed response is parsed again, before the next fetch
+  ok    the new listing was first seen at 10:00, when the response came, not at 10:30
+  ok    and it is in a district, through a place that was mapped before the listing existed
+  ok    the price change is dated 10:00 too
+  ok    no response is left with an error
+
+== 11:00, the parser breaks again. 12:00, it is fixed and a fetch runs before anyone parses the 11:00 response
+  ok    12:00 fetch: X2 is new at 12:00, the price change is dated 12:00
+  ok    the 11:00 response, parsed late, moves first_seen_at of X2 back to 11:00
+  ok    and touches nothing else: no state, no last_seen_at, no price change
+
+== parsing every archived response again, in the order they were fetched
+  ok    11 responses, no listing and no place changes (14 ms a response)
+  ok    in the reverse order: nothing changes
+
+== a new column: floor and title are emptied, as if they had just been added
+  ok    parsing the archive again fills them for every listing and changes nothing else
+
+== a crash between storing a response and parsing it
+  ok    the response is there with parsed_at NULL, and its run has no outcome
+  ok    the next run does not take the dead run as its reference
+  ok    parsing the pending response moves X3 back to 13:00
+
+== a block
+  ok    the run stops at the first page with outcome blocked, and the response is kept
+
+== 16:00, Osijek: a city one level below the county on every site
+  ok    108 listings are in Osijek, none in Zagreb by mistake; 8 of them name no district and sit on the searched place
+  ok    every place of an Osijek listing is one level below the searched place
+  ok    the sites name it differently (index "Gornji grad / Centar", njuskalo "Gornji grad / Centar", oglasnik "Gornji grad"); mapped by hand, one location has the 44 listings of all three
+        fetch_run by outcome: none 1, blocked 1, capped 7, caught_up 5, exhausted 1
+
+== constraints
+  ok    UNIQUE (source, external_id) rejects a second listing
+  ok    UNIQUE (source, external_id) rejects a second place with the id of a site
+  ok    the foreign key rejects a listing of an unknown place
+  ok    nothing in the database rejects an unknown source
+  ok    Doctrine refuses to load the unknown source: Doctrine\ORM\Mapping\MappingException
+  ok    a city cannot be put under a district
