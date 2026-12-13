@@ -12,15 +12,15 @@ const DIR = __DIR__ . '/out';
 const FILES = [
     'oglasnik' => ['list' => [
         'oglasnik-zagreb.html' => 'zagreb',
-        'cities/*/oglasnik-list.html' => null,
+        'cities/*/oglasnik-list*.html' => null,
         'oglasnik-hrvatska.html' => 'hrvatska',
     ]],
     'index' => [
-        'list' => ['raw/s[0-9].data' => 'zagreb', 'cities/*/index-list.data' => null],
+        'list' => ['raw/s[0-9].data' => 'zagreb', 'cities/*/index-list*.data' => null],
         'detail' => ['raw/d[0-9].data' => 'zagreb', 'cities/*/index-detail.data' => null],
     ],
     'njuskalo-app' => [
-        'list' => ['njuskalo-app/*-browse*.body' => 'zagreb', 'cities/*/njuskalo-list.json' => null],
+        'list' => ['njuskalo-app/*-browse*.body' => 'zagreb', 'cities/*/njuskalo-list*.json' => null],
         'detail' => ['njuskalo-app/*-detail.body' => 'zagreb', 'cities/*/njuskalo-detail.json' => null],
     ],
     'njuskalo-web' => [

@@ -1,8 +1,8 @@
 <?php
-// Samples cities other than Zagreb on all three sources. Every raw response (body and headers) goes to
-// out/cities/<city>/ or, when several cities share it, out/cities/_locations/. A response already on disk is
-// not fetched again, so a rerun only fetches what is missing.
-// Usage: php prototype/cities.php oglasnik|index|njuskalo
+// Samples cities on all three sources. Every raw response (body and headers) goes to out/cities/<city>/ or,
+// when several cities share it, out/cities/_locations/. A response already on disk is not fetched again, so a
+// rerun only fetches what is missing.
+// Usage: php prototype/cities.php oglasnik|index|njuskalo|zagreb-pages|availability <city>
 require __DIR__ . '/http.php';
 require __DIR__ . '/turbo.php';
 
@@ -13,25 +13,11 @@ const CITIES = [
     'rijeka' => ['Rijeka', 'Primorsko-goranska'],
     'osijek' => ['Osijek', 'Osječko-baranjska'],
     'zadar' => ['Zadar', 'Zadarska'],
+    'varazdin' => ['Varaždin', 'Varaždinska'],
+    'velika-gorica' => ['Velika Gorica', 'Zagrebačka'],
+    'makarska' => ['Makarska', 'Splitsko-dalmatinska'],
 ];
-
-function save(string $file, array $headers, string $body): void
-{
-    @mkdir(dirname($file), 0777, true);
-    file_put_contents($file, $body);
-    file_put_contents("$file.headers", implode("\n", $headers));
-}
-
-// GET through polite_get (6 s apart, stops on 403/429/503), saved once.
-function cached(string $file, string $url, array $headers = []): string
-{
-    if (!file_exists($file)) {
-        [$status, $h, $body] = polite_get($url, $headers);
-        save($file, $h, $body);
-        fwrite(STDERR, "$status " . strlen($body) . " $url\n");
-    }
-    return file_get_contents($file);
-}
+const NJ_BROWSE_INCLUDE = 'adListItems.image.variations,badges,category,mainImage.browseVariation,user';
 
 function by_name(array $items, string $name, string $key = 'name'): array
 {
@@ -79,103 +65,59 @@ function index(): void
     }
 }
 
-// Njuškalo's Android API: at least 30 s apart, at most 10 requests in total, one token, stop at the first
-// response that is not 200 JSON. The token and cookies come from the run in out/njuskalo-app/ (NOTES.md there).
-const NJ_API = 'https://iapi.njuskalo.hr/ccapi';
-const NJ_FINGERPRINT = 'a1b2c3d4e5f60718';
-const NJ_GAP = 35;
-const NJ_MAX = 10;
-
-function nj_cookies(): array
+// Njuškalo location choices: [parent id => [child id => label]], from the saved responses. Each file is named
+// after the parents it was asked for, so a parent without children is known too. Only unknown parents are fetched.
+function nj_children(array $parentIds): array
 {
-    $file = OUT . '/njuskalo-cookies.json';
-    if (file_exists($file)) { return json_decode(file_get_contents($file), true); }
-    $cookies = [];
-    foreach (['01-token', '03-detail'] as $name) {
-        preg_match_all('/^set-cookie: ([^=]+)=([^;]*)/mi', file_get_contents(__DIR__ . "/out/njuskalo-app/$name.headers"), $m, PREG_SET_ORDER);
-        foreach ($m as [, $k, $v]) { $cookies[$k] = $v; }
+    $known = [];
+    $read = function (string $file) use (&$known): void {
+        foreach (explode(',', preg_replace('/^njuskalo-children-(.*)\.json$/', '$1', basename($file))) as $p) { $known[$p] ??= []; }
+        foreach (json_decode(file_get_contents($file), true)['data'] as $c) {
+            $known[$c['relationships']['groups']['data']['id']][$c['id']] = $c['attributes']['label'];
+        }
+    };
+    array_map($read, glob(OUT . '/_locations/njuskalo-children-*.json'));
+    $missing = array_values(array_diff(array_map('strval', $parentIds), array_map('strval', array_keys($known))));
+    if ($missing) {
+        $file = OUT . '/_locations/njuskalo-children-' . implode(',', $missing) . '.json';
+        nj_get($file, '/v2/form-data/choice/location?filter[parent]=' . implode(',', $missing));
+        $read($file);
     }
-    return $cookies;
+    return $known;
 }
 
-function nj_token(): string
+function nj_browse(int|string $locationId, int $offset = 0, array $filter = [], int $limit = 30): string
 {
-    $meta = parse_ini_file(__DIR__ . '/out/njuskalo-app/01-token.meta');
-    $token = json_decode(file_get_contents(__DIR__ . '/out/njuskalo-app/01-token.body'), true);
-    if (strtotime($meta['started_at']) + $token['expires_in'] - 600 < time()) {
-        throw new RuntimeException('The saved token expires within 10 minutes. Fetch a new one as NOTES.md says.');
-    }
-    return $token['access_token'];
-}
-
-function nj_get(string $file, string $path): array
-{
-    if (file_exists($file)) { return json_decode(file_get_contents($file), true); }
-    $log = OUT . '/njuskalo-requests.log';
-    $done = file_exists($log) ? count(file($log)) : 0;
-    if ($done >= NJ_MAX) {
-        fwrite(STDERR, "Skipped $path: " . NJ_MAX . " Njuškalo requests already made\n");
-        return [];
-    }
-    $stamp = OUT . '/njuskalo-last_request';
-    $wait = NJ_GAP - (time() - (int) @file_get_contents($stamp));
-    if ($wait > 0) { sleep($wait); }
-    $cookies = nj_cookies();
-    $headers = [];
-    $ch = curl_init(NJ_API . $path);
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_FOLLOWLOCATION => false,
-        CURLOPT_ENCODING => '',
-        CURLOPT_USERAGENT => 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)',
-        CURLOPT_HTTPHEADER => [
-            'Authorization: Bearer ' . nj_token(),
-            'Accept: application/vnd.api+json',
-            'Content-Type: application/vnd.api+json',
-            'X-Client-Application-Version: 10005613',
-            'X-Fingerprint: ' . NJ_FINGERPRINT,
-            'Cookie: ' . implode('; ', array_map(fn ($k, $v) => "$k=$v", array_keys($cookies), $cookies)),
-        ],
-        CURLOPT_HEADERFUNCTION => function ($ch, $h) use (&$headers) { $headers[] = trim($h); return strlen($h); },
-        CURLOPT_TIMEOUT => 30,
+    return '/v4/ad-browse?' . http_build_query([
+        'page' => ['limit' => $limit, 'offset' => $offset],
+        'filter' => ['mainCategoryId' => 10920, 'locationIds' => $locationId] + $filter,
+        'sort' => 'new',
+        'include' => NJ_BROWSE_INCLUDE,
     ]);
-    $body = (string) curl_exec($ch);
-    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    $type = (string) curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
-    file_put_contents($stamp, (string) time());
-    file_put_contents($log, date('c') . " $status " . strlen($body) . " $path\n", FILE_APPEND);
-    fwrite(STDERR, "$status " . strlen($body) . " $path\n");
-    foreach ($headers as $h) {
-        if (preg_match('/^set-cookie: ([^=]+)=([^;]*)/i', $h, $m)) { $cookies[$m[1]] = $m[2]; }
+}
+
+function nj_city_ids(): array
+{
+    $counties = nj_get(OUT . '/_locations/njuskalo-counties.json', '/v2/form-data/choice/location')['data'];
+    $labels = array_column(array_column($counties, 'attributes', 'id'), 'label');
+    $ids = array_column($counties, 'id');
+    $countyIds = array_map(fn ($c) => $ids[array_search($c[1], $labels, true)], CITIES);
+    $children = nj_children($countyIds);
+    $cityIds = [];
+    foreach (CITIES as $slug => [$cityName]) {
+        $cityIds[$slug] = (string) array_search($cityName, $children[$countyIds[$slug]], true);
     }
-    file_put_contents(OUT . '/njuskalo-cookies.json', json_encode($cookies, JSON_PRETTY_PRINT));
-    if ($status !== 200 || !str_contains($type, 'json') || preg_match('/captcha|perfdrive/i', $body)) {
-        save("$file.blocked", $headers, $body);
-        fwrite(STDERR, "Stopped: HTTP $status, $type. Not retrying.\n");
-        exit(2);
-    }
-    save($file, $headers, $body);
-    return json_decode($body, true);
+    return [$countyIds, $cityIds];
 }
 
 function njuskalo(): void
 {
-    $choices = '/v2/form-data/choice/location';
-    $counties = nj_get(OUT . '/_locations/njuskalo-counties.json', $choices);
-    $labels = fn (array $doc) => array_map(fn ($c) => $c['attributes']['label'], array_column($doc['data'] ?? [], null, 'id'));
-    $countyIds = array_map(fn ($c) => array_search($c[1], $labels($counties), true), CITIES);
-    $cities = nj_get(OUT . '/_locations/njuskalo-cities.json', "$choices?filter[parent]=" . implode(',', $countyIds));
-    $cityIds = array_map(fn ($c) => array_search($c[0], $labels($cities), true), CITIES);
-    nj_get(OUT . '/_locations/njuskalo-districts.json', "$choices?filter[parent]=" . implode(',', $cityIds));
-    // Lists for every city before any detail, so that the request cap drops a detail and not a list.
+    [$countyIds, $cityIds] = nj_city_ids();
+    nj_children($cityIds);
+    // Lists for every city before any detail.
     $first = [];
     foreach ($cityIds as $slug => $id) {
-        $list = nj_get(OUT . "/$slug/njuskalo-list.json", '/v4/ad-browse?' . http_build_query([
-            'page' => ['limit' => 30, 'offset' => 0],
-            'filter' => ['mainCategoryId' => 10920, 'locationIds' => $id],
-            'sort' => 'new',
-            'include' => 'adListItems.image.variations,badges,category,mainImage.browseVariation,user',
-        ]));
+        $list = nj_get(OUT . "/$slug/njuskalo-list.json", nj_browse($id));
         $first[$slug] = $list['data'][0]['id'] ?? null;
         echo "$slug njuskalo county {$countyIds[$slug]} city $id total ", $list['meta']['total'] ?? '?', "\n";
     }
@@ -184,10 +126,40 @@ function njuskalo(): void
     }
 }
 
+// Pages 1 and 2 of the newest Zagreb list on each site, the two pages of a site one right after the other.
+function zagreb_pages(): void
+{
+    $index = 'https://www.index.hr/oglasi/nekretnine/najam-stanova/grad-zagreb/pretraga.data?';
+    $q = ['category' => 'najam-stanova', 'module' => 'nekretnine', 'includeCountyIds' => ['056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb'], 'sortOption' => 4];
+    foreach (['', '-p2'] as $page => $suffix) {
+        cached(OUT . "/zagreb/oglasnik-list$suffix.html", 'https://oglasnik.hr/stanovi-najam?f[4][7442]=true&sort=newest&page=' . ($page + 1));
+    }
+    foreach (['', '-p2'] as $page => $suffix) {
+        cached(OUT . "/zagreb/index-list$suffix.data", $index . http_build_query(['searchQuery' => json_encode($q + ($page ? ['page' => 2] : []))], '', '&', PHP_QUERY_RFC3986));
+    }
+    foreach (['', '-p2'] as $page => $suffix) {
+        nj_get(OUT . "/zagreb/njuskalo-list$suffix.json", nj_browse(1153, $page * 30));
+    }
+}
+
+// Njuškalo totals of one city for each choice of the yearlyAvailability filter (njuskalo-app/04-filter.body).
+// The app sends a Select choice as filter[<name>][<choice id>]=1 (ClearableFilterValuesProviderSelect, bt5).
+// The choice's "values" ("all-year") sent as filter[<name>]=<value> matched nothing; those files are kept.
+function availability(string $slug): void
+{
+    [, $cityIds] = nj_city_ids();
+    foreach (['all_year', 'out_off_tourist_season', 'during_tourist_season'] as $choice) {
+        $d = nj_get(OUT . "/$slug/njuskalo-availability-$choice.json", nj_browse($cityIds[$slug], 0, ['yearlyAvailability' => [$choice => 1]], 1));
+        echo "$slug $choice {$d['meta']['total']}\n";
+    }
+}
+
 $cmd = $argv[1] ?? '';
 match ($cmd) {
     'oglasnik' => oglasnik(),
     'index' => index(),
     'njuskalo' => njuskalo(),
-    default => fwrite(STDERR, "usage: php cities.php oglasnik|index|njuskalo\n"),
+    'zagreb-pages' => zagreb_pages(),
+    'availability' => availability($argv[2]),
+    default => fwrite(STDERR, "usage: php cities.php oglasnik|index|njuskalo|zagreb-pages|availability <city>\n"),
 };

@@ -66,3 +66,30 @@ function njuskalo_state(string $html): array
     if ($data === null) { throw new RuntimeException('state is not JSON: ' . json_last_error_msg()); }
     return $data;
 }
+
+// The rows of one saved list page, the same shape for each site: id, title, text (description, when the list
+// has it), price, sort (unix time of the position in the newest-first order), first (unix time of the first
+// publication, only where the list has it, else null) and promoted.
+// $site is oglasnik (HTML), index (.data) or njuskalo (app API JSON).
+function list_rows(string $site, string $body): array
+{
+    $rows = [];
+    if ($site === 'oglasnik') {
+        foreach (oglasnik_ads($body) as $a) {
+            $rows[] = ['id' => (string) $a['id'], 'title' => $a['title'], 'text' => strip_tags((string) $a['description']),
+                'price' => $a['price']['value'] ?? null, 'sort' => $a['sort_date'], 'first' => null, 'promoted' => $a['product'] !== 'osnovni'];
+        }
+    } elseif ($site === 'index') {
+        foreach (turbo_decode($body)['routes/seo-page']['data']['data']['listing']['ads'] ?? [] as $a) {
+            $rows[] = ['id' => (string) $a['code'], 'title' => $a['title'], 'text' => '', 'price' => $a['price'],
+                'sort' => strtotime($a['renewalTime'] ?? $a['postedTime']), 'first' => null, 'promoted' => $a['isPromoted']];
+        }
+    } elseif ($site === 'njuskalo') {
+        foreach (json_decode($body, true)['data'] ?? [] as $a) {
+            $x = $a['attributes'];
+            $rows[] = ['id' => (string) $a['id'], 'title' => $x['title'], 'text' => (string) $x['description'], 'price' => $x['price'],
+                'sort' => strtotime($x['createdAt']), 'first' => strtotime($x['firstCreatedAt']), 'promoted' => false];
+        }
+    }
+    return $rows;
+}
