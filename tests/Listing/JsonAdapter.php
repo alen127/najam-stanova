@@ -21,7 +21,7 @@ final class JsonAdapter implements SourceAdapter
     public int $misreadPrices = 0;
 
     /**
-     * @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{string, string}>}> $ads
+     * @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads
      */
     public static function body(array $ads): string
     {
@@ -38,7 +38,7 @@ final class JsonAdapter implements SourceAdapter
         if (null !== $this->broken) {
             throw $this->broken;
         }
-        /** @var list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{string, string}>}> $ads */
+        /** @var list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
         $ads = json_decode($response->body, true, flags: \JSON_THROW_ON_ERROR);
         $items = [];
         foreach ($ads as $ad) {

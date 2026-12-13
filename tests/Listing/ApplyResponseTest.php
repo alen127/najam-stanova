@@ -256,6 +256,25 @@ final class ApplyResponseTest extends KernelTestCase
         self::assertSame($before[0], $this->dump());
     }
 
+    public function testAPlaceWithoutAnIdIsFoundByItsNameUnderItsParent(): void
+    {
+        $vrbani = [[null, 'Trešnjevka - jug'], [null, 'Vrbani']];
+        $this->apply(
+            $this->respond('08:00', [
+                ['id' => 'A', 'price' => 900, 'places' => $vrbani],
+                ['id' => 'B', 'price' => 800, 'places' => [[null, 'Trnje'], [null, 'Vrbani']]],
+                ['id' => 'C', 'price' => 700, 'places' => $vrbani],
+            ]),
+            $this->respond('09:00', [['id' => 'D', 'price' => 600, 'places' => $vrbani]]),
+        );
+
+        self::assertSame(
+            [[1, 'Grad Zagreb', null], [2, 'Trešnjevka - jug', 1], [3, 'Vrbani', 2], [4, 'Trnje', 1], [5, 'Vrbani', 4]],
+            $this->connection->fetchAllNumeric('SELECT id, name, parent_id FROM source_place ORDER BY id'),
+        );
+        self::assertSame([['A', 3], ['B', 5], ['C', 3], ['D', 3]], $this->connection->fetchAllNumeric('SELECT external_id, place_id FROM listing ORDER BY external_id'));
+    }
+
     public function testABlockIsRecordedOnTheResponseAndThrown(): void
     {
         $this->site->broken = new SourceBlocked('captcha');
@@ -287,7 +306,7 @@ final class ApplyResponseTest extends KernelTestCase
         self::assertSame([null, null], $this->connection->fetchNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The response waits, unparsed and without an error.');
     }
 
-    /** @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{string, string}>}> $ads */
+    /** @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
     private function respond(string $time, array $ads): int
     {
         return $this->archive->store($this->runId, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("2026-12-13 $time UTC"));
