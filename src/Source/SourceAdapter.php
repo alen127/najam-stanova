@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Source;
 
 use App\Entity\SourcePlace;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
+#[AutoconfigureTag]
 interface SourceAdapter
 {
     public function source(): Source;
