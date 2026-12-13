@@ -41,7 +41,7 @@ id                    broj
 title
 price                 { value: 700, eur: "€ 700", hrk: "5.274,15 kn" }; 0 ili 1 su placeholderi
 location[]            hijerarhija { id, name, point{lat,lon} }: Hrvatska > Grad Zagreb > Trešnjevka - Jug > Prečko
-publish               "08.12.2026 14:31:51", lokalno vrijeme, izvorna objava
+publish               "08.12.2026 14:31:51", lokalno vrijeme; jednak sort_date, pomakne se obnovom
 sort_date             unix timestamp zadnje obnove
 expire                lokalno vrijeme isteka
 description           tekst ili referenca "$<id>"
@@ -60,4 +60,5 @@ Agencije prevladavaju: od 100 najnovijih oglasa u Hrvatskoj 93 su bila od trgovi
 
 ## Obnova oglasa
 
-Obnovljeni oglas zadržava `id`. `publish` ostaje izvorni datum, a `sort_date` se pomakne na vrijeme obnove.
+Obnovljeni oglas zadržava `id`. I `publish` i `sort_date` pomaknu se na vrijeme obnove: na 100 najnovijih oglasa
+(ID-jevi od 4,4 do 7,4 milijuna) `publish` je uvijek jednak `sort_date`. Izvorni datum objave lista ne daje.
