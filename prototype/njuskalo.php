@@ -5,6 +5,8 @@
 //   php prototype/njuskalo.php decode          decode saved HTML into out/njuskalo.json (no network)
 // Njuškalo's Radware blocks after 2-3 requests a minute: keep at least 60 s between requests, never retry.
 
+require __DIR__ . '/decode.php';
+
 const LIST_URL = 'https://www.njuskalo.hr/iznajmljivanje-stanova/zagreb?sort=new';
 const UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0';
 
@@ -57,27 +59,6 @@ function fetch(string $url, ?string $referer, string $out, string $name): void
     file_put_contents($file, $body);
 }
 
-// Pull the JSON object that follows window.__INITIAL_STATE__= by matching braces.
-function initialState(string $html): array
-{
-    $p = strpos($html, '__INITIAL_STATE__');
-    if ($p === false) throw new RuntimeException('no __INITIAL_STATE__');
-    $start = strpos($html, '{', $p);
-    $depth = 0; $inStr = false; $len = strlen($html);
-    for ($i = $start; $i < $len; $i++) {
-        $c = $html[$i];
-        if ($inStr) { if ($c === '\\') $i++; elseif ($c === '"') $inStr = false; continue; }
-        if ($c === '"') $inStr = true;
-        elseif ($c === '{') $depth++;
-        elseif ($c === '}' && --$depth === 0) break;
-    }
-    $json = substr($html, $start, $i - $start + 1);
-    $data = json_decode($json, true);
-    if ($data === null) $data = json_decode(preg_replace('/(?<=[:\[,])undefined(?=[,\]}])/', 'null', $json), true);
-    if ($data === null) throw new RuntimeException('state is not JSON: ' . json_last_error_msg());
-    return $data;
-}
-
 function jsonLd(string $html): array
 {
     preg_match_all('#<script[^>]+application/ld\+json[^>]*>(.*?)</script>#s', $html, $m);
@@ -89,7 +70,7 @@ if ($cmd === 'list') {
 } elseif ($cmd === 'detail') {
     $url = $argv[2] ?? null;
     if (!$url) {
-        $s = initialState(file_get_contents("$out/njuskalo-list.html"));
+        $s = njuskalo_state(file_get_contents("$out/njuskalo-list.html"));
         $l = $s['browseListings']['pageData']['regularListings'][0];
         $url = "https://www.njuskalo.hr" . $l["url"];
     }
@@ -98,7 +79,7 @@ if ($cmd === 'list') {
     $result = ['source' => 'njuskalo', 'listUrl' => LIST_URL];
     if (file_exists("$out/njuskalo-list.html")) {
         $html = file_get_contents("$out/njuskalo-list.html");
-        $s = initialState($html);
+        $s = njuskalo_state($html);
         file_put_contents("$out/njuskalo-list-state.json", json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         $pd = $s['browseListings']['pageData'] ?? [];
         $result['list'] = [
@@ -113,7 +94,7 @@ if ($cmd === 'list') {
     }
     if (file_exists("$out/njuskalo-detail.html")) {
         $html = file_get_contents("$out/njuskalo-detail.html");
-        $s = initialState($html);
+        $s = njuskalo_state($html);
         file_put_contents("$out/njuskalo-detail-state.json", json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         $result['detail'] = ['pageData' => $s['listingDetailStore']['pageData'] ?? $s, 'jsonLd' => jsonLd($html)];
     }

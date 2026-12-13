@@ -1,28 +1,7 @@
 <?php
+require __DIR__ . '/decode.php';
 $html = file_get_contents($argv[1] ?? '/tmp/og.html');
-$chunks = [];
-foreach (array_slice(explode('self.__next_f.push([1,"', $html), 1) as $part) {
-    $end = strpos($part, '"])');
-    $chunks[] = json_decode('"'.substr($part, 0, $end).'"');
-}
-$m = [1 => $chunks];
-$flight = implode('', $chunks);
-echo strlen($flight), " bytes, chunks ", count($m[1]), "\n";
-preg_match('/"total":(\d+)/', $flight, $t); echo "total ", $t[1] ?? '?', "\n";
-$ads = [];
-$off = 0;
-while (($p = strpos($flight, '"ad":{"id":', $off)) !== false) {
-    $start = $p + 5; $depth = 0; $inStr = false;
-    for ($i = $start; $i < strlen($flight); $i++) {
-        $ch = $flight[$i];
-        if ($inStr) { if ($ch === '\\') $i++; elseif ($ch === '"') $inStr = false; continue; }
-        if ($ch === '"') $inStr = true;
-        elseif ($ch === '{') $depth++;
-        elseif ($ch === '}') { if (--$depth === 0) break; }
-    }
-    $ads[] = json_decode(substr($flight, $start, $i - $start + 1), true);
-    $off = $i;
-}
+$ads = oglasnik_ads($html);
 echo count($ads), " ads\n";
 $a = $ads[0];
 echo implode(', ', array_keys($a)), "\n";
