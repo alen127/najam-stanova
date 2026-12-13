@@ -12,6 +12,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 final class OglasnikAdapter implements SourceAdapter
 {
     private const int PAGE_SIZE = 100;
+    private const int PLACE_FILTER = 4;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
 
     public function __construct(
@@ -22,7 +23,7 @@ final class OglasnikAdapter implements SourceAdapter
     public function fetchPage(SourcePlace $place, int $page): RawResponse
     {
         $id = $place->externalId ?? throw new \InvalidArgumentException('An Oglasnik place has an id.');
-        $query = ['f' => [4 => [$id => 'true']], 'sort' => 'newest'] + ($page > 1 ? ['page' => $page] : []);
+        $query = ['f' => [self::PLACE_FILTER => [$id => 'true']], 'sort' => 'newest'] + ($page > 1 ? ['page' => $page] : []);
         $url = 'https://oglasnik.hr/stanovi-najam?'.http_build_query($query);
         $response = $this->client->request('GET', $url, [
             'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
