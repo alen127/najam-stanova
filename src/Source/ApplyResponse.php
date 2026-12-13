@@ -24,12 +24,10 @@ final readonly class ApplyResponse
     }
 
     /**
-     * @return ?ParsedPage null when the parser could not read the response; the error is then on the response
-     *
      * @throws SourceBlocked     after recording it on the response
      * @throws ArchiveUnreadable when the body cannot be read: the response stays unparsed, and no parser is blamed
      */
-    public function __invoke(int $responseId, \DateTimeImmutable $now): ?ParsedPage
+    public function __invoke(int $responseId, \DateTimeImmutable $now): ParsedPage|ParserFailed
     {
         $response = $this->managers->current()->find(FetchResponse::class, $responseId) ?? throw new \LogicException("No response $responseId.");
         $place = $response->run->place;
@@ -38,9 +36,10 @@ final readonly class ApplyResponse
         try {
             $page = $adapter->parse($raw, $place);
         } catch (\Throwable $e) {
-            $this->managers->write(static fn (EntityManagerInterface $em) => $em->find(FetchResponse::class, $responseId)?->parsed($now, $e::class.': '.$e->getMessage()));
+            $failed = new ParserFailed($e::class.': '.$e->getMessage());
+            $this->managers->write(static fn (EntityManagerInterface $em) => $em->find(FetchResponse::class, $responseId)?->parsed($now, $failed->error));
 
-            return $e instanceof SourceBlocked ? throw $e : null;
+            return $e instanceof SourceBlocked ? throw $e : $failed;
         }
 
         $this->managers->write(function (EntityManagerInterface $em) use ($responseId, $page, $now): void {

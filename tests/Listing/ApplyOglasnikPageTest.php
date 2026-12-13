@@ -10,6 +10,7 @@ use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
 use App\Source\ApplyResponse;
 use App\Source\FetchMode;
+use App\Source\ParsedPage;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
 use App\Source\Source;
@@ -39,7 +40,7 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         $response = $archive->store($run->id ?? throw new \LogicException(), new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
 
         $page = $apply($response, new \DateTimeImmutable('2026-12-13 15:00:01 UTC'));
-        self::assertNotNull($page);
+        self::assertInstanceOf(ParsedPage::class, $page);
         self::assertCount(100, $page->items);
 
         // The adapter's counts for this page: 98 listings name two places below Zagreb, 1 names one and 1 none.

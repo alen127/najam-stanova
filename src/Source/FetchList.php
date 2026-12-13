@@ -55,7 +55,7 @@ final readonly class FetchList
                 $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $this->clock->now());
                 $to = $page;
                 $parsed = ($this->apply)($responseId, $this->clock->now());
-                if (null === $parsed) {
+                if ($parsed instanceof ParserFailed) {
                     continue;
                 }
                 $bumped = array_map(
