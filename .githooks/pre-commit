@@ -1,0 +1,17 @@
+#!/bin/sh
+# Formats staged PHP files with PHP CS Fixer and stages the result.
+set -e
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.php')
+[ -z "$files" ] && exit 0
+
+# Re-staging a file that also has unstaged changes would commit those changes too.
+partial=$(git diff --name-only -- $files)
+if [ -n "$partial" ]; then
+    echo "pre-commit: these files have unstaged changes, stage or stash them first:" >&2
+    echo "$partial" >&2
+    exit 1
+fi
+
+php vendor/bin/php-cs-fixer fix --quiet --config=.php-cs-fixer.dist.php --path-mode=intersection -- $files
+git add -- $files

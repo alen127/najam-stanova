@@ -19,6 +19,7 @@
         "twig/twig": "^2.12|^3.0"
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-doctrine": "^2.1",
@@ -65,11 +66,21 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "@php -r \"is_dir('.git') && passthru('git config core.hooksPath .githooks');\""
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "check": [
+            "@php vendor/bin/php-cs-fixer check --diff",
+            "@php bin/console lint:container",
+            "@php bin/console lint:yaml config/",
+            "@php bin/console lint:twig templates/",
+            "@php vendor/bin/phpstan analyse --no-progress",
+            "@php bin/phpunit"
+        ],
+        "fix": "@php vendor/bin/php-cs-fixer fix"
     },
     "conflict": {
         "symfony/symfony": "*"
