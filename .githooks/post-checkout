@@ -1,0 +1,30 @@
+#!/bin/sh
+# After `git worktree add`: gives the new worktree its own vendor/ and its own app port, and removes the
+# Docker projects (container, volume, image) of worktrees that no longer exist.
+# Git passes the null object as the old HEAD only when a checkout creates a working tree.
+[ "$1" = 0000000000000000000000000000000000000000 ] || exit 0
+
+path=$(git rev-parse --show-toplevel)
+main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+[ "$path" != "$main" ] || exit 0
+
+if [ ! -d "$path/vendor" ] && [ -d "$main/vendor" ]; then
+    # A copy is faster than composer install; copy-on-write where the filesystem supports it.
+    cp -a --reflink=auto "$main/vendor" "$path/vendor.tmp"
+    # The PHPStan extension installer writes absolute paths.
+    sed -i "s|$main/|$path/|g" "$path/vendor.tmp/phpstan/extension-installer/src/GeneratedConfig.php"
+    mv "$path/vendor.tmp" "$path/vendor"
+fi
+
+# The main checkout keeps port 8000. Docker picks a free port for the worktree: docker compose port app 80.
+printf 'services:\n  app:\n    ports: !override\n      - "80"\n' >"$path/compose.override.yaml"
+
+# Compose names a project after its folder, so a removed worktree leaves a project named <main>-<topic>.
+command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 || exit 0
+prefix="$(basename "$main")-"
+for project in $(docker ps -a --format '{{.Label "com.docker.compose.project"}}' | sort -u) \
+    $(docker volume ls --format '{{.Label "com.docker.compose.project"}}' | sort -u); do
+    case $project in "$prefix"*) ;; *) continue ;; esac
+    [ -d "$(dirname "$main")/$project" ] || docker compose --project-name "$project" down --volumes --rmi local --remove-orphans >/dev/null 2>&1
+done
+exit 0
