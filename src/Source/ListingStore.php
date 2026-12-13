@@ -40,7 +40,6 @@ final readonly class ListingStore
             if (isset($known[$item->externalId])) {
                 $known[$item->externalId]->observe($place, $item, $response);
             } else {
-                // Kept in $known: offset paging repeats an item when a new listing arrives between two pages.
                 $new[] = $known[$item->externalId] = new Listing($place, $item, $response);
                 $em->persist($known[$item->externalId]);
             }
@@ -49,11 +48,7 @@ final readonly class ListingStore
         return $new;
     }
 
-    /**
-     * Every place of the site that we know, under the keys that a PlaceRef can have. A site has a few thousand at most.
-     *
-     * @return array<string, SourcePlace>
-     */
+    /** @return array<string, SourcePlace> */
     private function placesOf(EntityManagerInterface $em, Source $source): array
     {
         $places = [];
@@ -69,7 +64,6 @@ final readonly class ListingStore
         return $places;
     }
 
-    /** A site's id finds a place wherever it sits. A name finds it only under its parent. */
     private static function key(SourcePlace $parent, PlaceRef $ref): string
     {
         return null !== $ref->externalId ? 'id '.$ref->externalId : 'in '.spl_object_id($parent).' '.$ref->name;

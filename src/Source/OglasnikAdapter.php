@@ -22,12 +22,10 @@ final class OglasnikAdapter implements SourceAdapter
     public function fetchPage(SourcePlace $place, int $page): RawResponse
     {
         $id = $place->externalId ?? throw new \InvalidArgumentException('An Oglasnik place has an id.');
-        // Filter 4 is the place.
         $query = ['f' => [4 => [$id => 'true']], 'sort' => 'newest'] + ($page > 1 ? ['page' => $page] : []);
         $url = 'https://oglasnik.hr/stanovi-najam?'.http_build_query($query);
         $response = $this->client->request('GET', $url, [
             'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
-            // A redirect is kept as it came, so that the archive holds what the site answered.
             'max_redirects' => 0,
             'timeout' => 30,
         ]);
@@ -116,7 +114,6 @@ final class OglasnikAdapter implements SourceAdapter
         );
     }
 
-    /** The position after the object that opens at $start, skipping braces inside strings. */
     private static function endOfObject(string $json, int $start): int
     {
         $depth = 0;

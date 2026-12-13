@@ -53,11 +53,7 @@ class Listing
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $priceChangedAt = null;
 
-    /**
-     * Every price we saw, at the response that first had it after another price: the changes, not the sightings.
-     *
-     * @var Collection<int, PricePoint>
-     */
+    /** @var Collection<int, PricePoint> */
     #[ORM\OneToMany(targetEntity: PricePoint::class, mappedBy: 'listing', cascade: ['persist'], orphanRemoval: true)]
     private Collection $prices;
 
@@ -67,7 +63,7 @@ class Listing
     #[ORM\Column(nullable: true)]
     public private(set) ?float $rooms;
 
-    /** The lowest floor it can be, on the scale of Labels::FLOORS: -1 basement, 0 ground floor, n the n-th floor, 100 and above the attics. */
+    /** The lowest floor it can be, on the scale of Labels::FLOORS. */
     #[ORM\Column(nullable: true)]
     public private(set) ?float $floor;
 
@@ -107,10 +103,7 @@ class Listing
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $lastSeenAt;
 
-    /**
-     * The last response with this listing: the columns above describe it. Responses are ordered by fetchedAt and
-     * then by id, so two responses of the same second are still one before the other.
-     */
+    /** The last response with this listing: the columns above describe it. */
     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
     public private(set) FetchResponse $lastResponse;
 
@@ -175,15 +168,10 @@ class Listing
         $this->lastResponse = $response;
     }
 
-    /**
-     * Puts what one response says about the price into $prices, wherever that response falls in the order, and
-     * reads the pair for the table off the result. A hidden price (null) is not a price: it adds nothing.
-     */
     private function price(?int $price, FetchResponse $response): void
     {
         $own = $this->prices->findFirst(static fn (int $i, PricePoint $point): bool => $point->response === $response);
         if ($own?->priceEur !== $price) {
-            // A response says one thing. Parsed again with another result, what it said before goes.
             null === $own || $this->prices->removeElement($own);
             $points = $this->ordered();
             $before = $after = null;
@@ -193,12 +181,9 @@ class Listing
             if (null !== $price && $before?->priceEur !== $price) {
                 $this->prices->add(new PricePoint($this, $price, $response));
                 if (null === $after && $response->isBefore($this->lastResponse) && null !== $this->priceEur && $this->priceEur !== $price) {
-                    // A late response with a price between two sightings of the current one: the current price
-                    // came back at a response we cannot name any more, so it is dated at the last one.
                     $this->prices->add(new PricePoint($this, $this->priceEur, $this->lastResponse));
                 }
             }
-            // Two points in a row with one price are one price: the later point goes.
             $last = null;
             foreach ($this->ordered() as $point) {
                 $point->priceEur === $last?->priceEur ? $this->prices->removeElement($point) : $last = $point;
@@ -210,7 +195,7 @@ class Listing
         $this->priceChangedAt = null === $previous?->seenAt ? null : $current?->seenAt;
     }
 
-    /** @return list<PricePoint> in the order of their responses; the site's own earlier price comes first */
+    /** @return list<PricePoint> */
     private function ordered(): array
     {
         $points = $this->prices->toArray();

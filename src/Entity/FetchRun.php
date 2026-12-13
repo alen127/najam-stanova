@@ -40,7 +40,6 @@ class FetchRun
     public private(set) ?\DateTimeImmutable $newestBumpedAt = null;
 
     public function __construct(
-        /** The watched place whose listings the run asked for. */
         #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'fetch_run_place')]
         public private(set) SourcePlace $place,
         #[ORM\Column(length: 16, enumType: FetchMode::class)]

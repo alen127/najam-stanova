@@ -14,15 +14,10 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-/**
- * Our cities from the OpenStreetMap files in data/locations/, and the place of each site that the fetch asks for.
- * A row whose ref, or whose site and site id, exists already is left as it is, so a second run changes nothing.
- * Neighbourhoods are left out: the files have their points but no outline of a district to put a point into.
- */
 #[AsCommand('app:locations:seed', 'Create the locations of data/locations/ and the places that the fetch watches')]
 final readonly class SeedLocationsCommand
 {
-    /** The place of each site that stands for a city of ours, by the ref of the city. Zagreb is at the county level of every site. */
+    /** Zagreb is at the county level of every site. */
     private const array WATCHED = [
         'osm:n1551865419' => [[Source::Oglasnik, '7442', 'Grad Zagreb']],
     ];
@@ -81,7 +76,6 @@ final readonly class SeedLocationsCommand
         $ref = 'osm:'.$element['type'][0].$element['id'];
         $location = $this->em->getRepository(Location::class)->findOneBy(['ref' => $ref]);
         if (null === $location) {
-            // The name without "Grad", "Gradska četvrt" or "Mjesni odbor": that is how people and the sites say it.
             $name = LocationKind::County === $kind ? $element['tags']['name'] : (string) preg_replace('/^(Grad|Općina|Gradska četvrt|Gradski kotar|Mjesni odbor) /u', '', $element['tags']['name']);
             $this->em->persist($location = new Location($kind, $name, $ref, $parent));
         }

@@ -10,11 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-/**
- * Parses one archived response and brings the listings up to date with it. The fetch calls this right after
- * storing a response. The reparse command calls it for the stored responses, in the order they were fetched.
- * Applying a response twice is the same as applying it once.
- */
+/** Applying a response twice is the same as applying it once. */
 final readonly class ApplyResponse
 {
     public function __construct(
@@ -47,7 +43,6 @@ final readonly class ApplyResponse
             return $e instanceof SourceBlocked ? throw $e : null;
         }
 
-        // One transaction: the listings never hold half a response, and a response marked as parsed is in them.
         $this->managers->write(function (EntityManagerInterface $em) use ($responseId, $page, $now): void {
             $response = $em->find(FetchResponse::class, $responseId) ?? throw new \LogicException("No response $responseId.");
             $this->store->save($em, $response, $page->items);

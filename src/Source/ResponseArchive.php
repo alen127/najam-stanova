@@ -12,8 +12,6 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
- * Keeps every response: the body as a gzip file under $dir, the rest as a FetchResponse row.
- * It never sees a request, so no request header and no token can end up in it.
  * The bodies hold names and phone numbers of advertisers. So the folder is for the owner of the process only,
  * it is never under public/, and purge() removes a body after $keepDays.
  */
@@ -49,7 +47,7 @@ final readonly class ResponseArchive
         if (null === $this->body($path, $sha)) {
             $this->files->mkdir(\dirname($path), 0700);
             $this->files->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
-            $this->files->dumpFile($path, (string) gzencode($raw->body)); // writes a temporary file and renames it
+            $this->files->dumpFile($path, (string) gzencode($raw->body));
             $this->files->chmod($path, 0600);
         }
 
@@ -96,7 +94,6 @@ final readonly class ResponseArchive
         });
     }
 
-    /** The body in a file, when the file is there and holds what its name says. */
     private function body(string $path, string $sha): ?string
     {
         $body = is_file($path) ? @gzdecode((string) file_get_contents($path)) : false;

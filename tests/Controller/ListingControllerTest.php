@@ -48,7 +48,6 @@ final class ListingControllerTest extends WebTestCase
         $em->flush();
     }
 
-    /** Newest first: the listings we saw last, and among those the one the site renewed last. */
     public function testShowsTheListingsOfZagrebNewestFirst(): void
     {
         $crawler = $this->client->request('GET', '/');

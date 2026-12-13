@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * A price of a listing, at the first response in which we saw it after another price. A listing has one row
- * for every change, not for every sighting. Listing::price() is the only writer.
+ * for every change, not for every sighting.
  */
 #[ORM\Entity]
 class PricePoint
@@ -32,7 +32,6 @@ class PricePoint
         $this->seenAt = $response?->fetchedAt;
     }
 
-    /** Does this point come before that response, in the order the responses were fetched? */
     public function isBefore(FetchResponse $response): bool
     {
         return null === $this->response || $this->response->isBefore($response);

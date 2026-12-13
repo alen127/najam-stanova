@@ -56,7 +56,7 @@ final readonly class FetchList
                 $to = $page;
                 $parsed = ($this->apply)($responseId, $this->clock->now());
                 if (null === $parsed) {
-                    continue; // The parser is broken, so the place in the list is unknown. Keep archiving up to the limit.
+                    continue;
                 }
                 $bumped = array_map(
                     static fn (ListingData $item): \DateTimeImmutable => $item->bumpedAt,
@@ -77,7 +77,6 @@ final readonly class FetchList
         } catch (SourceBlocked $e) {
             [$outcome, $error] = [RunOutcome::Blocked, $e->getMessage()];
         } catch (\Throwable $e) {
-            // Whatever failed, Managers::write() has left an open manager, so the run can say what it was.
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];
         }
 

@@ -43,7 +43,6 @@ final readonly class FetchCommand
 
             return Command::FAILURE;
         }
-        // Two runs of one place at a time would read the same watermark and fetch the same pages twice.
         $lock = $this->locks->createLock(\sprintf('app:fetch:%d', $place->id));
         if (!$lock->acquire()) {
             $io->error(\sprintf('Another run of %s is fetching %s.', $source->value, $place->name));

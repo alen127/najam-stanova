@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-/** A column that the table of listings sorts by, as the query parameter "sort" names it. */
 enum ListingSort: string
 {
     case FirstSeen = 'first_seen';
@@ -14,7 +13,6 @@ enum ListingSort: string
     case Rooms = 'rooms';
     case Floor = 'floor';
 
-    /** The newest listings first, and the smallest of every other value. */
     public function defaultDirection(): SortDirection
     {
         return self::FirstSeen === $this ? SortDirection::Desc : SortDirection::Asc;

@@ -49,7 +49,6 @@ final class ConcurrentWriteTest extends KernelTestCase
         $this->em->flush();
         $this->runId = $run->id ?? throw new \LogicException();
 
-        // The other process: a connection of its own to the same file, which fails at once instead of waiting.
         $path = $this->em->getConnection()->getParams()['path'] ?? null;
         self::assertIsString($path, 'The test database is a file.');
         $this->other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
@@ -85,7 +84,6 @@ final class ConcurrentWriteTest extends KernelTestCase
     {
         $response = $this->respond();
         $this->em->getConnection()->executeStatement('PRAGMA busy_timeout = 0');
-        // The other process is in the middle of a write. It is done by the time the app opens a new manager.
         $this->other->beginTransaction();
         $this->other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), function (): void {

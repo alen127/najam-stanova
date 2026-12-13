@@ -9,7 +9,6 @@ use Doctrine\ORM\Tools\SchemaTool;
 
 final class TestSchema
 {
-    /** Drops every table of the test database and creates the tables of the mapping, empty. */
     public static function recreate(EntityManagerInterface $em): void
     {
         $connection = $em->getConnection();

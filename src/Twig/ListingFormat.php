@@ -7,10 +7,8 @@ namespace App\Twig;
 use App\Source\Labels;
 use Twig\Attribute\AsTwigFilter;
 
-/** The values of a listing as the table shows them, in Croatian. */
 final class ListingFormat
 {
-    /** -1 is "suteren", 3 is "3. kat", and a range is "6. - 10. kat". */
     #[AsTwigFilter('floor_label')]
     public function floor(float $floor, float $floorTo): string
     {
@@ -22,7 +20,6 @@ final class ListingFormat
         return false === $label ? \sprintf('%d. kat', $floor) : $label;
     }
 
-    /** 0 is a studio and 5 means five or more (ListingData). */
     #[AsTwigFilter('rooms_label')]
     public function rooms(float $rooms): string
     {

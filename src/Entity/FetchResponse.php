@@ -7,10 +7,6 @@ namespace App\Entity;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * One HTTP response of a run, stored before anyone parses it. The body is a file that ResponseArchive finds by
- * the site, the day of fetchedAt and bodySha256. The row stays when the body is purged.
- */
 #[ORM\Entity]
 class FetchResponse
 {
@@ -47,7 +43,6 @@ class FetchResponse
         public private(set) string $bodySha256,
         \DateTimeImmutable $fetchedAt,
     ) {
-        // UTC first: the day in the path of the body must be the same before the row is saved and after it is read.
         $this->fetchedAt = new \DateTimeImmutable('@'.$fetchedAt->getTimestamp());
     }
 

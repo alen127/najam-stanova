@@ -26,7 +26,6 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
-/** The replay checks of the prototype's prove.php: responses applied in any order, late, or more than once. */
 final class ApplyResponseTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
@@ -226,7 +225,6 @@ final class ApplyResponseTest extends KernelTestCase
         $this->apply(...array_reverse($responses));
         self::assertSame($before, [$this->dump(), $this->dump('*', 'price_point'), $this->dump('*', 'source_place')], 'Backwards.');
 
-        // A column added later starts empty; parsing the archive again fills it.
         $this->connection->executeStatement("UPDATE listing SET floor = NULL, floor_to = NULL, title = ''");
         $this->em->clear();
         $this->apply(...$responses);
@@ -296,7 +294,6 @@ final class ApplyResponseTest extends KernelTestCase
         return $this->em->getRepository(Listing::class)->findOneBy(['externalId' => $id]) ?? throw new \LogicException("No listing $id.");
     }
 
-    /** A table as one string, to see whether anything in it changed. */
     private function dump(string $columns = '*', string $table = 'listing'): string
     {
         return json_encode($this->connection->fetchAllAssociative("SELECT $columns FROM $table ORDER BY id"), \JSON_THROW_ON_ERROR);

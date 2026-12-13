@@ -20,7 +20,6 @@ final class ManagersTest extends KernelTestCase
         $connection = $em->getConnection();
         $path = $connection->getParams()['path'] ?? null;
         self::assertIsString($path, 'The test database is a file.');
-        // Another process is in the middle of a write, and the app's BEGIN fails at once instead of waiting.
         $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
         $other->beginTransaction();
         $other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'other', 'manual:other')");

@@ -1,4 +1,3 @@
-{# A column header that links to the table sorted by its column: first in the column's own direction, then reversed. #}
 {% props label, column, sort, dir, numeric = true %}
 {% set active = column == sort %}
 {% set next = active ? dir.reverse : column.defaultDirection %}

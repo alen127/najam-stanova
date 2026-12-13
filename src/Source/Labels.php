@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Source;
 
-/** The words the three sites use for rooms and floors, mapped to the scales of ListingData. */
 final class Labels
 {
     /**

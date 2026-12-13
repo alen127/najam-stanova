@@ -88,7 +88,6 @@ final class FetchCommandTest extends KernelTestCase
 
     public function testARunThatEndsAtThePageLimitLeavesTheWatermark(): void
     {
-        // The first run saw what is page 2 now: since then 100 newer listings have pushed it down.
         $this->answers = [$this->page('zagreb-page-2.html')];
         $this->fetch();
         $this->answers = [$this->page('zagreb.html')];
@@ -124,7 +123,6 @@ final class FetchCommandTest extends KernelTestCase
     {
         $second = null;
         $this->answers = [function () use (&$second): MockResponse {
-            // The first run is waiting for the site when the second one starts.
             $second = $this->tester();
             $second->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
 

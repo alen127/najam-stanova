@@ -53,7 +53,6 @@ class SourcePlace
         $this->children = new ArrayCollection();
     }
 
-    /** A place that a listing names and we have not seen before. */
     public static function discovered(self $parent, PlaceRef $ref): self
     {
         $place = new self($parent->source, $ref->externalId, $ref->name, $parent, $parent->location);

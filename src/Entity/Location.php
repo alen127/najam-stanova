@@ -13,10 +13,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class Location
 {
-    /**
-     * Where a row comes from: an OpenStreetMap relation, way or node, or a slug that a person chose.
-     * Another source would get a prefix of its own here.
-     */
     private const string REF = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
