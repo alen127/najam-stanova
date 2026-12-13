@@ -76,11 +76,16 @@ final readonly class SeedLocationsCommand
         $ref = 'osm:'.$element['type'][0].$element['id'];
         $location = $this->em->getRepository(Location::class)->findOneBy(['ref' => $ref]);
         if (null === $location) {
-            $name = LocationKind::County === $kind ? $element['tags']['name'] : (string) preg_replace('/^(Grad|Općina|Gradska četvrt|Gradski kotar|Mjesni odbor) /u', '', $element['tags']['name']);
+            $name = LocationKind::County === $kind ? $element['tags']['name'] : self::shortName($element['tags']['name']);
             $this->em->persist($location = new Location($kind, $name, $ref, $parent));
         }
 
         return $location;
+    }
+
+    private static function shortName(string $name): string
+    {
+        return (string) preg_replace('/^(Grad|Općina|Gradska četvrt|Gradski kotar|Mjesni odbor) /u', '', $name);
     }
 
     /** @param array{type: string, id: int, tags: array<string, string>} $element */
