@@ -251,8 +251,7 @@ final class ApplyResponseTest extends KernelTestCase
         $this->apply(...array_reverse($responses));
         self::assertSame($before, [$this->dump(), $this->dump('*', 'price_point'), $this->dump('*', 'source_place')], 'Backwards.');
 
-        $this->connection->executeStatement("UPDATE listing SET floor = NULL, floor_to = NULL, title = ''");
-        $this->em->clear();
+        $this->forgetColumnsAddedLater();
         $this->apply(...$responses);
         self::assertSame($before[0], $this->dump());
     }
@@ -305,6 +304,12 @@ final class ApplyResponseTest extends KernelTestCase
         }
 
         self::assertSame([null, null], $this->connection->fetchNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The response waits, unparsed and without an error.');
+    }
+
+    private function forgetColumnsAddedLater(): void
+    {
+        $this->connection->executeStatement("UPDATE listing SET floor = NULL, floor_to = NULL, title = ''");
+        $this->em->clear();
     }
 
     /** @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
