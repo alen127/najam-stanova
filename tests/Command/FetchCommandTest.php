@@ -88,7 +88,8 @@ final class FetchCommandTest extends KernelTestCase
 
     public function testARunThatEndsAtThePageLimitLeavesTheWatermark(): void
     {
-        $this->answers = [$this->page('zagreb-page-2.html')];
+        $olderPage1 = $this->page('zagreb-page-2.html');
+        $this->answers = [$olderPage1];
         $this->fetch();
         $this->answers = [$this->page('zagreb.html')];
 
