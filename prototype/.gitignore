@@ -1,0 +1,5 @@
+# Decompiled apps and APKs: large, and rebuildable from the mirrors named in NOTES.md.
+/*-apk/*
+!/*-apk/NOTES.md
+!/*-apk/inventory.py
+__pycache__/

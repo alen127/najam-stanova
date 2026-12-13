@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najam stanova: prototip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Stanovi<span>prototip, podaci izmišljeni</span></div>
+  <nav class="switch" aria-label="Varijanta glavnog ekrana">
+    <button data-v="cards"><kbd>1</kbd> Kartice</button>
+    <button data-v="table"><kbd>2</kbd> Tablica</button>
+    <button data-v="map"><kbd>3</kbd> Karta</button>
+    <button data-v="triage"><kbd>4</kbd> Novo za pregled <em>prijedlog</em></button>
+  </nav>
+  <div class="saved-count" id="savedCount"></div>
+</header>
+
+<form class="filters" id="filters" onsubmit="return false">
+  <label>Grad
+    <select name="city"><option>Zagreb</option><option>Rijeka</option><option value="">Svi</option></select>
+  </label>
+  <label>Kvart
+    <select name="district"><option value="">Svi kvartovi</option></select>
+  </label>
+  <label>Najviše €
+    <input name="maxPrice" type="number" step="50" min="0" placeholder="bilo koja">
+  </label>
+  <label>Sobe od
+    <select name="minRooms"><option value="">bilo</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select>
+  </label>
+  <label>m² od
+    <input name="minArea" type="number" step="5" min="0" placeholder="bilo">
+  </label>
+  <label class="check"><input type="checkbox" name="privateOnly"> Samo privatni</label>
+  <fieldset class="sources">
+    <legend>Izvor</legend>
+    <label class="src njuskalo"><input type="checkbox" name="src" value="njuskalo" checked> Njuškalo</label>
+    <label class="src index"><input type="checkbox" name="src" value="index" checked> Index</label>
+    <label class="src oglasnik"><input type="checkbox" name="src" value="oglasnik" checked> Oglasnik</label>
+  </fieldset>
+  <label class="check"><input type="checkbox" name="showHidden"> Prikaži skrivene</label>
+  <output id="resultCount"></output>
+</form>
+
+<main id="main"></main>
+
+<div class="detail" id="detail" hidden>
+  <div class="detail-backdrop" data-close></div>
+  <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"></article>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
