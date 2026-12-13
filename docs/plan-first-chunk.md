@@ -60,7 +60,7 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
   `src/Command/SeedLocationsCommand.php`, `src/Migrations/Version*.php`,
   `data/locations/` (the committed extract the seed reads), `tests/Location/`.
 - [ ] **Change:** port the location entities with named foreign keys. A console command
-  `app:locations:seed` creates Zagreb (county, city and its 17 districts) from the committed extract, and the
+  `app:locations:seed` creates Zagreb (county, city and its 17 districts) from the committed OpenStreetMap extract, and the
   watched Oglasnik place for Zagreb (`7442`, depth 0). Running it again changes nothing.
 - [ ] **Result:** `location` and `source_place` hold Zagreb, and the Oglasnik place is watched.
 - [ ] **Unit:** seeding twice gives the same rows; `Location` refuses a `ref` without `osm:`/`dgu:`/`manual:`;
@@ -68,9 +68,8 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 - [ ] **Live:** `bin/console doctrine:migrations:migrate` and `app:locations:seed` in the container, then
   `dbal:run-sql` shows one watched Oglasnik place under the city Zagreb.
 - [ ] **Perf:** n/a.
-- [ ] **Open:** the seed source. `docs/model.md` seeds counties and cities from DGU and districts from
-  OpenStreetMap; OSM alone was proposed and not yet decided. The unit only needs Zagreb, so it reads whichever
-  extract is decided, and `location.ref` keeps the other possible.
+- [ ] **Source:** OpenStreetMap only (decided). Refs are `osm:r`, `osm:w`, `osm:n` or `manual:`; the app
+  credits "© OpenStreetMap contributors" (ODbL).
 
 ## U3: Response archive
 
@@ -159,5 +158,6 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 
 - Index and Njuškalo adapters, the Njuškalo token, and the detail fetch.
 - Automatic fetching (Scheduler), reconcile runs and backoff.
+- The OpenStreetMap credit in the UI (needed once the map ships; the table already shows data seeded from it).
 - Mapping places beyond the Oglasnik place of Zagreb, other cities, and the district filter.
 - The price-drop marker in the UI, the map, and "what's new".
