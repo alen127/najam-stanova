@@ -172,27 +172,47 @@ class Listing
     {
         $own = $this->prices->findFirst(static fn (int $i, PricePoint $point): bool => $point->response === $response);
         if ($own?->priceEur !== $price) {
-            null === $own || $this->prices->removeElement($own);
-            $points = $this->ordered();
-            $before = $after = null;
-            foreach ($points as $point) {
-                $point->isBefore($response) ? $before = $point : $after ??= $point;
-            }
-            if (null !== $price && $before?->priceEur !== $price) {
-                $this->prices->add(new PricePoint($this, $price, $response));
-                if (null === $after && $response->isBefore($this->lastResponse) && null !== $this->priceEur && $this->priceEur !== $price) {
-                    $this->prices->add(new PricePoint($this, $this->priceEur, $this->lastResponse));
-                }
-            }
-            $last = null;
-            foreach ($this->ordered() as $point) {
-                $point->priceEur === $last?->priceEur ? $this->prices->removeElement($point) : $last = $point;
-            }
+            $this->replaceOwnPoint($own, $price, $response);
+            $this->mergeRepeatedPrices();
         }
         $points = $this->ordered();
         [$previous, $current] = [$points[\count($points) - 2] ?? null, $points[\count($points) - 1] ?? null];
         $this->previousPriceEur = $previous?->priceEur;
         $this->priceChangedAt = null === $previous?->seenAt ? null : $current?->seenAt;
+    }
+
+    private function replaceOwnPoint(?PricePoint $own, ?int $price, FetchResponse $response): void
+    {
+        null === $own || $this->prices->removeElement($own);
+        if (null === $price) {
+            return;
+        }
+        $before = $after = null;
+        foreach ($this->ordered() as $point) {
+            $point->isBefore($response) ? $before = $point : $after ??= $point;
+        }
+        if ($before?->priceEur === $price) {
+            return;
+        }
+        $this->prices->add(new PricePoint($this, $price, $response));
+        if (null === $after && $response->isBefore($this->lastResponse)) {
+            $this->fillGapAfterLateResponse($price);
+        }
+    }
+
+    private function fillGapAfterLateResponse(int $latePrice): void
+    {
+        if (null !== $this->priceEur && $this->priceEur !== $latePrice) {
+            $this->prices->add(new PricePoint($this, $this->priceEur, $this->lastResponse));
+        }
+    }
+
+    private function mergeRepeatedPrices(): void
+    {
+        $last = null;
+        foreach ($this->ordered() as $point) {
+            $point->priceEur === $last?->priceEur ? $this->prices->removeElement($point) : $last = $point;
+        }
     }
 
     /** @return list<PricePoint> */
