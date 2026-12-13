@@ -663,6 +663,11 @@ The three adapters in `proto/` read a decoded response through `App\Source\Node`
 gives a number or throws with the path of the field. That is what lets them pass PHPStan at level max, and it
 is why a skipped listing says which field was wrong.
 
+The app's `OglasnikAdapter` does not use `Node`. Symfony JsonStreamer reads each ad into the classes of
+`src/Source/Oglasnik/`, which list the fields of an ad that the adapter reads and their types. A field of another
+type, or a missing one, skips the ad, and the skipped line names the class and the property, such as
+`OglasnikLocation::$id`.
+
 ### The write path
 
 ```php

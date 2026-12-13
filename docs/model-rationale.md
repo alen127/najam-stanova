@@ -44,6 +44,12 @@ Beyond the list, the three adapters in `proto/` now pass PHPStan at level max. T
 through `Node`, a typed reader of about eighty lines. "PHPStan max" was a decision for the app, and a design whose
 adapters could not pass it had a hole.
 
+The app reads Oglasnik's ads with Symfony JsonStreamer instead of `Node`. The Serializer was the other candidate, with
+readonly classes. Both gave the same 899 listings for the 14 saved Oglasnik pages. The Serializer names the
+path of a wrong field (`location[2].id`), and JsonStreamer names only the class and the property. But the Serializer
+parsed the Zagreb page in a median of 146 ms, over the 100 ms of the plan: it costs about 35 µs for each of the
+3,311 objects of that page. JsonStreamer parsed it in 32 ms, as `Node` did (31 ms).
+
 ## Locations from OpenStreetMap
 
 The sites' place names were compared with DGU's open registers and with OpenStreetMap
