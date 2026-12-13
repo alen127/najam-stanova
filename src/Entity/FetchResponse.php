@@ -46,13 +46,20 @@ class FetchResponse
         $this->fetchedAt = new \DateTimeImmutable('@'.$fetchedAt->getTimestamp());
     }
 
-    /**
-     * Was this response fetched before the other? Two responses of one second are told apart by their ids,
-     * which the database gives in the order of storing.
-     */
     public function isBefore(self $other): bool
     {
-        return [$this->fetchedAt->getTimestamp(), $this->id] < [$other->fetchedAt->getTimestamp(), $other->id];
+        return $this->sortKey() < $other->sortKey();
+    }
+
+    /**
+     * The order in which the responses were fetched. Two responses of one second are told apart by their ids,
+     * which the database gives in the order of storing.
+     *
+     * @return array{int, ?int}
+     */
+    public function sortKey(): array
+    {
+        return [$this->fetchedAt->getTimestamp(), $this->id];
     }
 
     public function parsed(\DateTimeImmutable $now, ?string $error): void

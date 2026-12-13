@@ -219,7 +219,7 @@ class Listing
     private function ordered(): array
     {
         $points = $this->prices->toArray();
-        usort($points, static fn (PricePoint $a, PricePoint $b): int => null === $b->response ? 1 : ($a->isBefore($b->response) ? -1 : 1));
+        usort($points, static fn (PricePoint $a, PricePoint $b): int => $a->sortKey() <=> $b->sortKey());
 
         return $points;
     }

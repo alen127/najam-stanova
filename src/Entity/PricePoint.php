@@ -14,6 +14,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class PricePoint
 {
+    private const array BEFORE_EVERY_RESPONSE = [\PHP_INT_MIN, null];
+
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
@@ -34,6 +36,12 @@ class PricePoint
 
     public function isBefore(FetchResponse $response): bool
     {
-        return null === $this->response || $this->response->isBefore($response);
+        return $this->sortKey() < $response->sortKey();
+    }
+
+    /** @return array{int, ?int} */
+    public function sortKey(): array
+    {
+        return $this->response?->sortKey() ?? self::BEFORE_EVERY_RESPONSE;
     }
 }
