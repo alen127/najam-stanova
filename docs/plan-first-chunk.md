@@ -17,19 +17,19 @@ passes and CI on its push is green. The next unit starts after that.
 |---|---|---|
 | U1 | SQLite connection setup and Doctrine config | |
 | U2 | Locations: `location`, `source_place`, Zagreb seeded | U1 |
-| U3 | Response archive: `fetch_run`, `fetch_response`, body files | U1 |
-| U4 | Oglasnik adapter: fetch a page, parse it (no database) | U1 |
+| U3 | Response archive: `fetch_run`, `fetch_response`, body files | U2 |
+| U4 | Oglasnik adapter: fetch a page, parse it (no database) | U2 |
 | U5 | Listings: `listing`, `price_point`, the write path | U2, U3, U4 |
 | U6 | `app:fetch`: one newest run against the real site | U5 |
 | U7 | The table at `/` | U6 |
 
 ```text
-U1 ──> U2 ──┐
-  ├──> U3 ──┼──> U5 ──> U6 ──> U7
-  └──> U4 ──┘
+U1 ──> U2 ──┬──> U3 ──┬──> U5 ──> U6 ──> U7
+            └──> U4 ──┘
 ```
 
-U2, U3 and U4 are independent of each other once U1 has landed, and they touch disjoint files. They can run in
+`fetch_run` and the adapter both take a `SourcePlace`, and the adapter returns the archive's `RawResponse`, so U2
+lands first and also adds `RawResponse`. U3 and U4 are then independent of each other and touch disjoint files. They can run in
 parallel, each in its own worktree (`git worktree add`; the post-checkout hook sets it up). Everything else is
 serial.
 
@@ -57,7 +57,7 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 
 - [ ] **Depends on:** U1.
 - [ ] **Files:** `src/Entity/Location.php`, `LocationKind.php`, `LocationPrecision.php`, `SourcePlace.php`,
-  `src/Command/SeedLocationsCommand.php`, `src/Migrations/Version*.php`,
+  `src/Source/RawResponse.php` (shared by U3 and U4), `src/Command/SeedLocationsCommand.php`, `src/Migrations/Version*.php`,
   `data/locations/` (the committed extract the seed reads), `tests/Location/`.
 - [ ] **Change:** port the location entities with named foreign keys. A console command
   `app:locations:seed` creates Zagreb (county, city and its 17 districts) from the committed OpenStreetMap extract, and the
@@ -73,9 +73,9 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 
 ## U3: Response archive
 
-- [ ] **Depends on:** U1.
+- [ ] **Depends on:** U2 (`SourcePlace`, `RawResponse`).
 - [ ] **Files:** `src/Entity/FetchRun.php`, `FetchResponse.php`, `src/Source/ResponseArchive.php`,
-  `RawResponse.php`, `ArchiveUnreadable.php`, `RunOutcome.php`, `FetchMode.php`, `src/Command/PurgeArchiveCommand.php`,
+  `ArchiveUnreadable.php`, `RunOutcome.php`, `FetchMode.php`, `src/Command/PurgeArchiveCommand.php`,
   `src/Migrations/Version*.php`, `config/services.yaml` (archive directory and retention), `tests/Archive/`.
 - [ ] **Change:** port the archive: the body as a gzip file named by its SHA-256 under
   `var/data/responses/`, folders `0700`, files `0600`, `Set-Cookie` removed, a path under `public/` refused, an
@@ -90,7 +90,7 @@ Review gate: U7 changes what Alen sees, so it waits for his look before the chun
 
 ## U4: Oglasnik adapter
 
-- [ ] **Depends on:** U1 (the `Source` enum).
+- [ ] **Depends on:** U2 (`SourcePlace`, `LocationPrecision`, `RawResponse`).
 - [ ] **Files:** `src/Source/SourceAdapter.php`, `ListingData.php`, `ParsedPage.php`, `PlaceRef.php`, `Node.php`,
   `Labels.php`, `SourceBlocked.php`, `OglasnikAdapter.php`, `tests/Source/OglasnikAdapterTest.php`,
   `tests/fixtures/oglasnik/` (saved real pages: Zagreb, Osijek, page 2).
