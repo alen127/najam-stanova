@@ -11,7 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 /**
  * The rule that maps places without a person: an unmapped place whose parent is mapped gets the one location
  * directly below its own that has the same name. Names are compared without case, diacritics and punctuation, and without the words
- * that the registers put in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
+ * that OpenStreetMap puts in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
  */
 final readonly class MapPlacesByName
 {

@@ -46,7 +46,7 @@ njuskalo      30       0        0        30        30                 0      30 
         the unmapped list is a query: 127 places, by site {"index":47,"njuskalo":29,"oglasnik":51}; the busiest has 25 listings
 
 == the rule maps every place that has the name of exactly one location below its own, as the rule compares names
-  ok    names are compared without case, diacritics, punctuation and the words of the registers; a near spelling is not the same
+  ok    names are compared without case, diacritics, punctuation and the words in front of OpenStreetMap's names; a near spelling is not the same
   ok    38 places mapped, of which only 22 have the very spelling of the location; 176 of 178 listings are now in a district, and not one listing row or response was touched
   ok    one location, three sites: Trešnjevka - Jug has listings of all three
   ok    89 places are left; those below a mapped district followed it without being mapped
@@ -77,7 +77,7 @@ njuskalo      30       0        0        30        30                 0      30 
   ok    and touches nothing else: no state, no last_seen_at, no price change
 
 == parsing every archived response again, in the order they were fetched
-  ok    11 responses, no listing and no place changes (16 ms a response)
+  ok    11 responses, no listing and no place changes (17 ms a response)
   ok    in the reverse order: nothing changes
 
 == a new column: floor and title are emptied, as if they had just been added
@@ -156,4 +156,4 @@ njuskalo      30       0        0        30        30                 0      30 
   ok    nothing in the database rejects an unknown source
   ok    Doctrine refuses to load the unknown source: Doctrine\ORM\Mapping\MappingException
   ok    a city cannot be put under a district
-  ok    a location must say where it comes from: dgu:, osm:r, osm:n or manual:
+  ok    a location must say where it comes from: osm:r, osm:w, osm:n or manual:

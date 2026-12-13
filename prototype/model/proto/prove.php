@@ -59,7 +59,7 @@ check('the diff right after creating the schema is empty, with the schema editor
 $pragma = static fn (string $name): string => (string) $connection->fetchOne("PRAGMA $name");
 check('the connection has foreign keys on, WAL, synchronous NORMAL and a busy timeout of 5 s', ['1', 'wal', '1', '5000'] === array_map($pragma, ['foreign_keys', 'journal_mode', 'synchronous', 'busy_timeout']));
 
-// Our tree, from the extracts of the official data: the county and the city from DGU, the districts from OpenStreetMap.
+// Our tree, from the OpenStreetMap extracts: the county, the city and its districts.
 $zagreb = seedCity($em, 'Grad Zagreb', 'Zagreb', 'osm-zagreb.json');
 $osijek = seedCity($em, 'Osječko-baranjska županija', 'Osijek', 'osm-osijek.json');
 $zagrebCounty = $zagreb->parent ?? throw new LogicException();
@@ -168,12 +168,12 @@ echo "\n== locations: nothing is mapped yet\n";
 $places = $one('SELECT COUNT(*) FROM source_place WHERE mapped = 0');
 check(sprintf('the pages named %d places; each is a row with mapped = false and the location of its parent', $places), $places > 100 && $places === count($unmapped()) && 0 === $one('SELECT COUNT(*) FROM source_place WHERE mapped = 0 AND location_id <> '.$zagreb->id));
 $locations = $one('SELECT COUNT(*) FROM location');
-check(sprintf('the fetch created no location: there are the %d of the seed (2 counties, 2 cities, %d districts of Zagreb, %d of Osijek), and every listing is in Zagreb', $locations, $one('SELECT COUNT(*) FROM location WHERE parent_id = '.$zagreb->id), $one('SELECT COUNT(*) FROM location WHERE parent_id = '.$osijek->id)), 36 === $locations && 178 === $listingsIn($zagreb) && 0 === $listingsIn($location('Trnje')) && 0 === $one("SELECT COUNT(*) FROM location WHERE ref NOT LIKE 'dgu:%' AND ref NOT LIKE 'osm:r%'"));
+check(sprintf('the fetch created no location: there are the %d of the seed (2 counties, 2 cities, %d districts of Zagreb, %d of Osijek), and every listing is in Zagreb', $locations, $one('SELECT COUNT(*) FROM location WHERE parent_id = '.$zagreb->id), $one('SELECT COUNT(*) FROM location WHERE parent_id = '.$osijek->id)), 36 === $locations && 178 === $listingsIn($zagreb) && 0 === $listingsIn($location('Trnje')) && ['osm:n1551865419'] === $connection->fetchFirstColumn("SELECT ref FROM location WHERE ref NOT LIKE 'osm:r%'") && 'Zagreb' === $connection->fetchOne("SELECT name FROM location WHERE ref = 'osm:n1551865419'"));
 $busiest = $connection->fetchAssociative('SELECT p.source, COUNT(*) n FROM source_place p JOIN listing l ON l.place_id = p.id WHERE p.mapped = 0 GROUP BY p.id ORDER BY n DESC LIMIT 1');
 printf("        the unmapped list is a query: %d places, by site %s; the busiest has %d listings\n", $places, json_encode(array_column($connection->fetchAllAssociative('SELECT source, COUNT(*) n FROM source_place WHERE mapped = 0 GROUP BY source'), 'n', 'source')), $busiest['n'] ?? 0);
 
 echo "\n== the rule maps every place that has the name of exactly one location below its own, as the rule compares names\n";
-check('names are compared without case, diacritics, punctuation and the words of the registers; a near spelling is not the same', 'tresnjevka jug' === MapPlacesByName::key('Trešnjevka - Jug') && 'tresnjevka jug' === MapPlacesByName::key('Gradska četvrt Trešnjevka – jug') && 'cvjetno' === MapPlacesByName::key('Mjesni odbor Cvjetno') && MapPlacesByName::key('Gornji grad / Centar') !== MapPlacesByName::key('Gornji grad') && MapPlacesByName::key('Kostabella') !== MapPlacesByName::key('Costabella'));
+check('names are compared without case, diacritics, punctuation and the words in front of OpenStreetMap\'s names; a near spelling is not the same', 'tresnjevka jug' === MapPlacesByName::key('Trešnjevka - Jug') && 'tresnjevka jug' === MapPlacesByName::key('Gradska četvrt Trešnjevka – jug') && 'cvjetno' === MapPlacesByName::key('Mjesni odbor Cvjetno') && MapPlacesByName::key('Gornji grad / Centar') !== MapPlacesByName::key('Gornji grad') && MapPlacesByName::key('Kostabella') !== MapPlacesByName::key('Costabella'));
 $before = [$dump(), $dump('id, parsed_at', 'fetch_response')];
 $exact = $one('SELECT COUNT(*) FROM source_place p JOIN source_place searched ON searched.id = p.parent_id AND searched.watched = 1 JOIN location l ON l.parent_id = p.location_id AND l.name = p.name WHERE p.mapped = 0');
 $byRule = $mapByName();
@@ -599,7 +599,7 @@ try {
     new Location(LocationKind::County, 'x', 'x-1');
     check('a location must say where it comes from', false);
 } catch (InvalidArgumentException) {
-    check('a location must say where it comes from: dgu:, osm:r, osm:n or manual:', 'manual:zagreb-okolica' === new Location(LocationKind::County, 'x', 'manual:zagreb-okolica')->ref);
+    check('a location must say where it comes from: osm:r, osm:w, osm:n or manual:', 'manual:zagreb-okolica' === new Location(LocationKind::County, 'x', 'manual:zagreb-okolica')->ref);
 }
 
 $connection->close();

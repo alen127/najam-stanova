@@ -7,14 +7,17 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * A place in our own tree: county > city > district > neighbourhood. Imported from official data, never from a site.
+ * A place in our own tree: county > city > district > neighbourhood. Imported from OpenStreetMap, never from a site.
  * Zagreb is a city here, whatever the sites make of it.
  */
 #[ORM\Entity]
 class Location
 {
-    /** Where a row comes from: DGU's local id, an OpenStreetMap relation, way or node, or a slug that a person chose. */
-    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+    /**
+     * Where a row comes from: an OpenStreetMap relation, way or node, or a slug that a person chose.
+     * Another source would get a prefix of its own here.
+     */
+    private const string REF = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
@@ -24,7 +27,7 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
-        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
+        /** The key of the import: "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
         #[ORM\Column(unique: true)]
         public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]

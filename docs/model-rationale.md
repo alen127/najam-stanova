@@ -44,23 +44,34 @@ Beyond the list, the three adapters in `proto/` now pass PHPStan at level max. T
 through `Node`, a typed reader of about eighty lines. "PHPStan max" was a decision for the app, and a design whose
 adapters could not pass it had a hole.
 
-## The official location data
+## Locations from OpenStreetMap
 
-DGU's open data and OpenStreetMap were compared with the sites' names after the grafts
-(`prototype/out/locations/match.txt`). Four things followed, and each had an alternative.
+The sites' place names were compared with DGU's open registers and with OpenStreetMap
+(`prototype/out/locations/match.txt`). Alen decided for OpenStreetMap alone. Each choice had an alternative.
 
-**A kind for settlements** (naselje), between city and district. DGU's tree is county, unit of local
-self-government, settlement, so it would mirror the register. Rejected: the sites and the people who search do
-not think in settlements. Sesvete is a district of Zagreb to them, Stobreč a part of Split. A fifth kind would
-sit between "city" and "district" for some cities and be the city itself for others (Rijeka is one settlement,
-Zagreb is 68). A settlement inside a city becomes a district or a neighbourhood, and its `ref` still says that it
-is DGU's settlement.
+**DGU's registers as the source, or both sources.** DGU has the official ids and outlines of counties, cities
+and settlements. But its open data stops at the settlement: the districts and the neighbourhoods, which are
+what a person filters by, are in OpenStreetMap only (Zagreb's districts: 7 to 17% of the sites' names in DGU's
+units, 95 to 100% in OpenStreetMap). OpenStreetMap also has the three levels that DGU has. So both sources would mean
+two licences, two kinds of key and a rule for which one wins, for no place that the app needs and
+OpenStreetMap lacks. What is given up: the official id of a unit, and DGU's register of names, which knows
+some neighbourhood names that OpenStreetMap does not (with both, 65 to 98% of the names matched, with
+OpenStreetMap alone 59 to 95%). If that is ever wanted, a row from DGU is a `ref` with another prefix.
 
-**One key column without a source in it**, or a column per source. No source has the whole tree: DGU stops at
-the settlement, OpenStreetMap has the districts and most neighbourhoods, and 7 to 35% of the sites' neighbourhood
-names are in neither and will be rows that a person makes. A bare id could collide between sources, and a column
-per source would be three nullable columns of which exactly one is set. One `ref` with its source in front is
-unique by construction, and the constructor of `Location` checks its form.
+**A kind for settlements** (naselje, `admin_level=8`), between city and district. It would mirror the
+administrative tree. Rejected: the sites and the people who search do not think in settlements. Sesvete is a
+district of Zagreb to them, Stobreč a part of Split. A fifth kind would sit between "city" and "district" for
+some cities and be the city itself for others (Rijeka is one settlement, Zagreb is 68). A settlement inside a
+city becomes a district or a neighbourhood, and its `ref` still says which relation it is.
+
+**A bare OpenStreetMap id as the key.** A relation, a way and a node can have the same number, and some rows are
+made by a person. One `ref` with its kind in front is unique by construction, and the constructor of `Location`
+checks its form.
+
+**Zagreb's city from the county relation.** OpenStreetMap has the City of Zagreb once, at the county level. The
+tree needs a county and a city, and two rows cannot have one `ref`. The city is the `place=city` node of
+Zagreb, which is an object of OpenStreetMap that means the city. A `manual:` row would work too, but an import
+could then not update it.
 
 **The outline as a column of `location`.** Only a county, a city and a district have one, so the column would be
 null for most rows (the neighbourhoods), and it is a large text that every query for a location would carry.
@@ -71,7 +82,7 @@ one letter apart. The match report counts these, and they would map more: "Gornj
 grad", "Costabella" to "Kostabella". Rejected for the automatic rule: the same report has "Kozari" one letter
 from "Komari", which is another place. A wrong mapping is silent, and an unmapped
 place is one click on a list that is sorted by how many listings wait. The rule compares names without case,
-diacritics, punctuation and the three words of the registers, and nothing more. In `prove.php` that maps all 38
+diacritics, punctuation and the three words in front of OpenStreetMap's names, and nothing more. In `prove.php` that maps all 38
 district places of Zagreb, 16 of which are spelled differently from the location, and 15 of the 27 places of
 Osijek.
 

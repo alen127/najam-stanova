@@ -27,10 +27,9 @@ Nothing of the list is rejected. Two grafts are adapted: the floor is always two
 when the site gives one), and the SQLite setup is one middleware that also turns foreign keys on. Grafts 2 and 3
 replace choices that I had defended (an attic as null, `listing.duplicate_of_id`). model-rationale.md says why I now agree.
 
-The official location data has arrived since (`prototype/locations.php`, `prototype/out/locations/match.txt`). It
-changed four things, all in "Locations" under "What the official data settled": `location.ref` names its source,
-a city is a unit of local self-government, a neighbourhood has no outline, and the rule that maps places by name
-is written down and is code. `prove.php` now builds its tree from the extracts of that data for Zagreb and Osijek.
+The locations come from OpenStreetMap only (Alen's decision). "Locations", under "Where the tree comes from", says
+which OpenStreetMap object is which kind of location, what `location.ref` looks like, and what the committed
+extracts lack. `prove.php` builds its tree for Zagreb and Osijek from those extracts (`proto/Seed.php`).
 
 One input is still on its way, and it has a seam:
 
@@ -134,9 +133,10 @@ enum Source: string
 namespace App\Entity;
 
 /**
- * County is a županija. City is a unit of local self-government (a grad or an općina), not a settlement.
- * A settlement inside a city (Sesvete in Zagreb, Stobreč in Split) is a district or a neighbourhood of it, so there
- * is no kind for settlements. A county, a city and a district have a boundary. A neighbourhood is a point.
+ * County is a županija (admin_level 4 in OpenStreetMap). City is a unit of local self-government, a grad or an
+ * općina (admin_level 7), not a settlement. A settlement inside a city (admin_level 8: Sesvete in Zagreb, Stobreč
+ * in Split) is a district or a neighbourhood of it, so there is no kind for settlements. A district is admin_level
+ * 9. A county, a city and a district have a boundary. A neighbourhood is a point (place=*).
  */
 enum LocationKind: string
 {
@@ -163,14 +163,17 @@ All times use `datetime_utc_immutable` (DBAL 4.6): stored in UTC as `Y-m-d H:i:s
 namespace App\Entity;
 
 /**
- * A place in our own tree: county > city > district > neighbourhood. Imported from official data, never from a site.
+ * A place in our own tree: county > city > district > neighbourhood. Imported from OpenStreetMap, never from a site.
  * Zagreb is a city here, whatever the sites make of it.
  */
 #[ORM\Entity]
 class Location
 {
-    /** Where a row comes from: DGU's local id, an OpenStreetMap relation, way or node, or a slug that a person chose. */
-    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+    /**
+     * Where a row comes from: an OpenStreetMap relation, way or node, or a slug that a person chose.
+     * Another source would get a prefix of its own here.
+     */
+    private const string REF = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
@@ -180,7 +183,7 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
-        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
+        /** The key of the import: "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
         #[ORM\Column(unique: true)]
         public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]
@@ -743,7 +746,7 @@ goes through `Listing::observe()`, the only place that knows what a renewal and 
 There are two trees and one arrow between them.
 
 ```text
-location          ours: county > city > district > neighbourhood. Seeded from the official register. The fetch never writes it.
+location          ours: county > city > district > neighbourhood. Seeded from OpenStreetMap. The fetch never writes it.
    ^
    | location_id  "this place of theirs is in that location of ours"
    |
@@ -820,7 +823,7 @@ namespace App\Source;
 /**
  * The rule that maps places without a person: an unmapped place whose parent is mapped gets the one location
  * directly below its own that has the same name. Names are compared without case, diacritics and punctuation, and without the words
- * that the registers put in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
+ * that OpenStreetMap puts in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
  */
 final readonly class MapPlacesByName
 {
@@ -873,7 +876,7 @@ A place is mapped without a person when its parent is mapped and exactly one loc
 has the same name. An unmapped parent means that the place has its location only by inheritance, from higher up,
 and a name found there says nothing: "Maksimir" below an unknown district is not the district Maksimir. Names are
 compared without case, diacritics and punctuation, and without the words "Gradska četvrt", "Gradski kotar" and
-"Mjesni odbor" in front. A near spelling stays on the unmapped list for a person: "Kostabella" for "Costabella",
+"Mjesni odbor" that OpenStreetMap has in front of a name. A near spelling stays on the unmapped list for a person: "Kostabella" for "Costabella",
 "Gornji grad / Centar" for "Gornji grad". A wrong automatic mapping puts listings into the wrong district without
 anyone noticing, and a place left on the list costs one click.
 
@@ -884,31 +887,49 @@ OpenStreetMap). Osijek: it maps 15 of the 27 places. Of the three names for one 
 listings of all three sites. Index and Njuškalo share a list of names, so a mapping of one can be offered for the
 other.
 
-### What the official data settled
+### Where the tree comes from
 
-`prototype/out/locations/match.txt` compares every place name of the sites with DGU's open data and with
-OpenStreetMap, for five cities.
+OpenStreetMap, and no other source. One source means one licence, one kind of key and one import.
 
-1. **`location.ref` says where a row comes from**: `dgu:<local id>` (`dgu:JLS.0052000140`), `osm:r<id>` for a
-   relation, `osm:w<id>` for a way and `osm:n<id>` for a node, `manual:<slug>` for a row that a person made. It is not null and unique,
-   and `Location` refuses anything else. No single source has the whole tree: DGU's open data stops at the
-   settlement, so the districts come from OpenStreetMap, and some names of the sites are in neither (7 to 35% of
-   the neighbourhood names, by city and site). The prefix keeps the three kinds of key apart, and an import of one source
-   updates only its own rows.
-2. **A city is a unit of local self-government** (a grad or an općina, DGU's "jedinica lokalne samouprave"), not
-   a settlement. The city of Zagreb contains 68 settlements and Split 8. A settlement inside a city (Sesvete,
-   Stobreč) is a district or a neighbourhood of it, as the sites treat it. So `LocationKind` keeps its four cases.
-3. **A county, a city and a district have an outline. A neighbourhood is a point.** DGU has the outlines of
-   counties, cities and settlements, OpenStreetMap those of city districts, and neither has one for a neighbourhood.
-   For the model this is a matter of the map: the point is two columns on `location`, the outline a table of its
-   own that refuses a neighbourhood ("Later").
-4. **The rule above.** The sites agree with each other more than with any register (Index's and Njuškalo's lists
-   are nearly the same, Oglasnik's Zagreb list shares 289 of 291 neighbourhood names with Index's), so the tree follows the
-   registers and the mapping absorbs the differences.
+| Kind | In OpenStreetMap | In the committed extracts (`prototype/out/locations/`) |
+|---|---|---|
+| county | a relation with `admin_level=4` | `osm-hr.json`: all 21. It also has one county of Serbia, from the edge of the query: the import keeps those with `ISO3166-2` starting with `HR-`. |
+| city | a relation with `admin_level=7`, named "Grad Osijek" or "Općina Erdut" | `osm-hr.json`: 555, which is every city and municipality but Zagreb (and one city each of Serbia and Slovenia). **Zagreb has no relation at this level**: OpenStreetMap draws the City of Zagreb once, as the county. The city of Zagreb is seeded from its `place=city` node. |
+| district | a relation with `admin_level=9`: gradska četvrt, gradski kotar, mjesni odbor. A settlement inside a city (`admin_level=8`, a naselje) only where the sites name it and no district stands for it. | `osm-<city>.json` for five cities. Zagreb has 17 relations at level 9 and 68 at level 8, Osijek 15 and 11. |
+| neighbourhood | an object with `place=suburb`, `quarter` or `neighbourhood`: mostly a node, sometimes a way or a relation. A point, not an area. | The same files: Zagreb has 218 such nodes, Osijek 46. They have no parent in the extract. |
 
-`proto/Seed.php` is a small part of that import, for the test: the county and the city from DGU, and the 17
-districts of Zagreb and 15 of Osijek from OpenStreetMap (`admin_level` 9), named without "Gradska četvrt" and
-"Mjesni odbor". It leaves neighbourhoods out, because putting a point into its district needs the outlines.
+What follows for the model:
+
+1. **`location.ref` says which OpenStreetMap object a row is**: `osm:r<id>` for a relation, `osm:w<id>` for a way,
+   `osm:n<id>` for a node, and `manual:<slug>` for a row that a person made. It is not null and unique, and
+   `Location` refuses anything else. OpenStreetMap has 59 to 95% of the sites' neighbourhood names, by city and
+   site (`match.txt`). The rest are rows that a person makes, or places that stay mapped to their district.
+   The prefix is also where another source would come in: DGU's registers have official ids and outlines for
+   counties, cities and settlements, and a row from them would be `dgu:<id>`. Nothing uses that now.
+2. **A city is a unit of local self-government** (a grad or an općina), not a settlement. The city of Zagreb
+   contains 68 settlements and Split 8. A settlement inside a city (Sesvete, Stobreč) is a district or a
+   neighbourhood of it, as the sites treat it. So `LocationKind` keeps its four cases.
+3. **A county, a city and a district have an outline. A neighbourhood is a point.** For the model this is a
+   matter of the map: the point is two columns on `location`, the outline a table of its own that refuses a
+   neighbourhood ("Later").
+4. **The rule above.** The sites agree with each other more than with OpenStreetMap (Index's and Njuškalo's
+   lists are nearly the same, Oglasnik's Zagreb list shares 289 of 291 neighbourhood names with Index's), so the
+   tree follows OpenStreetMap and the mapping absorbs the differences.
+
+**Attribution.** OpenStreetMap data is under the ODbL. Every screen that shows a location name or a map carries
+"© OpenStreetMap contributors" with a link to https://www.openstreetmap.org/copyright. A database made from the
+data and given to others is under the ODbL too. That is the `location` tables, if an instance ever shares them.
+
+**What the extracts lack.** Three things, none of them a level that OpenStreetMap has and the files do not:
+
+- The city level for Zagreb, as said above. It is not in OpenStreetMap at all.
+- Outlines. The files have the tags and the centre of every object. So a neighbourhood point cannot be put into
+  its district, and `proto/Seed.php` leaves the neighbourhoods out. The import needs the geometry of levels 7 and 9.
+- Which county a city is in. A relation of level 7 does not name its county, so `Seed.php` is told the pair. The
+  import finds it with the outlines.
+
+`proto/Seed.php` is a small part of that import, for the test: the county, the city, and the 17 districts of
+Zagreb and 15 of Osijek, named without "Gradska četvrt" and "Mjesni odbor".
 
 ### What became of `city_source`, `level` and the split of Njuškalo's text
 
@@ -936,7 +957,7 @@ are the locations of the watched places, the districts are their children.
 
 | Sketch | Here | Why |
 |---|---|---|
-| `location (id, parent_id, kind, name, slug, lat, lon)` | `location (id, parent_id, kind, name, ref)` | `ref` is the key of the import, with its source in front (`dgu:`, `osm:r`, `osm:n`, `manual:`), so an import can run again and update rows. `slug` follows from the name and nothing routes by it yet. `lat` and `lon` come with the map, from the same import. |
+| `location (id, parent_id, kind, name, slug, lat, lon)` | `location (id, parent_id, kind, name, ref)` | `ref` is the OpenStreetMap object of the row (`osm:r`, `osm:w`, `osm:n`) or `manual:`, so an import can run again and update rows. `slug` follows from the name and nothing routes by it yet. `lat` and `lon` come with the map, from the same import. |
 | `location_source (location_id, source, external_id, name)` | `source_place`, the same plus `parent_id`, `mapped`, `watched` | The parent gives the depth and the scope of a name. `mapped` is the unmapped list. `watched` says which places are fetched. |
 | `listing.location_id`, the narrowest location known | `listing.place_id`; the location is `place.location` | A mapping added later reaches every listing at once, without the archive. One fact is stored once. |
 | an unmapped list | no table | The rows that wait are in `source_place` already. |
@@ -1729,7 +1750,7 @@ CREATE TABLE location (
     parent_id INTEGER      DEFAULT NULL REFERENCES location (id),
     kind      VARCHAR(16)  NOT NULL,             -- LocationKind
     name      VARCHAR(255) NOT NULL,
-    ref       VARCHAR(255) NOT NULL              -- where it comes from: dgu:<local id>, osm:r<id>, osm:n<id>, manual:<slug>
+    ref       VARCHAR(255) NOT NULL              -- where it comes from: osm:r<id>, osm:w<id>, osm:n<id>, manual:<slug>
 );
 CREATE UNIQUE INDEX ON location (ref);
 
@@ -2144,7 +2165,7 @@ no `CHECK` names the sites.
 | `proto/bootstrap.php` | the entity manager of every script: schema editor API on, the SQLite middleware |
 | `proto/Pipeline.php` | the services of the fetch, wired as the app would wire them, for the scripts |
 | `proto/later/listing_effective.sql` | the view that pools list and detail |
-| `proto/Seed.php` | the locations of a city from the extracts in `prototype/out/locations/`: a small part of the import |
+| `proto/Seed.php` | the locations of a city from the OpenStreetMap extracts in `prototype/out/locations/`: a small part of the import |
 | `proto/doc.php` | keeps the code blocks of this document equal to the files; `verify.sh` runs it with `--check` |
 | `proto/prove.php` | schema and its empty diff, parsing of the saved responses, fetch runs through the archive, mapping of places, replays, constraints. Output: `proto/var/prove.out` |
 | `proto/later.php` | the migration from today's schema to all later features. Output: `proto/var/later.out` |
