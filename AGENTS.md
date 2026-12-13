@@ -44,6 +44,13 @@ Messenger, Scheduler, RateLimiter, Workflow... Usually there is one, and
   non-interactive shell then waits forever. Pass all the arguments, with
   `--no-interaction`.
 
+## Landing work
+
+Work lands on `main` without pull requests for now. Each change ends with
+`composer check` passing locally; CI (`.github/workflows/ci.yml`) runs the same
+check on every push to `main`, and a red CI run is fixed before anything else
+lands.
+
 ## Tests
 
 `symfony/test-pack` provides PHPUnit: run `php bin/phpunit`. Extend

@@ -25,7 +25,12 @@ A worktree is the folder `../najam-stanova-<topic>` on the branch `<topic>`, mad
 
 ## Finish the work
 
-Push the branch with `git push -u origin <topic>`, and report the branch and what it changes. Merge into `main` only when Alen asks for a merge. Ask Alen when you don't know which of the two he wants.
+Work lands on `main` without pull requests. When `composer check` passes in the worktree:
+
+1. Rebase the branch on the current `main` (`git fetch origin && git rebase origin/main`) and run `composer check` again.
+2. In the main checkout, merge it fast-forward: `git merge --ff-only <topic>`, then `git push origin main`.
+3. Wait for CI on that push to pass (`gh run watch`). If it fails, fix it on `main` before anything else lands.
+4. Remove the worktree (below).
 
 ## Remove the worktree
 
