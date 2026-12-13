@@ -1,6 +1,11 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    date:
+        timezone: Europe/Zagreb
+    number_format:
+        decimal_point: ','
+        thousands_separator: '.'
 
 when@test:
     twig:

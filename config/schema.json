@@ -331,6 +331,471 @@
             }
         },
         "nodes": {
+            "asset_mapper": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "paths": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "type": [
+                                            "string"
+                                        ]
+                                    }
+                                ],
+                                "description": "Directories that hold assets that should be in the mapper. Can be a simple array of an array of [\"path/to/assets\": \"namespace\"].",
+                                "examples": [
+                                    [
+                                        "assets/"
+                                    ]
+                                ]
+                            },
+                            "excluded_patterns": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        }
+                                    }
+                                ],
+                                "description": "Array of glob patterns of asset file paths that should not be in the asset mapper.",
+                                "examples": [
+                                    [
+                                        "*/assets/build/*",
+                                        "*/*_.scss"
+                                    ]
+                                ]
+                            },
+                            "exclude_dotfiles": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true,
+                                "description": "If true, any files starting with \".\" will be excluded from the asset mapper."
+                            },
+                            "server": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": "%kernel.debug%",
+                                "description": "If true, a \"dev server\" will return the assets from the public directory (true in \"debug\" mode only by default)."
+                            },
+                            "public_prefix": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "/assets/",
+                                "description": "The public path where the assets will be written to (and served from when \"server\" is true)."
+                            },
+                            "metadata_dir": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": null,
+                                "description": "The directory where \"asset-map:compile\" writes manifest.json, importmap.json and entrypoint.*.json. These files are read by PHP only, so they do not need to be exposed to the browser.",
+                                "examples": [
+                                    "%kernel.project_dir%/var/assets"
+                                ]
+                            },
+                            "missing_import_mode": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "strict",
+                                            "warn",
+                                            "ignore",
+                                            null
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": null,
+                                "description": "Behavior if an asset cannot be found when imported from JavaScript or CSS files - e.g. \"import './non-existent.js'\". \"strict\" means an exception is thrown, \"warn\" means a warning is logged, \"ignore\" means the import is left as-is. Defaults to \"strict\" in debug mode and to \"warn\" otherwise."
+                            },
+                            "extensions": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "description": "Key-value pair of file extensions set to their mime type.",
+                                "examples": [
+                                    {
+                                        ".zip": "application/zip"
+                                    }
+                                ]
+                            },
+                            "importmap_path": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "%kernel.project_dir%/importmap.php",
+                                "description": "The path of the importmap.php file."
+                            },
+                            "importmap_polyfill": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "es-module-shims",
+                                "description": "The importmap name that will be used to load the polyfill. Set to false to disable."
+                            },
+                            "importmap_entries": {
+                                "anyOf": [
+                                    {
+                                        "enum": [
+                                            "all",
+                                            "reachable"
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/param"
+                                    }
+                                ],
+                                "default": "all",
+                                "description": "Which entries end up in the rendered importmap: \"all\" of them, or only the ones \"reachable\" from the rendered entrypoints (their eager and lazy import chains) plus the polyfill."
+                            },
+                            "importmap_script_attributes": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "description": "Key-value pair of attributes to add to script tags output for the importmap.",
+                                "examples": [
+                                    {
+                                        "data-turbo-track": "reload"
+                                    }
+                                ]
+                            },
+                            "importmap_integrity_algorithms": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "sha256",
+                                                        "sha384",
+                                                        "sha512"
+                                                    ]
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/param"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/object_null_or_true",
+                                        "additionalProperties": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "sha256",
+                                                        "sha384",
+                                                        "sha512"
+                                                    ]
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/param"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ],
+                                "description": "Algorithms used to compute the integrity of the importmap resources."
+                            },
+                            "vendor_dir": {
+                                "$ref": "#/$defs/types/scalar",
+                                "default": "%kernel.project_dir%/assets/vendor",
+                                "description": "The directory to store JavaScript vendors."
+                            },
+                            "minimum_release_age": {
+                                "$ref": "#/$defs/types/integer",
+                                "minimum": 0,
+                                "default": 0,
+                                "description": "Minimum age in seconds a package version must have to be considered when checking for updates (0 disables the check). Enabling it makes update checks download the full npm metadata document, which is larger than the abbreviated one."
+                            },
+                            "precompress": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/object_null",
+                                        "properties": {
+                                            "enabled": {
+                                                "$ref": "#/$defs/types/boolean",
+                                                "default": false
+                                            },
+                                            "formats": {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null_or_true",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/types/object_null_or_true",
+                                                        "additionalProperties": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    }
+                                                ],
+                                                "description": "Array of formats to enable. \"brotli\", \"zstandard\" and \"gzip\" are supported. Defaults to all formats supported by the system. The entire list must be provided."
+                                            },
+                                            "extensions": {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null_or_true",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/types/object_null_or_true",
+                                                        "additionalProperties": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        }
+                                                    }
+                                                ],
+                                                "default": [
+                                                    "css",
+                                                    "cur",
+                                                    "eot",
+                                                    "html",
+                                                    "js",
+                                                    "json",
+                                                    "md",
+                                                    "otc",
+                                                    "otf",
+                                                    "proto",
+                                                    "rss",
+                                                    "rtf",
+                                                    "svg",
+                                                    "ttc",
+                                                    "ttf",
+                                                    "txt",
+                                                    "wasm",
+                                                    "xml"
+                                                ],
+                                                "description": "Array of extensions to compress. The entire list must be provided, no merging occurs."
+                                            }
+                                        },
+                                        "patternProperties": {
+                                            "^format$": {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null_or_true",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        },
+                                                        "description": "Array of formats to enable. \"brotli\", \"zstandard\" and \"gzip\" are supported. Defaults to all formats supported by the system. The entire list must be provided."
+                                                    }
+                                                ]
+                                            },
+                                            "^extension$": {
+                                                "anyOf": [
+                                                    {
+                                                        "$ref": "#/$defs/types/scalar"
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/types/array_null_or_true",
+                                                        "items": {
+                                                            "$ref": "#/$defs/types/scalar"
+                                                        },
+                                                        "default": [
+                                                            "css",
+                                                            "cur",
+                                                            "eot",
+                                                            "html",
+                                                            "js",
+                                                            "json",
+                                                            "md",
+                                                            "otc",
+                                                            "otf",
+                                                            "proto",
+                                                            "rss",
+                                                            "rtf",
+                                                            "svg",
+                                                            "ttc",
+                                                            "ttf",
+                                                            "txt",
+                                                            "wasm",
+                                                            "xml"
+                                                        ],
+                                                        "description": "Array of extensions to compress. The entire list must be provided, no merging occurs."
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "additionalProperties": false
+                                    },
+                                    {
+                                        "type": [
+                                            "boolean"
+                                        ]
+                                    }
+                                ],
+                                "default": {
+                                    "enabled": false,
+                                    "formats": [],
+                                    "extensions": [
+                                        "css",
+                                        "cur",
+                                        "eot",
+                                        "html",
+                                        "js",
+                                        "json",
+                                        "md",
+                                        "otc",
+                                        "otf",
+                                        "proto",
+                                        "rss",
+                                        "rtf",
+                                        "svg",
+                                        "ttc",
+                                        "ttf",
+                                        "txt",
+                                        "wasm",
+                                        "xml"
+                                    ]
+                                },
+                                "description": "Precompress assets with Brotli, Zstandard and gzip."
+                            }
+                        },
+                        "patternProperties": {
+                            "^path$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^excluded_pattern$": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/types/scalar"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "$ref": "#/$defs/types/scalar"
+                                        },
+                                        "description": "Array of glob patterns of asset file paths that should not be in the asset mapper.",
+                                        "examples": [
+                                            [
+                                                "*/assets/build/*",
+                                                "*/*_.scss"
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            },
+                            "^extension$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^importmap_script_attribute$": {
+                                "$ref": "#/$defs/types/variable"
+                            },
+                            "^importmap_integrity_algorithm$": {
+                                "anyOf": [
+                                    {
+                                        "anyOf": [
+                                            {
+                                                "enum": [
+                                                    "sha256",
+                                                    "sha384",
+                                                    "sha512"
+                                                ]
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/param"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "$ref": "#/$defs/types/array_null_or_true",
+                                        "items": {
+                                            "anyOf": [
+                                                {
+                                                    "enum": [
+                                                        "sha256",
+                                                        "sha384",
+                                                        "sha512"
+                                                    ]
+                                                },
+                                                {
+                                                    "$ref": "#/$defs/types/param"
+                                                }
+                                            ]
+                                        },
+                                        "description": "Algorithms used to compute the integrity of the importmap resources."
+                                    }
+                                ]
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "paths": [],
+                    "excluded_patterns": [],
+                    "exclude_dotfiles": true,
+                    "server": "%kernel.debug%",
+                    "public_prefix": "/assets/",
+                    "metadata_dir": null,
+                    "missing_import_mode": null,
+                    "extensions": [],
+                    "importmap_path": "%kernel.project_dir%/importmap.php",
+                    "importmap_polyfill": "es-module-shims",
+                    "importmap_entries": "all",
+                    "importmap_script_attributes": [],
+                    "importmap_integrity_algorithms": [],
+                    "vendor_dir": "%kernel.project_dir%/assets/vendor",
+                    "minimum_release_age": 0,
+                    "precompress": {
+                        "enabled": false,
+                        "formats": [],
+                        "extensions": [
+                            "css",
+                            "cur",
+                            "eot",
+                            "html",
+                            "js",
+                            "json",
+                            "md",
+                            "otc",
+                            "otf",
+                            "proto",
+                            "rss",
+                            "rtf",
+                            "svg",
+                            "ttc",
+                            "ttf",
+                            "txt",
+                            "wasm",
+                            "xml"
+                        ]
+                    }
+                }
+            },
             "cache": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -2657,7 +3122,7 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "asset_mapper": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/asset_mapper"
                     },
                     "translator": {
                         "$ref": "#/$defs/types/variable"
@@ -2669,13 +3134,13 @@
                         "$ref": "#/$defs/types/variable"
                     },
                     "property_access": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/property_access"
                     },
                     "type_info": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/type_info"
                     },
                     "property_info": {
-                        "$ref": "#/$defs/types/variable"
+                        "$ref": "#/$defs/nodes/property_info"
                     },
                     "cache": {
                         "$ref": "#/$defs/nodes/cache"
@@ -4057,6 +4522,89 @@
                 },
                 "additionalProperties": false
             },
+            "property_access": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "magic_call": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false
+                            },
+                            "magic_get": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "magic_set": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "throw_exception_on_invalid_index": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false
+                            },
+                            "throw_exception_on_invalid_property_path": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "wildcard_reads": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "Enables reading every element of a collection through a \"[*]\" wildcard."
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "magic_call": false,
+                    "magic_get": true,
+                    "magic_set": true,
+                    "throw_exception_on_invalid_index": false,
+                    "throw_exception_on_invalid_property_path": true,
+                    "wildcard_reads": false
+                },
+                "description": "Property access configuration"
+            },
+            "property_info": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "with_constructor_extractor": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true,
+                                "description": "Registers the constructor extractor."
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "with_constructor_extractor": true
+                },
+                "description": "Property info configuration"
+            },
             "router": {
                 "anyOf": [
                     {
@@ -4111,6 +4659,129 @@
                     "https_port": 443,
                     "utf8": true
                 }
+            },
+            "stimulus": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "controller_paths": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/array_null_or_true",
+                                "items": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            },
+                            {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                }
+                            }
+                        ],
+                        "default": [
+                            "%kernel.project_dir%/assets/controllers"
+                        ]
+                    },
+                    "controllers_json": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "%kernel.project_dir%/assets/controllers.json"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "turbo": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "broadcast": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true
+                                    },
+                                    "entity_template_prefixes": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/array_null_or_true",
+                                                "items": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            },
+                                            {
+                                                "$ref": "#/$defs/types/object_null_or_true",
+                                                "additionalProperties": {
+                                                    "$ref": "#/$defs/types/scalar"
+                                                }
+                                            }
+                                        ],
+                                        "default": {
+                                            "App\\Entity\\": "broadcast/"
+                                        }
+                                    },
+                                    "doctrine_orm": {
+                                        "anyOf": [
+                                            {
+                                                "$ref": "#/$defs/types/object_null",
+                                                "properties": {
+                                                    "enabled": {
+                                                        "$ref": "#/$defs/types/boolean",
+                                                        "default": true
+                                                    }
+                                                },
+                                                "additionalProperties": false
+                                            },
+                                            {
+                                                "type": [
+                                                    "boolean"
+                                                ]
+                                            }
+                                        ],
+                                        "default": {
+                                            "enabled": true
+                                        },
+                                        "description": "Enable the Doctrine ORM integration"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": true,
+                            "entity_template_prefixes": {
+                                "App\\Entity\\": "broadcast/"
+                            },
+                            "doctrine_orm": {
+                                "enabled": true
+                            }
+                        }
+                    },
+                    "default_transport": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "default"
+                    },
+                    "mercure": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "properties": {
+                            "ignore_cookie_domain_errors": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "Render nothing and log a warning, instead of failing, when the authorization cookie of a private stream source cannot be created because the page is served on another domain than the hub"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "ignore_cookie_domain_errors": false
+                        }
+                    }
+                },
+                "additionalProperties": false
             },
             "twig": {
                 "$ref": "#/$defs/types/object_null_or_true",
@@ -4324,6 +4995,71 @@
                 },
                 "additionalProperties": false
             },
+            "twig_component": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "defaults": {
+                        "$ref": "#/$defs/types/object_null_or_true",
+                        "additionalProperties": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/types/object_null_or_true",
+                                    "properties": {
+                                        "template_directory": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": "components"
+                                        },
+                                        "name_prefix": {
+                                            "$ref": "#/$defs/types/scalar",
+                                            "default": ""
+                                        }
+                                    },
+                                    "additionalProperties": false
+                                },
+                                {
+                                    "type": [
+                                        "string"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "anonymous_template_directory": {
+                        "$ref": "#/$defs/types/scalar",
+                        "description": "Defaults to `components`"
+                    },
+                    "profiler": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": "%kernel.debug%"
+                                    },
+                                    "collect_components": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": true,
+                                        "description": "Collect components instances"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": "%kernel.debug%",
+                            "collect_components": true
+                        },
+                        "description": "Enables the profiler for Twig Component"
+                    }
+                },
+                "additionalProperties": false
+            },
             "twig_extra": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -4356,7 +5092,7 @@
                                 "properties": {
                                     "enabled": {
                                         "$ref": "#/$defs/types/boolean",
-                                        "default": false
+                                        "default": true
                                     }
                                 },
                                 "additionalProperties": false
@@ -4368,7 +5104,7 @@
                             }
                         ],
                         "default": {
-                            "enabled": false
+                            "enabled": true
                         }
                     },
                     "markdown": {
@@ -4598,11 +5334,49 @@
                     }
                 },
                 "additionalProperties": false
+            },
+            "type_info": {
+                "anyOf": [
+                    {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "enabled": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": true
+                            },
+                            "aliases": {
+                                "$ref": "#/$defs/types/object_null_or_true",
+                                "additionalProperties": {
+                                    "$ref": "#/$defs/types/scalar"
+                                },
+                                "description": "Additional type aliases to be used during type context creation."
+                            }
+                        },
+                        "patternProperties": {
+                            "^alias$": {
+                                "$ref": "#/$defs/types/variable"
+                            }
+                        },
+                        "additionalProperties": false
+                    },
+                    {
+                        "type": [
+                            "boolean"
+                        ]
+                    }
+                ],
+                "default": {
+                    "enabled": true,
+                    "aliases": []
+                }
             }
         }
     },
     "type": "object",
     "properties": {
+        "asset_mapper": {
+            "$ref": "#/$defs/nodes/asset_mapper"
+        },
         "cache": {
             "$ref": "#/$defs/nodes/cache"
         },
@@ -4621,18 +5395,39 @@
         "lock": {
             "$ref": "#/$defs/nodes/lock"
         },
+        "property_access": {
+            "$ref": "#/$defs/nodes/property_access"
+        },
+        "property_info": {
+            "$ref": "#/$defs/nodes/property_info"
+        },
         "router": {
             "$ref": "#/$defs/nodes/router"
+        },
+        "stimulus": {
+            "$ref": "#/$defs/nodes/stimulus"
+        },
+        "turbo": {
+            "$ref": "#/$defs/nodes/turbo"
         },
         "twig": {
             "$ref": "#/$defs/nodes/twig"
         },
+        "twig_component": {
+            "$ref": "#/$defs/nodes/twig_component"
+        },
         "twig_extra": {
             "$ref": "#/$defs/nodes/twig_extra"
+        },
+        "type_info": {
+            "$ref": "#/$defs/nodes/type_info"
         },
         "when@dev": {
             "$ref": "#/$defs/types/object_null",
             "properties": {
+                "asset_mapper": {
+                    "$ref": "#/$defs/nodes/asset_mapper"
+                },
                 "cache": {
                     "$ref": "#/$defs/nodes/cache"
                 },
@@ -4656,15 +5451,33 @@
                     "$ref": "#/$defs/nodes/maker"
                 },
                 "parameters": true,
+                "property_access": {
+                    "$ref": "#/$defs/nodes/property_access"
+                },
+                "property_info": {
+                    "$ref": "#/$defs/nodes/property_info"
+                },
                 "router": {
                     "$ref": "#/$defs/nodes/router"
                 },
                 "services": true,
+                "stimulus": {
+                    "$ref": "#/$defs/nodes/stimulus"
+                },
+                "turbo": {
+                    "$ref": "#/$defs/nodes/turbo"
+                },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
+                },
+                "type_info": {
+                    "$ref": "#/$defs/nodes/type_info"
                 }
             },
             "additionalProperties": false
@@ -4674,6 +5487,9 @@
         "^when@[a-zA-Z0-9]+$": {
             "$ref": "#/$defs/types/object_null",
             "properties": {
+                "asset_mapper": {
+                    "$ref": "#/$defs/nodes/asset_mapper"
+                },
                 "cache": {
                     "$ref": "#/$defs/nodes/cache"
                 },
@@ -4692,14 +5508,32 @@
                 "lock": {
                     "$ref": "#/$defs/nodes/lock"
                 },
+                "property_access": {
+                    "$ref": "#/$defs/nodes/property_access"
+                },
+                "property_info": {
+                    "$ref": "#/$defs/nodes/property_info"
+                },
                 "router": {
                     "$ref": "#/$defs/nodes/router"
+                },
+                "stimulus": {
+                    "$ref": "#/$defs/nodes/stimulus"
+                },
+                "turbo": {
+                    "$ref": "#/$defs/nodes/turbo"
                 },
                 "twig": {
                     "$ref": "#/$defs/nodes/twig"
                 },
+                "twig_component": {
+                    "$ref": "#/$defs/nodes/twig_component"
+                },
                 "twig_extra": {
                     "$ref": "#/$defs/nodes/twig_extra"
+                },
+                "type_info": {
+                    "$ref": "#/$defs/nodes/type_info"
                 }
             }
         }

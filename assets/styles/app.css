@@ -1,0 +1,18 @@
+body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: #1d2430; background: #fff; }
+header, nav, .empty { padding: 1rem 1.25rem; }
+h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+header p { margin: 0; color: #5b6573; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e6ea; }
+th { position: sticky; top: 0; background: #f4f6f8; font-weight: 600; white-space: nowrap; }
+th a { color: inherit; }
+th[aria-sort] a { text-decoration: none; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.photo { width: 120px; padding-right: 0; }
+td.photo img { display: block; width: 120px; height: 90px; object-fit: cover; background: #e3e6ea; }
+td.title { min-width: 18rem; max-width: 32rem; }
+td.title a { color: #0b57d0; }
+td.title a:visited { color: #6a3fb5; }
+.muted { color: #5b6573; }
+.nowrap { white-space: nowrap; }
+nav { display: flex; gap: 1.5rem; align-items: center; }

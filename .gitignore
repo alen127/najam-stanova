@@ -22,3 +22,8 @@
 ###< friendsofphp/php-cs-fixer ###
 
 /compose.override.yaml
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###

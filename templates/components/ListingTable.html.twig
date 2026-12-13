@@ -1,0 +1,24 @@
+{% props listings, sort, dir %}
+{% set columns = enum('App\\Repository\\ListingSort') %}
+<table {{ attributes }}>
+    <thead>
+        <tr>
+            <th>Slika</th>
+            <th>Oglas</th>
+            <twig:SortableHeader label="Cijena" :column="columns.Price" :sort="sort" :dir="dir" />
+            <twig:SortableHeader label="Površina" :column="columns.Area" :sort="sort" :dir="dir" />
+            <twig:SortableHeader label="€/m²" :column="columns.PricePerM2" :sort="sort" :dir="dir" />
+            <twig:SortableHeader label="Sobe" :column="columns.Rooms" :sort="sort" :dir="dir" />
+            <twig:SortableHeader label="Kat" :column="columns.Floor" :sort="sort" :dir="dir" :numeric="false" />
+            <th>Kvart</th>
+            <th>Oglašivač</th>
+            <th>Izvor</th>
+            <twig:SortableHeader label="Prvi put viđen" :column="columns.FirstSeen" :sort="sort" :dir="dir" :numeric="false" />
+        </tr>
+    </thead>
+    <tbody>
+        {% for listing in listings %}
+            <twig:ListingRow :listing="listing" />
+        {% endfor %}
+    </tbody>
+</table>

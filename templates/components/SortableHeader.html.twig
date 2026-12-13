@@ -1,0 +1,8 @@
+{# A column header that links to the table sorted by its column: first in the column's own direction, then reversed. #}
+{% props label, column, sort, dir, numeric = true %}
+{% set active = column == sort %}
+{% set next = active ? dir.reverse : column.defaultDirection %}
+<th{% if numeric %} class="num"{% endif %}{% if active %} aria-sort="{{ dir.value == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
+    <a href="{{ path('listings', {sort: column.value, dir: next.value}) }}">{{ label }}</a>
+    {%- if active %} {{ dir.value == 'asc' ? '▲' : '▼' }}{% endif %}
+</th>
