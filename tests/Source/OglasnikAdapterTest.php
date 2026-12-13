@@ -14,12 +14,14 @@ use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
 use App\Source\SourceBlocked;
-use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /** The fixtures are list pages that Oglasnik sent on 13 December 2026, saved as they came. */
-final class OglasnikAdapterTest extends TestCase
+final class OglasnikAdapterTest extends KernelTestCase
 {
     private const string FIXTURES = __DIR__.'/../fixtures/oglasnik/';
 
@@ -93,9 +95,23 @@ final class OglasnikAdapterTest extends TestCase
         $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
         $body = preg_replace('/\\\\"product\\\\":\\\\"osnovni\\\\"/', '\"product\":\"premium\"', $body, 1);
 
-        $page = new OglasnikAdapter(new MockHttpClient())->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
 
         self::assertSame([true, false], [$page->items[0]->promoted, $page->items[1]->promoted]);
+    }
+
+    public function testAnAdWithAFieldOfAnotherTypeIsSkippedAndTheFieldIsNamed(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        $body = preg_replace('/\\\\"id\\\\":7662,/', '\\"id\\":null,', $body, 1, $count);
+        self::assertSame(1, $count);
+
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
+
+        self::assertCount(99, $page->items);
+        self::assertNotContains('4401265', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
+        self::assertCount(1, $page->skipped);
+        self::assertStringContainsString('OglasnikLocation::$id', $page->skipped[0]);
     }
 
     public function testAPageIsTheLastWhenItsNumberFromTheUrlReachesTheTotal(): void
@@ -134,7 +150,7 @@ final class OglasnikAdapterTest extends TestCase
 
         $this->expectException(SourceBlocked::class);
         $this->expectExceptionMessage('HTTP 403');
-        new OglasnikAdapter(new MockHttpClient())->parse($block, self::zagreb());
+        self::adapter()->parse($block, self::zagreb());
     }
 
     public function testFetchPageAsksForTheNewestListingsOfThePlaceAsFirefoxAndKeepsTheResponseAsItCame(): void
@@ -142,7 +158,7 @@ final class OglasnikAdapterTest extends TestCase
         $mock = new MockResponse('<html>moved</html>', ['http_code' => 301, 'response_headers' => ['Location: https://oglasnik.hr/elsewhere']]);
         $client = new MockHttpClient($mock);
 
-        $response = new OglasnikAdapter($client)->fetchPage(self::zagreb(), 2);
+        $response = self::adapter($client)->fetchPage(self::zagreb(), 2);
 
         self::assertSame(['GET', self::url(2)], [$mock->getRequestMethod(), $mock->getRequestUrl()]);
         self::assertContains('User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0', (array) $mock->getRequestOptions()['headers']);
@@ -154,16 +170,21 @@ final class OglasnikAdapterTest extends TestCase
     {
         $client = new MockHttpClient(static fn (string $method, string $url): MockResponse => new MockResponse($url));
 
-        $response = new OglasnikAdapter($client)->fetchPage(self::zagreb(), 1);
+        $response = self::adapter($client)->fetchPage(self::zagreb(), 1);
 
         self::assertSame('https://oglasnik.hr/stanovi-najam?f%5B4%5D%5B7442%5D=true&sort=newest', $response->body);
+    }
+
+    private static function adapter(HttpClientInterface $client = new MockHttpClient()): OglasnikAdapter
+    {
+        return new OglasnikAdapter($client, self::getContainer()->get(StreamReaderInterface::class));
     }
 
     private static function parse(string $fixture, SourcePlace $place, int $page = 1): ParsedPage
     {
         $body = (string) file_get_contents(self::FIXTURES.$fixture);
 
-        return new OglasnikAdapter(new MockHttpClient())->parse(new RawResponse(self::url($page), 200, [], $body), $place);
+        return self::adapter()->parse(new RawResponse(self::url($page), 200, [], $body), $place);
     }
 
     private static function url(int $page): string
