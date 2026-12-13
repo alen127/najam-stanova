@@ -1,0 +1,162 @@
+{
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:06:50Z",
+    "timestamp_areas_base": "2026-12-13T16:32:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 226224,
+      "tags": {
+        "admin_level": "4",
+        "name": "Grad Zagreb"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1551865419,
+      "tags": {
+        "admin_level": "2",
+        "name": "Zagreb",
+        "place": "city"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2365257,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Maksimir"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2629785,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Trešnjevka - jug"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2630157,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Trnje"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2630379,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Trešnjevka - sjever"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2631458,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Stenjevec"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2639024,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Gornji grad - Medveščak"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173886,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Brezovica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173887,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Novi Zagreb - zapad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173894,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Novi Zagreb - istok"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173895,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Sesvete"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173898,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Donji grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173936,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Peščenica - Žitnjak"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3173945,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Donja Dubrava"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3174275,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Podsused - Vrapče"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3174289,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Črnomerec"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3178488,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Gornja Dubrava"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3178498,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Podsljeme"
+      }
+    }
+  ]
+}

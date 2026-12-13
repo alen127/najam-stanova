@@ -17,12 +17,9 @@ final class SchemaTest extends KernelTestCase
     public function testTheDiffRightAfterCreatingTheSchemaIsEmpty(): void
     {
         $em = self::getContainer()->get(EntityManagerInterface::class);
-        $metadata = $em->getMetadataFactory()->getAllMetadata();
-        $tool = new SchemaTool($em);
 
-        $tool->dropDatabase();
-        $tool->createSchema($metadata);
+        TestSchema::recreate($em);
 
-        self::assertSame([], $tool->getUpdateSchemaSql($metadata));
+        self::assertSame([], new SchemaTool($em)->getUpdateSchemaSql($em->getMetadataFactory()->getAllMetadata()));
     }
 }
