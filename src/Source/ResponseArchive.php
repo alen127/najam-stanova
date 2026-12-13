@@ -44,7 +44,7 @@ final readonly class ResponseArchive
         $headers = array_filter($raw->headers, static fn (string $name): bool => 'set-cookie' !== strtolower($name), \ARRAY_FILTER_USE_KEY);
         $sha = hash('sha256', $raw->body);
         $path = $this->path(new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now));
-        if (null === $this->body($path, $sha)) {
+        if (null === $this->verifiedBody($path, $sha)) {
             $this->files->mkdir(\dirname($path), 0700);
             $this->files->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
             $this->files->dumpFile($path, (string) gzencode($raw->body));
@@ -65,7 +65,7 @@ final readonly class ResponseArchive
         if (null !== $response->purgedAt) {
             throw new ArchiveUnreadable(\sprintf('The body of response %d was removed by retention.', $response->id));
         }
-        $body = $this->body($this->path($response), $response->bodySha256)
+        $body = $this->verifiedBody($this->path($response), $response->bodySha256)
             ?? throw new ArchiveUnreadable(\sprintf('The body of response %d is missing or damaged.', $response->id));
 
         return new RawResponse($response->url, $response->status, $response->headers, $body);
@@ -94,7 +94,7 @@ final readonly class ResponseArchive
         });
     }
 
-    private function body(string $path, string $sha): ?string
+    private function verifiedBody(string $path, string $sha): ?string
     {
         $body = is_file($path) ? @gzdecode((string) file_get_contents($path)) : false;
 
