@@ -22,29 +22,17 @@ Snimljeno 11. 12. 2026. Tri vrste aplikacija:
 
 **Rentbird** (1.400+ stranica)
 
-![Rentbird](screenshots/05-rentbird.png)
-
 **Stekkies** (1.000+ stranica, obavijest u 30 s)
 
-![Stekkies](screenshots/06-stekkies.png)
-
 **RentHunter** (1.100+ stranica, prijava jednim klikom, prijevod na engleski)
-
-![RentHunter](screenshots/07-renthunter.png)
 
 ## Trackeri potrage
 
 **Huntr**: Kanban za traženje posla (wishlist, applied, interview), oglasi se spremaju ekstenzijom.
 
-![Huntr](screenshots/08-huntr.png)
-
 **NestTrack**: screenshot oglasa, AI izvuče podatke, usporedba i status.
 
-![NestTrack](screenshots/09-nesttrack.png)
-
 **CazaHQ**: bilješke i fotke s razgledavanja, usporedba kuća jedne uz drugu.
-
-![CazaHQ](screenshots/10-cazahq.png)
 
 ## Njuškalo scraper na Apifyju
 
@@ -54,8 +42,4 @@ Link, autor i kopija README-a: [apify-njuskalo-scraper.md](apify-njuskalo-scrape
 
 **flathunter** (1,1k zvjezdica, AGPL): bot za ImmoScout24, WG-Gesucht, Idealista i druge, obavijesti na Telegram.
 
-![flathunter](screenshots/11-flathunter.png)
-
 **notify-me**: Njuškalo i Index oglasi, Telegram obavijesti, React sučelje.
-
-![notify-me](screenshots/12-notify-me.png)
