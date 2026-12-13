@@ -332,7 +332,7 @@ The scraper always fetches the classified detail endpoint for each processed lis
     "phoneNumbers": [
       {
         "label": "<phone removed>",
-        "number": "<phone removed>"
+        "number": "<redacted>"
       }
     ],
     "messageUrl": "https://iapi.njuskalo.hr/ccapi/v2/classified-callback-message-action/50105137"

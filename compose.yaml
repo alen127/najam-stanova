@@ -6,6 +6,8 @@ services:
       SERVER_NAME: ":80"
     ports:
       - "8000:80"
+    volumes:
+      - data:/app/var/data
     develop:
       watch:
         - action: sync
@@ -14,3 +16,6 @@ services:
           ignore: [vendor/, var/, docs/]
         - action: rebuild
           path: composer.lock
+
+volumes:
+  data:
