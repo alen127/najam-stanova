@@ -7,7 +7,6 @@ namespace App\Tests\Doctrine;
 use App\Doctrine\Managers;
 use App\Entity\Location;
 use App\Entity\LocationKind;
-use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -18,12 +17,7 @@ final class ManagersTest extends KernelTestCase
         $em = self::getContainer()->get(EntityManagerInterface::class);
         TestSchema::recreate($em);
         $connection = $em->getConnection();
-        $path = $connection->getParams()['path'] ?? null;
-        self::assertIsString($path, 'The test database is a file.');
-        $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
-        $other->beginTransaction();
-        $other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'other', 'manual:other')");
-        $connection->executeStatement('PRAGMA busy_timeout = 0');
+        $other = SecondConnection::holdingTheWriteLock($connection);
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
             $other->isTransactionActive() && $other->commit();
         });
@@ -33,7 +27,6 @@ final class ManagersTest extends KernelTestCase
         self::assertSame(1, $registry->resets, 'The first BEGIN failed, the second went through.');
         self::assertFalse($connection->isTransactionActive(), 'The write committed: no transaction is left open.');
         $other->close();
-        $reader = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
-        self::assertSame(['other', 'Grad Zagreb'], $reader->fetchFirstColumn('SELECT name FROM location ORDER BY id'), 'Both writes are in the database for a new connection.');
+        self::assertSame(['other', 'Grad Zagreb'], SecondConnection::open($connection)->fetchFirstColumn('SELECT name FROM location ORDER BY id'), 'Both writes are in the database for a new connection.');
     }
 }

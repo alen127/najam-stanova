@@ -16,9 +16,8 @@ use App\Source\RawResponse;
 use App\Source\ResponseArchive;
 use App\Source\Source;
 use App\Tests\Doctrine\ResettingRegistry;
+use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Doctrine\TestSchema;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -31,7 +30,6 @@ final class ConcurrentWriteTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
     private ResponseArchive $archive;
-    private Connection $other;
     private int $runId;
 
     protected function setUp(): void
@@ -48,23 +46,13 @@ final class ConcurrentWriteTest extends KernelTestCase
         array_map($this->em->persist(...), [$zagreb, $place, $run]);
         $this->em->flush();
         $this->runId = $run->id ?? throw new \LogicException();
-
-        $path = $this->em->getConnection()->getParams()['path'] ?? null;
-        self::assertIsString($path, 'The test database is a file.');
-        $this->other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
-        $this->other->executeStatement('PRAGMA busy_timeout = 0');
-    }
-
-    protected function tearDown(): void
-    {
-        $this->other->close();
-        parent::tearDown();
     }
 
     public function testASecondWriterIsHeldOffFromTheMomentAWriteBegins(): void
     {
         $managers = self::getContainer()->get(Managers::class);
-        $write = fn (): int|string => $this->other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
+        $other = SecondConnection::open($this->em->getConnection());
+        $write = static fn (): int|string => $other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
 
         $heldOff = $managers->write(static function () use ($write): bool {
             try {
@@ -83,11 +71,9 @@ final class ConcurrentWriteTest extends KernelTestCase
     public function testAWriteThatFindsTheDatabaseBusyIsTriedAgainWithANewManager(): void
     {
         $response = $this->respond();
-        $this->em->getConnection()->executeStatement('PRAGMA busy_timeout = 0');
-        $this->other->beginTransaction();
-        $this->other->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
-        $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), function (): void {
-            $this->other->isTransactionActive() && $this->other->commit();
+        $other = SecondConnection::holdingTheWriteLock($this->em->getConnection());
+        $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
+            $other->isTransactionActive() && $other->commit();
         });
 
         $this->apply($registry, $response);
