@@ -4,3 +4,4 @@ var
 vendor
 .env.local
 .env.*.local
+prototype

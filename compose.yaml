@@ -17,7 +17,7 @@ services:
         - action: sync
           path: .
           target: /app
-          ignore: [vendor/, var/, docs/]
+          ignore: [vendor/, var/, docs/, prototype/]
         - action: rebuild
           path: composer.lock
 
