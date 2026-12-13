@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Listing;
 
-use App\Doctrine\Managers;
 use App\Entity\FetchRun;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
 use App\Source\ApplyResponse;
 use App\Source\FetchMode;
-use App\Source\ListingStore;
-use App\Source\OglasnikAdapter;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
 use App\Source\Source;
@@ -21,7 +18,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\HttpClient\MockHttpClient;
 
 final class ApplyOglasnikPageTest extends KernelTestCase
 {
@@ -31,8 +27,7 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         $em = $container->get(EntityManagerInterface::class);
         $connection = $em->getConnection();
         $archive = $container->get(ResponseArchive::class);
-        // The container drops ApplyResponse until a service uses it (U6), so the test wires it as the container does.
-        $apply = new ApplyResponse($container->get(Managers::class), $archive, new ListingStore(), [new OglasnikAdapter(new MockHttpClient())]);
+        $apply = $container->get(ApplyResponse::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
         TestSchema::recreate($em);
         $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');

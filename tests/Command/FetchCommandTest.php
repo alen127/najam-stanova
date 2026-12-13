@@ -1,0 +1,168 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Command;
+
+use App\Tests\Doctrine\TestSchema;
+use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Contracts\HttpClient\ResponseInterface;
+
+final class FetchCommandTest extends KernelTestCase
+{
+    /** The newest listing of the saved Zagreb page 1 that is not promoted. */
+    private const string NEWEST_ON_PAGE_1 = '2026-12-13 12:19:26';
+    /** The newest listing of page 2. The saved pages share two listings, and this one is the oldest of page 1. */
+    private const string NEWEST_ON_PAGE_2 = '2026-12-12 02:08:42';
+
+    private Connection $connection;
+    /** @var list<string> the URLs that the site was asked for */
+    private array $requested = [];
+    /** @var list<\Closure(): ResponseInterface> what the site answers next, one per request */
+    private array $answers = [];
+
+    protected function setUp(): void
+    {
+        $container = self::getContainer();
+        new Filesystem()->remove($container->getParameter('app.archive.dir'));
+        TestSchema::recreate($container->get(EntityManagerInterface::class));
+        $this->connection = $container->get(Connection::class);
+        $container->set('http_client', new MockHttpClient(function (string $method, string $url): ResponseInterface {
+            $this->requested[] = $url;
+
+            return (array_shift($this->answers) ?? throw new \LogicException("No answer for $url."))();
+        }));
+        $seed = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:locations:seed'));
+        $seed->execute([]);
+        $seed->assertCommandIsSuccessful();
+    }
+
+    public function testTheFirstRunIsABaselineAndSetsTheWatermark(): void
+    {
+        $this->answers = [$this->page('zagreb.html')];
+
+        $display = $this->fetch();
+
+        self::assertStringContainsString('baseline, pages 1 to 1', $display);
+        self::assertSame(['https://oglasnik.hr/stanovi-najam?f%5B4%5D%5B7442%5D=true&sort=newest'], $this->requested);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
+        self::assertSame(100, $this->rows('listing'));
+        self::assertSame(1, $this->rows('fetch_response'));
+    }
+
+    public function testASecondRunStopsAtTheWatermarkAndAddsNoListingTwice(): void
+    {
+        $this->answers = [$this->page('zagreb.html'), $this->page('zagreb.html')];
+        $this->fetch();
+
+        $display = $this->fetch(['--pages' => 3]);
+
+        self::assertStringContainsString('caught_up, pages 1 to 1', $display);
+        self::assertCount(2, $this->requested, 'The second run read page 1 only: its oldest listing is older than the watermark.');
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_1], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
+        self::assertSame(100, $this->rows('listing'));
+    }
+
+    public function testARunThatEndsAtThePageLimitLeavesTheWatermark(): void
+    {
+        // The first run saw what is page 2 now: since then 100 newer listings have pushed it down.
+        $this->answers = [$this->page('zagreb-page-2.html')];
+        $this->fetch();
+        $this->answers = [$this->page('zagreb.html')];
+
+        $display = $this->fetch(['--pages' => 1]);
+
+        self::assertStringContainsString('capped, pages 1 to 1', $display);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null]], $this->runs());
+
+        $this->answers = [$this->page('zagreb.html'), $this->page('zagreb-page-2.html')];
+        $display = $this->fetch(['--pages' => 2]);
+
+        self::assertStringContainsString('caught_up, pages 1 to 2', $display);
+        self::assertSame('https://oglasnik.hr/stanovi-najam?f%5B4%5D%5B7442%5D=true&sort=newest&page=2', $this->requested[3]);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
+    }
+
+    public function testABlockEndsTheRunAsBlocked(): void
+    {
+        $this->answers = [static fn (): MockResponse => new MockResponse('<html>Access denied</html>', ['http_code' => 403])];
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertStringContainsString('blocked', $tester->getDisplay());
+        self::assertSame([['blocked', null]], $this->runs());
+        self::assertSame([[403, 'App\Source\SourceBlocked: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
+        self::assertSame(0, $this->rows('listing'));
+    }
+
+    public function testASecondRunOfThePlaceIsRefusedWhileTheFirstIsGoing(): void
+    {
+        $second = null;
+        $this->answers = [function () use (&$second): MockResponse {
+            // The first run is waiting for the site when the second one starts.
+            $second = $this->tester();
+            $second->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+
+            return $this->page('zagreb.html')();
+        }];
+
+        $this->fetch();
+
+        self::assertNotNull($second);
+        self::assertSame(Command::FAILURE, $second->getStatusCode());
+        self::assertStringContainsString('Another run', $second->getDisplay());
+        self::assertCount(1, $this->requested);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
+    }
+
+    public function testAnUnknownCityIsRefused(): void
+    {
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'Split']);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertSame([], $this->requested);
+    }
+
+    /** @return \Closure(): MockResponse a saved page as the site's answer, whatever page was asked for */
+    private function page(string $fixture): \Closure
+    {
+        return static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/oglasnik/'.$fixture));
+    }
+
+    /** @param array<string, mixed> $options */
+    private function fetch(array $options = []): string
+    {
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb'] + $options);
+        $tester->assertCommandIsSuccessful();
+
+        return $tester->getDisplay();
+    }
+
+    private function tester(): CommandTester
+    {
+        return new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:fetch'));
+    }
+
+    /** @return list<list<mixed>> the outcome and the watermark of each run */
+    private function runs(): array
+    {
+        return $this->connection->fetchAllNumeric('SELECT outcome, newest_bumped_at FROM fetch_run ORDER BY id');
+    }
+
+    private function rows(string $table): mixed
+    {
+        return $this->connection->fetchOne("SELECT COUNT(*) FROM $table");
+    }
+}
