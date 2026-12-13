@@ -18,8 +18,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class SeedLocationsCommand
 {
     /** Zagreb is at the county level of every site. */
-    private const array WATCHED = [
-        'osm:n1551865419' => [[Source::Oglasnik, '7442', 'Grad Zagreb']],
+    private const array WATCHED_PLACES_BY_CITY_REF = [
+        'osm:n1551865419' => [['source' => Source::Oglasnik, 'externalId' => '7442', 'name' => 'Grad Zagreb']],
     ];
 
     public function __construct(
@@ -63,7 +63,7 @@ final readonly class SeedLocationsCommand
             }
         }
 
-        foreach (self::WATCHED[$city->ref] ?? [] as [$source, $externalId, $name]) {
+        foreach (self::WATCHED_PLACES_BY_CITY_REF[$city->ref] ?? [] as ['source' => $source, 'externalId' => $externalId, 'name' => $name]) {
             if (null === $this->em->getRepository(SourcePlace::class)->findOneBy(['source' => $source, 'externalId' => $externalId])) {
                 $this->em->persist(new SourcePlace($source, $externalId, $name, null, $city, watched: true));
             }
