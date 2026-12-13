@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Source;
+
+/** The words the three sites use for rooms and floors, mapped to the scales of ListingData. */
+final class Labels
+{
+    /**
+     * A site's own label: "2-sobni", "1,5-sobni", "garsonijera", "5-sobni i više", "5+", and Njuškalo's
+     * "Soba: 3-3.5" and "Soba: 4+". The number is a lower bound: of a range it is the lower end.
+     */
+    public static function rooms(string $label): ?float
+    {
+        $label = (string) preg_replace('/^soba:\s*/u', '', mb_strtolower(trim($label)));
+
+        return match (true) {
+            'garsonijera' === $label => 0.0,
+            1 === preg_match('/^(\d)(?:[.,](5))?(?:-sobni|\+|-\d(?:[.,]5)?$)/u', $label, $m) => min(5.0, (float) $m[1] + (isset($m[2]) ? 0.5 : 0.0)),
+            default => null,
+        };
+    }
+
+    /**
+     * The floors that have a name, on the scale of Listing::$floor. Numbered floors are 1 to 99.
+     * The attics sit above every number, in the order of Njuškalo's own filter, so no label is left without a number.
+     */
+    public const array FLOORS = [
+        'suteren' => -1.0,
+        'prizemlje' => 0.0,
+        'visoko prizemlje' => 0.5,
+        'potkrovlje' => 100.0,
+        'visoko potkrovlje' => 100.5,
+        'penthouse' => 101.0,
+    ];
+
+    /**
+     * "Suteren", "3. kat", "3.", "Penthouse", Oglasnik's ranges such as "6. - 10. kat",
+     * and the end of "Stan u stambenoj zgradi, 2. kat" (Njuškalo's website).
+     *
+     * @return ?array{float, float} the lowest and the highest floor it can be
+     */
+    public static function floor(string $text): ?array
+    {
+        $text = mb_strtolower(trim($text));
+        if (false !== $comma = strrpos($text, ', ')) {
+            $text = substr($text, $comma + 2);
+        }
+
+        return match (true) {
+            isset(self::FLOORS[$text]) => [self::FLOORS[$text], self::FLOORS[$text]],
+            1 === preg_match('/^(\d{1,2})\. - (\d{1,2})\. kat$/u', $text, $m) => [(float) $m[1], (float) $m[2]],
+            1 === preg_match('/^(\d{1,2})\.(?: kat)?$/u', $text, $m) => [(float) $m[1], (float) $m[1]],
+            default => null,
+        };
+    }
+}

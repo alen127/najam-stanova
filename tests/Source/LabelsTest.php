@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Source;
+
+use App\Source\Labels;
+use PHPUnit\Framework\TestCase;
+
+final class LabelsTest extends TestCase
+{
+    public function testFloorsAreRangesOnOneScaleWithTheAtticsAboveEveryNumber(): void
+    {
+        self::assertSame([6.0, 10.0], Labels::floor('6. - 10. kat'));
+        self::assertSame([0.5, 0.5], Labels::floor('Visoko prizemlje'));
+        self::assertSame([100.0, 100.0], Labels::floor('Potkrovlje'));
+        self::assertSame([101.0, 101.0], Labels::floor('Penthouse'));
+        self::assertSame([2.0, 2.0], Labels::floor('Stan u stambenoj zgradi, 2. kat'));
+        self::assertNull(Labels::floor('130.00 m²'));
+    }
+
+    public function testRoomsAreALowerBound(): void
+    {
+        self::assertSame(
+            [3.0, 4.0, 2.0, 5.0, 0.0, 2.5, null],
+            array_map(Labels::rooms(...), ['Soba: 3-3.5', 'Soba: 4+', '2-sobni', '5-sobni i više', 'Garsonijera', '2,5-sobni', 'jednoetažni']),
+        );
+    }
+}
