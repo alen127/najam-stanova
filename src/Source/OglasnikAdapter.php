@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Source;
 
 use App\Entity\SourcePlace;
+use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
+#[AsTaggedItem(Source::Oglasnik->value)]
 final class OglasnikAdapter implements SourceAdapter
 {
     private const int PAGE_SIZE = 100;
@@ -15,11 +17,6 @@ final class OglasnikAdapter implements SourceAdapter
     public function __construct(
         private readonly HttpClientInterface $client,
     ) {
-    }
-
-    public function source(): Source
-    {
-        return Source::Oglasnik;
     }
 
     public function fetchPage(SourcePlace $place, int $page): RawResponse

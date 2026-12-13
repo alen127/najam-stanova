@@ -7,7 +7,8 @@ namespace App\Source;
 use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
+use Symfony\Contracts\Service\ServiceProviderInterface;
 
 /**
  * Parses one archived response and brings the listings up to date with it. The fetch calls this right after
@@ -16,22 +17,14 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
  */
 final readonly class ApplyResponse
 {
-    /** @var array<string, SourceAdapter> by the value of their Source */
-    private array $adapters;
-
-    /** @param iterable<SourceAdapter> $adapters */
     public function __construct(
         private Managers $managers,
         private ResponseArchive $archive,
         private ListingStore $store,
-        #[AutowireIterator(SourceAdapter::class)]
-        iterable $adapters,
+        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
+        #[AutowireLocator(SourceAdapter::class)]
+        private ServiceProviderInterface $adapters,
     ) {
-        $bySource = [];
-        foreach ($adapters as $adapter) {
-            $bySource[$adapter->source()->value] = $adapter;
-        }
-        $this->adapters = $bySource;
     }
 
     /**
@@ -44,7 +37,7 @@ final readonly class ApplyResponse
     {
         $response = $this->managers->current()->find(FetchResponse::class, $responseId) ?? throw new \LogicException("No response $responseId.");
         $place = $response->run->place;
-        $adapter = $this->adapters[$place->source->value] ?? throw new \LogicException("No adapter for {$place->source->value}.");
+        $adapter = $this->adapters->get($place->source->value);
         $raw = $this->archive->read($response);
         try {
             $page = $adapter->parse($raw, $place);

@@ -9,29 +9,22 @@ use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\ClockInterface;
-use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
+use Symfony\Contracts\Service\ServiceProviderInterface;
 
 /** Fetches pages of the list of one watched place. Every page is stored before it is parsed. */
 final readonly class FetchList
 {
-    /** @var array<string, SourceAdapter> by the value of their Source */
-    private array $adapters;
-
-    /** @param iterable<SourceAdapter> $adapters */
     public function __construct(
         private Managers $managers,
         private ResponseArchive $archive,
         private ApplyResponse $apply,
         private FetchHistory $history,
         private ClockInterface $clock,
-        #[AutowireIterator(SourceAdapter::class)]
-        iterable $adapters,
+        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
+        #[AutowireLocator(SourceAdapter::class)]
+        private ServiceProviderInterface $adapters,
     ) {
-        $bySource = [];
-        foreach ($adapters as $adapter) {
-            $bySource[$adapter->source()->value] = $adapter;
-        }
-        $this->adapters = $bySource;
     }
 
     /**
@@ -54,7 +47,7 @@ final readonly class FetchList
             return $run->id ?? throw new \LogicException();
         });
 
-        $adapter = $this->adapters[$place->source->value] ?? throw new \LogicException("No adapter for {$place->source->value}.");
+        $adapter = $this->adapters->get($place->source->value);
         // With no watermark there is nothing to reach: the first run of a place sets it.
         $outcome = FetchMode::Newest === $mode && null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
         $newest = $to = $error = null;

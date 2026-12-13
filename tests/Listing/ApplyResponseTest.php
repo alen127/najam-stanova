@@ -23,6 +23,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
 /** The replay checks of the prototype's prove.php: responses applied in any order, late, or more than once. */
@@ -54,7 +55,7 @@ final class ApplyResponseTest extends KernelTestCase
         $this->runId = $run->id ?? throw new \LogicException();
 
         $this->site = new JsonAdapter();
-        $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, new ListingStore(), [$this->site]);
+        $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, new ListingStore(), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
     }
 
     public function testANewListingIsSeenAtTheTimeOfItsResponseNotOfTheParsing(): void

@@ -23,6 +23,7 @@ use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
 /** SQLite has one writer at a time. Another process that writes, such as a second fetch, holds the database. */
@@ -123,6 +124,6 @@ final class ConcurrentWriteTest extends KernelTestCase
 
     private function apply(ManagerRegistry $registry, int $response): void
     {
-        new ApplyResponse(new Managers($registry), $this->archive, new ListingStore(), [new JsonAdapter()])($response, new \DateTimeImmutable('2026-12-13 18:00:01 UTC'));
+        new ApplyResponse(new Managers($registry), $this->archive, new ListingStore(), new ServiceLocator([Source::Njuskalo->value => static fn (): JsonAdapter => new JsonAdapter()]))($response, new \DateTimeImmutable('2026-12-13 18:00:01 UTC'));
     }
 }

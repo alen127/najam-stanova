@@ -9,7 +9,6 @@ use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
-use App\Source\Source;
 use App\Source\SourceAdapter;
 
 /**
@@ -27,11 +26,6 @@ final class JsonAdapter implements SourceAdapter
     public static function body(array $ads): string
     {
         return json_encode($ads, \JSON_THROW_ON_ERROR);
-    }
-
-    public function source(): Source
-    {
-        return Source::Njuskalo;
     }
 
     public function fetchPage(SourcePlace $place, int $page): RawResponse

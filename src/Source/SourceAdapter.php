@@ -7,11 +7,10 @@ namespace App\Source;
 use App\Entity\SourcePlace;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
+/** An adapter is #[AsTaggedItem] with the value of its Source. */
 #[AutoconfigureTag]
 interface SourceAdapter
 {
-    public function source(): Source;
-
     /**
      * I/O only. One page of the site's list for a place, newest first, as it came: any status, not parsed.
      * Pages start at 1. Throws only when there is no response at all.
