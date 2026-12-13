@@ -40,8 +40,8 @@ final readonly class ListingStore
             if (isset($known[$item->externalId])) {
                 $known[$item->externalId]->observe($place, $item, $response);
             } else {
-                $new[] = $known[$item->externalId] = new Listing($place, $item, $response);
-                $em->persist($known[$item->externalId]);
+                $new[] = $listing = new Listing($place, $item, $response);
+                $em->persist($listing);
             }
         }
 
