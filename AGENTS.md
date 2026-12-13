@@ -63,6 +63,9 @@ helpers replace a lot of setup code:
 These rules apply to comments, commit messages, docs and anything written for
 the team:
 
+- Write commit messages, docs, comments and code in English. Some older docs are
+  in Croatian; new text is English. The app's UI stays in Croatian.
+
 - Write plain, factual English, because many readers aren't native speakers.
   Write one idea per sentence and use verbs in their everyday sense. Repeat the
   noun instead of using a pronoun that makes the reader look back.
