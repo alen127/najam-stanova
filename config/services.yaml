@@ -7,6 +7,11 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # The bodies of the fetched responses. They hold names and phone numbers of advertisers, so the folder is never
+    # under public/, and app:archive:purge removes a body after ARCHIVE_KEEP_DAYS days.
+    app.archive.dir: '%kernel.project_dir%/var/data/responses'
+    app.archive.keep_days: '%env(int:ARCHIVE_KEEP_DAYS)%'
+    env(ARCHIVE_KEEP_DAYS): '30'
 
 services:
     # default configuration for services in *this* file
@@ -21,3 +26,7 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    parameters:
+        app.archive.dir: '%kernel.project_dir%/var/data/responses_test'
