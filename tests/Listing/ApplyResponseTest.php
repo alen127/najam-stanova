@@ -147,6 +147,31 @@ final class ApplyResponseTest extends KernelTestCase
         self::assertSame([1000, 900], $this->prices('A'));
     }
 
+    public function testTheEarlierPriceThatTheSiteReportsStaysBeforeEveryPriceWeSaw(): void
+    {
+        $this->apply(
+            $this->respond('15:00', [['id' => 'A', 'price' => 900, 'previous' => 1000]]),
+            $this->respond('16:00', [['id' => 'A', 'price' => 800]]),
+            $this->respond('17:00', [['id' => 'A', 'price' => 1000]]),
+            $this->respond('18:00', [['id' => 'A', 'price' => 950]]),
+        );
+
+        self::assertSame(['price_eur' => 950, 'previous_price_eur' => 1000, 'price_changed_at' => '2026-12-13 18:00:00'], $this->listing('A', 'price_eur, previous_price_eur, price_changed_at'));
+        self::assertSame([1000, 900, 800, 1000, 950], $this->prices('A'));
+    }
+
+    public function testAPriceThatCameBackIsTheCurrentPriceAlsoWhenTheResponseBetweenIsParsedLast(): void
+    {
+        $first = $this->respond('15:00:00', [['id' => 'A', 'price' => 900]]);
+        $between = $this->respond('15:00:01', [['id' => 'A', 'price' => 800]]);
+        $last = $this->respond('15:00:02', [['id' => 'A', 'price' => 900]]);
+
+        $this->apply($first, $last, $between);
+
+        self::assertSame(['price_eur' => 900, 'previous_price_eur' => 800, 'price_changed_at' => '2026-12-13 15:00:02'], $this->listing('A', 'price_eur, previous_price_eur, price_changed_at'));
+        self::assertSame([900, 800, 900], $this->prices('A'));
+    }
+
     public function testALateResponseMovesFirstSeenBackAndNothingElse(): void
     {
         $morning = $this->respond('08:00', [['id' => 'Y', 'price' => 900]]);
