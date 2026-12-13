@@ -1,6 +1,6 @@
 # Slične usluge
 
-Snimljeno 11. 12. 2026. Tri vrste aplikacija:
+Tri vrste aplikacija:
 
 - **Agregator s obavijestima** (Rentbird, Stekkies, RentHunter, najam.hr, flathunter): skuplja oglase s više oglasnika i javlja nove.
 - **Tracker potrage** (Huntr za poslove, NestTrack, CazaHQ): korisnik sprema oglase koje sam nađe, bilježi i uspoređuje.

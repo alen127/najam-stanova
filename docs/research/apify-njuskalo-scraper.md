@@ -6,7 +6,7 @@
 - Izvorni kod je skriven (`isSourceCodeHidden: true` u Apify API-ju).
 - Primjer izlaza ispod otkriva host API-ja mobilne aplikacije: `iapi.njuskalo.hr`, npr. `/ccapi/v2/classified-page/{id}`.
 
-Ispod je kopija njihovog README-a, preuzeta 11.12.2026.
+Ispod je kopija njihovog README-a.
 
 ---
 

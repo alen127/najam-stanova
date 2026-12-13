@@ -71,6 +71,9 @@ the team:
 - Start with what changes for the reader, then explain why. Don't repeat what
   the code or the diff already shows.
 - Use commas, colons and parentheses, not em-dashes.
+- Don't write when something was checked or written ("Provjereno 11.12.") in docs:
+  git history has the dates. Keep a date only when it is part of the fact, such
+  as when an external API changed.
 - A commit message says what changed in one line, plus a sentence or two when
   the reason isn't obvious.
 

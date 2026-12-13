@@ -1,6 +1,6 @@
 # Pravni okvir
 
-Bilješke za odluke u README-u, ne pravni savjet. Provjereno 11.12.2026.
+Bilješke za odluke u README-u, ne pravni savjet.
 
 ## Oglasnici
 
