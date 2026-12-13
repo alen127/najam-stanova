@@ -1,6 +1,6 @@
-# Model podataka
+# Data model
 
-Ishod arene (Fable kao osnova, dodaci iz Opusa i Neona). `proto/` u ovom dokumentu je `prototype/model/proto/`; `./prototype/model/proto/verify.sh` pokreće sve provjere. Razlozi su u [model-rationale.md](model-rationale.md).
+The result of the arena (Fable as the base, with grafts from Opus and Neon). `proto/` in this document is `prototype/model/proto/`; `./prototype/model/proto/verify.sh` runs every check. The reasons are in [model-rationale.md](model-rationale.md).
 
 
 Goal: one model for the listings of Njuškalo, Index Oglasi and Oglasnik. The model is as small as the first slice
