@@ -32,7 +32,7 @@ function report(Doctrine\DBAL\Connection $c, Doctrine\DBAL\Schema\Schema $target
     }
     $has = str_contains((string) $c->fetchOne("SELECT sql FROM sqlite_master WHERE name = 'listing'"), 'CHECK');
     try {
-        $c->executeStatement("INSERT OR IGNORE INTO location (id, kind, name) VALUES (1, 'county', 'x')");
+        $c->executeStatement("INSERT OR IGNORE INTO location (id, kind, name, ref) VALUES (1, 'county', 'x', 'manual:x')");
         $c->executeStatement("INSERT OR IGNORE INTO source_place (id, source, name, location_id, mapped, watched) VALUES (1, 'index', 'x', 1, 1, 1)");
         $c->executeStatement("INSERT INTO listing (source, external_id, place_id, url, title, private_seller, bumped_at, first_seen_at, last_seen_at) VALUES ('facebook', '".uniqid()."', 1, 'u', 't', 0, 'x', 'x', 'x')");
         $rejects = false;

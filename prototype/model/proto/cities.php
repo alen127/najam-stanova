@@ -25,7 +25,7 @@ $failed = false;
 
 printf("%-14s %-9s %5s %7s %10s %9s %10s %17s %12s %9s\n", 'city', 'site', 'items', 'skipped', 'no place', '1 place', '2 places', 'place = the city', 'floor range', 'promoted');
 foreach ($names as $slug => $name) {
-    $ours = new Location(LocationKind::City, $name, new Location(LocationKind::County, 'a county'));
+    $ours = new Location(LocationKind::City, $name, 'manual:'.$slug, new Location(LocationKind::County, 'a county', 'manual:county-of-'.$slug));
 
     // Oglasnik: the id of the city is in the path of every ad, under the county.
     $html = (string) file_get_contents(CITIES."$slug/oglasnik-list.html");

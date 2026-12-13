@@ -13,6 +13,8 @@
   index on a new table               CREATE INDEX IDX_318A25A4A76ED395 ON listing_mark (user_id)
   index on a new table               CREATE INDEX IDX_318A25A4D4619D1A ON listing_mark (listing_id)
   new table                          CREATE TABLE flat (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)
+  new table                          CREATE TABLE location_boundary (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, geojson CLOB NOT NULL, location_id I...
+  index on a new table               CREATE UNIQUE INDEX UNIQ_EF2B20B064D218E ON location_boundary (location_id)
   new table                          CREATE TABLE listing_detail (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, description CLOB DEFAULT NULL, floors_t...
   index on a new table               CREATE UNIQUE INDEX UNIQ_CAFE5E40D4619D1A ON listing_detail (listing_id)
   plain column on an existing table  ALTER TABLE location ADD COLUMN lat DOUBLE PRECISION DEFAULT NULL
@@ -21,7 +23,7 @@
   plain column on an existing table  ALTER TABLE listing ADD COLUMN lon DOUBLE PRECISION DEFAULT NULL
   plain column on an existing table  ALTER TABLE listing ADD COLUMN location_precision VARCHAR(16) DEFAULT NULL
 
-  ok    21 statements: 7 new tables, 9 indexes on them, 5 plain columns, and nothing else
+  ok    23 statements: 8 new tables, 10 indexes on them, 5 plain columns, and nothing else
   ok    no table is dropped, copied or rebuilt
   ok    it runs with foreign keys on, and every row of today is as it was
   ok    the diff after it is empty

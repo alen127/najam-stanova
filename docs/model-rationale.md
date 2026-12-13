@@ -1,6 +1,6 @@
 # Rationale
 
-What I considered for [MODEL.md](MODEL.md), what I rejected, and why. "Measured" means that a script in `proto/`
+What I considered for [model.md](model.md), what I rejected, and why. "Measured" means that a script in `proto/`
 or a count over `prototype/out/` shows it. "Inferred" means that I reasoned it from what was measured.
 
 ## The grafts
@@ -25,7 +25,7 @@ shows the names. I kept my two columns: `floorTo` always has a value, so a filte
 and a `fetch_response.listing_id`, and called both additive. My own `check.php` says otherwise: a column with a
 foreign key rebuilds the table on SQLite. A rebuild of `listing` is avoidable risk, and a rebuild of
 `fetch_response` copies the one table that nothing can restore. With tables of their own, `later.php` shows the
-whole future as 7 new tables and 5 plain columns. The same rule now covers marks and photos. What I gave up: with
+whole future as 8 new tables and 5 plain columns. The same rule now covers marks and photos. What I gave up: with
 `duplicate_of_id` a flat was simply its first listing, and a mark on it needed no extra thought. With `flat_listing`
 the review query has to treat the listings of one flat as one.
 
@@ -43,6 +43,37 @@ says how a connection is set up, and `prove.php` checks the four values.
 Beyond the list, the three adapters in `proto/` now pass PHPStan at level max. They read the decoded response
 through `Node`, a typed reader of about eighty lines. "PHPStan max" was a decision for the app, and a design whose
 adapters could not pass it had a hole.
+
+## The official location data
+
+DGU's open data and OpenStreetMap were compared with the sites' names after the grafts
+(`prototype/out/locations/match.txt`). Four things followed, and each had an alternative.
+
+**A kind for settlements** (naselje), between city and district. DGU's tree is county, unit of local
+self-government, settlement, so it would mirror the register. Rejected: the sites and the people who search do
+not think in settlements. Sesvete is a district of Zagreb to them, Stobreč a part of Split. A fifth kind would
+sit between "city" and "district" for some cities and be the city itself for others (Rijeka is one settlement,
+Zagreb is 68). A settlement inside a city becomes a district or a neighbourhood, and its `ref` still says that it
+is DGU's settlement.
+
+**One key column without a source in it**, or a column per source. No source has the whole tree: DGU stops at
+the settlement, OpenStreetMap has the districts and most neighbourhoods, and 7 to 35% of the sites' neighbourhood
+names are in neither and will be rows that a person makes. A bare id could collide between sources, and a column
+per source would be three nullable columns of which exactly one is set. One `ref` with its source in front is
+unique by construction, and the constructor of `Location` checks its form.
+
+**The outline as a column of `location`.** Only a county, a city and a district have one, so the column would be
+null for most rows (the neighbourhoods), and it is a large text that every query for a location would carry.
+It is a table of its own, later, and its entity refuses a neighbourhood.
+
+**A wider automatic rule**: also the parts around "/", the text in parentheses, "sv." for "sveti", and spellings
+one letter apart. The match report counts these, and they would map more: "Gornji grad / Centar" to "Gornji
+grad", "Costabella" to "Kostabella". Rejected for the automatic rule: the same report has "Kozari" one letter
+from "Komari", which is another place. A wrong mapping is silent, and an unmapped
+place is one click on a list that is sorted by how many listings wait. The rule compares names without case,
+diacritics, punctuation and the three words of the registers, and nothing more. In `prove.php` that maps all 38
+district places of Zagreb, 16 of which are spelled differently from the location, and 15 of the 27 places of
+Osijek.
 
 ## The rule behind the size
 
@@ -68,7 +99,7 @@ function that turns a response into rows, and one command that calls it again.
 every listing, and a new column would take seconds instead of minutes. Rejected for now, for three reasons. It is
 written by the parser, and the archive exists because the parser can be wrong. It is a second raw store with its
 own replay path. And the archive can produce it on the day thinning needs it, so nothing is lost by waiting. The
-cost is stated in MODEL.md: after thinning, a listing not seen since the horizon gets no new columns.
+cost is stated in model.md: after thinning, a listing not seen since the horizon gets no new columns.
 
 **A pointer from `listing` to its last response.** Rejected: `listing.last_seen_at` is `fetch_response.fetched_at`
 by construction, so the pointer repeats a fact, and a foreign key to a table that is thinned must be nullable or
@@ -167,8 +198,8 @@ districts, and what the sites call a district of Split is sometimes a settlement
 kind, and a check that a parent is of a broader kind, fits that.
 
 **`slug`, `lat` and `lon` on `location` now** (the sketch). Nothing routes by a slug yet, and the points come with
-the map. All three are filled by the same import that seeds the tree, so they can wait. `ref`, the id in the
-register, cannot wait: without it a second import cannot tell which row it is updating.
+the map. All three are filled by the same import that seeds the tree, so they can wait. `ref` cannot wait:
+without it a second import cannot tell which row it is updating.
 
 **`district` as a string or as its own entity** (the first two versions of this design). A string cannot be
 filtered across sites. An entity that the fetch creates from the sites' names is what the four cities ruled out:
@@ -226,7 +257,8 @@ call where two bare strings could be swapped. `ListingData` checks its own value
 ## Choices that Alen may want to reverse
 
 1. A listing points to the site's place, not to our location. The location is one join away.
-2. `location` has no `slug`, `lat` or `lon` yet, and it has `ref`.
+2. `location` has no `slug`, `lat` or `lon` yet, and it has `ref`. The rule that maps by name does not guess: a
+   near spelling waits for a person.
 3. `listing_raw` is gone. It returns with thinning if old listings must still get new columns.
 4. The archive holds names and phone numbers, against rule 6 of NOTES.md.
 5. gzip, not zstd.
@@ -241,9 +273,9 @@ call where two bare strings could be swapped. `ListingData` checks its own value
 
 ## What the saved responses could not show
 
-- Our own tree. `prove.php` uses a tree made by hand, with the districts of Zagreb spelled as the sites spell
-  them. How the names of the official register differ from the sites' decides how much the name rule maps. The
-  seam is `location.ref` and an import that can run again.
+- The neighbourhoods of our tree. `Seed.php` builds counties, cities and districts from the extracts and leaves
+  the neighbourhoods out, because putting a point into its district needs the outlines. So the rule is measured
+  on districts only.
 - The stop rule over a day. `series.php` plays the hourly series through the fetch loop, and two rounds exist.
   In those two, Index's page 1 (24 promoted ads) came back byte-equal after 14 minutes, and Oglasnik's and
   Njuškalo's did not.

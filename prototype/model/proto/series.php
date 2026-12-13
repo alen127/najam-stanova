@@ -32,7 +32,7 @@ $files = new Filesystem();
 $files->remove([$db, $db.'-wal', $db.'-shm', $bodies]);
 $em = entityManager($db);
 (new SchemaTool($em))->createSchema($em->getMetadataFactory()->getAllMetadata());
-$em->persist($zagreb = new Location(LocationKind::City, 'Zagreb', new Location(LocationKind::County, 'Grad Zagreb')));
+$em->persist($zagreb = new Location(LocationKind::City, 'Zagreb', 'manual:zagreb', new Location(LocationKind::County, 'Grad Zagreb', 'manual:grad-zagreb')));
 $em->persist($zagreb->parent ?? $zagreb);
 
 // page 1 of every round, and for Index also page 2 where the series has it

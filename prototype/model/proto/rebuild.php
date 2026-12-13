@@ -24,7 +24,7 @@ foreach (['OFF', 'ON', 'ON, deferred in the migration'] as $foreignKeys) {
             $c->executeStatement($statement);
         }
         $c->executeStatement('PRAGMA foreign_keys = '.strtok($foreignKeys, ','));
-        $c->executeStatement("INSERT INTO location (kind, name) VALUES ('county', 'x')");
+        $c->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
         $c->executeStatement("INSERT INTO source_place (source, name, location_id, mapped, watched) VALUES ('index', 'x', 1, 1, 1)");
         $c->executeStatement("INSERT INTO fetch_run (place_id, started_at) VALUES (1, 'x')");
         $c->executeStatement("INSERT INTO fetch_response (run_id, url, status, headers, body_sha256, fetched_at) VALUES (1, 'u', 200, '{}', 'x', 'x')");

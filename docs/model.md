@@ -16,7 +16,7 @@ corrections from the judge's checks. `proto/verify.sh` runs everything below and
 |---|---|---|---|
 | 1 | Every foreign key has a name, the schema editor API is on, and the diff right after creating the schema must be empty | candidate 2 (Opus) | `foreignKeyName` on every `JoinColumn`; `proto/bootstrap.php`; first check of `prove.php`; "What SQLite needs" |
 | 2 | An attic keeps a floor number: potkrovlje 100, visoko potkrovlje 100.5, penthouse 101 | candidate 2 | `Labels::FLOORS`, with this design's `floor`/`floorTo` range. `proto/cities.php`: 16 labels in seven cities, none without a number |
-| 3 | Dedupe as `flat` + `flat_listing`, the detail fetch as `listing_detail`, each with its own id and `UNIQUE (listing_id)` | candidate 2 | `proto/later/Entity/`; `proto/later.php` shows that all later features are 7 new tables and 5 plain columns, and that the diff after them is empty; "Later" |
+| 3 | Dedupe as `flat` + `flat_listing`, the detail fetch as `listing_detail`, each with its own id and `UNIQUE (listing_id)` | candidate 2 | `proto/later/Entity/`; `proto/later.php` shows that all later features are 8 new tables and 5 plain columns, and that the diff after them is empty; "Later" |
 | 4 | `Set-Cookie` is not archived; a request header or a token cannot be | candidate 3 (Neon) | `ResponseArchive::store()`; a check in `prove.php` |
 | 5 | An earlier price of 1 or less is a placeholder, like a price | candidate 3 | `IndexAdapter`, and the constructor of `ListingData` refuses it |
 | 6 | Every SQLite connection: foreign keys on, WAL, `synchronous = NORMAL`, `busy_timeout = 5000` | candidate 3 | `App\Doctrine\ConfigureSqlite`; a check in `prove.php` |
@@ -25,12 +25,15 @@ corrections from the judge's checks. `proto/verify.sh` runs everything below and
 
 Nothing of the list is rejected. Two grafts are adapted: the floor is always two numbers (`floorTo` equals `floor`
 when the site gives one), and the SQLite setup is one middleware that also turns foreign keys on. Grafts 2 and 3
-replace choices that I had defended (an attic as null, `listing.duplicate_of_id`). RATIONALE.md says why I now agree.
+replace choices that I had defended (an attic as null, `listing.duplicate_of_id`). model-rationale.md says why I now agree.
 
-Two inputs are still on their way, and each has a seam:
+The official location data has arrived since (`prototype/locations.php`, `prototype/out/locations/match.txt`). It
+changed four things, all in "Locations" under "What the official data settled": `location.ref` names its source,
+a city is a unit of local self-government, a neighbourhood has no outline, and the rule that maps places by name
+is written down and is code. `prove.php` now builds its tree from the extracts of that data for Zagreb and Osijek.
 
-- **The official location data** (DGU RPJ, OpenStreetMap). `location.ref` is the key of an import that can run
-  again. `prove.php` uses a tree made by hand, and nothing else depends on how its names are spelled.
+One input is still on its way, and it has a seam:
+
 - **The 24-hour series of Zagreb pages.** `proto/series.php` plays whatever rounds are in `prototype/out/series/`
   through the real fetch loop and reports what the stop rule and the hash of the body did. Two rounds exist now
   (`proto/var/series.out`), which is too few to conclude from.
@@ -40,7 +43,7 @@ Two inputs are still on their way, and each has a seam:
 The "now" part of this document is code in `proto/`, set up as the app should be (`proto/bootstrap.php`).
 `php proto/prove.php` creates the schema with the installed Doctrine ORM 3.8.0 and DBAL 4.6.0 on SQLite 3.55.0. It
 then plays fifteen fetch runs over the saved responses of the three sites for Zagreb and Osijek (the Oglasnik HTML,
-the Index turbo-stream pages, the Njuškalo JSON), maps places to locations, breaks and fixes a parser, and runs 49
+the Index turbo-stream pages, the Njuškalo JSON), maps places to locations, breaks and fixes a parser, and runs 52
 checks. All of them pass (`proto/var/prove.out`). PHPStan at level max with phpstan-doctrine reports no errors
 for `proto/src/` and `proto/later/`. That now includes the three adapters, which read the decoded responses through
 a small typed reader (`App\Source\Node`).
@@ -93,6 +96,11 @@ enum Source: string
 // proto/src/Entity/LocationKind.php
 namespace App\Entity;
 
+/**
+ * County is a županija. City is a unit of local self-government (a grad or an općina), not a settlement.
+ * A settlement inside a city (Sesvete in Zagreb, Stobreč in Split) is a district or a neighbourhood of it, so there
+ * is no kind for settlements. A county, a city and a district have a boundary. A neighbourhood is a point.
+ */
 enum LocationKind: string
 {
     case County = 'county';
@@ -118,12 +126,15 @@ All times use `datetime_utc_immutable` (DBAL 4.6): stored in UTC as `Y-m-d H:i:s
 namespace App\Entity;
 
 /**
- * A place in our own tree: county > city > district > neighbourhood. Seeded from official data, never from a site.
+ * A place in our own tree: county > city > district > neighbourhood. Imported from official data, never from a site.
  * Zagreb is a city here, whatever the sites make of it.
  */
 #[ORM\Entity]
 class Location
 {
+    /** Where a row comes from: DGU's local id, an OpenStreetMap relation or node, or a slug that a person chose. */
+    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
@@ -132,12 +143,15 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
+        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:n4749133276", "manual:zagreb-okolica". */
+        #[ORM\Column(unique: true)]
+        public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]
         public private(set) ?self $parent = null,
-        /** The id in the register the row came from, so that an import can run again and update it. */
-        #[ORM\Column(unique: true, nullable: true)]
-        public private(set) ?string $ref = null,
     ) {
+        if (1 !== preg_match(self::REF, $ref)) {
+            throw new \InvalidArgumentException(\sprintf('"%s" does not say where the location comes from.', $ref));
+        }
         if (null === $parent ? LocationKind::County !== $kind : !$parent->kind->isBroaderThan($kind)) {
             throw new \InvalidArgumentException('A county has no parent, and every other location has a broader one.');
         }
@@ -668,10 +682,98 @@ Makarska (`proto/cities.php`). A second rule can map a place with the name of it
 A mapped place does not have to lie inside the location of its parent. Oglasnik lists Kostrena under Rijeka, and
 in our tree Kostrena is its own municipality: the place is mapped there, and its listings leave Rijeka.
 
-The first rule is the one in `prove.php`: a place with the name of exactly one location directly below its own.
-Outside Zagreb it will leave more to the hand, because Oglasnik's names differ from the other two ("Gornji grad"
-and "Gornji grad / Centar" in Osijek: `prove.php` maps both to one location, which then has the 44 listings of all
-three sites). Index and Njuškalo share a list of names, so a mapping of one can be offered for the other.
+### The rule that maps by name
+
+```php
+// proto/src/Source/MapPlacesByName.php
+namespace App\Source;
+
+/**
+ * The rule that maps places without a person: an unmapped place gets the one location directly below its own
+ * that has the same name. Names are compared without case, diacritics and punctuation, and without the words
+ * that the registers put in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
+ */
+final readonly class MapPlacesByName
+{
+    private const array PREFIXES = ['gradska cetvrt ', 'gradski kotar ', 'mjesni odbor '];
+
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
+
+    /** @return int how many places it mapped */
+    public function __invoke(): int
+    {
+        $mapped = 0;
+        $below = [];
+        // By id: a place is older than the places below it, so a district is mapped before its neighbourhoods are tried.
+        foreach ($this->em->getRepository(SourcePlace::class)->findBy(['mapped' => false], ['id' => 'ASC']) as $place) {
+            $in = $place->location;
+            $below[spl_object_id($in)] ??= $this->em->getRepository(Location::class)->findBy(['parent' => $in]);
+            $same = array_filter($below[spl_object_id($in)], static fn (Location $location): bool => self::key($location->name) === self::key($place->name));
+            if (1 === \count($same)) {
+                $place->mapTo(current($same));
+                ++$mapped;
+            }
+        }
+
+        return $mapped;
+    }
+
+    /** "Gradska četvrt Trešnjevka – jug" and "Trešnjevka - Jug" both give "tresnjevka jug". */
+    public static function key(string $name): string
+    {
+        $name = strtr(mb_strtolower($name), ['č' => 'c', 'ć' => 'c', 'đ' => 'd', 'š' => 's', 'ž' => 'z']);
+        $name = trim((string) preg_replace('/[^a-z0-9]+/', ' ', $name));
+        foreach (self::PREFIXES as $prefix) {
+            if (str_starts_with($name, $prefix)) {
+                return substr($name, \strlen($prefix));
+            }
+        }
+
+        return $name;
+    }
+}
+```
+
+A place is mapped without a person when exactly one location directly below its own has the same name. Names are
+compared without case, diacritics and punctuation, and without the words "Gradska četvrt", "Gradski kotar" and
+"Mjesni odbor" in front. A near spelling stays on the unmapped list for a person: "Kostabella" for "Costabella",
+"Gornji grad / Centar" for "Gornji grad". A wrong automatic mapping puts listings into the wrong district without
+anyone noticing, and a place left on the list costs one click.
+
+Measured in `prove.php` against the real names. Zagreb: the rule maps all 38 district places of the three sites,
+and only 22 of them are spelled as the location is ("Trešnjevka - Jug" on the sites, "Trešnjevka - jug" in
+OpenStreetMap). Osijek: it maps 15 of the 27 places. Of the three names for one district it maps Oglasnik's
+"Gornji grad" and leaves "Gornji grad / Centar" of Index and Njuškalo. Mapped by hand, the location has the 44
+listings of all three sites. Index and Njuškalo share a list of names, so a mapping of one can be offered for the
+other.
+
+### What the official data settled
+
+`prototype/out/locations/match.txt` compares every place name of the sites with DGU's open data and with
+OpenStreetMap, for five cities.
+
+1. **`location.ref` says where a row comes from**: `dgu:<local id>` (`dgu:JLS.0052000140`), `osm:r<id>` for a
+   relation and `osm:n<id>` for a node, `manual:<slug>` for a row that a person made. It is not null and unique,
+   and `Location` refuses anything else. No single source has the whole tree: DGU's open data stops at the
+   settlement, so the districts come from OpenStreetMap, and some names of the sites are in neither (7 to 35% of
+   the neighbourhood names, by city and site). The prefix keeps the three kinds of key apart, and an import of one source
+   updates only its own rows.
+2. **A city is a unit of local self-government** (a grad or an općina, DGU's "jedinica lokalne samouprave"), not
+   a settlement. The city of Zagreb contains 68 settlements and Split 8. A settlement inside a city (Sesvete,
+   Stobreč) is a district or a neighbourhood of it, as the sites treat it. So `LocationKind` keeps its four cases.
+3. **A county, a city and a district have an outline. A neighbourhood is a point.** DGU has the outlines of
+   counties, cities and settlements, OpenStreetMap those of city districts, and neither has one for a neighbourhood.
+   For the model this is a matter of the map: the point is two columns on `location`, the outline a table of its
+   own that refuses a neighbourhood ("Later").
+4. **The rule above.** The sites agree with each other more than with any register (Index's and Njuškalo's lists
+   are nearly the same, Oglasnik's Zagreb list shares 289 of 291 neighbourhood names with Index's), so the tree follows the
+   registers and the mapping absorbs the differences.
+
+`proto/Seed.php` is a small part of that import, for the test: the county and the city from DGU, and the 17
+districts of Zagreb and 15 of Osijek from OpenStreetMap (`admin_level` 9), named without "Gradska četvrt" and
+"Mjesni odbor". It leaves neighbourhoods out, because putting a point into its district needs the outlines.
 
 ### What became of `city_source`, `level` and the split of Njuškalo's text
 
@@ -699,7 +801,7 @@ are the locations of the watched places, the districts are their children.
 
 | Sketch | Here | Why |
 |---|---|---|
-| `location (id, parent_id, kind, name, slug, lat, lon)` | `location (id, parent_id, kind, name, ref)` | `ref` is the id in the register a row came from, so an import can run again and update rows. `slug` follows from the name and nothing routes by it yet. `lat` and `lon` come with the map, from the same import. |
+| `location (id, parent_id, kind, name, slug, lat, lon)` | `location (id, parent_id, kind, name, ref)` | `ref` is the key of the import, with its source in front (`dgu:`, `osm:r`, `osm:n`, `manual:`), so an import can run again and update rows. `slug` follows from the name and nothing routes by it yet. `lat` and `lon` come with the map, from the same import. |
 | `location_source (location_id, source, external_id, name)` | `source_place`, the same plus `parent_id`, `mapped`, `watched` | The parent gives the depth and the scope of a name. `mapped` is the unmapped list. `watched` says which places are fetched. |
 | `listing.location_id`, the narrowest location known | `listing.place_id`; the location is `place.location` | A mapping added later reaches every listing at once, without the archive. One fact is stored once. |
 | an unmapped list | no table | The rows that wait are in `source_place` already. |
@@ -1217,7 +1319,7 @@ CREATE TABLE location (
     parent_id INTEGER      DEFAULT NULL REFERENCES location (id),
     kind      VARCHAR(16)  NOT NULL,             -- LocationKind
     name      VARCHAR(255) NOT NULL,
-    ref       VARCHAR(255) DEFAULT NULL          -- the id in the register it came from
+    ref       VARCHAR(255) NOT NULL              -- where it comes from: dgu:<local id>, osm:r<id>, osm:n<id>, manual:<slug>
 );
 CREATE UNIQUE INDEX ON location (ref);
 
@@ -1413,7 +1515,7 @@ tell "new on the site" from "new to us".
 and sets `priceChangedAt` to the time of that response. Both prices must be known: a price that disappears or
 appears is not a change. Index also reports a drop that happened before we saw the listing. That fills
 `previousPriceEur` on the first sighting, and `priceChangedAt` stays null. Only the last change is kept
-(RATIONALE.md, "Price history").
+(model-rationale.md, "Price history").
 
 **Njuškalo's website** (the fallback) gives the same `ListingData` with less: `priceFormatted` is text, there is no
 first publication, and `promotedListings[]` are promoted. Its responses are HTML, so `parse()` tells the two kinds
@@ -1433,8 +1535,9 @@ reference gets a table of its own.** A column with a foreign key would rebuild `
 once:
 
 ```text
-7 new tables      user, listing_mark, listing_photo, flat, flat_listing, listing_detail, source_status
-9 indexes         all on the new tables
+8 new tables      user, listing_mark, listing_photo, flat, flat_listing, listing_detail, source_status,
+                  location_boundary
+10 indexes        all on the new tables
 5 plain columns   listing.lat, listing.lon, listing.location_precision, location.lat, location.lon
 0 other           no table is dropped, copied or rebuilt
 ```
@@ -1443,7 +1546,9 @@ It runs in a transaction with foreign keys on and no pragma, the rows of today's
 diff after it is empty (`proto/var/later.out`).
 
 **Map.** Three nullable columns on `listing`, set together or not at all by one method, and two on `location` for
-the bubble, filled by the import that seeds the tree. Index's list has `latitude`, `longitude` and
+the bubble, filled by the import that seeds the tree. The outline of a county, a city or a district is
+`location_boundary (id, location_id, geojson)` with `UNIQUE (location_id)`: a table of its own, so that no query
+for a location reads the large text. A neighbourhood has no row there. Index's list has `latitude`, `longitude` and
 `isPreciseLocation` (69 of 72 have a point, 5 are exact), so parsing the archive again fills them. Oglasnik has
 no point for the flat, only the centre of each level of `location[]`, which the map does not need. Njuškalo has
 the point in the detail only (approximate, radius 500 m). A listing without a point is counted in the bubble of
@@ -1490,6 +1595,8 @@ no `CHECK` names the sites.
 | `proto/src/Entity/`, `proto/src/Source/`, `proto/src/Doctrine/` | the types of this document, in the app's namespaces |
 | `proto/later/Entity/` | the entities of the later features |
 | `proto/bootstrap.php` | the entity manager of every script: schema editor API on, the SQLite middleware |
+| `proto/Seed.php` | the locations of a city from the extracts in `prototype/out/locations/`: a small part of the import |
+| `proto/doc.php` | keeps the code blocks of this document equal to the files; `verify.sh` runs it with `--check` |
 | `proto/prove.php` | schema and its empty diff, parsing of the saved responses, fetch runs through the archive, mapping of places, replays, constraints. Output: `proto/var/prove.out` |
 | `proto/later.php` | the migration from today's schema to all later features. Output: `proto/var/later.out` |
 | `proto/cities.php` | places one level below the county, and every floor label, on seven cities. Output: `proto/var/cities.out` |
@@ -1498,7 +1605,6 @@ no `CHECK` names the sites.
 | `proto/check.php` | what happens to a `CHECK` constraint, and what adding a foreign-key column does. Output: `proto/var/check.out` |
 | `proto/rebuild.php` | what a table rebuild does to referencing rows. Output: `proto/var/rebuild.out` |
 | `proto/var/schema.sql` | the schema exactly as Doctrine writes it |
-| `render.py` | writes this file from `MODEL.tpl.md` and the code in `proto/` |
 
 The scripts load `/home/alen/najam-stanova/vendor` and read `prototype/out/`. They write only into `proto/var/`,
 print counts, floor labels and place names of the sites and never listing text, and they delete their databases

@@ -14,6 +14,7 @@ run check php check.php
 run rebuild php rebuild.php
 run series php series.php
 run phpstan php "$vendor/phpstan" analyse -c phpstan.neon --no-progress
+run doc php doc.php --check
 run cs-fixer php "$vendor/php-cs-fixer" check --config=.php-cs-fixer.php
 rm -rf var/phpstan var/.php-cs-fixer.cache
 exit $failed

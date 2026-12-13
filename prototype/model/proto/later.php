@@ -24,7 +24,7 @@ $check = static function (string $what, bool $ok) use (&$failed): void {
 $now = entityManager($db);
 (new SchemaTool($now))->createSchema($now->getMetadataFactory()->getAllMetadata());
 $c = $now->getConnection();
-$c->executeStatement("INSERT INTO location (kind, name) VALUES ('county', 'x')");
+$c->executeStatement("INSERT INTO location (kind, name, ref) VALUES ('county', 'x', 'manual:x')");
 $c->executeStatement("INSERT INTO source_place (source, name, location_id, mapped, watched) VALUES ('index', 'x', 1, 1, 1)");
 $c->executeStatement("INSERT INTO listing (source, external_id, place_id, url, title, private_seller, bumped_at, first_seen_at, last_seen_at) VALUES ('index', '1', 1, 'u', 't', 0, 'x', 'x', 'x')");
 $c->executeStatement("INSERT INTO fetch_run (place_id, started_at) VALUES (1, 'x')");
@@ -59,7 +59,7 @@ foreach ($sql as $statement) {
     printf("  %-34s %s\n", $kind, strlen($statement) > 118 ? substr($statement, 0, 115).'...' : $statement);
 }
 echo "\n";
-$check(sprintf('%d statements: %d new tables, %d indexes on them, %d plain columns, and nothing else', count($sql), $kinds['new table'], $kinds['index on a new table'], $kinds['plain column on an existing table']), 0 === $kinds['anything else'] && 7 === $kinds['new table'] && 5 === $kinds['plain column on an existing table']);
+$check(sprintf('%d statements: %d new tables, %d indexes on them, %d plain columns, and nothing else', count($sql), $kinds['new table'], $kinds['index on a new table'], $kinds['plain column on an existing table']), 0 === $kinds['anything else'] && 8 === $kinds['new table'] && 5 === $kinds['plain column on an existing table']);
 $check('no table is dropped, copied or rebuilt', [] === preg_grep('/DROP TABLE|__temp__|CREATE TABLE (location|source_place|listing|fetch_run|fetch_response) /', $sql));
 
 $c = $later->getConnection();
