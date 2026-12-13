@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    environment:
+      # Plain HTTP; Caddy would otherwise try to get a certificate.
+      SERVER_NAME: ":80"
+    ports:
+      - "8000:80"
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore: [vendor/, var/, docs/]
+        - action: rebuild
+          path: composer.lock
