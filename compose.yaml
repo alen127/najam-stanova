@@ -8,6 +8,10 @@ services:
       - "8000:80"
     volumes:
       - data:/app/var/data
+    # The image checks health every 30 s, so `docker compose up --wait` waited 30 s for the first check.
+    healthcheck:
+      start_period: 10s
+      start_interval: 1s
     develop:
       watch:
         - action: sync
