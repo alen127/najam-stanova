@@ -19,6 +19,11 @@ final class LabelsTest extends TestCase
         self::assertNull(Labels::floor('130.00 m²'));
     }
 
+    public function testAnAreaIsANumberWithOrWithoutItsUnit(): void
+    {
+        self::assertSame([32.0, 64.5, 64.5, null, null], array_map(Labels::area(...), ['32', '64.5', '64.5 m²', '', 'oko 60 m²']));
+    }
+
     public function testRoomsAreALowerBound(): void
     {
         self::assertSame(

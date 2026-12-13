@@ -21,6 +21,14 @@ final class Labels
         };
     }
 
+    /** "64.5", also with its unit: "64.5 m²". */
+    public static function area(string $text): ?float
+    {
+        $number = strtok($text, ' ');
+
+        return is_numeric($number) ? (float) $number : null;
+    }
+
     /**
      * The floors that have a name, on the scale of Listing::$floor. Numbered floors are 1 to 99.
      * The attics sit above every number, in the order of Njuškalo's own filter, so no label is left without a number.
