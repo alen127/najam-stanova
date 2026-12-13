@@ -60,5 +60,6 @@ Agencije prevladavaju: od 100 najnovijih oglasa u Hrvatskoj 93 su bila od trgovi
 
 ## Obnova oglasa
 
-Obnovljeni oglas zadržava `id`. I `publish` i `sort_date` pomaknu se na vrijeme obnove: na 100 najnovijih oglasa
-(ID-jevi od 4,4 do 7,4 milijuna) `publish` je uvijek jednak `sort_date`. Izvorni datum objave lista ne daje.
+Obnovljeni oglas zadržava `id`. I `publish` i `sort_date` pomaknu se na vrijeme obnove: na 100 najnovijih oglasa u Zagrebu
+(ID-jevi od 4,4 do 7,4 milijuna) `publish` je jednak `sort_date`, a u Splitu se razlikuju na 15 od 100, za nekoliko
+sati istog dana. Izvorni datum objave lista ne daje.
