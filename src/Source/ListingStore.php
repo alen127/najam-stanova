@@ -27,14 +27,16 @@ final readonly class ListingStore
             ->setParameter('source', $searched->source)
             ->setParameter('ids', array_map(static fn (ListingData $item): string => $item->externalId, $items))
             ->getResult();
-        $places = $this->placesOf($em, $searched->source);
+        [$byId, $byName] = $this->placesOf($em, $searched->source);
 
         $new = [];
         foreach ($items as $item) {
             $place = $searched;
             foreach ($item->places as $ref) {
-                $key = self::key($place, $ref);
-                $place = $places[$key] ??= SourcePlace::discovered($place, $ref);
+                $parent = $place;
+                $place = null === $ref->externalId
+                    ? $byName[$parent][$ref->name] ??= SourcePlace::discovered($parent, $ref)
+                    : $byId[$ref->externalId] ??= SourcePlace::discovered($parent, $ref);
                 $em->persist($place);
             }
             if (isset($known[$item->externalId])) {
@@ -48,24 +50,21 @@ final readonly class ListingStore
         return $new;
     }
 
-    /** @return array<string, SourcePlace> */
+    /** @return array{array<string, SourcePlace>, \WeakMap<SourcePlace, array<string, SourcePlace>>} the places by id, and by parent and name */
     private function placesOf(EntityManagerInterface $em, Source $source): array
     {
-        $places = [];
+        $byId = [];
+        /** @var \WeakMap<SourcePlace, array<string, SourcePlace>> $byName */
+        $byName = new \WeakMap();
         foreach ($em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
             if (null !== $place->parent) {
-                $places[self::key($place->parent, new PlaceRef(null, $place->name))] = $place;
+                $byName[$place->parent][$place->name] = $place;
             }
             if (null !== $place->externalId) {
-                $places[self::key($place, new PlaceRef($place->externalId, $place->name))] = $place;
+                $byId[$place->externalId] = $place;
             }
         }
 
-        return $places;
-    }
-
-    private static function key(SourcePlace $parent, PlaceRef $ref): string
-    {
-        return null !== $ref->externalId ? 'id '.$ref->externalId : 'in '.spl_object_id($parent).' '.$ref->name;
+        return [$byId, $byName];
     }
 }
