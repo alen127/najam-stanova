@@ -34,7 +34,9 @@ function report(Doctrine\DBAL\Connection $c, Doctrine\DBAL\Schema\Schema $target
     try {
         $c->executeStatement("INSERT OR IGNORE INTO location (id, kind, name, ref) VALUES (1, 'county', 'x', 'manual:x')");
         $c->executeStatement("INSERT OR IGNORE INTO source_place (id, source, name, location_id, mapped, watched) VALUES (1, 'index', 'x', 1, 1, 1)");
-        $c->executeStatement("INSERT INTO listing (source, external_id, place_id, url, title, private_seller, bumped_at, first_seen_at, last_seen_at) VALUES ('facebook', '".uniqid()."', 1, 'u', 't', 0, 'x', 'x', 'x')");
+        $c->executeStatement("INSERT OR IGNORE INTO fetch_run (id, place_id, mode, from_page, started_at) VALUES (1, 1, 'newest', 1, 'x')");
+        $c->executeStatement("INSERT OR IGNORE INTO fetch_response (id, run_id, url, status, headers, body_sha256, fetched_at) VALUES (1, 1, 'u', 200, '{}', 'x', 'x')");
+        $c->executeStatement("INSERT INTO listing (source, external_id, place_id, url, title, private_seller, bumped_at, first_seen_at, last_seen_at, last_response_id) VALUES ('facebook', '".uniqid()."', 1, 'u', 't', 0, 'x', 'x', 'x', 1)");
         $rejects = false;
     } catch (Doctrine\DBAL\Exception) {
         $rejects = true;
@@ -52,7 +54,7 @@ foreach ([
         $c->executeStatement(null === $columnDefinition ? str_replace('source VARCHAR(16) NOT NULL', 'source VARCHAR(16) NOT NULL '.CHECK, $statement) : $statement);
     }
     report($c, $target, 'after the first migration, diff against the mapping');
-    $target->getTable('listing')->addColumn('lat', 'float', ['notnull' => false]);
+    $target->getTable('listing')->addColumn('note', 'float', ['notnull' => false]);
     report($c, $target, 'next migration adds a nullable column');
     $target->getTable('listing')->addColumn('duplicate_of_id', 'integer', ['notnull' => false]);
     $target->getTable('listing')->addForeignKeyConstraint('listing', ['duplicate_of_id'], ['id']);

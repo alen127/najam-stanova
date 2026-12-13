@@ -10,19 +10,16 @@ use App\Entity\FetchResponse;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\ApplyResponse;
-use App\Source\FetchNewest;
 use App\Source\IndexAdapter;
-use App\Source\ListingStore;
 use App\Source\NjuskaloAdapter;
 use App\Source\OglasnikAdapter;
-use App\Source\ResponseArchive;
 use App\Source\Source;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Component\Filesystem\Filesystem;
 
 require __DIR__.'/bootstrap.php';
 require __DIR__.'/Site.php';
+require __DIR__.'/Pipeline.php';
 
 const SERIES = '/home/alen/najam-stanova/prototype/out/series/';
 
@@ -30,7 +27,8 @@ $db = __DIR__.'/var/series.db';
 $bodies = __DIR__.'/var/series-responses';
 $files = new Filesystem();
 $files->remove([$db, $db.'-wal', $db.'-shm', $bodies]);
-$em = entityManager($db);
+$managers = managers($db);
+$em = $managers->current();
 (new SchemaTool($em))->createSchema($em->getMetadataFactory()->getAllMetadata());
 $em->persist($zagreb = new Location(LocationKind::City, 'Zagreb', 'manual:zagreb', new Location(LocationKind::County, 'Grad Zagreb', 'manual:grad-zagreb')));
 $em->persist($zagreb->parent ?? $zagreb);
@@ -42,15 +40,14 @@ $sites = [
     'njuskalo' => [new Site(new NjuskaloAdapter()), Source::Njuskalo, '1153', ['njuskalo/*.json']],
 ];
 $adapters = array_map(static fn (array $site): Site => $site[0], $sites);
-$archive = new ResponseArchive($em, $files, $bodies);
-$fetch = new FetchNewest($em, $archive, new ApplyResponse($em, $archive, new ListingStore($em), $adapters), $adapters);
+$fetch = new Pipeline($managers, $files, $bodies, $adapters)->list->newest(...);
 
-printf("%-9s %6s %9s %11s %9s %14s %22s %20s\n", 'site', 'rounds', 'hours', 'caught up', 'capped', 'new listings', 'body equal to the last', 'body files / bodies');
+printf("%-9s %6s %9s %9s %11s %9s %14s %22s %20s\n", 'site', 'rounds', 'hours', 'baseline', 'caught up', 'capped', 'new listings', 'body equal to the last', 'body files / bodies');
 foreach ($sites as $name => [$site, $source, $id, $globs]) {
     $em->persist($place = new SourcePlace($source, $id, 'Grad Zagreb', null, $zagreb, watched: true));
     $em->flush();
     $pages = array_map(static fn (string $glob): array => glob(SERIES.$glob) ?: [], $globs);
-    $outcomes = ['caught_up' => 0, 'capped' => 0, 'exhausted' => 0];
+    $outcomes = array_fill_keys(array_map(static fn (App\Source\RunOutcome $outcome): string => $outcome->value, App\Source\RunOutcome::cases()), 0);
     $new = [];
     $equal = 0;
     $last = null;
@@ -72,10 +69,10 @@ foreach ($sites as $name => [$site, $source, $id, $globs]) {
     $hours = $rounds < 2 ? 0 : (strtotime(substr(basename($pages[0][$rounds - 1]), 0, 15)) - strtotime(substr(basename($pages[0][0]), 0, 15))) / 3600;
     $responses = (int) $em->createQuery('SELECT COUNT(r) FROM '.FetchResponse::class.' r JOIN r.run run WHERE run.place = :place')->setParameter('place', $place)->getSingleScalarResult();
     $stored = is_dir("$bodies/$name") ? iterator_count(new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$bodies/$name", FilesystemIterator::SKIP_DOTS))) : 0;
-    printf("%-9s %6d %9.1f %11d %9d %14s %22d %20s\n", $name, $rounds, $hours, $outcomes['caught_up'], $outcomes['capped'], implode('+', $new), $equal, "$stored / $responses");
+    printf("%-9s %6d %9.1f %9d %11d %9d %14s %22d %20s\n", $name, $rounds, $hours, $outcomes['baseline'], $outcomes['caught_up'], $outcomes['capped'], implode('+', $new), $equal, "$stored / $responses");
 }
-echo "\nA round that is \"capped\" after the first one reached the end of the saved pages before it reached a known listing:\n";
-echo "the stop rule wanted one more page. \"new listings\" is per round; the first round is the cold start.\n";
+echo "\nThe first round of a site is its baseline. A round that is \"capped\" came to the end of the saved pages before it\n";
+echo "reached the watermark: the stop rule wanted one more page. \"new listings\" is per round.\n";
 
 $em->getConnection()->close();
 $files->remove([$db, $db.'-wal', $db.'-shm', $bodies]);

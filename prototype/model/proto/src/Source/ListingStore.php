@@ -4,32 +4,30 @@ declare(strict_types=1);
 
 namespace App\Source;
 
+use App\Entity\FetchResponse;
 use App\Entity\Listing;
 use App\Entity\SourcePlace;
 use Doctrine\ORM\EntityManagerInterface;
 
 final readonly class ListingStore
 {
-    public function __construct(private EntityManagerInterface $em)
-    {
-    }
-
     /**
-     * Brings the listings up to date with one parsed response. $searched is the place the response was fetched
-     * for, $at is when. Does not flush: the caller's transaction also records that the response was parsed.
+     * Brings the listings up to date with one parsed response, for the place the response was fetched for.
+     * It works in the caller's transaction, which also records that the response was parsed.
      *
      * @param list<ListingData> $items
      *
      * @return list<Listing> the listings that did not exist before this call
      */
-    public function save(SourcePlace $searched, array $items, \DateTimeImmutable $at): array
+    public function save(EntityManagerInterface $em, FetchResponse $response, array $items): array
     {
+        $searched = $response->run->place;
         /** @var array<string, Listing> $known */
-        $known = $this->em->createQuery('SELECT l FROM '.Listing::class.' l INDEX BY l.externalId WHERE l.source = :source AND l.externalId IN (:ids)')
+        $known = $em->createQuery('SELECT l FROM '.Listing::class.' l INDEX BY l.externalId WHERE l.source = :source AND l.externalId IN (:ids)')
             ->setParameter('source', $searched->source)
             ->setParameter('ids', array_map(static fn (ListingData $item): string => $item->externalId, $items))
             ->getResult();
-        $places = $this->placesOf($searched->source);
+        $places = $this->placesOf($em, $searched->source);
 
         $new = [];
         foreach ($items as $item) {
@@ -37,14 +35,14 @@ final readonly class ListingStore
             foreach ($item->places as $ref) {
                 $key = self::key($place, $ref);
                 $place = $places[$key] ??= SourcePlace::discovered($place, $ref);
-                $this->em->persist($place);
+                $em->persist($place);
             }
             if (isset($known[$item->externalId])) {
-                $known[$item->externalId]->observe($place, $item, $at);
+                $known[$item->externalId]->observe($place, $item, $response);
             } else {
                 // Kept in $known: offset paging repeats an item when a new listing arrives between two pages.
-                $new[] = $known[$item->externalId] = new Listing($place, $item, $at);
-                $this->em->persist($known[$item->externalId]);
+                $new[] = $known[$item->externalId] = new Listing($place, $item, $response);
+                $em->persist($known[$item->externalId]);
             }
         }
 
@@ -56,10 +54,10 @@ final readonly class ListingStore
      *
      * @return array<string, SourcePlace>
      */
-    private function placesOf(Source $source): array
+    private function placesOf(EntityManagerInterface $em, Source $source): array
     {
         $places = [];
-        foreach ($this->em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
+        foreach ($em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
             if (null !== $place->parent) {
                 $places[self::key($place->parent, new PlaceRef(null, $place->name))] = $place;
             }

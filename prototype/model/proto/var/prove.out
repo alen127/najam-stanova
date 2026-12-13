@@ -1,14 +1,18 @@
 == schema, as Doctrine 3.8.0 / DBAL 4.6.0 writes it for SQLite 3.55.0
-CREATE TABLE fetch_run (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, finished_at DATETIME DEFAULT NULL, outcome VARCHAR(16) DEFAULT NULL, error CLOB DEFAULT NULL, newest_bumped_at DATETIME DEFAULT NULL, started_at DATETIME NOT NULL, place_id INTEGER NOT NULL, CONSTRAINT fetch_run_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE TABLE price_point (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, seen_at DATETIME DEFAULT NULL, price_eur INTEGER NOT NULL, listing_id INTEGER NOT NULL, response_id INTEGER DEFAULT NULL, CONSTRAINT price_point_listing FOREIGN KEY (listing_id) REFERENCES listing (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT price_point_response FOREIGN KEY (response_id) REFERENCES fetch_response (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE INDEX IDX_9C6CFB44D4619D1A ON price_point (listing_id);
+CREATE INDEX IDX_9C6CFB44FBF32840 ON price_point (response_id);
+CREATE TABLE fetch_run (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, to_page INTEGER DEFAULT NULL, finished_at DATETIME DEFAULT NULL, outcome VARCHAR(16) DEFAULT NULL, error CLOB DEFAULT NULL, newest_bumped_at DATETIME DEFAULT NULL, mode VARCHAR(16) NOT NULL, from_page INTEGER NOT NULL, started_at DATETIME NOT NULL, place_id INTEGER NOT NULL, CONSTRAINT fetch_run_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
 CREATE INDEX IDX_52279539DA6A219 ON fetch_run (place_id);
 CREATE TABLE location (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, kind VARCHAR(16) NOT NULL, name VARCHAR(255) NOT NULL, ref VARCHAR(255) NOT NULL, parent_id INTEGER DEFAULT NULL, CONSTRAINT location_parent FOREIGN KEY (parent_id) REFERENCES location (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
 CREATE UNIQUE INDEX UNIQ_5E9E89CB146F3EA3 ON location (ref);
 CREATE INDEX IDX_5E9E89CB727ACA70 ON location (parent_id);
-CREATE TABLE fetch_response (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, fetched_at DATETIME NOT NULL, parsed_at DATETIME DEFAULT NULL, parse_error CLOB DEFAULT NULL, url CLOB NOT NULL, status INTEGER NOT NULL, headers CLOB NOT NULL, body_sha256 VARCHAR(64) NOT NULL, run_id INTEGER NOT NULL, CONSTRAINT fetch_response_run FOREIGN KEY (run_id) REFERENCES fetch_run (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE TABLE fetch_response (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, fetched_at DATETIME NOT NULL, parsed_at DATETIME DEFAULT NULL, parse_error CLOB DEFAULT NULL, purged_at DATETIME DEFAULT NULL, url CLOB NOT NULL, status INTEGER NOT NULL, headers CLOB NOT NULL, body_sha256 VARCHAR(64) NOT NULL, run_id INTEGER NOT NULL, CONSTRAINT fetch_response_run FOREIGN KEY (run_id) REFERENCES fetch_run (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
 CREATE INDEX IDX_6C80801684E3FEC4 ON fetch_response (run_id);
-CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) NOT NULL, url CLOB NOT NULL, title VARCHAR(255) NOT NULL, price_eur INTEGER DEFAULT NULL, previous_price_eur INTEGER DEFAULT NULL, price_changed_at DATETIME DEFAULT NULL, area_m2 DOUBLE PRECISION DEFAULT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, private_seller BOOLEAN NOT NULL, photo_url CLOB DEFAULT NULL, published_at DATETIME DEFAULT NULL, bumped_at DATETIME NOT NULL, first_seen_at DATETIME NOT NULL, last_seen_at DATETIME NOT NULL, place_id INTEGER NOT NULL, CONSTRAINT listing_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
+CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) NOT NULL, url CLOB NOT NULL, title VARCHAR(255) NOT NULL, price_eur INTEGER DEFAULT NULL, previous_price_eur INTEGER DEFAULT NULL, price_changed_at DATETIME DEFAULT NULL, area_m2 DOUBLE PRECISION DEFAULT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, lat DOUBLE PRECISION DEFAULT NULL, lon DOUBLE PRECISION DEFAULT NULL, location_precision VARCHAR(16) DEFAULT NULL, private_seller BOOLEAN NOT NULL, photo_url CLOB DEFAULT NULL, published_at DATETIME DEFAULT NULL, bumped_at DATETIME NOT NULL, first_seen_at DATETIME NOT NULL, last_seen_at DATETIME NOT NULL, place_id INTEGER NOT NULL, last_response_id INTEGER NOT NULL, CONSTRAINT listing_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT listing_last_response FOREIGN KEY (last_response_id) REFERENCES fetch_response (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
 CREATE UNIQUE INDEX UNIQ_CB0048D45F8A7F739F75D7B0 ON listing (source, external_id);
 CREATE INDEX IDX_CB0048D4DA6A219 ON listing (place_id);
+CREATE INDEX IDX_CB0048D4BBC5574C ON listing (last_response_id);
 CREATE TABLE source_place (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, mapped BOOLEAN NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) DEFAULT NULL, name VARCHAR(255) NOT NULL, watched BOOLEAN NOT NULL, location_id INTEGER NOT NULL, parent_id INTEGER DEFAULT NULL, CONSTRAINT source_place_location FOREIGN KEY (location_id) REFERENCES location (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT source_place_parent FOREIGN KEY (parent_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE);
 CREATE UNIQUE INDEX UNIQ_ED1588F25F8A7F739F75D7B0 ON source_place (source, external_id);
 CREATE INDEX IDX_ED1588F264D218E ON source_place (location_id);
@@ -19,16 +23,18 @@ CREATE INDEX IDX_ED1588F2727ACA70 ON source_place (parent_id);
 
 == what each list gives for Zagreb: listings with a value, of all listings (the responses as the sites sent them)
              all skipped  1 place  2 places  priceEur  previousPriceEur  areaM2  rooms  floor  photoUrl  publishedAt  private promoted  parse ms
-oglasnik     100       0        1        98       100                 0     100    100     79       100            0        1        0      32.7
-index         48       0        0        48        48                 7      48     48      0        48           31       33       27       1.6
-njuskalo      30       0        0        30        30                 0      30     17     30        30           30       15        0       1.2
+oglasnik     100       0        1        98       100                 0     100    100     79       100            0        1        0      32.4
+index         48       0        0        48        48                 7      48     48      0        48           31       33       27       1.7
+njuskalo      30       0        0        30        30                 0      30     17     30        30           30       15        0       1.3
   ok    floors: "6. - 10. kat" is 6 to 10, "Visoko prizemlje" is 0.5, "Potkrovlje" is 100 and "Penthouse" 101, above every number
+  ok    rooms are a lower bound: "Soba: 3-3.5" is 3, "Soba: 4+" is 4, "2-sobni" is 2, "5-sobni i više" is 5, "garsonijera" is 0
+  ok    priceEur is a rent for a month: Index's 80 a day is no monthly price, and neither is the placeholder 1
   ok    Index is asked by county for Zagreb and by city for Osijek, from the depth of the place alone
 
 == 08:00, the first run of each site for Zagreb
-  ok    oglasnik: 1 page(s) archived and parsed, outcome capped
-  ok    index: 2 page(s) archived and parsed, outcome capped
-  ok    njuskalo: 1 page(s) archived and parsed, outcome capped
+  ok    oglasnik: 1 page(s) archived and parsed, outcome baseline
+  ok    index: 2 page(s) archived and parsed, outcome baseline
+  ok    njuskalo: 1 page(s) archived and parsed, outcome baseline
   ok    178 listings, 4 responses, 4 body files
   ok    the archived headers have no Set-Cookie
   ok    first_seen_at and last_seen_at are the time of the response, not of the parsing
@@ -71,7 +77,7 @@ njuskalo      30       0        0        30        30                 0      30 
   ok    and touches nothing else: no state, no last_seen_at, no price change
 
 == parsing every archived response again, in the order they were fetched
-  ok    11 responses, no listing and no place changes (13 ms a response)
+  ok    11 responses, no listing and no place changes (16 ms a response)
   ok    in the reverse order: nothing changes
 
 == a new column: floor and title are emptied, as if they had just been added
@@ -90,7 +96,58 @@ njuskalo      30       0        0        30        30                 0      30 
   ok    every place of an Osijek listing is one level below the searched place
   ok    the rule maps 15 of the 27 places of Osijek; of the three names for one district it maps the one that is the same (index "Gornji grad / Centar" left, njuskalo "Gornji grad / Centar" left, oglasnik "Gornji grad" mapped)
   ok    the other two mapped by hand, one location has the 44 listings of all three
-        fetch_run by outcome: none 1, blocked 1, capped 7, caught_up 5, exhausted 1
+        fetch_run by outcome: none 1, baseline 5, blocked 1, capped 2, caught_up 5, exhausted 1
+
+== review 1: a run that ends at the page limit does not move the watermark
+  ok    limit of 1 page, the watermark of 19:30 is on page 2: the run is capped and the watermark stays at 19:30
+  ok    the capped run is on record: 1 in a row, so the next run is due 2 pages instead of 1
+  ok    the next run with 2 pages reaches it: caught up, the watermark moves, and no listing newer than 19:30 is missing
+  ok    the first run of a place has no watermark to reach: its outcome is baseline, and its newest listing is the watermark
+
+== review 2: the price pair is read off the ordered price points, whatever order the responses are parsed in
+  ok    900, 800, 850 parsed in the order 1, 2, 3: now 850, before 800, a rise; parsing all three again changes nothing
+  ok    900, 800, 850 parsed in the order 1, 3, 2: now 850, before 800, a rise; parsing all three again changes nothing
+  ok    900, 800, 850 parsed in the order 3, 2, 1: now 850, before 800, a rise; parsing all three again changes nothing
+  ok    900, 800, hidden, 850: the price before 850 is 800, not the 900 from before the gap, so no "dropped" mark
+
+== review 7: two responses of one second are still one before the other, and the day of a body is a day in UTC
+  ok    900 then 800 within one second, and the first parsed again: the price stays 800, dropped from 900
+  ok    a response fetched at 00:25 in Zagreb is stored under the UTC day before, and is found there after a reload
+
+== review 6: the archive is private and has a retention
+  ok    a body is 0600 and its folders are 0700
+  ok    the archive refuses a folder under public/
+  ok    retention of 30 days, run on 14 January: the 3 bodies of 13 and 14 December are gone, their rows stay and say so, and a body of 15 December stays
+
+== review 8: a place below an unmapped place is not mapped by name
+  ok    "Maksimir" below an unknown district is left alone, although Zagreb has a district of that name
+  ok    when a person maps the unknown district to Trnje, the place below it follows
+  ok    a location can come from an OpenStreetMap way
+
+== review 3: an old listing is read again only by a reconcile run
+  ok    a newest run with a limit of 100 pages stops at page 1, caught up, and still shows the old price
+  ok    a reconcile run of 2 pages reads pages 1 and 2 whatever is known, and ends at its limit
+  ok    the next one goes on from page 2, reaches the last page and finds the new price, dated at that response
+  ok    reconcile runs never move the watermark, and the one after the last page starts at page 1 again
+
+== review 4: one record that cannot be read does not cost the page, and no run says that a listing is gone
+  ok    2 of 30 records are bad, one with an id that is an array: 28 listings are saved and the response names both
+  ok    the run reached the last page, and that is all it says: the schema has no column for a listing that is gone
+
+== review 8: a record that is not in the searched place is refused
+  ok    Oglasnik's page of Osijek, parsed as if Zagreb had been searched: 0 listings, 54 records refused
+
+== review 9: a damaged body file does not stay, and a body that cannot be read is no fault of the parser
+  ok    a file with the right name and the wrong content is written again when the body comes, and the page is parsed
+  ok    a body that is damaged afterwards stops the apply with ArchiveUnreadable; the response stays unparsed and carries no parse error
+
+== review, also: a point outside Croatia is a placeholder
+  ok    ListingData refuses the point (1, 1), and the Index listings of Zagreb and Osijek have their points
+
+== review 5: a transaction takes the write lock when it begins
+  ok    a second writer is held off from the moment the first begins, with an error that says "try again"; after the commit it writes
+  ok    the database is held by another writer when a run starts: the write is tried again with a new manager, and the run goes through
+  ok    a write that fails for another reason is not tried again: the run is failed with the first error, said by a manager that is open, and the response waits unparsed
 
 == constraints
   ok    UNIQUE (source, external_id) rejects a second listing

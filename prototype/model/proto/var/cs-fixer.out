@@ -6,11 +6,9 @@ PHP runtime: 8.6.0
 PHP CS Fixer currently supports PHP syntax only up to PHP 8.5, current PHP version: 8.6.0. Execution may be unstable. You may experience code modified in a wrong way. Please report such cases at https://github.com/PHP-CS-Fixer/PHP-CS-Fixer. Remove Config::setUnsupportedPhpVersionAllowed(true) to allow executions only on supported PHP versions.
 Loaded config default from ".php-cs-fixer.php".
 Running analysis on 3 cores with 10 files per process.
-  0/48 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
-  5/48 [▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%
- 24/48 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  50%
- 44/48 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░]  91%
- 48/48 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+Using cache file "/home/alen/najam-stanova/prototype/model/proto/var/.php-cs-fixer.cache".
+  0/54 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+ 54/54 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
 
 
-Found 0 of 48 files that can be fixed in 0.536 seconds, 78.00 MB memory used
+Found 0 of 54 files that can be fixed in 0.155 seconds, 20.00 MB memory used

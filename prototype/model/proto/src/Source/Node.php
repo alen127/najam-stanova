@@ -63,6 +63,12 @@ final readonly class Node
         return \is_int($this->value) || \is_string($this->value) && '' !== $this->value ? (string) $this->value : throw $this->not('an id');
     }
 
+    /** For an error message: the value when it is short and plain, its type when it is not. Never throws. */
+    public function describe(): string
+    {
+        return \is_int($this->value) || \is_string($this->value) && \strlen($this->value) < 40 ? (string) $this->value : get_debug_type($this->value);
+    }
+
     /** @return list<self> */
     public function items(): array
     {

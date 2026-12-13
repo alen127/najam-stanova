@@ -1,7 +1,7 @@
-site      rounds     hours   caught up    capped   new listings body equal to the last  body files / bodies
-oglasnik       2       0.2           1         1          100+0                      0                2 / 2
-index          2       0.2           0         2          24+24                      1                2 / 3
-njuskalo       2       0.2           1         1           30+5                      0                2 / 2
+site      rounds     hours  baseline   caught up    capped   new listings body equal to the last  body files / bodies
+oglasnik       2       0.2         1           1         0          100+0                      0                2 / 2
+index          2       0.2         2           0         0          24+24                      1                2 / 3
+njuskalo       2       0.2         1           1         0           30+5                      0                2 / 2
 
-A round that is "capped" after the first one reached the end of the saved pages before it reached a known listing:
-the stop rule wanted one more page. "new listings" is per round; the first round is the cold start.
+The first round of a site is its baseline. A round that is "capped" came to the end of the saved pages before it
+reached the watermark: the stop rule wanted one more page. "new listings" is per round.

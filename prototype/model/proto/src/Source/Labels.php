@@ -13,14 +13,17 @@ final class Labels
         'troiposob' => 3.5, 'trosob' => 3.0, 'četverosob' => 4.0, 'peterosob' => 5.0,
     ];
 
-    /** A site's own label: "2-sobni", "1,5-sobni", "garsonijera", "5-sobni i više", "5+". */
+    /**
+     * A site's own label: "2-sobni", "1,5-sobni", "garsonijera", "5-sobni i više", "5+", and Njuškalo's
+     * "Soba: 3-3.5" and "Soba: 4+". The number is a lower bound: of a range it is the lower end.
+     */
     public static function rooms(string $label): ?float
     {
-        $label = mb_strtolower(trim($label));
+        $label = (string) preg_replace('/^soba:\s*/u', '', mb_strtolower(trim($label)));
 
         return match (true) {
             'garsonijera' === $label => 0.0,
-            1 === preg_match('/^(\d)(?:[.,](5))?(?:-sobni|\+)/u', $label, $m) => min(5.0, (float) $m[1] + (isset($m[2]) ? 0.5 : 0.0)),
+            1 === preg_match('/^(\d)(?:[.,](5))?(?:-sobni|\+|-\d(?:[.,]5)?$)/u', $label, $m) => min(5.0, (float) $m[1] + (isset($m[2]) ? 0.5 : 0.0)),
             default => null,
         };
     }

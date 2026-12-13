@@ -70,6 +70,9 @@ final class OglasnikAdapter implements SourceAdapter
                 $places = [];
             }
         }
+        if (null === $places) {
+            throw new \UnexpectedValueException('The ad is not in the place that was searched.');
+        }
         $price = (int) $ad->at('price', 'value')->number();
         $area = isset($params['re_total_area']) ? $params['re_total_area']->number() : 0.0;
         $floor = isset($params['re_floor_number']) ? Labels::floor($params['re_floor_number']->string()) : null;
@@ -78,13 +81,16 @@ final class OglasnikAdapter implements SourceAdapter
             externalId: $ad->at('id')->id(),
             url: 'https://oglasnik.hr'.$path,
             title: $ad->at('title')->string(),
-            places: $places ?? [],
+            places: $places,
             priceEur: $price > 1 ? $price : null,
             previousPriceEur: null,
             areaM2: $area > 1 ? $area : null,
             rooms: isset($params['re_flat_room_number']) ? Labels::rooms($params['re_flat_room_number']->string()) : null,
             floor: $floor[0] ?? null,
             floorTo: $floor[1] ?? null,
+            lat: null,
+            lon: null,
+            precision: null,
             privateSeller: 'privatni korisnik' === $ad->at('user', 'type')->string(),
             photoUrl: $ad->at('media', 0, 'listing')->stringOrNull(),
             // `publish` is not the first publication: it equals `sort_date`, or is some hours before it, also on old ids.

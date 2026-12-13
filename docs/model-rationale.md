@@ -25,7 +25,7 @@ shows the names. I kept my two columns: `floorTo` always has a value, so a filte
 and a `fetch_response.listing_id`, and called both additive. My own `check.php` says otherwise: a column with a
 foreign key rebuilds the table on SQLite. A rebuild of `listing` is avoidable risk, and a rebuild of
 `fetch_response` copies the one table that nothing can restore. With tables of their own, `later.php` shows the
-whole future as 8 new tables and 5 plain columns. The same rule now covers marks and photos. What I gave up: with
+whole future as 8 new tables, 2 plain columns and a view. The same rule now covers marks and photos. What I gave up: with
 `duplicate_of_id` a flat was simply its first listing, and a mark on it needed no extra thought. With `flat_listing`
 the review query has to treat the listings of one flat as one.
 
@@ -75,6 +75,82 @@ diacritics, punctuation and the three words of the registers, and nothing more. 
 district places of Zagreb, 16 of which are spelled differently from the location, and 15 of the 27 places of
 Osijek.
 
+## The review
+
+An independent review found nine failures, each with a probe. model.md lists them under "The review". These are
+the choices that the fixes made, and what each could have been.
+
+**The price pair as two columns that `observe()` moves** (the earlier design), with a rule for late responses. The
+probes showed two wrong results: 900, 800 and 850 parsed as 1, 3, 2 gave "dropped from 900", and a price that was
+hidden for a while kept the price from before the gap as its "previous". No rule on two columns can be right,
+because the columns do not hold the order. `price_point` holds it: one row per change, in the order of the
+responses. The pair on `listing` is then a copy for the table, read off the points after every change.
+
+**A point for every sighting**, not only for a change. It would make every order exact, at about 1.5 million
+rows a year for one city. With points only at changes, one case is dated late: a late response with a price that
+is between two sightings of another price. The return to that price is dated at the last sighting. I took the
+small table and say so in model.md.
+
+**Keeping the promise "any order gives the same rows".** It was false, and the fix above still does not make it
+true in the one case just named. The contract is now what can be kept: applying a response twice changes
+nothing, and the kept responses in their order always give the same rows.
+
+**Order by `fetched_at` alone.** The column has whole seconds, and two pages of one run can share a second. Then
+both were "the latest", and the first one, parsed again, overwrote the second. The order is `(fetched_at, id)`,
+and the listing points to its last response. I had rejected that pointer when it was meant as a way to the raw
+object. As the listing's place in the order it has no substitute.
+
+**Deleting the row of a response with its body.** That was the plan for thinning, and it kept every foreign key
+away from `fetch_response`. Now the listing and the price points refer to responses, and retention removes
+bodies from the first day. The row stays and says `purged_at`. It is about a kilobyte, mostly headers, and holds
+no personal data.
+
+**Moving the watermark on every run that finished.** I had called the gap after a capped run "the price of a
+bounded run". The probe counted it: 30 listings skipped for good, 16 of them from private sellers, which is who
+the app is for. A capped run now moves nothing, is counted, and gives the next run more pages.
+
+**A full crawl as the first run**, instead of a baseline. It would be about 130 pages on Njuškalo, at one request
+every 30 seconds or more, on the first day and under an anti-bot system. The baseline takes the first pages, and
+the reconcile runs bring the rest in over days, at the same slow rate as always.
+
+**Reconcile as a full sweep in one run**, or as a detail check per listing. A sweep is the same 130 pages at
+once. A detail check is one request per listing, thousands. A rolling number of pages per run does the same
+work in small parts, and the next run reads the last page again because listings move between pages.
+
+**Inferring that a listing is gone.** The earlier text derived it from a run that reached the last page. The
+probe made one record unreadable in such a run, and the listing looked gone. A sound inference needs every page
+of a sweep read clean and close in time, and a rule for what "gone" does to a listing. None of that is needed
+for the first screens, so the first version claims nothing.
+
+**An application lock around every write** (Symfony Lock), as the review suggested. SQLite already has exactly
+that lock. The failure was that a transaction asked for it too late: it read first, and SQLite refuses to turn a
+read into a write behind another writer, at once and whatever the timeout. With `IMMEDIATE` the transaction
+asks at its beginning and waits. One lock is easier to reason about than two, and it also covers a writer that
+does not know about the application's lock, such as a migration or a person with `sqlite3`.
+
+**Recording a failed run with the same entity manager.** Doctrine closes it. Passing a new manager around would
+touch every service, so there is one object that holds the current one and one method that writes.
+
+**A retention that is off until someone turns it on.** The archive holds contacts of 551 of 559 Oglasnik ads.
+The default is 30 days: long enough to notice a broken parser, fix it and parse again, and short for
+personal data. The right number is Alen's to choose.
+
+**Pooling list and detail when a response is saved** (the first instruction of the review, and what I had begun).
+Alen chose the other way: `listing` and `listing_detail` stay what each response said, and one view picks the
+value for a reader. It is the better shape for this design, for the reason the archive has: each table is a
+plain function of its own responses, so both replay without a rule for who wrote last. The precedence is one
+SQL statement that can change without rewriting a row. The cost is a join for every read of the table.
+
+**`COALESCE` in every query that wants the best value** (my earlier text). Then the precedence is wherever a
+query is written. The view is the one place.
+
+**A column for the period of a price.** Index has rents for a day. Stored with a period, they would need every
+filter and sort to know about it. `priceEur` is a rent for a month, and an ad with another period has none. If
+daily rents are ever wanted, the period becomes a column then.
+
+**`rooms` as a range, like the floor.** Njuškalo's "3-3.5" would fit. But "4+" and "5-sobni i više" have no upper
+end, and Oglasnik's field is already rounded down. One number that means "at least" is true for all of them.
+
 ## The rule behind the size
 
 Store now what cannot be computed later. Leave out what the archive can give back.
@@ -99,30 +175,16 @@ function that turns a response into rows, and one command that calls it again.
 every listing, and a new column would take seconds instead of minutes. Rejected for now, for three reasons. It is
 written by the parser, and the archive exists because the parser can be wrong. It is a second raw store with its
 own replay path. And the archive can produce it on the day thinning needs it, so nothing is lost by waiting. The
-cost is stated in model.md: after thinning, a listing not seen since the horizon gets no new columns.
-
-**A pointer from `listing` to its last response.** Rejected: `listing.last_seen_at` is `fetch_response.fetched_at`
-by construction, so the pointer repeats a fact, and a foreign key to a table that is thinned must be nullable or
-block the thinning. A pointer also cannot keep a response alive cheaply. Inferred from the saved pages: Njuškalo's
-30 newest listings span 96 minutes, so every hourly response is the last sighting of some listing that then drops
-off page 1. Keeping "the last response of every listing" would keep nearly every response.
+cost is stated in model.md: after retention has removed a body, a listing last seen in it gets no new columns
+until it is seen again.
 
 **The clock for `firstSeenAt` and `lastSeenAt`.** That was the first version: `save(..., $now)`. With an archive
 it is wrong. A response that failed to parse on Monday and is parsed on Wednesday would make its listings "new on
 Wednesday". The time of the response is the only value that is the same on every replay.
 
-**Applying only responses newer than the row.** Simpler than the three cases of `observe()`, and wrong in two
-places. A response that is parsed late would be dropped, although it may hold the true first sighting. And the
-latest response, parsed again for a new column, would be ignored, because it is not newer than itself.
-
-**Recording a price change from a late-parsed response.** It would need the order of all prices, which is a price
-history table. Without one, a late response leaves the price pair alone, and the change is dated at the first
-later response that was parsed. See "Price history" below: the archive now makes that table buildable afterwards,
-within the thinning horizon.
-
 **The stop rule from the listings** ("stop at a listing whose `bumpedAt` is already stored"). That was the first
 version, and it forced one transaction per run. With the archive, a response can sit unparsed, so the listings no
-longer say what was fetched. `fetch_run.newest_bumped_at` says it, and only for runs whose paging came to its end.
+longer say what was fetched. `fetch_run.newest_bumped_at` says it, and only for runs that left nothing out.
 The transaction shrank to one response, and a run that dies in the middle keeps what it stored.
 
 **A cursor column on the watched place** for the same purpose. It would be one value that every run updates. The
@@ -218,11 +280,6 @@ usually equal.
 has to know the source. `bumpedAt` always means "the time the site sorts by", and the stop rule of the fetch needs
 exactly that. `publishedAt` always means "first publication", and it is null when unknown.
 
-**Price history.** `previousPriceEur` and `priceChangedAt` are enough for the "pojeftinio" mark and for
-"dropped since". A history table would also keep older prices, for a chart. I left it out: no planned screen shows
-a chart. With the archive this is no longer a loss inside the thinning horizon: a `price_change` table can be
-built later by parsing the archive in order.
-
 **The `CHECK` on `source`.** Measured in `proto/check.php`: DBAL 4.6 has no model of `CHECK`. The constraint
 survives an in-place `ADD COLUMN`. It is gone after the first generated migration that rebuilds the table (adding a
 foreign-key column does that), whether it was written in the migration by hand or in `columnDefinition`. Nothing
@@ -239,13 +296,14 @@ every diff. Every table has its own `id`.
 
 **`ON DELETE CASCADE`.** It looks harmless and it was in my first version. Measured in `proto/rebuild.php`: with
 foreign keys on, a generated migration that rebuilds a table empties the tables that point to it and reports
-success. The app deletes nothing but old responses, so a cascade buys nothing.
+success. The app deletes no row at all, so a cascade buys nothing.
 
 **A nullable `privateSeller`, or an enum.** Null would be a third state that no source produces. An enum with two
 cases says the same as the bool. If a fourth site cannot tell, the column becomes nullable then.
 
-**Storing the coordinates and the whole gallery now.** Index's list gives both for free. Left out because the
-first slice shows neither and the archive keeps them.
+**Storing the whole gallery now.** Index's list gives it for free. Left out because the first slice shows one
+photo and the archive keeps the rest. The point of a listing was left out for the same reason and is a column
+now: the view that pools list and detail needs the list's value on the row.
 
 **Doctrine embeddables for the point or the price pair.** An embeddable cannot be null as a whole in ORM 3, so
 "no point" would be an object with three nulls. Plain nullable columns behind one method that sets them together
@@ -259,17 +317,20 @@ call where two bare strings could be swapped. `ListingData` checks its own value
 1. A listing points to the site's place, not to our location. The location is one join away.
 2. `location` has no `slug`, `lat` or `lon` yet, and it has `ref`. The rule that maps by name does not guess: a
    near spelling waits for a person.
-3. `listing_raw` is gone. It returns with thinning if old listings must still get new columns.
-4. The archive holds names and phone numbers, against rule 6 of NOTES.md.
+3. `listing_raw` is gone. It returns if listings must get new columns after their bodies are removed.
+4. The archive holds names and phone numbers, against rule 6 of NOTES.md, for 30 days by default.
 5. gzip, not zstd.
 6. Token responses and Index's redirect answer are not archived.
 7. An attic is a floor number of 100 or more. Everything that shows a floor has to go through `Labels::FLOORS`.
-8. Only the last price change is a column.
-9. No `CHECK` on `source`.
-10. Njuškalo's `rooms` comes from the title until the detail is fetched: 13 of 30 are null, and a filter on rooms
+8. `priceEur` is a rent for a month. An Index ad with a rent for a day has no price here.
+9. `rooms` is a lower bound, and on Oglasnik it can be half a room less than the title says.
+10. No `CHECK` on `source`.
+11. Njuškalo's `rooms` comes from the title until the detail is fetched: 13 of 30 are null, and a filter on rooms
     has to decide what to do with null.
-11. `privateSeller` is not null.
-12. Oglasnik has no `publishedAt` at all.
+12. `privateSeller` is not null.
+13. Oglasnik has no `publishedAt` at all.
+14. Nothing says that a listing is gone.
+15. The transaction mode needs a newer PHP than `composer.json` asks for.
 
 ## What the saved responses could not show
 
@@ -279,6 +340,10 @@ call where two bare strings could be swapped. `ListingData` checks its own value
 - The stop rule over a day. `series.php` plays the hourly series through the fetch loop, and two rounds exist.
   In those two, Index's page 1 (24 promoted ads) came back byte-equal after 14 minutes, and Oglasnik's and
   Njuškalo's did not.
+- A rent for a day in Index's data. The card was seen in a screenshot; all 222 saved ads are monthly, so the
+  value of `rentPriceType` for a day is not known. The adapter takes anything but 1 as "not a month".
+- Njuškalo's "Soba: 3-3.5" in the app's API. It was seen on the website's cards. The adapter reads it from the
+  `abstract` entries if it is there.
 - A site that moves a place to another parent, or gives it a new id.
 - The meaning of Index's floor number in the detail (`flatFloorPosition`).
 - The times of the archive on the real volume. The benchmark ran on tmpfs.

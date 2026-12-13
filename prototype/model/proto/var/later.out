@@ -15,15 +15,20 @@
   new table                          CREATE TABLE flat (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL)
   new table                          CREATE TABLE location_boundary (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, geojson CLOB NOT NULL, location_id I...
   index on a new table               CREATE UNIQUE INDEX UNIQ_EF2B20B064D218E ON location_boundary (location_id)
-  new table                          CREATE TABLE listing_detail (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, description CLOB DEFAULT NULL, floors_t...
+  new table                          CREATE TABLE listing_detail (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, rooms DOUBLE PRECISION DEFAULT NULL, fl...
   index on a new table               CREATE UNIQUE INDEX UNIQ_CAFE5E40D4619D1A ON listing_detail (listing_id)
+  index on a new table               CREATE INDEX IDX_CAFE5E40FBF32840 ON listing_detail (response_id)
   plain column on an existing table  ALTER TABLE location ADD COLUMN lat DOUBLE PRECISION DEFAULT NULL
   plain column on an existing table  ALTER TABLE location ADD COLUMN lon DOUBLE PRECISION DEFAULT NULL
-  plain column on an existing table  ALTER TABLE listing ADD COLUMN lat DOUBLE PRECISION DEFAULT NULL
-  plain column on an existing table  ALTER TABLE listing ADD COLUMN lon DOUBLE PRECISION DEFAULT NULL
-  plain column on an existing table  ALTER TABLE listing ADD COLUMN location_precision VARCHAR(16) DEFAULT NULL
 
-  ok    23 statements: 8 new tables, 10 indexes on them, 5 plain columns, and nothing else
+  ok    21 statements: 8 new tables, 11 indexes on them, 2 plain columns, and nothing else
   ok    no table is dropped, copied or rebuilt
   ok    it runs with foreign keys on, and every row of today is as it was
   ok    the diff after it is empty
+
+== the golden layer: listing_effective, one view that says which value a reader gets
+  ok    without a detail the view gives what the list says
+  ok    with a detail: its rooms, floor and point win, the earliest first publication is kept, and price and seller type stay the list's
+  ok    the list changes the price and learns an earlier date: the view follows, the detail is not touched
+  ok    a listing whose title names no rooms gets them from its detail, and keeps the list's null where the detail has nothing
+  ok    Doctrine leaves the view alone: the diff is still empty

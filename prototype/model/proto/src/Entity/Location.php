@@ -13,8 +13,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity]
 class Location
 {
-    /** Where a row comes from: DGU's local id, an OpenStreetMap relation or node, or a slug that a person chose. */
-    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+    /** Where a row comes from: DGU's local id, an OpenStreetMap relation, way or node, or a slug that a person chose. */
+    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
@@ -24,7 +24,7 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
-        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:n4749133276", "manual:zagreb-okolica". */
+        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
         #[ORM\Column(unique: true)]
         public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]

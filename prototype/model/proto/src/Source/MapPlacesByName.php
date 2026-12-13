@@ -9,8 +9,8 @@ use App\Entity\SourcePlace;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
- * The rule that maps places without a person: an unmapped place gets the one location directly below its own
- * that has the same name. Names are compared without case, diacritics and punctuation, and without the words
+ * The rule that maps places without a person: an unmapped place whose parent is mapped gets the one location
+ * directly below its own that has the same name. Names are compared without case, diacritics and punctuation, and without the words
  * that the registers put in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
  */
 final readonly class MapPlacesByName
@@ -28,6 +28,10 @@ final readonly class MapPlacesByName
         $below = [];
         // By id: a place is older than the places below it, so a district is mapped before its neighbourhoods are tried.
         foreach ($this->em->getRepository(SourcePlace::class)->findBy(['mapped' => false], ['id' => 'ASC']) as $place) {
+            if (false === $place->parent?->mapped) {
+                // Its location is only inherited, from higher up than its parent. A name found there says nothing about it.
+                continue;
+            }
             $in = $place->location;
             $below[spl_object_id($in)] ??= $this->em->getRepository(Location::class)->findBy(['parent' => $in]);
             $same = array_filter($below[spl_object_id($in)], static fn (Location $location): bool => self::key($location->name) === self::key($place->name));

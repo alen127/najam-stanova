@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Source;
 
+use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
 
 require_once '/home/alen/najam-stanova/prototype/turbo.php'; // turbo_decode(); a class of the adapter in the app
@@ -27,6 +28,15 @@ final class IndexAdapter implements SourceAdapter
         };
     }
 
+    /**
+     * priceEur is a rent for a month. Index also has rents for a day ("80 €/dan"), told apart by rentPriceType:
+     * 1 is a month, on all 222 saved ads. Anything else is not a monthly price, and neither is the placeholder 1.
+     */
+    public static function monthly(float $price, int $rentPriceType): ?int
+    {
+        return 1 === $rentPriceType && $price > 1 ? (int) round($price) : null;
+    }
+
     public function fetchPage(SourcePlace $place, int $page): RawResponse
     {
         throw new \LogicException('The prototype parses saved responses only.');
@@ -43,7 +53,7 @@ final class IndexAdapter implements SourceAdapter
             try {
                 $items[] = $this->item($ad, $place);
             } catch (\Throwable $e) {
-                $skipped[] = \sprintf('ad %s: %s', $ad->at('code')->isNull() ? '?' : $ad->at('code')->id(), $e->getMessage());
+                $skipped[] = \sprintf('ad %s: %s', $ad->at('code')->describe(), $e->getMessage());
             }
         }
 
@@ -53,29 +63,38 @@ final class IndexAdapter implements SourceAdapter
     private function item(Node $ad, SourcePlace $searched): ListingData
     {
         // Every ad has its county, city and settlement, with ids. What lies below the searched place is ours to keep.
+        $levels = ['county', 'city', 'settlement'];
+        if ($ad->at($levels[$searched->depth()].'Id')->id() !== $searched->externalId) {
+            throw new \UnexpectedValueException('The ad is not in the place that was searched.');
+        }
         $places = [];
-        foreach (\array_slice(['county', 'city', 'settlement'], $searched->depth() + 1) as $level) {
+        foreach (\array_slice($levels, $searched->depth() + 1) as $level) {
             $places[] = new PlaceRef($ad->at($level.'Id')->id(), $ad->at($level.'Name')->string());
         }
         $posted = new \DateTimeImmutable($ad->at('postedTime')->string());
         $renewed = $ad->at('renewalTime')->isNull() ? null : new \DateTimeImmutable($ad->at('renewalTime')->string());
-        $price = (int) round($ad->at('price')->number());
-        $previousPrice = $ad->at('previousPrice')->isNull() ? 0 : (int) round($ad->at('previousPrice')->number());
+        $period = (int) $ad->at('rentPriceType')->number();
+        $price = self::monthly($ad->at('price')->number(), $period);
+        $previousPrice = $ad->at('previousPrice')->isNull() ? null : self::monthly($ad->at('previousPrice')->number(), $period);
         $area = $ad->at('summary', 'area')->isNull() ? 0.0 : $ad->at('summary', 'area')->number();
         $image = $ad->at('images', 0)->stringOrNull();
+        // Index has a point for most ads. A point outside Croatia is a placeholder: (1, 1) was seen.
+        $point = !$ad->at('latitude')->isNull() && !$ad->at('longitude')->isNull() && ListingData::isInCroatia($ad->at('latitude')->number(), $ad->at('longitude')->number());
 
         return new ListingData(
             externalId: $ad->at('code')->id(),
             url: self::BASE.$ad->at('url')->string(),
             title: $ad->at('title')->string(),
             places: $places,
-            // 1 is a placeholder, in the price and in the earlier price.
-            priceEur: $price > 1 ? $price : null,
-            previousPriceEur: $previousPrice > 1 ? $previousPrice : null,
+            priceEur: $price,
+            previousPriceEur: $previousPrice,
             areaM2: $area > 1 ? $area : null,
             rooms: $ad->at('summary', 'numberOfRooms')->isNull() ? null : min(5.0, $ad->at('summary', 'numberOfRooms')->number()),
             floor: null,
             floorTo: null,
+            lat: $point ? $ad->at('latitude')->number() : null,
+            lon: $point ? $ad->at('longitude')->number() : null,
+            precision: $point ? ($ad->at('isPreciseLocation')->bool() ? LocationPrecision::Exact : LocationPrecision::Approximate) : null,
             privateSeller: !$ad->at('legalEntity')->bool(),
             photoUrl: null === $image ? null : self::BASE.'/api/image/direct/'.$image,
             // A renewed ad that is not promoted shows the renewal in postedTime too: its first publication is unknown.

@@ -38,13 +38,50 @@ One input is still on its way, and it has a seam:
   through the real fetch loop and reports what the stop rule and the hash of the body did. Two rounds exist now
   (`proto/var/series.out`), which is too few to conclude from.
 
+## The review
+
+An independent review (GPT 6.3 Astra) broke the model in nine places, each with a probe script. All nine are
+fixed, and each probe's scenario is now a check in `prove.php` under "review N".
+
+| # | What failed | What changed | In the shape |
+|---|---|---|---|
+| 1 | A run that ended at its page limit moved the watermark, so listings on later pages were skipped for good | Only a run that reached the watermark or the last page moves it. The first run of a place is a `baseline`. Capped runs are counted, and the next run gets more pages | `fetch_run.outcome` has `baseline`; `newest_bumped_at` is null for a capped run |
+| 2 | Responses parsed out of order turned a price rise into a drop, and a hidden price left a stale mark | The price pair is read off ordered price points. The contract is narrowed ("Response archive") | new table `price_point` |
+| 3 | Newest-first runs never read an old listing again | Reconcile runs read pages whatever the watermark, from where the last one stopped | `fetch_run.mode`, `from_page`, `to_page` |
+| 4 | A run that reached the last page with a skipped record made listings look gone, and one malformed id lost the page | Nothing infers that a listing is gone. An error message is built without reading the bad value again | none |
+| 5 | A second writer made Doctrine close the entity manager, and the run could not even record its failure | A transaction takes the write lock when it begins. A busy database is tried again with a new manager. A failure is recorded by a new manager with the first error | none |
+| 6 | The archive holds contacts, in files that others could read | Folders `0700`, bodies `0600`, never under `public/`, and a retention of 30 days by default | `fetch_response.purged_at` |
+| 7 | Two responses of one second both counted as the latest, and a body stored after midnight was not found again | Responses are ordered by time and id, and the listing refers to its last response. Times are UTC before the path is made | `listing.last_response_id` |
+| 8 | A place was mapped by name under an unmapped parent; `osm:w` was refused; a page of another city was taken as the searched one | The rule needs a mapped parent. Ways are accepted. A record outside the searched place is refused | `location.ref` accepts `osm:w<id>` |
+| 9 | A damaged body file with the right name blocked its replacement, and an unreadable body was blamed on the parser | A file is checked before it is trusted. An unreadable body fails the run and leaves the response unparsed | none |
+
+Also from the review and from the screenshots of the sites (docs/research/providers.md):
+
+- A point outside Croatia, such as Index's (1, 1), is a placeholder and becomes null. `listing` has `lat`, `lon`
+  and `location_precision` now, because the list of Index gives them.
+- **`priceEur` is a rent for a month.** Index also has rents for a day ("80 €/dan", `rentPriceType`). All 222
+  saved Index ads have the value 1, a month. An ad with another value gets no `priceEur`: a rent for a day
+  among monthly rents would be the cheapest flat in the table. The period is not stored.
+- **`rooms` is a lower bound.** Njuškalo's "Soba: 3-3.5" is 3 and "Soba: 4+" is 4, as "5-sobni i više" is 5.
+  Oglasnik's field rounds a half room down where the title says "2,5s": that fits the same meaning.
+- **A structured field wins over the title, always.** A title says 82,20 m² where the field says 69,66, and
+  "peterosoban" where the field says four rooms. No adapter reads a title when the site gives the field. The one
+  value that comes from a title is Njuškalo's `rooms`, because its list has no such field, and the detail
+  replaces it ("Later", the enrichment stage).
+- The pooling of list and detail is a view, `listing_effective`, not a merge when a response is saved ("Later").
+
+Not fixed, and why: Njuškalo's list names a place as "settlement - district" in one string, and one settlement
+of Zagreb has `" - "` in its own name ("Gate - Gmajna"). The split at the first `" - "` reads it wrong. The page
+of the listing has the path with commas, so the enrichment stage reads it right. Until then such a listing has
+an unmapped place that a person sees on the list, and the rule no longer maps anything below it by name.
+
 ## How it was verified
 
 The "now" part of this document is code in `proto/`, set up as the app should be (`proto/bootstrap.php`).
 `php proto/prove.php` creates the schema with the installed Doctrine ORM 3.8.0 and DBAL 4.6.0 on SQLite 3.55.0. It
 then plays fifteen fetch runs over the saved responses of the three sites for Zagreb and Osijek (the Oglasnik HTML,
-the Index turbo-stream pages, the Njuškalo JSON), maps places to locations, breaks and fixes a parser, and runs 52
-checks. All of them pass (`proto/var/prove.out`). PHPStan at level max with phpstan-doctrine reports no errors
+the Index turbo-stream pages, the Njuškalo JSON), maps places to locations, breaks and fixes a parser, replays the
+scenarios of the review on databases of their own, and runs 83 checks. All of them pass (`proto/var/prove.out`). PHPStan at level max with phpstan-doctrine reports no errors
 for `proto/src/` and `proto/later/`. That now includes the three adapters, which read the decoded responses through
 a small typed reader (`App\Source\Node`).
 
@@ -64,15 +101,15 @@ Two earlier revisions changed the first design, and the table below marks what e
 | `City`, and `CitySource(city, source, externalId)` as a table | `Location` and `SourcePlace` (locations) | A city is a `Location` of ours. The id a site searches it by is on that site's `SourcePlace`, with `watched = true`. Still a table, not JSON. |
 | `?string $district`, `?string $neighbourhood` | `Listing::$place`, a `SourcePlace` (locations) | The listing keeps the narrowest place the site names. Our district is the location that the place is mapped to. |
 | `CHECK` on the `source` column | dropped | DBAL 4.6 does not model `CHECK`. A generated migration that rebuilds the table removes it without a word (`proto/check.php`). The enum is enforced by Doctrine: it cannot write another value and it throws on reading one. |
-| `ListingRaw` in its own table | removed (archive) | The archive holds every response whole, so a second copy per listing is not needed to get a field back. "Response archive" says what this costs after thinning. |
+| `ListingRaw` in its own table | removed (archive) | The archive holds every response whole, so a second copy per listing is not needed to get a field back. "Response archive" says what this costs with retention. |
 | Index identity is `code` | kept | |
 | `rooms` float, `priceEur` int | kept | No list has a half room in the samples, but the float costs nothing. `5.0` means "5 or more" on all three sites. |
 | `?string $floor` | `?float $floor` and `?float $floorTo`, on a scale (locations) | The column is sortable in the UI, and text sorts "10. kat" before "2. kat". Two numbers because Oglasnik gives ranges such as "6. - 10. kat". Every label of the sites has a number, the attics too. |
 | `?bool $privateSeller` | `bool`, not null | All three lists give it for every listing, and it is the filter the README asks for. |
 | `postedAt`: "the site's date (often the last renewal)" | `bumpedAt` and `publishedAt` | One column with two meanings makes every reader ask which site the row is from. |
-| `firstSeenAt`, `lastSeenAt`, `previousPriceEur`, `priceChangedAt` | kept | |
+| `firstSeenAt`, `lastSeenAt`, `previousPriceEur`, `priceChangedAt` | kept. The last two are read off the new `price_point` table (review) | Two columns cannot say what the price before was when responses arrive out of order or a price is hidden for a while. |
 | `fetchNewest(string $cityExternalId): list<ListingData>` | `fetchPage(SourcePlace, int $page): RawResponse` and a pure `parse(RawResponse, SourcePlace): ParsedPage` (archive) | Fetching and parsing are two steps with the archive between them. The rule for when to stop paging is the same for all sites and lives in one place. |
-| `ListingStore::save(City, Source, ..., $now)` | `save(SourcePlace, ..., $at)` (archive, locations) | The searched place carries its site, so a city and a site that do not belong together cannot be passed. `$at` is when the response was fetched, so parsing it again later gives the same rows. |
+| `ListingStore::save(City, Source, ..., $now)` | `save($em, FetchResponse, ...)` (archive, locations, review) | The searched place carries its site, so a city and a site that do not belong together cannot be passed. The response gives the place that was searched, the time and the place in the order of responses, so parsing it again gives the same rows. |
 | `source_status` later, for last fetch and backoff | not needed for those (archive) | `fetch_run` records every attempt and its outcome. Last fetch, backoff and the stop rule are queries on it. |
 | Flat / dedupe: open | not now. Later: `flat` and `flat_listing`, two new tables | See "Later". |
 
@@ -132,8 +169,8 @@ namespace App\Entity;
 #[ORM\Entity]
 class Location
 {
-    /** Where a row comes from: DGU's local id, an OpenStreetMap relation or node, or a slug that a person chose. */
-    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+    /** Where a row comes from: DGU's local id, an OpenStreetMap relation, way or node, or a slug that a person chose. */
+    private const string REF = '/^(dgu:[A-Z]+\.\d+|osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
@@ -143,7 +180,7 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
-        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:n4749133276", "manual:zagreb-okolica". */
+        /** The key of the import: "dgu:JLS.0052000140", "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
         #[ORM\Column(unique: true)]
         public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]
@@ -274,12 +311,24 @@ class Listing
     #[ORM\Column(nullable: true)]
     public private(set) ?int $priceEur;
 
-    /** Set together with priceChangedAt when we see the price change. Set alone when the site reports an earlier price. */
+    /**
+     * The price before the current one, and when we first saw the current one. Both are read off $prices and
+     * kept here for the table, which marks and sorts by them. priceChangedAt is null when the earlier price
+     * is only what the site reports, not what we saw.
+     */
     #[ORM\Column(nullable: true)]
-    public private(set) ?int $previousPriceEur;
+    public private(set) ?int $previousPriceEur = null;
 
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $priceChangedAt = null;
+
+    /**
+     * Every price we saw, at the response that first had it after another price: the changes, not the sightings.
+     *
+     * @var Collection<int, PricePoint>
+     */
+    #[ORM\OneToMany(targetEntity: PricePoint::class, mappedBy: 'listing', cascade: ['persist'], orphanRemoval: true)]
+    private Collection $prices;
 
     #[ORM\Column(nullable: true)]
     public private(set) ?float $areaM2;
@@ -294,6 +343,16 @@ class Listing
     /** The highest floor it can be. The same as $floor, except when the site gives a range such as "6. - 10. kat". */
     #[ORM\Column(nullable: true)]
     public private(set) ?float $floorTo;
+
+    /** The point of the flat as the list gives it, with $lon and $locationPrecision or not at all. */
+    #[ORM\Column(nullable: true)]
+    public private(set) ?float $lat;
+
+    #[ORM\Column(nullable: true)]
+    public private(set) ?float $lon;
+
+    #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
+    public private(set) ?LocationPrecision $locationPrecision;
 
     #[ORM\Column]
     public private(set) bool $privateSeller;
@@ -313,45 +372,51 @@ class Listing
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $firstSeenAt;
 
-    /** Ours: when the last response with this listing was fetched. The columns above describe that response. */
+    /** Ours: when the last response with this listing was fetched. */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $lastSeenAt;
 
-    /** The first response that has the listing. $at is when that response was fetched, not when it is parsed. */
-    public function __construct(SourcePlace $place, ListingData $data, \DateTimeImmutable $at)
+    /**
+     * The last response with this listing: the columns above describe it. Responses are ordered by fetchedAt and
+     * then by id, so two responses of the same second are still one before the other.
+     */
+    #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
+    public private(set) FetchResponse $lastResponse;
+
+    /** The first response that has the listing. Its times are those of the response, not of the parsing. */
+    public function __construct(SourcePlace $place, ListingData $data, FetchResponse $response)
     {
         $this->source = $place->source;
         $this->externalId = $data->externalId;
-        $this->priceEur = $data->priceEur;
-        $this->previousPriceEur = $data->previousPriceEur === $data->priceEur ? null : $data->previousPriceEur;
         $this->publishedAt = $data->publishedAt;
-        $this->firstSeenAt = $at;
-        $this->describe($place, $data, $at);
+        $this->firstSeenAt = $response->fetchedAt;
+        $this->lastResponse = $response;
+        $this->prices = new ArrayCollection();
+        if (null !== $data->previousPriceEur && $data->previousPriceEur !== $data->priceEur) {
+            $this->prices->add(new PricePoint($this, $data->previousPriceEur, null));
+        }
+        $this->describe($place, $data, $response);
+        $this->price($data->priceEur, $response);
     }
 
     /**
-     * Any other response that has the listing, in any order and any number of times.
-     * A response fetched after lastSeenAt is news: it can change the price. The response of lastSeenAt, parsed
-     * again, only refreshes the columns. An older response can only move firstSeenAt and publishedAt back.
+     * Any other response that has the listing. Applying the same response twice is the same as applying it once.
+     * A response after $lastResponse is news. $lastResponse itself, parsed again, refreshes the columns.
+     * An older response puts its price into the history and can move firstSeenAt and publishedAt back, no more.
      */
-    public function observe(SourcePlace $place, ListingData $data, \DateTimeImmutable $at): void
+    public function observe(SourcePlace $place, ListingData $data, FetchResponse $response): void
     {
         // Index gives the first publication only until the first renewal, so the earliest known date is kept.
         if (null !== $data->publishedAt && (null === $this->publishedAt || $data->publishedAt < $this->publishedAt)) {
             $this->publishedAt = $data->publishedAt;
         }
-        if ($at < $this->firstSeenAt) {
-            $this->firstSeenAt = $at;
+        if ($response->fetchedAt < $this->firstSeenAt) {
+            $this->firstSeenAt = $response->fetchedAt;
         }
-        if ($at < $this->lastSeenAt) {
-            return;
+        if (!$response->isBefore($this->lastResponse)) {
+            $this->describe($place, $data, $response);
         }
-        if ($at > $this->lastSeenAt && null !== $this->priceEur && null !== $data->priceEur && $this->priceEur !== $data->priceEur) {
-            $this->previousPriceEur = $this->priceEur;
-            $this->priceChangedAt = $at;
-        }
-        $this->priceEur = $data->priceEur;
-        $this->describe($place, $data, $at);
+        $this->price($data->priceEur, $response);
     }
 
     public function priceDropped(): bool
@@ -359,19 +424,68 @@ class Listing
         return null !== $this->priceEur && null !== $this->previousPriceEur && $this->priceEur < $this->previousPriceEur;
     }
 
-    private function describe(SourcePlace $place, ListingData $data, \DateTimeImmutable $at): void
+    private function describe(SourcePlace $place, ListingData $data, FetchResponse $response): void
     {
         $this->place = $place;
         $this->url = $data->url;
         $this->title = $data->title;
+        $this->priceEur = $data->priceEur;
         $this->areaM2 = $data->areaM2;
         $this->rooms = $data->rooms;
         $this->floor = $data->floor;
         $this->floorTo = $data->floorTo;
+        $this->lat = $data->lat;
+        $this->lon = $data->lon;
+        $this->locationPrecision = $data->precision;
         $this->privateSeller = $data->privateSeller;
         $this->photoUrl = $data->photoUrl;
         $this->bumpedAt = $data->bumpedAt;
-        $this->lastSeenAt = $at;
+        $this->lastSeenAt = $response->fetchedAt;
+        $this->lastResponse = $response;
+    }
+
+    /**
+     * Puts what one response says about the price into $prices, wherever that response falls in the order, and
+     * reads the pair for the table off the result. A hidden price (null) is not a price: it adds nothing.
+     */
+    private function price(?int $price, FetchResponse $response): void
+    {
+        $own = $this->prices->findFirst(static fn (int $i, PricePoint $point): bool => $point->response === $response);
+        if ($own?->priceEur !== $price) {
+            // A response says one thing. Parsed again with another result, what it said before goes.
+            null === $own || $this->prices->removeElement($own);
+            $points = $this->ordered();
+            $before = $after = null;
+            foreach ($points as $point) {
+                $point->isBefore($response) ? $before = $point : $after ??= $point;
+            }
+            if (null !== $price && $before?->priceEur !== $price) {
+                $this->prices->add(new PricePoint($this, $price, $response));
+                if (null === $after && $response->isBefore($this->lastResponse) && null !== $this->priceEur && $this->priceEur !== $price) {
+                    // A late response with a price between two sightings of the current one: the current price
+                    // came back at a response we cannot name any more, so it is dated at the last one.
+                    $this->prices->add(new PricePoint($this, $this->priceEur, $this->lastResponse));
+                }
+            }
+            // Two points in a row with one price are one price: the later point goes.
+            $last = null;
+            foreach ($this->ordered() as $point) {
+                $point->priceEur === $last?->priceEur ? $this->prices->removeElement($point) : $last = $point;
+            }
+        }
+        $points = $this->ordered();
+        [$previous, $current] = [$points[\count($points) - 2] ?? null, $points[\count($points) - 1] ?? null];
+        $this->previousPriceEur = $previous?->priceEur;
+        $this->priceChangedAt = null === $previous?->seenAt ? null : $current?->seenAt;
+    }
+
+    /** @return list<PricePoint> in the order of their responses; the site's own earlier price comes first */
+    private function ordered(): array
+    {
+        $points = $this->prices->toArray();
+        usort($points, static fn (PricePoint $a, PricePoint $b): int => null === $b->response ? 1 : ($a->isBefore($b->response) ? -1 : 1));
+
+        return $points;
     }
 }
 ```
@@ -381,7 +495,8 @@ compares with. `priceDropped()` compares the two prices. `priceChangedAt` says w
 it is null for a drop that Index reported and we did not see happen. The price per m² is `priceEur / areaM2`, in
 DQL for the sort (`ORDER BY l.priceEur / l.areaM2`).
 
-`FetchRun` and `FetchResponse` are in "Response archive".
+`priceEur` is a rent for a month, `rooms` is a lower bound, and the point is null unless it is in Croatia ("The
+review"). `FetchRun`, `FetchResponse` and `PricePoint` are in "Response archive".
 
 ### The adapter contract
 
@@ -442,6 +557,7 @@ final readonly class ListingData
      * @param ?float              $floor            the lowest floor it can be, on the scale of Labels::FLOORS: -1 basement, 0 ground floor,
      *                                              0.5 raised ground floor, n the n-th floor, 100 and above the attics
      * @param ?float              $floorTo          the highest floor it can be: the same as $floor, unless the site gives a range
+     * @param ?float              $lat              the point of the flat, with $lon and $precision or not at all
      * @param ?\DateTimeImmutable $publishedAt      first publication on the site, when the list gives it
      * @param \DateTimeImmutable  $bumpedAt         the time the site sorts "newest" by: the last renewal, or the publication
      * @param bool                $promoted         shown out of order because the seller paid; never ends the paging
@@ -457,12 +573,18 @@ final readonly class ListingData
         public ?float $rooms,
         public ?float $floor,
         public ?float $floorTo,
+        public ?float $lat,
+        public ?float $lon,
+        public ?LocationPrecision $precision,
         public bool $privateSeller,
         public ?string $photoUrl,
         public ?\DateTimeImmutable $publishedAt,
         public \DateTimeImmutable $bumpedAt,
         public bool $promoted,
     ) {
+        if ((null === $lat) !== (null === $lon) || (null === $lat) !== (null === $precision) || null !== $lat && null !== $lon && !self::isInCroatia($lat, $lon)) {
+            throw new \InvalidArgumentException('A point is a latitude, a longitude and a precision, in Croatia. A placeholder such as (1, 1) must be null.');
+        }
         if ('' === $externalId || !str_starts_with($url, 'https://') || '' === $title) {
             throw new \InvalidArgumentException('A listing needs an id, an https URL and a title.');
         }
@@ -476,6 +598,12 @@ final readonly class ListingData
         if ((null === $floor) !== (null === $floorTo) || null !== $floor && ($floor < -1.0 || $floorTo < $floor)) {
             throw new \InvalidArgumentException('A floor is a range: both ends or none, from -1 up.');
         }
+    }
+
+    /** The box around Croatia. The sites put a point such as (1, 1) where the seller gave none. */
+    public static function isInCroatia(float $lat, float $lon): bool
+    {
+        return $lat > 42.0 && $lat < 47.0 && $lon > 13.0 && $lon < 20.0;
     }
 }
 ```
@@ -540,26 +668,23 @@ namespace App\Source;
 
 final readonly class ListingStore
 {
-    public function __construct(private EntityManagerInterface $em)
-    {
-    }
-
     /**
-     * Brings the listings up to date with one parsed response. $searched is the place the response was fetched
-     * for, $at is when. Does not flush: the caller's transaction also records that the response was parsed.
+     * Brings the listings up to date with one parsed response, for the place the response was fetched for.
+     * It works in the caller's transaction, which also records that the response was parsed.
      *
      * @param list<ListingData> $items
      *
      * @return list<Listing> the listings that did not exist before this call
      */
-    public function save(SourcePlace $searched, array $items, \DateTimeImmutable $at): array
+    public function save(EntityManagerInterface $em, FetchResponse $response, array $items): array
     {
+        $searched = $response->run->place;
         /** @var array<string, Listing> $known */
-        $known = $this->em->createQuery('SELECT l FROM '.Listing::class.' l INDEX BY l.externalId WHERE l.source = :source AND l.externalId IN (:ids)')
+        $known = $em->createQuery('SELECT l FROM '.Listing::class.' l INDEX BY l.externalId WHERE l.source = :source AND l.externalId IN (:ids)')
             ->setParameter('source', $searched->source)
             ->setParameter('ids', array_map(static fn (ListingData $item): string => $item->externalId, $items))
             ->getResult();
-        $places = $this->placesOf($searched->source);
+        $places = $this->placesOf($em, $searched->source);
 
         $new = [];
         foreach ($items as $item) {
@@ -567,14 +692,14 @@ final readonly class ListingStore
             foreach ($item->places as $ref) {
                 $key = self::key($place, $ref);
                 $place = $places[$key] ??= SourcePlace::discovered($place, $ref);
-                $this->em->persist($place);
+                $em->persist($place);
             }
             if (isset($known[$item->externalId])) {
-                $known[$item->externalId]->observe($place, $item, $at);
+                $known[$item->externalId]->observe($place, $item, $response);
             } else {
                 // Kept in $known: offset paging repeats an item when a new listing arrives between two pages.
-                $new[] = $known[$item->externalId] = new Listing($place, $item, $at);
-                $this->em->persist($known[$item->externalId]);
+                $new[] = $known[$item->externalId] = new Listing($place, $item, $response);
+                $em->persist($known[$item->externalId]);
             }
         }
 
@@ -586,10 +711,10 @@ final readonly class ListingStore
      *
      * @return array<string, SourcePlace>
      */
-    private function placesOf(Source $source): array
+    private function placesOf(EntityManagerInterface $em, Source $source): array
     {
         $places = [];
-        foreach ($this->em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
+        foreach ($em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
             if (null !== $place->parent) {
                 $places[self::key($place->parent, new PlaceRef(null, $place->name))] = $place;
             }
@@ -641,7 +766,7 @@ district is saved, it is in the city, and the unknown name is a row that waits f
 
 Mapping a place is `SourcePlace::mapTo()`: one row changes, and the unmapped places below it follow. Every listing
 of those places is in the new location from that moment. **No response is parsed again and no listing row is
-written**, so it also works for listings whose responses were thinned. Measured in `prove.php` for Zagreb: the
+written**, so it also works for listings whose bodies retention has removed. Measured in `prove.php` for Zagreb: the
 first runs name 127 places (51 on Oglasnik, 47 on Index, 29 on Njuškalo) and all 178 listings are in Zagreb. A rule
 then maps the 38 places that have the name of a district. After it, 176 listings are in a district, the 88
 neighbourhood places have followed their districts, and the `listing` and `fetch_response` tables are byte for
@@ -649,7 +774,7 @@ byte what they were.
 
 Parsing the archive again still resolves places, and it finds the same rows: the 09:00 run and the full replays
 in `prove.php` add no place and lose no mapping. A replay changes a listing's place only when the parser reads the
-location differently than before, through the "at `lastSeenAt`" case of `observe()`.
+location differently than before, through the "`lastResponse` itself" case of `observe()`.
 
 ### How each site names a place
 
@@ -664,6 +789,10 @@ district, a neighbourhood): the mapping says that.
 
 `proto/cities.php` runs the same on seven cities, from Split to Makarska: 706 listings, each with at most one
 place below its city.
+
+A record that is not in the searched place is refused and named in `parse_error`: Oglasnik's page of Osijek,
+parsed as if Zagreb had been searched, gives no listing (`prove.php`, review 8). Oglasnik and Index are checked
+by the id in the record's path, Njuškalo by the name of the city when a city was searched.
 
 A site's id finds a place wherever it sits in the tree. A name finds it only under its parent, because "Centar"
 is a place in several cities. The only unique key is `(source, external_id)`. There is none on `(parent, name)`: a
@@ -689,8 +818,8 @@ in our tree Kostrena is its own municipality: the place is mapped there, and its
 namespace App\Source;
 
 /**
- * The rule that maps places without a person: an unmapped place gets the one location directly below its own
- * that has the same name. Names are compared without case, diacritics and punctuation, and without the words
+ * The rule that maps places without a person: an unmapped place whose parent is mapped gets the one location
+ * directly below its own that has the same name. Names are compared without case, diacritics and punctuation, and without the words
  * that the registers put in front of a name. A near spelling ("Kostabella", "Gornji grad / Centar") is left to a person.
  */
 final readonly class MapPlacesByName
@@ -708,6 +837,10 @@ final readonly class MapPlacesByName
         $below = [];
         // By id: a place is older than the places below it, so a district is mapped before its neighbourhoods are tried.
         foreach ($this->em->getRepository(SourcePlace::class)->findBy(['mapped' => false], ['id' => 'ASC']) as $place) {
+            if (false === $place->parent?->mapped) {
+                // Its location is only inherited, from higher up than its parent. A name found there says nothing about it.
+                continue;
+            }
             $in = $place->location;
             $below[spl_object_id($in)] ??= $this->em->getRepository(Location::class)->findBy(['parent' => $in]);
             $same = array_filter($below[spl_object_id($in)], static fn (Location $location): bool => self::key($location->name) === self::key($place->name));
@@ -736,7 +869,9 @@ final readonly class MapPlacesByName
 }
 ```
 
-A place is mapped without a person when exactly one location directly below its own has the same name. Names are
+A place is mapped without a person when its parent is mapped and exactly one location directly below its own
+has the same name. An unmapped parent means that the place has its location only by inheritance, from higher up,
+and a name found there says nothing: "Maksimir" below an unknown district is not the district Maksimir. Names are
 compared without case, diacritics and punctuation, and without the words "Gradska četvrt", "Gradski kotar" and
 "Mjesni odbor" in front. A near spelling stays on the unmapped list for a person: "Kostabella" for "Costabella",
 "Gornji grad / Centar" for "Gornji grad". A wrong automatic mapping puts listings into the wrong district without
@@ -755,7 +890,7 @@ other.
 OpenStreetMap, for five cities.
 
 1. **`location.ref` says where a row comes from**: `dgu:<local id>` (`dgu:JLS.0052000140`), `osm:r<id>` for a
-   relation and `osm:n<id>` for a node, `manual:<slug>` for a row that a person made. It is not null and unique,
+   relation, `osm:w<id>` for a way and `osm:n<id>` for a node, `manual:<slug>` for a row that a person made. It is not null and unique,
    and `Location` refuses anything else. No single source has the whole tree: DGU's open data stops at the
    settlement, so the districts come from OpenStreetMap, and some names of the sites are in neither (7 to 35% of
    the neighbourhood names, by city and site). The prefix keeps the three kinds of key apart, and an import of one source
@@ -828,7 +963,7 @@ are the locations of the watched places, the districts are their children.
 - `Listing` lost `city`, `district` and `neighbourhood` and got `place` and `floorTo`. The index on
   `(city_id, first_seen_at)` went with the column.
 - `ListingData` has `places` where it had `district` and `neighbourhood`.
-- `SourceAdapter`, `ListingStore`, `FetchNewest` and `FetchRun` take a `SourcePlace` where they took a `CitySource`.
+- `SourceAdapter`, the fetch and `FetchRun` take a `SourcePlace` where they took a `CitySource`.
 - A replay now also finds or adds places, and stays idempotent.
 - The map (in "Later") gets the point of a district from `location`, not from what Oglasnik says.
 - Dedupe (in "Later") can compare locations across sites, which names could not do outside Zagreb.
@@ -836,15 +971,37 @@ are the locations of the watched places, the districts are their children.
 ## 4. Response archive
 
 Every response that `parse()` reads is stored before anyone parses it, with any status, whether the parser can
-read it or not. The listings are then a view of the archive: any stored response can be parsed again, at any time
-and in any order, and the rows come out the same.
+read it or not. The listings are then a view of the archive, with this contract and no more:
+
+- **Applying a response is idempotent.** Parsing a stored response a second time changes nothing.
+- **A rebuild is deterministic.** The responses that are kept, applied in the order they were fetched, always give
+  the same rows.
+- **A response that is applied late** (it failed or waited while later ones were parsed) puts its price into the
+  price history at its place in the order and can move `firstSeenAt` and `publishedAt` back. It does not change
+  what the listing shows now.
 
 ```text
 fetchPage() ──> store: body file, then fetch_response row ──> parse() ──> listings and "parsed" mark, one transaction
                 (committed here: nothing after this point can lose the response)
 ```
 
-### The two tables
+### The tables
+
+```php
+// proto/src/Source/FetchMode.php
+namespace App\Source;
+
+enum FetchMode: string
+{
+    /** From page 1 down to the watermark. Only this mode moves the watermark. */
+    case Newest = 'newest';
+    /**
+     * A number of pages from where the last reconcile run stopped, whatever is known already. It is the only way an
+     * old listing is read again: a price that changes without a renewal never comes back to page 1.
+     */
+    case Reconcile = 'reconcile';
+}
+```
 
 ```php
 // proto/src/Source/RunOutcome.php
@@ -853,16 +1010,24 @@ namespace App\Source;
 /** How a fetch run ended. A run without an outcome is still going, or its process died. */
 enum RunOutcome: string
 {
-    /** Reached a listing older than the newest one of an earlier run. */
+    /** The first run of a place: there was no watermark to reach, so its newest listing becomes the watermark. */
+    case Baseline = 'baseline';
+    /** Reached a listing older than the watermark: everything newer than the watermark was in this run. */
     case CaughtUp = 'caught_up';
-    /** Reached the last page of the site's list: every listing the site has for the city was in this run. */
+    /** Reached the last page of the site's list. It says nothing about a listing that was not in the run. */
     case Exhausted = 'exhausted';
-    /** Stopped at the page limit. Older listings may be unseen. */
+    /** The page limit ended the run first. In the Newest mode the watermark was not reached, and it stays where it was. */
     case Capped = 'capped';
     /** The site answered with a block or a captcha. */
     case Blocked = 'blocked';
-    /** No answer: network, DNS, timeout. */
+    /** No answer from the site, or the response could not be stored, read back or saved. */
     case Failed = 'failed';
+
+    /** Only these say that nothing between the old watermark and the newest listing of the run was left out. */
+    public function movesWatermark(): bool
+    {
+        return \in_array($this, [self::Baseline, self::CaughtUp, self::Exhausted], true);
+    }
 }
 ```
 
@@ -870,12 +1035,16 @@ enum RunOutcome: string
 // proto/src/Entity/FetchRun.php
 namespace App\Entity;
 
-/** One attempt to fetch the newest listings of one place from one site. Rows are never changed after finish(). */
+/** One attempt to fetch pages of one place from one site. Rows are never changed after finish(). */
 #[ORM\Entity]
 class FetchRun
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
+
+    /** The last page that was fetched. Null: none. The next reconcile run goes on from here. */
+    #[ORM\Column(nullable: true)]
+    public private(set) ?int $toPage = null;
 
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $finishedAt = null;
@@ -883,13 +1052,15 @@ class FetchRun
     #[ORM\Column(length: 16, nullable: true, enumType: RunOutcome::class)]
     public private(set) ?RunOutcome $outcome = null;
 
-    /** Why the run is Blocked or Failed. */
+    /** Why the run is Blocked or Failed: the first thing that went wrong, as it was thrown. */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public private(set) ?string $error = null;
 
     /**
-     * The newest bumpedAt among the listings of this run that are not promoted. Set only when the paging came to
-     * its end (CaughtUp, Exhausted, Capped). The next run stops when it reaches a listing older than this.
+     * The watermark: the newest bumpedAt among the listings of this run that are not promoted. Null unless the
+     * run was in the Newest mode and its outcome says that nothing between the old watermark and that listing
+     * was left out (RunOutcome::movesWatermark()). The next run stops at a listing older than the newest
+     * watermark of its place.
      */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $newestBumpedAt = null;
@@ -898,16 +1069,22 @@ class FetchRun
         /** The watched place whose listings the run asked for. */
         #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'fetch_run_place')]
         public private(set) SourcePlace $place,
+        #[ORM\Column(length: 16, enumType: FetchMode::class)]
+        public private(set) FetchMode $mode,
+        /** The first page of the run: 1 in the Newest mode. */
+        #[ORM\Column]
+        public private(set) int $fromPage,
         #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
         public private(set) \DateTimeImmutable $startedAt,
     ) {
     }
 
-    public function finish(RunOutcome $outcome, \DateTimeImmutable $now, ?\DateTimeImmutable $newestBumpedAt = null, ?string $error = null): void
+    public function finish(RunOutcome $outcome, \DateTimeImmutable $now, ?int $toPage, ?\DateTimeImmutable $newestBumpedAt = null, ?string $error = null): void
     {
         $this->outcome = $outcome;
         $this->finishedAt = $now;
-        $this->newestBumpedAt = $newestBumpedAt;
+        $this->toPage = $toPage;
+        $this->newestBumpedAt = FetchMode::Newest === $this->mode && $outcome->movesWatermark() ? $newestBumpedAt : null;
         $this->error = $error;
     }
 }
@@ -919,7 +1096,7 @@ namespace App\Entity;
 
 /**
  * One HTTP response of a run, stored before anyone parses it. The body is a file that ResponseArchive finds by
- * the site, the day of fetchedAt and bodySha256.
+ * the site, the day of fetchedAt and bodySha256. The row stays when the body is purged.
  */
 #[ORM\Entity]
 class FetchResponse
@@ -927,7 +1104,7 @@ class FetchResponse
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
-    /** The time the listings in this response were seen. Whole seconds, because Listing compares with it. */
+    /** The time the listings in this response were seen, in UTC and whole seconds, as the database keeps it. */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $fetchedAt;
 
@@ -938,6 +1115,10 @@ class FetchResponse
     /** Null when the last try read every listing. Otherwise what failed: the whole response, or some of its listings. */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public private(set) ?string $parseError = null;
+
+    /** When retention removed the body. The response can then not be parsed again. */
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
+    public private(set) ?\DateTimeImmutable $purgedAt = null;
 
     /** @param array<string, list<string>> $headers */
     public function __construct(
@@ -953,13 +1134,65 @@ class FetchResponse
         public private(set) string $bodySha256,
         \DateTimeImmutable $fetchedAt,
     ) {
-        $this->fetchedAt = $fetchedAt->setTime((int) $fetchedAt->format('G'), (int) $fetchedAt->format('i'), (int) $fetchedAt->format('s'));
+        // UTC first: the day in the path of the body must be the same before the row is saved and after it is read.
+        $this->fetchedAt = new \DateTimeImmutable('@'.$fetchedAt->getTimestamp());
+    }
+
+    /**
+     * Was this response fetched before the other? Two responses of one second are told apart by their ids,
+     * which the database gives in the order of storing.
+     */
+    public function isBefore(self $other): bool
+    {
+        return [$this->fetchedAt->getTimestamp(), $this->id] < [$other->fetchedAt->getTimestamp(), $other->id];
     }
 
     public function parsed(\DateTimeImmutable $now, ?string $error): void
     {
         $this->parsedAt = $now;
         $this->parseError = $error;
+    }
+
+    public function purged(\DateTimeImmutable $now): void
+    {
+        $this->purgedAt = $now;
+    }
+}
+```
+
+```php
+// proto/src/Entity/PricePoint.php
+namespace App\Entity;
+
+/**
+ * A price of a listing, at the first response in which we saw it after another price. A listing has one row
+ * for every change, not for every sighting. Listing::price() is the only writer.
+ */
+#[ORM\Entity]
+class PricePoint
+{
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    public private(set) ?int $id = null;
+
+    /** Null for the one point that is not ours: an earlier price that the site itself reports (Index). */
+    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
+    public private(set) ?\DateTimeImmutable $seenAt;
+
+    public function __construct(
+        #[ORM\ManyToOne(inversedBy: 'prices'), ORM\JoinColumn(nullable: false, foreignKeyName: 'price_point_listing')]
+        public private(set) Listing $listing,
+        #[ORM\Column]
+        public private(set) int $priceEur,
+        #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'price_point_response')]
+        public private(set) ?FetchResponse $response,
+    ) {
+        $this->seenAt = $response?->fetchedAt;
+    }
+
+    /** Does this point come before that response, in the order the responses were fetched? */
+    public function isBefore(FetchResponse $response): bool
+    {
+        return null === $this->response || $this->response->isBefore($response);
     }
 }
 ```
@@ -969,14 +1202,17 @@ Against the sketch:
 | Sketch | Here | Why |
 |---|---|---|
 | `fetch_run (source, city_id)` | `fetch_run (place_id)`, a reference to the watched `source_place` | The place has the site, the id the site is asked for, and the depth that `parse()` needs. The reference says that it exists. |
-| `outcome` | five cases, null while running | Each case is read by something: the stop rule (the three that end the paging), "gone" (`exhausted`), backoff (`blocked`, `failed`). |
-| | `newest_bumped_at` on the run | The stop rule of the next run. See "Fetch state". |
-| | `fetched_at` on the response | It is the time the listings in the response were seen. See "What a response may change". |
-| `body_path` | left out | It follows from the site, the day of `fetched_at` and `body_sha256`. A stored path would be a second copy of the three. |
+| | `mode`, `from_page`, `to_page` on the run | A reconcile run reads pages that the watermark would skip, and the next one goes on where it stopped. |
+| `outcome` | six cases, null while running | Each case is read by something: the watermark (`baseline`, `caught_up`, `exhausted`), the page limit of the next run (`capped`), backoff (`blocked`, `failed`). |
+| | `newest_bumped_at` on the run | The watermark. Only a run that left nothing out has one. See "Fetch state". |
+| | `fetched_at` on the response, in UTC | It is the time the listings in the response were seen. With the id it is the order of the responses. |
+| | `purged_at` on the response | Retention removes the body and keeps the row, because listings and price points refer to it for their order. |
+| `body_path` | left out | It follows from the site, the UTC day of `fetched_at` and `body_sha256`. A stored path would be a second copy of the three. |
 | `body_bytes` | left out | The file has its size. |
 | `headers` | kept, without `Set-Cookie` | A block shows in the headers, and they cannot be fetched again. A cookie is a session with the site (Index's `indexoglasi`, Njuškalo's `__uzm*`): the fetch needs it for the next request, the archive does not. |
 | zstd | gzip | See "gzip or zstd". |
 | `parsed_at`, `parse_error` | kept | `parse_error` also holds the listings that were skipped, so "everything that needs a fixed parser" is one condition. |
+| | `price_point` | The price before the current one cannot be told from two columns when responses are applied out of order or a price is hidden for a while. It is read off the ordered points. |
 
 ### Store, then parse
 
@@ -987,42 +1223,92 @@ namespace App\Source;
 /**
  * Keeps every response: the body as a gzip file under $dir, the rest as a FetchResponse row.
  * It never sees a request, so no request header and no token can end up in it.
+ * The bodies hold names and phone numbers of advertisers. So the folder is for the owner of the process only,
+ * it is never under public/, and purge() removes a body after $keepDays.
  */
 final readonly class ResponseArchive
 {
     public function __construct(
-        private EntityManagerInterface $em,
+        private Managers $managers,
         private Filesystem $files,
         private string $dir,
+        private int $keepDays = 30,
     ) {
+        if (str_contains($dir.'/', '/public/')) {
+            throw new \InvalidArgumentException('The archive holds personal data and cannot be in a folder that the web server serves.');
+        }
     }
 
     /**
      * The file first, then the row, so a row always has its body. A file without a row is harmless.
-     * The name is the hash of the body: storing the same body twice on one day writes one file.
+     * The name is the hash of the body: storing the same body twice on one day writes one file. A file that is
+     * there but does not hold that body is written again.
+     *
+     * @return int the id of the response
      */
-    public function store(FetchRun $run, RawResponse $raw, \DateTimeImmutable $now): FetchResponse
+    public function store(int $runId, RawResponse $raw, \DateTimeImmutable $now): int
     {
+        $run = $this->managers->current()->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId.");
         // Set-Cookie is a session with the site (Index's `indexoglasi`, Njuškalo's `__uzm*`), not a fact about the response.
         $headers = array_filter($raw->headers, static fn (string $name): bool => 'set-cookie' !== strtolower($name), \ARRAY_FILTER_USE_KEY);
-        $response = new FetchResponse($run, $raw->url, $raw->status, $headers, hash('sha256', $raw->body), $now);
-        if (!is_file($path = $this->path($response))) {
+        $sha = hash('sha256', $raw->body);
+        $path = $this->path(new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now));
+        if (null === $this->body($path, $sha)) {
+            $this->files->mkdir(\dirname($path), 0700);
+            $this->files->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
             $this->files->dumpFile($path, (string) gzencode($raw->body)); // writes a temporary file and renames it
+            $this->files->chmod($path, 0600);
         }
-        $this->em->persist($response);
-        $this->em->flush();
 
-        return $response;
+        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $raw, $headers, $sha, $now): int {
+            $em->persist($response = new FetchResponse($em->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId."), $raw->url, $raw->status, $headers, $sha, $now));
+            $em->flush();
+
+            return $response->id ?? throw new \LogicException();
+        });
     }
 
+    /** @throws ArchiveUnreadable */
     public function read(FetchResponse $response): RawResponse
     {
-        $body = gzdecode($this->files->readFile($this->path($response)));
-        if (false === $body || hash('sha256', $body) !== $response->bodySha256) {
-            throw new \RuntimeException(\sprintf('The body of response %d is damaged.', $response->id));
+        if (null !== $response->purgedAt) {
+            throw new ArchiveUnreadable(\sprintf('The body of response %d was removed by retention.', $response->id));
         }
+        $body = $this->body($this->path($response), $response->bodySha256)
+            ?? throw new ArchiveUnreadable(\sprintf('The body of response %d is missing or damaged.', $response->id));
 
         return new RawResponse($response->url, $response->status, $response->headers, $body);
+    }
+
+    /**
+     * Retention: removes the bodies of the days that ended more than $keepDays ago. Whole days, because the
+     * responses of a day can share a file. The rows stay, marked: listings and prices refer to them for their order.
+     *
+     * @return int how many responses lost their body
+     */
+    public function purge(\DateTimeImmutable $now): int
+    {
+        $before = new \DateTimeImmutable('@'.$now->getTimestamp())->setTime(0, 0)->modify(\sprintf('-%d days', $this->keepDays));
+
+        return $this->managers->write(function (EntityManagerInterface $em) use ($before, $now): int {
+            $responses = $em->createQuery('SELECT r FROM '.FetchResponse::class.' r WHERE r.fetchedAt < :before AND r.purgedAt IS NULL')
+                ->setParameter('before', $before)
+                ->getResult();
+            foreach ($responses as $response) {
+                $this->files->remove($this->path($response));
+                $response->purged($now);
+            }
+
+            return \count($responses);
+        });
+    }
+
+    /** The body in a file, when the file is there and holds what its name says. */
+    private function body(string $path, string $sha): ?string
+    {
+        $body = is_file($path) ? @gzdecode((string) file_get_contents($path)) : false;
+
+        return false !== $body && hash('sha256', $body) === $sha ? $body : null;
     }
 
     private function path(FetchResponse $response): string
@@ -1038,13 +1324,14 @@ namespace App\Source;
 
 /**
  * Parses one archived response and brings the listings up to date with it. The fetch calls this right after
- * storing a response. The reparse command calls it for any stored response, in the order they were fetched.
+ * storing a response. The reparse command calls it for the stored responses, in the order they were fetched.
+ * Applying a response twice is the same as applying it once.
  */
 final readonly class ApplyResponse
 {
     /** @param array<string, SourceAdapter> $adapters by the value of their Source */
     public function __construct(
-        private EntityManagerInterface $em,
+        private Managers $managers,
         private ResponseArchive $archive,
         private ListingStore $store,
         private array $adapters,
@@ -1054,23 +1341,26 @@ final readonly class ApplyResponse
     /**
      * @return ?ParsedPage null when the parser could not read the response; the error is then on the response
      *
-     * @throws SourceBlocked after recording it on the response
+     * @throws SourceBlocked     after recording it on the response
+     * @throws ArchiveUnreadable when the body cannot be read: the response stays unparsed, and no parser is blamed
      */
-    public function __invoke(FetchResponse $response, \DateTimeImmutable $now): ?ParsedPage
+    public function __invoke(int $responseId, \DateTimeImmutable $now): ?ParsedPage
     {
+        $response = $this->managers->current()->find(FetchResponse::class, $responseId) ?? throw new \LogicException("No response $responseId.");
         $place = $response->run->place;
+        $raw = $this->archive->read($response);
         try {
-            $page = $this->adapters[$place->source->value]->parse($this->archive->read($response), $place);
+            $page = $this->adapters[$place->source->value]->parse($raw, $place);
         } catch (\Throwable $e) {
-            $response->parsed($now, $e::class.': '.$e->getMessage());
-            $this->em->flush();
+            $this->managers->write(static fn (EntityManagerInterface $em) => $em->find(FetchResponse::class, $responseId)?->parsed($now, $e::class.': '.$e->getMessage()));
 
             return $e instanceof SourceBlocked ? throw $e : null;
         }
 
         // One transaction: the listings never hold half a response, and a response marked as parsed is in them.
-        $this->em->wrapInTransaction(function () use ($response, $place, $page, $now): void {
-            $this->store->save($place, $page->items, $response->fetchedAt);
+        $this->managers->write(function (EntityManagerInterface $em) use ($responseId, $page, $now): void {
+            $response = $em->find(FetchResponse::class, $responseId) ?? throw new \LogicException("No response $responseId.");
+            $this->store->save($em, $response, $page->items);
             $response->parsed($now, [] === $page->skipped ? null : implode("\n", $page->skipped));
         });
 
@@ -1080,42 +1370,136 @@ final readonly class ApplyResponse
 ```
 
 ```php
-// proto/src/Source/FetchNewest.php
+// proto/src/Source/FetchHistory.php
 namespace App\Source;
 
-/** One run: fetches the pages of one watched place until it reaches what an earlier run has seen. */
-final readonly class FetchNewest
+/** The state of the fetch. All of it is read from fetch_run: no row is ever updated to hold state. */
+final readonly class FetchHistory
+{
+    public function __construct(private Managers $managers)
+    {
+    }
+
+    /** The watermark of a place: where a run in the Newest mode may stop. Null before the first run that set one. */
+    public function watermark(SourcePlace $place): ?\DateTimeImmutable
+    {
+        $newest = $this->managers->current()
+            ->createQuery('SELECT MAX(r.newestBumpedAt) FROM '.FetchRun::class.' r WHERE r.place = :place')
+            ->setParameter('place', $place)
+            ->getSingleScalarResult();
+
+        return null === $newest ? null : new \DateTimeImmutable((string) $newest, new \DateTimeZone('UTC'));
+    }
+
+    /**
+     * How many runs in the Newest mode have ended at the page limit since the watermark last moved. Each of them
+     * left the listings between the limit and the watermark unread. More than one in a row means that the limit
+     * is too low for what the site publishes between two runs.
+     */
+    public function cappedInARow(SourcePlace $place): int
+    {
+        $outcomes = $this->managers->current()
+            ->createQuery('SELECT r.outcome FROM '.FetchRun::class.' r WHERE r.place = :place AND r.mode = :mode AND r.outcome IS NOT NULL ORDER BY r.id DESC')
+            ->setParameter('place', $place)
+            ->setParameter('mode', FetchMode::Newest)
+            ->setMaxResults(100)
+            ->getSingleColumnResult();
+        $capped = 0;
+        foreach ($outcomes as $outcome) {
+            // Doctrine gives the column as the enum or as its text, by the kind of query.
+            $outcome = $outcome instanceof RunOutcome ? $outcome : RunOutcome::from(\is_string($outcome) ? $outcome : '');
+            if (RunOutcome::Capped === $outcome) {
+                ++$capped;
+            } elseif ($outcome->movesWatermark()) {
+                break;
+            }
+        }
+
+        return $capped;
+    }
+
+    /** The page limit for the next run in the Newest mode: one more $base for every capped run, so that it gets there. */
+    public function pagesFor(SourcePlace $place, int $base, int $most): int
+    {
+        return min($most, $base * (1 + $this->cappedInARow($place)));
+    }
+
+    /**
+     * The page where the next reconcile run starts: the last page of the run before it, read once more, because
+     * listings move down a page when new ones arrive and up when one is removed. Page 1 after the last page.
+     */
+    public function reconcileFrom(SourcePlace $place): int
+    {
+        $last = $this->managers->current()
+            ->createQuery('SELECT r FROM '.FetchRun::class.' r WHERE r.place = :place AND r.mode = :mode AND r.toPage IS NOT NULL ORDER BY r.id DESC')
+            ->setParameter('place', $place)
+            ->setParameter('mode', FetchMode::Reconcile)
+            ->setMaxResults(1)
+            ->getOneOrNullResult();
+
+        return $last instanceof FetchRun && RunOutcome::Exhausted !== $last->outcome ? $last->toPage ?? 1 : 1;
+    }
+}
+```
+
+```php
+// proto/src/Source/FetchList.php
+namespace App\Source;
+
+/** Fetches pages of the list of one watched place. Every page is stored before it is parsed. */
+final readonly class FetchList
 {
     /** @param array<string, SourceAdapter> $adapters by the value of their Source */
     public function __construct(
-        private EntityManagerInterface $em,
+        private Managers $managers,
         private ResponseArchive $archive,
         private ApplyResponse $apply,
+        private FetchHistory $history,
         private array $adapters,
     ) {
     }
 
-    /** @param callable(): \DateTimeImmutable $clock */
-    public function __invoke(SourcePlace $place, int $maxPages, callable $clock): FetchRun
+    /**
+     * From page 1 down to the watermark, $pages at most. The watermark moves only when the run reached it or the
+     * last page. The first run of a place has none to reach and sets it.
+     *
+     * @param callable(): \DateTimeImmutable $clock
+     */
+    public function newest(SourcePlace $place, int $pages, callable $clock): FetchRun
     {
-        // The newest listing of the last run whose paging came to its end. A run that died or was blocked
-        // has none, so the next run pages past the point where that run stopped.
-        $since = $this->em->createQuery('SELECT MAX(r.newestBumpedAt) FROM '.FetchRun::class.' r WHERE r.place = :place')
-            ->setParameter('place', $place)
-            ->getSingleScalarResult();
-        $since = null === $since ? null : new \DateTimeImmutable((string) $since, new \DateTimeZone('UTC'));
+        return $this->run($place, FetchMode::Newest, 1, $pages, $this->history->watermark($place), $clock);
+    }
 
-        $run = new FetchRun($place, $clock());
-        $this->em->persist($run);
-        $this->em->flush();
+    /**
+     * $pages pages from where the last reconcile run stopped, whatever the watermark. It never moves the watermark.
+     *
+     * @param callable(): \DateTimeImmutable $clock
+     */
+    public function reconcile(SourcePlace $place, int $pages, callable $clock): FetchRun
+    {
+        return $this->run($place, FetchMode::Reconcile, $this->history->reconcileFrom($place), $pages, null, $clock);
+    }
+
+    /** @param callable(): \DateTimeImmutable $clock */
+    private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark, callable $clock): FetchRun
+    {
+        $placeId = $place->id ?? throw new \LogicException('The place is not saved.');
+        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $mode, $from, $clock): int {
+            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), $mode, $from, $clock()));
+            $em->flush();
+
+            return $run->id ?? throw new \LogicException();
+        });
 
         $adapter = $this->adapters[$place->source->value];
-        $outcome = RunOutcome::Capped;
-        $newest = null;
+        // With no watermark there is nothing to reach: the first run of a place sets it.
+        $outcome = FetchMode::Newest === $mode && null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
+        $newest = $to = $error = null;
         try {
-            for ($page = 1; $page <= $maxPages; ++$page) {
-                $response = $this->archive->store($run, $adapter->fetchPage($place, $page), $clock());
-                $parsed = ($this->apply)($response, $clock());
+            for ($page = $from; $page < $from + $pages; ++$page) {
+                $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $clock());
+                $to = $page;
+                $parsed = ($this->apply)($responseId, $clock());
                 if (null === $parsed) {
                     continue; // The parser is broken, so the place in the list is unknown. Keep archiving up to the limit.
                 }
@@ -1130,102 +1514,126 @@ final readonly class FetchNewest
                     $outcome = RunOutcome::Exhausted;
                     break;
                 }
-                if (null !== $since && [] !== $bumped && min($bumped) < $since) {
+                if (null !== $watermark && [] !== $bumped && min($bumped) < $watermark) {
                     $outcome = RunOutcome::CaughtUp;
                     break;
                 }
             }
-            $run->finish($outcome, $clock(), $newest);
         } catch (SourceBlocked $e) {
-            $run->finish(RunOutcome::Blocked, $clock(), error: $e->getMessage());
+            [$outcome, $error] = [RunOutcome::Blocked, $e->getMessage()];
         } catch (\Throwable $e) {
-            $run->finish(RunOutcome::Failed, $clock(), error: $e::class.': '.$e->getMessage());
+            // Whatever failed, Managers::write() has left an open manager, so the run can say what it was.
+            [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];
         }
-        $this->em->flush();
 
-        return $run;
+        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $outcome, $clock, $to, $newest, $error): FetchRun {
+            $run = $em->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId.");
+            $run->finish($outcome, $clock(), $to, $newest, $error);
+
+            return $run;
+        });
     }
 }
 ```
 
-What is left behind when the process dies, and what the next run makes of it:
+What is left behind when something goes wrong, and what happens next:
 
-| Dies | Left behind | Next |
+| What goes wrong | Left behind | Next |
 |---|---|---|
-| while writing the body | a temporary file | Nothing points to it. Thinning removes it with its day. |
-| after the body, before the row | a body file without a row | The same. A later response with the same body reuses the file. |
-| after the row, before parsing | a response with `parsed_at` null | The reparse command reads it (`prove.php`: "a crash between storing a response and parsing it"). |
-| while saving listings | nothing: the transaction rolls back | The response still has `parsed_at` null. |
-| anywhere in a run | a run with `outcome` null | It has no `newest_bumped_at`, so the next run does not stop early because of it. |
+| the process dies while writing the body | a temporary file | Nothing points to it. Retention removes it with its day. |
+| it dies after the body, before the row | a body file without a row | The same. A later response with the same body reuses the file. |
+| it dies after the row, before parsing | a response with `parsed_at` null | The reparse command reads it (`prove.php`: "a crash between storing a response and parsing it"). |
+| a body file is there but damaged | a file with the right name and the wrong content | The next response with that body writes the file again (`prove.php`, review 9). |
+| the body cannot be read back | `ArchiveUnreadable`, the response unparsed, no `parse_error` | The run is `failed` with that error. A parser is never blamed for the archive. |
+| the parser cannot read one record | the other records saved, the record named in `parse_error` | A fixed parser reads the response again. |
+| another process holds the database | nothing | The write is tried again with a new manager, three times ("What SQLite needs"). |
+| a write fails for another reason | the response unparsed, the run `failed` with the first error | The reparse command, after the cause is fixed. |
+| the process dies anywhere in a run | a run with `outcome` null | It has no watermark, so the next run does not stop early because of it. |
 
-One run per site at a time (Symfony Lock): two parallel runs of one site could add the same place or the same
-listing twice, and a unique index would fail one of them. It is also what the sites' rate limits ask for.
+One run per site at a time (Symfony Lock around the run): that is what the sites' rate limits ask for. It is not
+what keeps the data right. Two runs can no longer damage each other, because every write is one short
+transaction that takes the database's write lock when it begins.
 
 ### What a response may change in a listing
 
-`save()` gets the time the response was fetched, never the time of parsing. `Listing::observe()` compares it with
-`lastSeenAt`, and that comparison is the whole rule:
+`ListingStore::save()` gets the response, and `Listing::observe()` compares it with `lastResponse`. Responses are
+ordered by `fetched_at` and then by id, so two responses of the same second are still one before the other.
 
-| The response was fetched | When it happens | `firstSeenAt` | `lastSeenAt` | Other columns | `previousPriceEur`, `priceChangedAt` |
+| The response is | When it happens | `firstSeenAt` | `lastSeenAt`, `lastResponse` | The columns | `price_point` |
 |---|---|---|---|---|---|
-| after `lastSeenAt` | every fetch; a replay that catches up in order | stays | moves to the response | taken from the response | set when the price differs, dated at the response |
-| at `lastSeenAt` | the latest response of a listing, parsed again: a fixed parser, a new column | stays | stays | taken from the response | stay |
-| before `lastSeenAt` | a response that failed or was pending, parsed after later ones | moves back to the response, if earlier | stays | stay | stay |
-| (no row yet) | the first response with the listing, live or replayed | the response | the response | taken from the response | the site's own earlier price, no date |
+| after `lastResponse` | every fetch; a replay in order | stays | move to the response | taken from the response | a point when the price differs from the point before |
+| `lastResponse` itself | the latest response of a listing, parsed again: a fixed parser, a new column | stays | stay | taken from the response | the response's own point is corrected, if the parser now reads another price |
+| before `lastResponse` | a response that failed or waited, parsed after later ones | moves back to the response, if earlier | stay | stay | a point at its place in the order, when the price differs from the point before it |
+| (no row yet) | the first response with the listing | the response | the response | taken from the response | the first point, and before it the site's own earlier price, without a date |
 
 `publishedAt` takes the earliest known value in every case.
 
-So a replay never invents a sighting at the time of the replay, never brings an old state back, and never dates a
-price change at the time of parsing. `prove.php` shows each line: a response that failed at 10:00 and is parsed at
-10:30 gives a listing first seen at 10:00 and a price change dated 10:00. A response that failed at 11:00 and is
-parsed after the 12:00 fetch only moves `firstSeenAt` back to 11:00. Parsing all responses again, in order or in
-reverse, changes nothing. Emptying two columns and parsing all responses again fills them and changes nothing else.
+`previous_price_eur` and `price_changed_at` on `listing` are not facts of their own. They are the last two points,
+read off after every change and kept on the row because the table marks and sorts by them. A hidden price is no
+point: after 900, 800, hidden, 850 the price before 850 is 800. Measured in `prove.php` (review 2): 900, 800 and
+850, parsed in the orders 1-2-3, 1-3-2 and 3-2-1, give the same three points and the same pair each time, and
+parsing all three again changes nothing.
 
-Two things the rule does not do. A price change that a late-parsed response would have shown is dated at the first
-later response that was parsed, not at the true hour (the 12:00 case in `prove.php`). And a parser fix that changes
-how a price is read corrects `priceEur` from the latest response, but not a `previousPriceEur` that the old parser
-got wrong.
+One case is dated late on purpose. A late response with a price that is neither the one before nor the one after
+it, between two sightings of the current price, means that the price went away and came back. The response in
+which it came back cannot be named any more, so the return is dated at the last sighting.
 
 ### The reparse command
 
-One command, `app:responses:parse`, that calls `ApplyResponse` for stored responses in the order of their ids:
-`--pending` (`parsed_at IS NULL`), `--failed` (`parse_error IS NOT NULL`) or `--all` (a new column). It is
-`ApplyResponse` and nothing else, so the fetch and the replay cannot drift apart. Measured: 12 to 16 ms a response over
-the 11 responses of `prove.php` (three runs), of which parsing takes 32 ms for an Oglasnik page, 1.5 ms for Index
-and 0.7 ms for Njuškalo. A year of one city is about 35,000 responses, so `--all` takes about 8 minutes (an
-estimate from 14 ms, on this machine).
+One command, `app:responses:parse`, that calls `ApplyResponse` for stored responses in the order
+`(fetched_at, id)`: `--pending` (`parsed_at IS NULL`), `--failed` (`parse_error IS NOT NULL`) or `--all` (a new
+column). It is `ApplyResponse` and nothing else, so the fetch and the replay cannot drift apart. A response whose
+body retention has removed is skipped. Measured: 12 to 16 ms a response over the 11 responses of `prove.php`, of
+which parsing takes 32 ms for an Oglasnik page, 1.5 ms for Index and 0.7 ms for Njuškalo. A year of one city is
+about 35,000 responses, so `--all` over a whole year would take about 8 minutes (an estimate from 14 ms, on this
+machine). With the default retention it is a month.
 
 ### Does `listing_raw` stay?
 
-No, and no pointer replaces it.
+No.
 
 - **Not as a cache.** Its job was to give a field back later. The archive does that for everything a site sent,
   not only for what an adapter chose to keep, and it does it when the parser was the broken part. A second raw
   store would have to be written by the same parser that the archive protects against.
-- **Not a pointer either.** "The response a listing was last seen in" is `fetch_response.fetched_at =
-  listing.last_seen_at` for the listing's site. A foreign key from `listing` to `fetch_response` would say
-  the same thing twice, and it would stand in the way of deleting old responses.
-- **What this costs.** After thinning, a listing that was last seen before the horizon keeps its columns, but a
-  column added later stays null for it: its response is gone. Such a listing has not been on the first pages of
-  its site for that long. If that is not acceptable, `listing_raw` comes back as a new table, filled from the
-  archive before the first thinning. Until thinning exists, nothing is lost.
+- **The listing points to its last response**, `listing.last_response_id`. That is not a way to the raw object:
+  it is the listing's place in the order of responses, which a time in whole seconds cannot give. The row of a
+  response outlives its body for that reason.
+- **What this costs.** After retention has removed a body, a listing that was last seen in it keeps its columns,
+  but a column added later stays null for it until the listing is seen again. With the default of 30 days that
+  is a listing that has not been on any fetched page for a month. If that is not acceptable, `listing_raw` comes
+  back as a new table, filled from the archive.
 
 ### Fetch state
 
-All of it is read from `fetch_run`. No row is ever updated to hold state.
+All of it is read from `fetch_run` (`FetchHistory`). No row is ever updated to hold state.
 
-- **since** (where the next run may stop): `MAX(newest_bumped_at)` over the runs of the watched place. Only a run
-  whose paging came to its end has a value, so a run that died or was blocked after page 1 cannot hide page 2.
-  This replaces the earlier rule that looked for a known listing with the same `bumpedAt`: that rule needed the
-  listings to be saved, and now a response can wait unparsed. The run stops at a listing that is *older* than
-  since. Bulk renewals do not fool it: 87 of the 100 newest Oglasnik ads were renewed within nine seconds, and a
-  rule of "a page with no new listing" would stop in front of a new private ad behind them.
-- **backoff**: the last runs of the site, newest first. A `blocked` or `failed` run and its `finished_at` say when
+- **The watermark** (where a run in the Newest mode may stop): `MAX(newest_bumped_at)` over the runs of the
+  watched place. A run has a value only when nothing between the old watermark and its newest listing was left
+  out: it reached a listing older than the watermark (`caught_up`), or the last page (`exhausted`), or it was the
+  first run of the place (`baseline`). The run stops at a listing that is *older* than the watermark. Bulk
+  renewals do not fool it: 87 of the 100 newest Oglasnik ads were renewed within nine seconds, and a rule of "a
+  page with no new listing" would stop in front of a new private ad behind them.
+- **The baseline.** The first run of a place has no watermark to reach. It reads its page limit, and its newest
+  listing becomes the watermark. What was on the site before that is not "missed": it comes in through
+  reconcile runs, like every old listing.
+- **A capped run** ended at its page limit before the watermark. It moves nothing, so the next run pages from
+  the top again and past the point where this one stopped. `FetchHistory::cappedInARow()` counts such runs since
+  the watermark last moved, and `pagesFor()` gives the next run one more base limit for each of them. Before,
+  a capped run moved the watermark, and the listings behind its last page were skipped for good: in the review's
+  probe, 30 listings, 16 of them private (`prove.php`, review 1). More than a few capped runs in a row are a
+  sign for a person: the base limit is too low for what the site publishes between two runs.
+- **Reconcile runs** (`FetchMode::Reconcile`) read a number of pages from where the last one stopped, whatever
+  the watermark, and start at page 1 again after the last page. They never move the watermark. They are the only
+  way an old listing is read again: a price that changes without a renewal never comes back to page 1
+  (`prove.php`, review 3). How many pages and how often is configuration. Zagreb on Njuškalo is about 130 pages.
+- **Backoff**: the last runs of the site, newest first. A `blocked` or `failed` run and its `finished_at` say when
   not to try again, and the number of such runs in a row says for how long.
-- **gone**: a run with outcome `exhausted` saw every listing the site has for the place. A listing of that site,
-  in a place below the searched one, with `last_seen_at` before that run's `started_at` is gone. The newest-first runs never prove this, so
-  it needs a full run now and then. No column until a screen needs it.
-- **enabled**: the one thing a person sets. It is `source_status (source, enabled)`, later.
+- **Gone is not inferred.** The first version does not say that a listing has left a site. A run that reached
+  the last page proves it only if every page between the first and the last was read without one skipped
+  record, in a time short enough that nothing moved between pages, and no run records that. `exhausted` means
+  "reached the last page" and nothing about a listing that was not in the run. `last_seen_at` is what a reader
+  gets.
+- **Enabled**: the one thing a person sets. It is `source_status (source, enabled)`, later.
 
 ### Files or a BLOB in SQLite
 
@@ -1246,7 +1654,7 @@ of the real volume (ZFS, not measured). What decides it is operation:
 
 - The database stays small (the listings of Zagreb are a few MB), so copying it, opening it with `sqlite3` and
   DBAL's table rebuilds stay fast. With BLOBs it grows by 1.9 GB a year for each city.
-- Thinning is deleting day folders. With BLOBs the file does not shrink until a vacuum, and `auto_vacuum` has to be
+- Retention is deleting files. With BLOBs the file does not shrink until a vacuum, and `auto_vacuum` has to be
   chosen before the first table exists.
 - A body can be read with `zcat`, and a test can take one as its fixture.
 
@@ -1282,23 +1690,25 @@ token response (a credential and no listing), Index's 202 answer that only names
 headers, and anything of a request. `ResponseArchive` is given a response and nothing else, so a request header or
 a token cannot reach it.
 
-The archive holds what the sites sent, so it holds names and phone numbers. That is within docs/pravno.md (nothing
-is shown or published), and it overrides rule 6 of NOTES.md ("do not store phone numbers or seller names by
-default"). Alen should confirm this. The bodies stay in `var/data`, and a body that becomes a test fixture is
-scrubbed first. Thinning also limits how long they are kept.
+The archive holds what the sites sent, so it holds names and phone numbers: 551 of the 559 Oglasnik ads in the
+saved list pages carry a contact. That is within docs/pravno.md (nothing is shown or published), and it overrides
+rule 6 of NOTES.md ("do not store phone numbers or seller names by default"). So:
 
-### Thinning, later
+- The folder is `var/data/responses/`, never under `public/`: `ResponseArchive` refuses such a path.
+- Folders are `0700` and bodies `0600`: only the user of the app reads them.
+- **Retention is on from the first day.** `ResponseArchive::purge()` removes the bodies of days that ended more
+  than `keepDays` ago, and marks the rows. The period is configuration with a default of 30 days. That is long
+  enough to notice a broken parser, fix it and parse again, and short for personal data. How long is right is
+  Alen's decision.
+- A body that becomes a test fixture is scrubbed first.
 
-Delete the `fetch_response` rows older than N days and their day folders. `fetch_run` rows stay: they are small and
-they are the fetch history. Nothing points to a response, so nothing else changes. At 220 KB a run, 90 days of one
-city are about 0.5 GB.
+At 220 KB a run, 30 days of one city are about 160 MB.
 
 ### What the archive changed elsewhere
 
 - `listing_raw`, `ListingData::$raw` and the two rules about raw (self-contained, no contact data) are gone.
   Adapters no longer cut anything out of what they store.
-- `Listing` and `ListingStore` take `$at`, the time of the response. No clock is read on the way from a response
-  to a row.
+- `Listing` and `ListingStore` take the response. No clock is read on the way from a response to a row.
 - `ListingStore::caughtUp()` is gone. The stop rule reads `fetch_run`. A response is one transaction. Before, a
   whole run was one, to protect the old stop rule.
 - `SourceAdapter::fetchPage()` returns the response unparsed, and `parse()` reads a response instead of one item.
@@ -1342,30 +1752,45 @@ CREATE TABLE listing (
     place_id           INTEGER      NOT NULL REFERENCES source_place (id),
     url                CLOB         NOT NULL,
     title              VARCHAR(255) NOT NULL,
-    price_eur          INTEGER      DEFAULT NULL,
-    previous_price_eur INTEGER      DEFAULT NULL,
-    price_changed_at   DATETIME     DEFAULT NULL,
+    price_eur          INTEGER      DEFAULT NULL,        -- a rent for a month
+    previous_price_eur INTEGER      DEFAULT NULL,        -- read off price_point
+    price_changed_at   DATETIME     DEFAULT NULL,        -- read off price_point
     area_m2            DOUBLE PRECISION DEFAULT NULL,
-    rooms              DOUBLE PRECISION DEFAULT NULL,
+    rooms              DOUBLE PRECISION DEFAULT NULL,    -- a lower bound
     floor              DOUBLE PRECISION DEFAULT NULL,
     floor_to           DOUBLE PRECISION DEFAULT NULL,
+    lat                DOUBLE PRECISION DEFAULT NULL,    -- with lon and location_precision, or none of the three
+    lon                DOUBLE PRECISION DEFAULT NULL,
+    location_precision VARCHAR(16)  DEFAULT NULL,        -- LocationPrecision
     private_seller     BOOLEAN      NOT NULL,
     photo_url          CLOB         DEFAULT NULL,
     published_at       DATETIME     DEFAULT NULL,
     bumped_at          DATETIME     NOT NULL,
     first_seen_at      DATETIME     NOT NULL,
-    last_seen_at       DATETIME     NOT NULL
+    last_seen_at       DATETIME     NOT NULL,
+    last_response_id   INTEGER      NOT NULL REFERENCES fetch_response (id)   -- the place in the order of responses
 );
 CREATE UNIQUE INDEX ON listing (source, external_id);   -- the identity; also serves the lookup of the write path
+
+CREATE TABLE price_point (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+    listing_id  INTEGER  NOT NULL REFERENCES listing (id),
+    price_eur   INTEGER  NOT NULL,
+    response_id INTEGER  DEFAULT NULL REFERENCES fetch_response (id),   -- the first response with this price after another
+    seen_at     DATETIME DEFAULT NULL                                   -- its fetched_at; null with response_id: the site's own earlier price
+);
 
 CREATE TABLE fetch_run (
     id               INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     place_id         INTEGER     NOT NULL REFERENCES source_place (id),
+    mode             VARCHAR(16) NOT NULL,               -- FetchMode: newest or reconcile
+    from_page        INTEGER     NOT NULL,
+    to_page          INTEGER     DEFAULT NULL,           -- the last page that was fetched
     started_at       DATETIME    NOT NULL,
     finished_at      DATETIME    DEFAULT NULL,
-    outcome          VARCHAR(16) DEFAULT NULL,           -- RunOutcome
+    outcome          VARCHAR(16) DEFAULT NULL,           -- RunOutcome; null: running, or the process died
     error            CLOB        DEFAULT NULL,
-    newest_bumped_at DATETIME    DEFAULT NULL
+    newest_bumped_at DATETIME    DEFAULT NULL            -- the watermark, when this run moved it
 );
 
 CREATE TABLE fetch_response (
@@ -1373,13 +1798,17 @@ CREATE TABLE fetch_response (
     run_id      INTEGER     NOT NULL REFERENCES fetch_run (id),
     url         CLOB        NOT NULL,
     status      INTEGER     NOT NULL,
-    headers     CLOB        NOT NULL,                    -- JSON
+    headers     CLOB        NOT NULL,                    -- JSON, without Set-Cookie
     body_sha256 VARCHAR(64) NOT NULL,
-    fetched_at  DATETIME    NOT NULL,
+    fetched_at  DATETIME    NOT NULL,                    -- UTC; with id, the order of the responses
     parsed_at   DATETIME    DEFAULT NULL,
-    parse_error CLOB        DEFAULT NULL
+    parse_error CLOB        DEFAULT NULL,
+    purged_at   DATETIME    DEFAULT NULL                 -- retention removed the body
 );
 ```
+
+All times are UTC. `price_point` has no unique key on `(listing_id, response_id)`: Doctrine writes new rows
+before it deletes old ones, and a corrected point of one response is both in one flush.
 
 `listing.source` repeats `place.source`. It stays because the identity of a listing is `(source, external_id)`,
 and a unique index cannot reach into another table. `Listing` sets it from the place and never changes it.
@@ -1413,6 +1842,7 @@ namespace App\Doctrine;
  * What every connection to the SQLite file needs. The fetch writes while requests read:
  * WAL lets them, NORMAL is the durability that WAL is meant to run with, and a writer waits for a lock for
  * five seconds before it fails. SQLite checks foreign keys only when a connection asks for it.
+ * The transaction mode is an attribute of PHP's SQLite driver. The PHP 8.6 of the image has it.
  */
 final class ConfigureSqlite implements Middleware
 {
@@ -1426,6 +1856,11 @@ final class ConfigureSqlite implements Middleware
                 $connection->exec('PRAGMA journal_mode = WAL');
                 $connection->exec('PRAGMA synchronous = NORMAL');
                 $connection->exec('PRAGMA busy_timeout = 5000');
+                // A transaction takes the write lock when it begins, not at its first write. A second writer then
+                // waits for the busy timeout. Without this it reads first and fails at once when it comes to write.
+                $native = $connection->getNativeConnection();
+                \assert($native instanceof \PDO);
+                $native->setAttribute(\Pdo\Sqlite::ATTR_TRANSACTION_MODE, \Pdo\Sqlite::TRANSACTION_MODE_IMMEDIATE);
 
                 return $connection;
             }
@@ -1434,10 +1869,76 @@ final class ConfigureSqlite implements Middleware
 }
 ```
 
+```php
+// proto/src/Doctrine/Managers.php
+namespace App\Doctrine;
+
+/**
+ * The entity manager in use, and the one way to write with it. In the app this is Doctrine's ManagerRegistry
+ * (getManager() and resetManager()).
+ *
+ * Doctrine closes an entity manager when a transaction fails. So nothing keeps an entity across write(): a
+ * service takes ids and finds the entities again inside.
+ */
+final class Managers
+{
+    private const int ATTEMPTS = 3;
+
+    private EntityManagerInterface $current;
+
+    /** @param \Closure(): EntityManagerInterface $open */
+    public function __construct(private readonly \Closure $open)
+    {
+        $this->current = $open();
+    }
+
+    public function current(): EntityManagerInterface
+    {
+        return $this->current;
+    }
+
+    /**
+     * One write transaction. SQLite has one writer at a time: when another process holds the database, the
+     * transaction is tried again with a new manager. Any other failure is thrown as it is, and the manager
+     * that current() gives after it is open, so the caller can still record what went wrong.
+     *
+     * @template T
+     *
+     * @param callable(EntityManagerInterface): T $write
+     *
+     * @return T
+     */
+    public function write(callable $write): mixed
+    {
+        for ($attempt = 1;; ++$attempt) {
+            $em = $this->current;
+            try {
+                return $em->wrapInTransaction(static fn (): mixed => $write($em));
+            } catch (\Throwable $e) {
+                $em->close();
+                $this->current = ($this->open)();
+                if (!$e instanceof RetryableException || self::ATTEMPTS === $attempt) {
+                    throw $e;
+                }
+            }
+        }
+    }
+}
+```
+
 1. **One middleware sets up every connection.** SQLite checks foreign keys only when the connection asks, and the
    other three pragmas let the fetch write while requests read. DoctrineBundle tags a DBAL middleware by
    autoconfiguration (read in the bundle's source, not run in the app). WAL keeps two more files beside the
    database, in the same volume: a backup copies all three, or checkpoints first.
+   **Writers take turns.** SQLite has one writer at a time. With the transaction mode `IMMEDIATE` a transaction
+   takes the write lock when it begins and a second writer waits for it, up to the busy timeout. Without it a
+   transaction that reads first fails at once when it comes to write behind another, whatever the timeout
+   (the review's probe). This is one lock for every writer, of every site and of the reparse command, and it is
+   held for a transaction, never for a request to a site. The attribute is in the PHP 8.6 of the image;
+   `composer.json` still allows 8.4, which should be raised with it.
+   **A failed transaction closes Doctrine's entity manager.** `Managers::write()` is the one way to write: it
+   tries a busy database again with a new manager, and after any other failure it leaves an open manager, so the
+   run can record what went wrong. No service keeps an entity across it. In the app this is `ManagerRegistry`.
 2. **Every foreign key has a name, and `doctrine.orm.use_schema_editor_api` is `true`.** ORM 3.8 asks for the
    option with a deprecation, and ORM 4 has nothing else. With it the ORM creates foreign keys without names, and
    DBAL 4.6 then reports a table with two of them as changed on every diff
@@ -1470,11 +1971,12 @@ decoded first three pages of Index. Counts over all five cities are from `php pr
 | `url` | `https://oglasnik.hr` + the `<a href>` of the listing in the HTML. The object has none. | `https://www.index.hr/oglasi` + `url` | `webUrl` |
 | `title` | `title` | `title` | `title` |
 | `places` | the entries of `location[]` after the searched place, each with `id` and `name` | `cityId`/`cityName` and `settlementId`/`settlementName`, without the levels at and above the searched place | `location` split at the first `" - "` and reversed, without the city when the city was searched. Names only. |
-| `priceEur` | `price.value`. 0 and 1 are placeholders: null. | `price`. 1 is a placeholder: null. | `price`. Null when 1, or when `isPriceOnRequest` or `hidePrice` (never seen in 155). |
+| `priceEur` | `price.value`. 0 and 1 are placeholders: null. | `price`, when `rentPriceType` is 1 (a month; all 222 saved ads). Another period, or the placeholder 1: null. | `price`. Null when 1, or when `isPriceOnRequest` or `hidePrice` (never seen in 155). |
 | `previousPriceEur` | none | `previousPrice` (7 of 48). 1 is a placeholder here too: null. | none |
 | `areaM2` | parameter `re_total_area` (100). 1 is a placeholder: null. | `summary.area` (48) | highlight `livingArea`, label `"66.5 m²"` (30) |
-| `rooms` | parameter `re_flat_room_number`: `garsonijera`, `2-sobni`, `5-sobni i više` (100) | `summary.numberOfRooms`, an integer 0 to 5 (48) | **not in the list.** From the title when it names them (17 of 30), else null. The detail has "Broj soba". |
+| `rooms` | parameter `re_flat_room_number`: `garsonijera`, `2-sobni`, `5-sobni i više` (100). The title is not read, also where it says more ("2,5s" beside `2-sobni`). | `summary.numberOfRooms`, an integer 0 to 5 (48) | "Soba: 3-3.5" or "Soba: 4+" in `abstract[]`, on the cards of some agencies: the lower end. Else from the title when it names them (17 of 30), a guess. Else null. The detail has "Broj soba". |
 | `floor`, `floorTo` | parameter `re_floor_number` (79 of 100), also a range: "6. - 10. kat" | **not in the list** (0). The detail has a number whose meaning is not known yet. | the `abstract[]` entry that reads as a floor (30), also "Potkrovlje" and "Penthouse" |
+| `lat`, `lon`, `precision` | none | `latitude`, `longitude`, and `isPreciseLocation` for exact or approximate. A point outside Croatia is a placeholder ((1, 1) was seen): null. | none in the list. The detail has an approximate point. |
 | `privateSeller` | `user.type` is `privatni korisnik` (1 of 100). `trgovina` and `tvrtka` are not. | not `legalEntity` (33 of 48) | included `ad-user`: `isAdOwnerResidentialSeller` (15 of 30) |
 | `photoUrl` | `media[0].listing` | `…/oglasi/api/image/direct/` + `images[0]` | `mainImage` → `browseVariation` → `url` |
 | `publishedAt` | never: `publish` is not the first publication (see below) | `postedTime`, unless it equals `renewalTime` (31 of 48) | `firstCreatedAt` (30) |
@@ -1488,7 +1990,8 @@ leaves. Njuškalo's `location` is "settlement - level above", and names of the l
 themselves ("Vrbani - Trešnjevka - Jug"), so the adapter splits at the first one. None of the 294 settlement
 names that Njuškalo has for Split, Rijeka, Osijek and Zadar contains `" - "`.
 
-**Rooms and floor scales.** `rooms`: 0 is a studio, halves are allowed, 5 means "5 or more". `floor` and
+**Rooms and floor scales.** `rooms`: 0 is a studio, halves are allowed, and the number is a lower bound: 5 means
+"5 or more", a range gives its lower end. `floor` and
 `floorTo`: -1 suteren, 0 prizemlje, 0.5 visoko prizemlje, n for the n-th floor (1 to 99), 100 potkrovlje, 100.5
 visoko potkrovlje, 101 penthouse, and two different numbers for a range. `Labels::FLOORS` is the one table of
 the named floors, for reading a label and for showing one. `Labels` maps the sites' words to both scales.
@@ -1511,11 +2014,11 @@ order. A promoted ad that we have never seen gets
 `firstSeenAt` = the time of that response, although it can be a year old. `bumpedAt` and `publishedAt` let the UI
 tell "new on the site" from "new to us".
 
-**Price changes.** When a later response has another price, `observe()` moves the old price to `previousPriceEur`
-and sets `priceChangedAt` to the time of that response. Both prices must be known: a price that disappears or
-appears is not a change. Index also reports a drop that happened before we saw the listing. That fills
-`previousPriceEur` on the first sighting, and `priceChangedAt` stays null. Only the last change is kept
-(model-rationale.md, "Price history").
+**Price changes.** Every price of a listing is a row of `price_point`, at the first response that had it after
+another price. `previousPriceEur` and `priceChangedAt` are the last two points. A hidden price is no point, so a
+price that disappears and comes back is compared with the price before the gap. Index also reports a drop that
+happened before we saw the listing. That is a point without a date, before the first of ours, and
+`priceChangedAt` stays null for it.
 
 **Njuškalo's website** (the fallback) gives the same `ListingData` with less: `priceFormatted` is text, there is no
 first publication, and `promotedListings[]` are promoted. Its responses are HTML, so `parse()` tells the two kinds
@@ -1524,8 +2027,8 @@ apart by the URL of the response.
 ## 7. Later, without reshaping
 
 The rule that decides what waits: **a value that the archive can give back is not stored until a screen needs
-it.** Adding it later is a nullable column plus `app:responses:parse --all` ("Response archive"). After thinning
-this holds for the listings seen since the horizon. A value that only exists at the moment we look (`firstSeenAt`,
+it.** Adding it later is a nullable column plus `app:responses:parse --all` ("Response archive"). With retention
+this holds for the listings seen since the bodies that are kept. A value that only exists at the moment we look (`firstSeenAt`,
 `lastSeenAt`, a price change, the outcome of a run) is stored from the first day.
 
 The rule for the shape of a later feature: **a plain column goes on the table it describes, and anything with a
@@ -1537,29 +2040,73 @@ once:
 ```text
 8 new tables      user, listing_mark, listing_photo, flat, flat_listing, listing_detail, source_status,
                   location_boundary
-10 indexes        all on the new tables
-5 plain columns   listing.lat, listing.lon, listing.location_precision, location.lat, location.lon
+11 indexes        all on the new tables
+2 plain columns   location.lat, location.lon
+1 view            listing_effective
 0 other           no table is dropped, copied or rebuilt
 ```
 
 It runs in a transaction with foreign keys on and no pragma, the rows of today's tables are unchanged, and the
 diff after it is empty (`proto/var/later.out`).
 
-**Map.** Three nullable columns on `listing`, set together or not at all by one method, and two on `location` for
-the bubble, filled by the import that seeds the tree. The outline of a county, a city or a district is
+**Map.** The point of a listing is on `listing` already (`lat`, `lon`, `location_precision`). The map adds two
+columns on `location` for the bubble, filled by the import that seeds the tree. The outline of a county, a city or a district is
 `location_boundary (id, location_id, geojson)` with `UNIQUE (location_id)`: a table of its own, so that no query
-for a location reads the large text. A neighbourhood has no row there. Index's list has `latitude`, `longitude` and
-`isPreciseLocation` (69 of 72 have a point, 5 are exact), so parsing the archive again fills them. Oglasnik has
+for a location reads the large text. A neighbourhood has no row there. Index's list has a point for 69 of 72
+ads, 5 of them exact. Oglasnik has
 no point for the flat, only the centre of each level of `location[]`, which the map does not need. Njuškalo has
 the point in the detail only (approximate, radius 500 m). A listing without a point is counted in the bubble of
 its location.
 
-**Detail fetch** (Njuškalo's rooms, point and gallery; Index's floor): `listing_detail`, one row per listing with
-its own `id` and `UNIQUE (listing_id)`. `listing` holds what the list says and `listing_detail` what the detail
-says, each a view of its own kind of response, so neither overwrites the other and both replay the same way. A
-screen that wants the best value takes `COALESCE(listing.rooms, listing_detail.rooms)`. A detail response is
-archived like a list page, and `parse()` knows it by its URL, so `fetch_response` gets no column. The adapters
-that have a detail get a second, optional interface.
+**The enrichment stage: `listing_detail` and the view `listing_effective`.** The first release reads lists only.
+Later the page of a listing is fetched once for every new listing that is worth it, with a request budget of
+its own. A detail run never moves the watermark: only a run in the Newest mode can.
+
+`listing` stays what the list says and `listing_detail` (one row per listing, its own `id`, `UNIQUE (listing_id)`)
+is what the detail says. Each is written by its own kind of response and neither by the other, so both replay
+the same way, and each keeps its own order of responses (`listing.last_response_id`,
+`listing_detail.response_id`). Which of the two a reader gets is decided in one place, a view:
+
+```sql
+-- proto/later/listing_effective.sql
+-- The golden layer: one row per listing with the value a reader gets for every field.
+-- This view is the only place that says who wins. Nothing is merged when a response is saved.
+--   The list owns what changes while a listing lives: price, renewal, seller type, title, photo, place, sightings.
+--   The detail wins where it is the site's structured value and the list may be a guess: rooms, floor, point.
+--   A floor and a point are taken whole from one side, never half from each.
+--   The first publication is the earliest date that either side has.
+CREATE VIEW listing_effective AS
+SELECT
+    l.id AS listing_id,
+    l.source, l.external_id, l.place_id, l.url, l.title, l.photo_url,
+    l.price_eur, l.previous_price_eur, l.price_changed_at,
+    l.private_seller, l.bumped_at, l.first_seen_at, l.last_seen_at,
+    l.area_m2,
+    COALESCE(d.rooms, l.rooms) AS rooms,
+    CASE WHEN d.floor IS NOT NULL THEN d.floor ELSE l.floor END AS floor,
+    CASE WHEN d.floor IS NOT NULL THEN d.floor_to ELSE l.floor_to END AS floor_to,
+    CASE WHEN d.lat IS NOT NULL THEN d.lat ELSE l.lat END AS lat,
+    CASE WHEN d.lat IS NOT NULL THEN d.lon ELSE l.lon END AS lon,
+    CASE WHEN d.lat IS NOT NULL THEN d.location_precision ELSE l.location_precision END AS location_precision,
+    CASE
+        WHEN d.published_at IS NULL THEN l.published_at
+        WHEN l.published_at IS NULL THEN d.published_at
+        ELSE MIN(l.published_at, d.published_at)
+    END AS published_at,
+    d.id IS NOT NULL AS has_detail
+FROM listing l
+LEFT JOIN listing_detail d ON d.listing_id = l.id
+```
+
+The table, the filters and the sort read the view. Nothing is merged when a response is saved, so a change of
+the precedence is a change of the view and needs no data to be rewritten. `later.php` checks the view: the
+detail's rooms, floor and point win over the list's, the earliest first publication is kept, and the price and
+the seller type stay the list's when a detail exists.
+
+A detail parser fills a column only where the detail is the better source. Index's detail says one room for a
+studio that its list calls 0, so for a studio it leaves `rooms` empty and the view falls back to the list.
+A detail response is archived like a list page, and `parse()` knows it by its URL, so `fetch_response` gets no
+column. The adapters that have a detail get a second, optional interface.
 
 **"Novo za pregled".** `user` (Symfony Security) and `listing_mark (id, user_id, listing_id, mark, marked_at)` with
 `UNIQUE (user_id, listing_id)`. `Mark` is `saved`, `hidden` or `later` (Z, N, K), and no row means unseen. The
@@ -1595,6 +2142,8 @@ no `CHECK` names the sites.
 | `proto/src/Entity/`, `proto/src/Source/`, `proto/src/Doctrine/` | the types of this document, in the app's namespaces |
 | `proto/later/Entity/` | the entities of the later features |
 | `proto/bootstrap.php` | the entity manager of every script: schema editor API on, the SQLite middleware |
+| `proto/Pipeline.php` | the services of the fetch, wired as the app would wire them, for the scripts |
+| `proto/later/listing_effective.sql` | the view that pools list and detail |
 | `proto/Seed.php` | the locations of a city from the extracts in `prototype/out/locations/`: a small part of the import |
 | `proto/doc.php` | keeps the code blocks of this document equal to the files; `verify.sh` runs it with `--check` |
 | `proto/prove.php` | schema and its empty diff, parsing of the saved responses, fetch runs through the archive, mapping of places, replays, constraints. Output: `proto/var/prove.out` |

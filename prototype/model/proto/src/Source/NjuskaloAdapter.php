@@ -33,7 +33,7 @@ final class NjuskaloAdapter implements SourceAdapter
             try {
                 $items[] = $this->item($ad, $included, $place);
             } catch (\Throwable $e) {
-                $skipped[] = \sprintf('ad %s: %s', $ad->at('id')->isNull() ? '?' : $ad->at('id')->id(), $e->getMessage());
+                $skipped[] = \sprintf('ad %s: %s', $ad->at('id')->describe(), $e->getMessage());
             }
         }
 
@@ -53,14 +53,19 @@ final class NjuskaloAdapter implements SourceAdapter
                 $area = $highlight->at('label')->number();
             }
         }
-        $floor = null;
+        $floor = $rooms = null;
         foreach ($ad->at('abstract')->items() as $abstract) {
             $floor ??= Labels::floor($abstract->at('value')->string());
+            // Some agencies put "Soba: 3-3.5" on the card. Most cards have no room count.
+            $rooms ??= str_starts_with($abstract->at('value')->string(), 'Soba:') ? Labels::rooms($abstract->at('value')->string()) : null;
         }
         // `location` is text, the two lowest levels of the site's tree: "settlement - city or municipality".
         // The second name can hold " - " itself ("Vrbani - Trešnjevka - Jug"), the first never did in 294 names.
         // No ids. Below a county both names are ours to keep, below a city only the settlement.
         $names = array_reverse(explode(' - ', $ad->at('location')->string(), 2));
+        if (2 === \count($names) && 1 === $searched->depth() && $names[0] !== $searched->name) {
+            throw new \UnexpectedValueException('The ad is not in the place that was searched.');
+        }
         $places = [];
         foreach (\array_slice($names, 2 === \count($names) ? $searched->depth() : 0) as $name) {
             $places[] = new PlaceRef(null, $name);
@@ -75,10 +80,13 @@ final class NjuskaloAdapter implements SourceAdapter
             priceEur: $ad->at('isPriceOnRequest')->bool() || $ad->at('hidePrice')->bool() || $price <= 1 ? null : $price,
             previousPriceEur: null,
             areaM2: $area > 1 ? $area : null,
-            // The list has no room count. The detail has it ("Broj soba").
-            rooms: Labels::roomsInTitle($ad->at('title')->string()),
+            // Without a room count on the card, the title is the only source, and a guess. The detail has "Broj soba".
+            rooms: $rooms ?? Labels::roomsInTitle($ad->at('title')->string()),
             floor: $floor[0] ?? null,
             floorTo: $floor[1] ?? null,
+            lat: null,
+            lon: null,
+            precision: null,
             privateSeller: $related($resource, 'user', 'ad-user')->at('attributes', 'isAdOwnerResidentialSeller')->bool(),
             photoUrl: $related($related($resource, 'mainImage', 'ad-image'), 'browseVariation', 'ad-image-variation')->at('attributes', 'url')->stringOrNull(),
             publishedAt: new \DateTimeImmutable($ad->at('firstCreatedAt')->string()),

@@ -7,14 +7,22 @@ namespace App\Source;
 /** How a fetch run ended. A run without an outcome is still going, or its process died. */
 enum RunOutcome: string
 {
-    /** Reached a listing older than the newest one of an earlier run. */
+    /** The first run of a place: there was no watermark to reach, so its newest listing becomes the watermark. */
+    case Baseline = 'baseline';
+    /** Reached a listing older than the watermark: everything newer than the watermark was in this run. */
     case CaughtUp = 'caught_up';
-    /** Reached the last page of the site's list: every listing the site has for the city was in this run. */
+    /** Reached the last page of the site's list. It says nothing about a listing that was not in the run. */
     case Exhausted = 'exhausted';
-    /** Stopped at the page limit. Older listings may be unseen. */
+    /** The page limit ended the run first. In the Newest mode the watermark was not reached, and it stays where it was. */
     case Capped = 'capped';
     /** The site answered with a block or a captcha. */
     case Blocked = 'blocked';
-    /** No answer: network, DNS, timeout. */
+    /** No answer from the site, or the response could not be stored, read back or saved. */
     case Failed = 'failed';
+
+    /** Only these say that nothing between the old watermark and the newest listing of the run was left out. */
+    public function movesWatermark(): bool
+    {
+        return \in_array($this, [self::Baseline, self::CaughtUp, self::Exhausted], true);
+    }
 }

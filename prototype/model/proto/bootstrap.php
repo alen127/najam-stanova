@@ -5,6 +5,7 @@ declare(strict_types=1);
 // The entity manager that every script here uses, set up as the app should be.
 
 use App\Doctrine\ConfigureSqlite;
+use App\Doctrine\Managers;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Mapping\UnderscoreNamingStrategy;
@@ -26,4 +27,13 @@ function entityManager(?string $path = null, array $more = []): EntityManager
     $config->setMiddlewares([new ConfigureSqlite()]);
 
     return new EntityManager(DriverManager::getConnection(['driver' => 'pdo_sqlite'] + (null === $path ? ['memory' => true] : ['path' => $path]), $config), $config);
+}
+
+/**
+ * The managers of a database file: a new entity manager, on a new connection, whenever one is needed.
+ * Not for a database in memory, which is gone with its connection.
+ */
+function managers(string $path): Managers
+{
+    return new Managers(static fn (): EntityManager => entityManager($path));
 }
