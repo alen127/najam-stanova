@@ -8,10 +8,6 @@ Snimljeno 11. 12. 2026. Tri vrste aplikacija:
 
 ## Hrvatska
 
-**Stanovi Zagreb** (`alen/stanovi`, stanovi.spajza.org): naš postojeći agregator. Njuškalo i Index trenutno javljaju grešku.
-
-![Stanovi Zagreb](screenshots/01-stanovi-spajza.png)
-
 **najam.hr**: jedna pretraga za 8 oglasnika, ali bez scrapanja: složi filtrirane linkove na oglasnike i prikaže oglase koje agencije pošalju XML feedom.
 
 ![najam.hr](screenshots/02-najam-hr.png)
