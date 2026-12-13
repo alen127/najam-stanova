@@ -33,6 +33,7 @@ final readonly class FetchHistory
      */
     public function cappedInARow(SourcePlace $place): int
     {
+        /** @var list<string> $outcomes */
         $outcomes = $this->managers->current()
             ->createQuery('SELECT r.outcome FROM '.FetchRun::class.' r WHERE r.place = :place AND r.mode = :mode AND r.outcome IS NOT NULL ORDER BY r.id DESC')
             ->setParameter('place', $place)
@@ -40,9 +41,9 @@ final readonly class FetchHistory
             ->setMaxResults(100)
             ->getSingleColumnResult();
         $capped = 0;
+        // getSingleColumnResult() does not hydrate enums: each outcome is its text.
         foreach ($outcomes as $outcome) {
-            // Doctrine gives the column as the enum or as its text, by the kind of query.
-            $outcome = $outcome instanceof RunOutcome ? $outcome : RunOutcome::from(\is_string($outcome) ? $outcome : '');
+            $outcome = RunOutcome::from($outcome);
             if (RunOutcome::Capped === $outcome) {
                 ++$capped;
             } elseif ($outcome->movesWatermark()) {

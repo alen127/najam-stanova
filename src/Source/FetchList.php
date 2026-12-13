@@ -48,7 +48,6 @@ final readonly class FetchList
         });
 
         $adapter = $this->adapters->get($place->source->value);
-        // With no watermark there is nothing to reach: the first run of a place sets it.
         $outcome = FetchMode::Newest === $mode && null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
         $newest = $to = $error = null;
         try {

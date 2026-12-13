@@ -178,6 +178,6 @@ final class OglasnikAdapterTest extends TestCase
 
     private static function county(): Location
     {
-        return new Location(LocationKind::County, 'Grad Zagreb', 'osm:r1006', null);
+        return new Location(LocationKind::County, 'Grad Zagreb', 'osm:r1006');
     }
 }
