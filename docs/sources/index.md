@@ -36,3 +36,14 @@ Polja oglasa u `ads[]`: `id`, `code`, `title`, `price`, `priceM2`, `previousPric
 `postedTime` u listi je kod obnovljenih (nepromoviranih) oglasa vrijeme obnove; izvorni datum je u detalju.
 
 Broj telefona traži Cloudflare Turnstile captchu (`POST /akcije/oglas`, `intent=reveal-phone`) i ima dnevni limit.
+
+## Floor in the detail (`flatFloorPosition`)
+
+The values come from Index's own filter options: 31 basement, 1 ground floor, 2 raised ground floor, 3 to 26 floors
+1 to 24, 27 "25+", 28 attic, 29 high attic, 30 penthouse. So 9 is the 7th floor.
+
+## Promoted listings and paging
+
+With `sortOption` 4 in Zagreb, 27 promoted listings fill all of page 1 and the first 3 places of page 2. The first
+regular listing is on page 2, and after it the order by renewal holds. Page 1 alone never shows a new regular
+listing in Zagreb.
