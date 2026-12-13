@@ -105,6 +105,19 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
     }
 
+    public function testAPageThatTheParserFailsOnIsArchivedAndTheRunGoesOn(): void
+    {
+        $this->answers = [static fn (): MockResponse => new MockResponse('<html>A new layout</html>'), $this->page('zagreb-page-2.html')];
+
+        $display = $this->fetch(['--pages' => 2]);
+
+        self::assertStringContainsString('baseline, pages 1 to 2', $display);
+        self::assertCount(2, $this->requested);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_2]], $this->runs());
+        self::assertSame([['UnexpectedValueException: No "ad" object in the page.'], [null]], $this->connection->fetchAllNumeric('SELECT parse_error FROM fetch_response ORDER BY id'));
+        self::assertSame(100, $this->rows('listing'));
+    }
+
     public function testABlockEndsTheRunAsBlocked(): void
     {
         $this->answers = [static fn (): MockResponse => new MockResponse('<html>Access denied</html>', ['http_code' => 403])];
