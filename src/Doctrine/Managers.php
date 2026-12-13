@@ -49,6 +49,10 @@ final readonly class Managers
                 return $em->wrapInTransaction(static fn (): mixed => $write($em));
             } catch (\Throwable $e) {
                 $em->close();
+                // The new manager gets a new connection. DBAL counts a transaction before its BEGIN runs, so after
+                // a BEGIN that found the database busy the old connection would take the next BEGIN for a savepoint.
+                // https://github.com/doctrine/dbal/issues/7371#issuecomment-5889944684
+                $em->getConnection()->close();
                 $this->registry->resetManager();
                 if (!$e instanceof RetryableException || self::ATTEMPTS === $attempt) {
                     throw $e;
