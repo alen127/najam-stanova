@@ -35,7 +35,7 @@ services:
         - action: rebuild
           path: composer.lock
 
-  # Runs src/Source/FetchSchedule.php: the fetch every hour and the purge of the archive every day.
+  # Runs src/Fetch/FetchSchedule.php: the fetch every hour and the purge of the archive every day.
   worker:
     <<: *app
     command: [bin/console, messenger:consume, scheduler_default, -vv]

@@ -182,13 +182,19 @@ class Listing
 
     private function replaceOwnPoint(?PricePoint $own, ?int $price, FetchResponse $response): void
     {
-        null === $own || $this->prices->removeElement($own);
+        if (null !== $own) {
+            $this->prices->removeElement($own);
+        }
         if (null === $price) {
             return;
         }
         $before = $after = null;
         foreach ($this->ordered() as $point) {
-            $point->isBefore($response) ? $before = $point : $after ??= $point;
+            if ($point->isBefore($response)) {
+                $before = $point;
+            } else {
+                $after ??= $point;
+            }
         }
         if ($before?->priceEur === $price) {
             return;
@@ -210,7 +216,11 @@ class Listing
     {
         $last = null;
         foreach ($this->ordered() as $point) {
-            $point->priceEur === $last?->priceEur ? $this->prices->removeElement($point) : $last = $point;
+            if ($point->priceEur === $last?->priceEur) {
+                $this->prices->removeElement($point);
+            } else {
+                $last = $point;
+            }
         }
     }
 

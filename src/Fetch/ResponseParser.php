@@ -45,7 +45,11 @@ final readonly class ResponseParser
             $response->parsed($now, $failed->error);
             $this->em->flush();
 
-            return $e instanceof SourceBlocked ? throw $e : $failed;
+            if ($e instanceof SourceBlocked) {
+                throw $e;
+            }
+
+            return $failed;
         }
 
         $this->store->save($response, $page->items);

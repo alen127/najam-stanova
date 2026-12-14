@@ -133,7 +133,9 @@ final class OglasnikAdapter implements SourceAdapter
         for ($i = $start, $length = \strlen($json); $i < $length; ++$i) {
             if ('"' === $json[$i]) {
                 for (++$i; '"' !== $json[$i]; ++$i) {
-                    '\\' === $json[$i] && ++$i;
+                    if ('\\' === $json[$i]) {
+                        ++$i;
+                    }
                 }
             } elseif ('{' === $json[$i]) {
                 ++$depth;
