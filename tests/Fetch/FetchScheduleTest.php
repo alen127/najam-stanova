@@ -7,6 +7,8 @@ namespace App\Tests\Fetch;
 use App\Source\Source;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
+use Monolog\Handler\TestHandler;
+use Monolog\LogRecord;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -18,9 +20,7 @@ final class FetchScheduleTest extends KernelTestCase
 {
     use ClockSensitiveTrait;
 
-    private const string FETCH_ZAGREB = 'app:fetch oglasnik Zagreb --pages=5';
-    private const string FETCH_NJUSKALO_ZAGREB = 'app:fetch njuskalo Zagreb --pages=5';
-    private const string FETCH_INDEX_ZAGREB = 'app:fetch index Zagreb --pages=5';
+    private const array LISTS = ['app:fetch oglasnik Zagreb --pages=5', 'app:fetch njuskalo Zagreb --pages=5', 'app:fetch index Zagreb --pages=5'];
 
     private MockClock $clock;
 
@@ -33,22 +33,38 @@ final class FetchScheduleTest extends KernelTestCase
         ZagrebStory::load();
     }
 
-    public function testEveryHourItFetchesEveryWatchedPlaceOnceAndPurgesTheArchiveOnceADay(): void
+    public function testEveryHourItFetchesTheListsOfEveryWatchedPlaceThenTheDetailsOfIndexAndNjuskalo(): void
     {
         SourcePlaceFactory::createOne(['source' => Source::Njuskalo, 'externalId' => null, 'name' => 'Zagreb', 'location' => ZagrebStory::city()]);
 
-        $runs = $this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 24 * 60 + 10);
+        $runs = $this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 25 * 60 + 10);
 
         $fetches = array_filter($runs, static fn (array $run): bool => 'app:archive:purge' !== $run[1]);
-        self::assertCount(72, $fetches, 'Three watched places, 24 runs.');
-        foreach (array_chunk($fetches, 3) as $hour => [[$at, $first], [$sameAt, $second], [$alsoAt, $third]]) {
-            self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], [$first, $second, $third]);
-            self::assertEquals([$at, $at], [$sameAt, $alsoAt]);
+        self::assertCount(125, $fetches, 'Three watched places, two of them with details, 25 batches.');
+        $batches = array_chunk(array_values($fetches), 5);
+        foreach (\array_slice($batches, 0, 24) as $hour => $batch) {
+            $at = $batch[0][0];
+            self::assertEquals(array_fill(0, 5, $at), array_column($batch, 0));
+            self::assertSame(self::batch($batches[$hour + 1][0][0]), array_column($batch, 1));
             $fullHour = new \DateTimeImmutable('2026-12-14 13:00 UTC')->modify("+$hour hours");
             self::assertGreaterThanOrEqual($fullHour->modify('-10 minutes'), $at);
             self::assertLessThanOrEqual($fullHour->modify('+10 minutes'), $at);
         }
         self::assertEquals([[new \DateTimeImmutable('2026-12-15 03:30 UTC'), 'app:archive:purge']], array_values(array_diff_key($runs, $fetches)));
+    }
+
+    public function testEachBatchLogsWhenItWasDueWhenItStartedAndWhenTheNextOneIsDue(): void
+    {
+        $generator = new MessageGenerator($this->schedule(), 'default', $this->clock);
+        self::assertSame([], $this->runFor($generator, 30));
+        $this->clock->modify('2026-12-14 13:30 UTC');
+        $late = $this->runFor($generator, 0);
+        $next = $this->runFor($generator, 60);
+        $context = ['triggeredAt' => $late[0][0]->format(\DATE_ATOM), 'now' => '2026-12-14T13:30:00+00:00', 'nextTriggerAt' => $next[0][0]->format(\DATE_ATOM)];
+
+        $log = self::getContainer()->get('monolog.handler.records'); // @phpstan-ignore symfonyContainer.serviceNotFound (only `when@test` in config/packages/monolog.yaml has this handler)
+        \assert($log instanceof TestHandler);
+        self::assertTrue($log->hasInfoThatPasses(static fn (LogRecord $record): bool => $context === $record->context));
     }
 
     public function testTheJitterSpreadsTheRunsOverTenMinutesBeforeAndAfterTheFullHour(): void
@@ -65,16 +81,28 @@ final class FetchScheduleTest extends KernelTestCase
 
     public function testAWorkerThatWasDownRunsTheLastMissedFetchOnceWhenItStartsAgain(): void
     {
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 75), 1));
+        $generator = new MessageGenerator($this->schedule(), 'default', $this->clock);
+        $first = $this->runFor($generator, 75);
 
         // The kernel stays up: its shutdown would clear the state, which the test kernel does between tests.
         $this->clock->modify('2026-12-14 18:20 UTC');
         $restarted = new MessageGenerator($this->schedule(), 'default', $this->clock);
 
         $missed = $this->runFor($restarted, 0);
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($missed, 1), 'Five runs were missed, and the worker runs the last one.');
+        $next = $this->runFor($restarted, 60);
+        self::assertSame(self::LISTS, \array_slice(array_column($first, 1), 0, 3));
+        self::assertSame(self::batch($next[0][0]), array_column($missed, 1), 'Five batches were missed, and the worker runs the last one.');
         self::assertGreaterThanOrEqual(new \DateTimeImmutable('2026-12-14 17:50 UTC'), $missed[0][0]);
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($this->runFor($restarted, 60), 1), 'The next run is on time.');
+        self::assertGreaterThanOrEqual(new \DateTimeImmutable('2026-12-14 18:50 UTC'), $next[0][0], 'The next batch is on time.');
+        self::assertCount(5, $next);
+    }
+
+    /** @return list<string> the commands of a batch whose next batch is due at $next */
+    private static function batch(\DateTimeImmutable $next): array
+    {
+        $until = $next->modify('-1 minute')->format(\DATE_ATOM);
+
+        return [...self::LISTS, "app:fetch:details njuskalo Zagreb --limit=30 --until='$until'", "app:fetch:details index Zagreb --limit=30 --until='$until'"];
     }
 
     private function schedule(): Schedule
