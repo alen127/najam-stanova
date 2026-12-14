@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Source;
 
-use App\Entity\Location;
-use App\Entity\SourcePlace;
 use App\Source\Source;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\SourcePlaceFactory;
+use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
-use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Scheduler\Generator\MessageGenerator;
 use Symfony\Component\Scheduler\Schedule;
 
@@ -37,17 +35,12 @@ final class FetchScheduleTest extends KernelTestCase
         $container = self::getContainer();
         $container->get('cache.scheduler')->clear();
         TestSchema::recreate($container->get(EntityManagerInterface::class));
-        $seed = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:locations:seed'));
-        $seed->execute([]);
-        $seed->assertCommandIsSuccessful();
+        ZagrebStory::load();
     }
 
     public function testEveryHourItFetchesEveryWatchedPlaceOnceAndPurgesTheArchiveOnceADay(): void
     {
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-        $zagreb = $em->getRepository(Location::class)->findOneBy(['name' => 'Zagreb']) ?? throw new \LogicException();
-        $em->persist(new SourcePlace(Source::Njuskalo, null, 'Zagreb', null, $zagreb));
-        $em->flush();
+        SourcePlaceFactory::createOne(['source' => Source::Njuskalo, 'externalId' => null, 'name' => 'Zagreb', 'location' => ZagrebStory::city()]);
 
         $runs = $this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 24 * 60 + 10);
 
