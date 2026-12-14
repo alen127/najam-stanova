@@ -17,6 +17,7 @@ use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\JsonStreamer\Exception\ExceptionInterface as JsonStreamerException;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
@@ -175,13 +176,20 @@ final class NjuskaloAdapter implements SourceAdapter
             'Accept' => 'application/json',
             'Content-Type' => 'application/x-www-form-urlencoded;charset=UTF-8',
         ], 'grant_type=client_credentials');
-        $body = json_decode($response->getContent(false), true);
-        if (200 !== $response->getStatusCode() || !\is_array($body) || !\is_string($body['access_token'] ?? null) || !\is_int($body['expires_in'] ?? null)) {
+        $token = null;
+        if (200 === $response->getStatusCode()) {
+            try {
+                /** @var Token $token */
+                $token = $this->reader->read($response->getContent(false), Type::object(Token::class));
+            } catch (JsonStreamerException) {
+            }
+        }
+        if (!isset($token->accessToken, $token->expiresIn)) {
             throw new SourceBlocked(\sprintf('The token request got HTTP %d, %s.', $response->getStatusCode(), $response->getHeaders(false)['content-type'][0] ?? 'no content type'));
         }
-        $this->cache->save($item->set($body['access_token'])->expiresAfter($body['expires_in'] - self::TOKEN_MARGIN));
+        $this->cache->save($item->set($token->accessToken)->expiresAfter($token->expiresIn - self::TOKEN_MARGIN));
 
-        return $body['access_token'];
+        return $token->accessToken;
     }
 
     /**

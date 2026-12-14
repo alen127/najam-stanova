@@ -35,11 +35,13 @@ final class TurboStream
     {
         $stream = new self();
         $lines = array_values(array_filter(explode("\n", $body), static fn (string $line): bool => '' !== $line));
+        // @phpstan-ignore app.json (a line is a flat list of values that point to each other by index: no class can type it)
         $root = $stream->append(json_decode($lines[0] ?? throw new \UnexpectedValueException('The turbo-stream is empty.'), true, flags: \JSON_THROW_ON_ERROR));
         foreach (\array_slice($lines, 1) as $line) {
             if (1 !== preg_match('/^[PE](\d+):(.+)$/s', $line, $match)) {
                 throw new \UnexpectedValueException(\sprintf('A turbo-stream line starts with "%s".', substr($line, 0, 20)));
             }
+            // @phpstan-ignore app.json (as the first line)
             $stream->settled[(int) $match[1]] = $stream->append(json_decode($match[2], true, flags: \JSON_THROW_ON_ERROR));
         }
 

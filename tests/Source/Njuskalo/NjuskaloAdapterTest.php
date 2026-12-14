@@ -194,6 +194,23 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(3, $client->getRequestsCount());
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('notATokenWith200')]
+    public function testA200TokenResponseWithoutATokenIsABlock(string $body, string $type): void
+    {
+        $adapter = self::adapter(new MockHttpClient([new MockResponse($body, ['response_headers' => ['Content-Type: '.$type]])]));
+
+        $this->expectExceptionObject(new SourceBlocked('The token request got HTTP 200, '.$type.'.'));
+        $adapter->fetchPage(self::zagreb(), 1);
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function notATokenWith200(): iterable
+    {
+        yield 'an HTML page' => ['<html>captcha</html>', 'text/html'];
+        yield 'JSON without expires_in' => ['{"access_token":"T0KEN"}', 'application/json'];
+        yield 'a number as the token' => ['{"access_token":5,"expires_in":21600}', 'application/json'];
+    }
+
     public function testA401DropsTheTokenSoThatTheNextRunAsksForANewOne(): void
     {
         $json = ['response_headers' => ['Content-Type: application/json']];

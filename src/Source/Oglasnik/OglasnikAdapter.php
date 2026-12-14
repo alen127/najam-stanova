@@ -54,8 +54,8 @@ final class OglasnikAdapter implements SourceAdapter
         // The data is in React "flight" chunks, each a JavaScript string literal.
         $flight = '';
         foreach (\array_slice(explode('self.__next_f.push([1,"', $response->body), 1) as $part) {
-            /** @var string $chunk a JSON string literal, or json_decode() throws */
-            $chunk = json_decode('"'.substr($part, 0, (int) strpos($part, '"])')).'"', flags: \JSON_THROW_ON_ERROR);
+            /** @var string $chunk */
+            $chunk = $this->reader->read('"'.substr($part, 0, (int) strpos($part, '"])')).'"', Type::string());
             $flight .= $chunk;
         }
         preg_match_all('#href="(/stanovi-najam/[^"]*-oglas-(\d+))"#', $response->body, $links);

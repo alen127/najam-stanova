@@ -47,6 +47,13 @@ parameters:
                 -
                     position: 2
                     name: baseTimestamp
+        -
+            function: 'json_decode()'
+            message: 'it returns untyped arrays'
+            errorTip: 'Read JSON into typed classes with Symfony\Component\JsonStreamer\StreamReaderInterface, as src/Source/Njuskalo/Page.php shows.'
+            errorIdentifier: app.json
+            allowIn:
+                - tests/*
     disallowedMethodCalls:
         -
             method:

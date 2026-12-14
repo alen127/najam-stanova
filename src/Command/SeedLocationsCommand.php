@@ -7,6 +7,9 @@ namespace App\Command;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
+use App\Location\LocationFile;
+use App\Location\OsmElement;
+use App\Location\SitePlace;
 use App\Repository\LocationRepository;
 use App\Repository\SourcePlaceRepository;
 use App\Source\Source;
@@ -15,6 +18,8 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\TypeInfo\Type;
 
 #[AsCommand('app:locations:seed', 'Create the locations of data/locations/ and the places that the fetch watches')]
 final readonly class SeedLocationsCommand
@@ -23,6 +28,8 @@ final readonly class SeedLocationsCommand
         private EntityManagerInterface $em,
         private LocationRepository $locations,
         private SourcePlaceRepository $places,
+        /** @var StreamReaderInterface<covariant array<string, mixed>> */
+        private StreamReaderInterface $reader,
         #[Autowire('%kernel.project_dir%/data/locations')]
         private string $directory,
     ) {
@@ -48,14 +55,14 @@ final readonly class SeedLocationsCommand
 
     private function seed(string $file): void
     {
-        /** @var array{sites: array<string, array{county?: array{id: string, name: string}, city: array{id: string, name: string}, watched: bool}>, elements: list<array{type: string, id: int, tags: array<string, string>}>} $data */
-        $data = json_decode((string) file_get_contents($file), true, flags: \JSON_THROW_ON_ERROR);
-        $elements = $data['elements'];
+        /** @var LocationFile $data */
+        $data = $this->reader->read((string) file_get_contents($file), Type::object(LocationFile::class));
+        $elements = $data->elements;
 
-        $county = $this->location(LocationKind::County, self::one($file, $elements, LocationKind::County, static fn (array $e): bool => '4' === self::level($e)), null);
+        $county = $this->location(LocationKind::County, self::one($file, $elements, LocationKind::County, static fn (OsmElement $e): bool => '4' === self::level($e)), null);
         // A city is a relation of admin_level 7, named "Grad Osijek". Zagreb has none: OpenStreetMap draws the City of
         // Zagreb once, as the county. So the city of Zagreb is its place=city node.
-        $city = $this->location(LocationKind::City, self::one($file, $elements, LocationKind::City, static fn (array $e): bool => '7' === self::level($e) || ('node' === $e['type'] && 'city' === ($e['tags']['place'] ?? null))), $county);
+        $city = $this->location(LocationKind::City, self::one($file, $elements, LocationKind::City, static fn (OsmElement $e): bool => '7' === self::level($e) || ('node' === $e->type && 'city' === ($e->tags['place'] ?? null))), $county);
         foreach ($elements as $element) {
             if ('9' === self::level($element)) {
                 $this->location(LocationKind::District, $element, $city);
@@ -63,31 +70,29 @@ final readonly class SeedLocationsCommand
         }
 
         // A site's tree starts at the counties. Where the site has the city below its county, the county is a place too.
-        foreach ($data['sites'] as $source => $site) {
-            $parent = isset($site['county']) ? $this->place(Source::from($source), $site['county'], null, $county, false) : null;
-            $this->place(Source::from($source), $site['city'], $parent, $city, $site['watched']);
+        foreach ($data->sites as $source => $site) {
+            $parent = null === $site->county ? null : $this->place(Source::from($source), $site->county, null, $county, false);
+            $this->place(Source::from($source), $site->city, $parent, $city, $site->watched);
         }
     }
 
-    /** @param array{id: string, name: string} $site */
-    private function place(Source $source, array $site, ?SourcePlace $parent, Location $location, bool $watched): SourcePlace
+    private function place(Source $source, SitePlace $site, ?SourcePlace $parent, Location $location, bool $watched): SourcePlace
     {
-        $place = $this->places->findOneBy(['source' => $source, 'externalId' => $site['id']]);
+        $place = $this->places->findOneBy(['source' => $source, 'externalId' => $site->id]);
         if (null === $place) {
-            $this->em->persist($place = new SourcePlace($source, $site['id'], $site['name'], $parent, $location));
+            $this->em->persist($place = new SourcePlace($source, $site->id, $site->name, $parent, $location));
         }
         $place->watch($watched);
 
         return $place;
     }
 
-    /** @param array{type: string, id: int, tags: array<string, string>} $element */
-    private function location(LocationKind $kind, array $element, ?Location $parent): Location
+    private function location(LocationKind $kind, OsmElement $element, ?Location $parent): Location
     {
-        $ref = 'osm:'.$element['type'][0].$element['id'];
+        $ref = 'osm:'.$element->type[0].$element->id;
         $location = $this->locations->findOneBy(['ref' => $ref]);
         if (null === $location) {
-            $name = LocationKind::County === $kind ? $element['tags']['name'] : self::shortName($element['tags']['name']);
+            $name = LocationKind::County === $kind ? $element->tags['name'] : self::shortName($element->tags['name']);
             $this->em->persist($location = new Location($kind, $name, $ref, $parent));
         }
 
@@ -99,19 +104,16 @@ final readonly class SeedLocationsCommand
         return (string) preg_replace('/^(Grad|Općina|Gradska četvrt|Gradski kotar|Mjesni odbor) /u', '', $name);
     }
 
-    /** @param array{type: string, id: int, tags: array<string, string>} $element */
-    private static function level(array $element): ?string
+    private static function level(OsmElement $element): ?string
     {
-        return 'relation' === $element['type'] ? $element['tags']['admin_level'] ?? null : null;
+        return 'relation' === $element->type ? $element->tags['admin_level'] ?? null : null;
     }
 
     /**
-     * @param list<array{type: string, id: int, tags: array<string, string>}>           $elements
-     * @param callable(array{type: string, id: int, tags: array<string, string>}): bool $match
-     *
-     * @return array{type: string, id: int, tags: array<string, string>}
+     * @param list<OsmElement>           $elements
+     * @param callable(OsmElement): bool $match
      */
-    private static function one(string $file, array $elements, LocationKind $kind, callable $match): array
+    private static function one(string $file, array $elements, LocationKind $kind, callable $match): OsmElement
     {
         $found = array_values(array_filter($elements, $match));
         if (1 !== \count($found)) {
