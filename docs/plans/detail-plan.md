@@ -85,7 +85,7 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U4 Detail fetcher
 
-- [ ] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`, `src/Fetch/Deadline.php`,
+- [ ] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`,
   `src/Fetch/ResponseParser.php` (the detail branch), `src/Repository/FetchRunRepository.php`
   (`cappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
   their tests with a fake `DetailAdapter`.
