@@ -5,13 +5,13 @@ does.
 
 ## The archive comes first, and listings are a projection
 
-`FetchList` stores every response that an adapter's `parse()` reads before it parses it: list pages, block pages
-and Index's 202 redirect. `ApplyResponse` then turns one stored response into rows. `app:responses:parse` calls
-the same `ApplyResponse` for stored responses in the order `(fetched_at, id)`, so the fetch and a replay cannot
+`ListFetcher` stores every response that an adapter's `parse()` reads before it parses it: list pages, block pages
+and Index's 202 redirect. `ResponseParser` then turns one stored response into rows. `app:responses:parse` calls
+the same `ResponseParser` for stored responses in the order `(fetched_at, id)`, so the fetch and a replay cannot
 drift apart. The `listing` and `price_point` tables can be rebuilt from the archive at any time.
 
 - A broken parser loses nothing. The response stays in the archive with its `parse_error`, and
-  `app:responses:parse --failed` applies it again after the fix.
+  `app:responses:parse --failed` parses it again after the fix.
 - A new column of `listing` is a nullable column plus `app:responses:parse --all`. So a value that the archive
   can give back is not stored until a screen needs it. A value that exists only at the moment of the fetch (the
   time of a response, the outcome of a run, a price change) is stored from the first day.

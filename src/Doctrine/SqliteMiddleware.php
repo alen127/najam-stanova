@@ -14,7 +14,7 @@ use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
  * SQLite checks foreign keys only when a connection asks for it. The transaction mode is an attribute of PHP's
  * SQLite driver, not a pragma.
  */
-final class ConfigureSqlite implements Middleware
+final class SqliteMiddleware implements Middleware
 {
     public function wrap(Driver $driver): Driver
     {

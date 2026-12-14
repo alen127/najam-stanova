@@ -22,13 +22,13 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
 /** Every page is stored before it is parsed. */
-final readonly class FetchList
+final readonly class ListFetcher
 {
     public function __construct(
         private EntityManagerInterface $em,
         private ManagerRegistry $registry,
         private ResponseArchive $archive,
-        private ApplyResponse $apply,
+        private ResponseParser $parser,
         private FetchRunRepository $runs,
         private ClockInterface $clock,
         /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
@@ -42,7 +42,7 @@ final readonly class FetchList
     /** After capped runs, a run may read this many times its page limit to reach the watermark. */
     private const int MOST_PAGES_PER_LIMIT = 2;
 
-    public function newest(SourcePlace $place, int $pages): FetchRun
+    public function fetchNewest(SourcePlace $place, int $pages): FetchRun
     {
         $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
         $watermark = $this->runs->watermark($place);
@@ -58,11 +58,11 @@ final readonly class FetchList
                 $limiter->reserve()->wait();
                 $raw = $adapter->fetchPage($place, $page);
                 if (null !== $raw->redirectedFrom) {
-                    ($this->apply)($this->archive->store($run, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
+                    $this->parser->parse($this->archive->store($run, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
                 }
                 $response = $this->archive->store($run, $raw, $this->clock->now());
                 $to = $page;
-                $parsed = ($this->apply)($response, $this->clock->now());
+                $parsed = $this->parser->parse($response, $this->clock->now());
                 if ($parsed instanceof ParserFailed) {
                     continue;
                 }

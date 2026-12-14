@@ -6,8 +6,8 @@ namespace App\Tests\Command;
 
 use App\Archive\ResponseArchive;
 use App\Entity\FetchRun;
-use App\Fetch\ApplyResponse;
 use App\Fetch\ListingStore;
+use App\Fetch\ResponseParser;
 use App\Source\RawResponse;
 use App\Source\Source;
 use App\Tests\Factory\FetchRunFactory;
@@ -38,7 +38,7 @@ final class ParseResponsesCommandTest extends KernelTestCase
 
         $this->run = FetchRunFactory::createOne(['place' => SourcePlaceFactory::new(['source' => Source::Njuskalo])]);
         $this->site = new JsonAdapter();
-        $container->set(ApplyResponse::class, new ApplyResponse($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site])));
+        $container->set(ResponseParser::class, new ResponseParser($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site])));
     }
 
     public function testAResponseThatTheParserFailedOnParsesAfterTheFix(): void

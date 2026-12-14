@@ -7,7 +7,7 @@ namespace App\Tests\Doctrine;
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
-final class ConfigureSqliteTest extends KernelTestCase
+final class SqliteMiddlewareTest extends KernelTestCase
 {
     public function testTheConnectionRunsWithForeignKeysWalNormalSyncAndABusyTimeout(): void
     {

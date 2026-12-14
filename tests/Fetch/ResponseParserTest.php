@@ -9,8 +9,8 @@ use App\Archive\ResponseArchive;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Entity\Listing;
-use App\Fetch\ApplyResponse;
 use App\Fetch\ListingStore;
+use App\Fetch\ResponseParser;
 use App\Source\ParserFailed;
 use App\Source\RawResponse;
 use App\Source\Source;
@@ -24,13 +24,13 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class ApplyResponseTest extends KernelTestCase
+final class ResponseParserTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
     private Connection $connection;
     private ResponseArchive $archive;
     private JsonAdapter $site;
-    private ApplyResponse $apply;
+    private ResponseParser $parser;
     private string $dir;
     private FetchRun $run;
 
@@ -47,14 +47,14 @@ final class ApplyResponseTest extends KernelTestCase
         $this->run = FetchRunFactory::createOne(['place' => $place]);
 
         $this->site = new JsonAdapter();
-        $this->apply = new ApplyResponse($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
+        $this->parser = new ResponseParser($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
     }
 
     public function testANewListingIsSeenAtTheTimeOfItsResponseNotOfTheParsing(): void
     {
         $response = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
 
-        $this->apply($response);
+        $this->parse($response);
 
         self::assertSame(
             ['first_seen_at' => '2026-12-13 15:00:00', 'last_seen_at' => '2026-12-13 15:00:00', 'price_eur' => 900, 'previous_price_eur' => null, 'price_changed_at' => null],
@@ -65,7 +65,7 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testARenewalIsTheSameListing(): void
     {
-        $this->apply(
+        $this->parse(
             $this->respond('15:00', [['id' => 'A', 'price' => 900, 'bumped' => '2026-12-13 12:00 UTC', 'title' => 'Stan']]),
             $this->respond('16:05', [['id' => 'A', 'price' => 900, 'bumped' => '2026-12-13 16:00 UTC', 'title' => 'Stan, obnovljen']]),
         );
@@ -80,7 +80,7 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testAPriceChangeIsDatedAtTheResponseThatHadItFirst(): void
     {
-        $this->apply(
+        $this->parse(
             $this->respond('15:00', [['id' => 'A', 'price' => 900]]),
             $this->respond('16:00', [['id' => 'A', 'price' => 850]]),
             $this->respond('17:00', [['id' => 'A', 'price' => 850]]),
@@ -109,9 +109,9 @@ final class ApplyResponseTest extends KernelTestCase
             $this->respond('15:00:02', [['id' => 'A', 'price' => 850]]),
         ];
 
-        $this->apply(...array_map(static fn (int $i): int => $responses[$i], $order));
+        $this->parse(...array_map(static fn (int $i): int => $responses[$i], $order));
         $once = [$this->listing('A', 'price_eur, previous_price_eur, price_changed_at'), $this->prices('A')];
-        $this->apply(...$responses);
+        $this->parse(...$responses);
 
         self::assertSame([['price_eur' => 850, 'previous_price_eur' => 800, 'price_changed_at' => '2026-12-13 15:00:02'], [900, 800, 850]], $once);
         self::assertSame($once, [$this->listing('A', 'price_eur, previous_price_eur, price_changed_at'), $this->prices('A')], 'Parsing all three again changes nothing.');
@@ -120,7 +120,7 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testAHiddenPriceIsNoPrice(): void
     {
-        $this->apply(
+        $this->parse(
             $this->respond('15:00:00', [['id' => 'A', 'price' => 900]]),
             $this->respond('15:00:01', [['id' => 'A', 'price' => 800]]),
             $this->respond('15:00:02', [['id' => 'A', 'price' => null]]),
@@ -134,7 +134,7 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testTheEarlierPriceThatTheSiteReportsHasNoTimeOfChange(): void
     {
-        $this->apply($this->respond('15:00', [['id' => 'A', 'price' => 900, 'previous' => 1000]]));
+        $this->parse($this->respond('15:00', [['id' => 'A', 'price' => 900, 'previous' => 1000]]));
 
         self::assertSame(['price_eur' => 900, 'previous_price_eur' => 1000, 'price_changed_at' => null], $this->listing('A', 'price_eur, previous_price_eur, price_changed_at'));
         self::assertSame([1000, 900], $this->prices('A'));
@@ -142,7 +142,7 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testTheEarlierPriceThatTheSiteReportsStaysBeforeEveryPriceWeSaw(): void
     {
-        $this->apply(
+        $this->parse(
             $this->respond('15:00', [['id' => 'A', 'price' => 900, 'previous' => 1000]]),
             $this->respond('16:00', [['id' => 'A', 'price' => 800]]),
             $this->respond('17:00', [['id' => 'A', 'price' => 1000]]),
@@ -159,7 +159,7 @@ final class ApplyResponseTest extends KernelTestCase
         $between = $this->respond('15:00:01', [['id' => 'A', 'price' => 800]]);
         $last = $this->respond('15:00:02', [['id' => 'A', 'price' => 900]]);
 
-        $this->apply($first, $last, $between);
+        $this->parse($first, $last, $between);
 
         self::assertSame(['price_eur' => 900, 'previous_price_eur' => 800, 'price_changed_at' => '2026-12-13 15:00:02'], $this->listing('A', 'price_eur, previous_price_eur, price_changed_at'));
         self::assertSame([900, 800, 900], $this->prices('A'));
@@ -170,11 +170,11 @@ final class ApplyResponseTest extends KernelTestCase
         $morning = $this->respond('08:00', [['id' => 'Y', 'price' => 900]]);
         $late = $this->respond('11:00', [['id' => 'X', 'price' => 700, 'bumped' => '2026-12-13 10:50 UTC'], ['id' => 'Y', 'price' => 900]]);
         $noon = $this->respond('12:00', [['id' => 'X', 'price' => 700, 'bumped' => '2026-12-13 10:50 UTC'], ['id' => 'Y', 'price' => 850, 'bumped' => '2026-12-13 11:55 UTC']]);
-        $this->apply($morning, $noon);
+        $this->parse($morning, $noon);
         $columns = 'id, place_id, last_seen_at, last_response_id, title, price_eur, previous_price_eur, price_changed_at, bumped_at, floor';
         $before = $this->dump($columns);
 
-        $this->apply($late);
+        $this->parse($late);
 
         self::assertSame(['first_seen_at' => '2026-12-13 11:00:00', 'last_seen_at' => '2026-12-13 12:00:00'], $this->listing('X', 'first_seen_at, last_seen_at'));
         self::assertSame($before, $this->dump($columns), 'No state, no last_seen_at, no price change.');
@@ -187,7 +187,7 @@ final class ApplyResponseTest extends KernelTestCase
         $first = $this->respond('15:00:00.1', [['id' => 'A', 'price' => 900]]);
         $second = $this->respond('15:00:00.2', [['id' => 'A', 'price' => 800]]);
 
-        $this->apply($first, $second, $first);
+        $this->parse($first, $second, $first);
 
         self::assertSame(['price_eur' => 800, 'previous_price_eur' => 900, 'last_response_id' => $second], $this->listing('A', 'price_eur, previous_price_eur, last_response_id'));
         self::assertTrue($this->entity('A')->priceDropped());
@@ -195,19 +195,19 @@ final class ApplyResponseTest extends KernelTestCase
 
     public function testAResponseThatTheParserFailedOnIsParsedAgainAfterTheFix(): void
     {
-        $this->apply($this->respond('08:00', [['id' => 'Y', 'price' => 900]]));
+        $this->parse($this->respond('08:00', [['id' => 'Y', 'price' => 900]]));
         $before = $this->dump();
         $this->site->broken = new \UnexpectedValueException('Undefined array key "attributes"');
         $response = $this->respond('10:00', [['id' => 'X', 'price' => 700, 'bumped' => '2026-12-13 09:50 UTC'], ['id' => 'Y', 'price' => 850, 'bumped' => '2026-12-13 09:55 UTC']]);
 
-        self::assertInstanceOf(ParserFailed::class, ($this->apply)($this->response($response), new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
+        self::assertInstanceOf(ParserFailed::class, $this->parser->parse($this->response($response), new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
         $error = $this->connection->fetchOne('SELECT parse_error FROM fetch_response WHERE id = ?', [$response]);
         self::assertIsString($error);
         self::assertStringContainsString('Undefined array key "attributes"', $error);
         self::assertSame($before, $this->dump(), 'The listings are untouched.');
 
         $this->site->broken = null;
-        $this->apply($response);
+        $this->parse($response);
 
         self::assertSame(['first_seen_at' => '2026-12-13 10:00:00', 'last_seen_at' => '2026-12-13 10:00:00'], $this->listing('X', 'first_seen_at, last_seen_at'));
         self::assertSame(['price_eur' => 850, 'previous_price_eur' => 900, 'price_changed_at' => '2026-12-13 10:00:00'], $this->listing('Y', 'price_eur, previous_price_eur, price_changed_at'));
@@ -218,16 +218,16 @@ final class ApplyResponseTest extends KernelTestCase
     {
         $this->site->misreadPrices = 100;
         $response = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
-        $this->apply($response);
+        $this->parse($response);
 
         $this->site->misreadPrices = 0;
-        $this->apply($response);
+        $this->parse($response);
 
         self::assertSame(['price_eur' => 900, 'previous_price_eur' => null, 'price_changed_at' => null], $this->listing('A', 'price_eur, previous_price_eur, price_changed_at'));
         self::assertSame([900], $this->prices('A'));
     }
 
-    public function testApplyingEveryResponseAgainInAnyOrderChangesNothing(): void
+    public function testParsingEveryResponseAgainInAnyOrderChangesNothing(): void
     {
         $trnje = [['33', 'Trnje']];
         $responses = [
@@ -235,23 +235,23 @@ final class ApplyResponseTest extends KernelTestCase
             $this->respond('09:00', [['id' => 'A', 'price' => 900, 'bumped' => '2026-12-13 08:55 UTC', 'places' => $trnje], ['id' => 'B', 'price' => 450]]),
             $this->respond('10:00', [['id' => 'C', 'price' => 600, 'places' => [['33', 'Trnje'], ['34', 'Martinovka']]], ['id' => 'A', 'price' => 950, 'places' => $trnje]]),
         ];
-        $this->apply(...$responses);
+        $this->parse(...$responses);
         $before = [$this->dump(), $this->dump('*', 'price_point'), $this->dump('*', 'source_place')];
 
-        $this->apply(...$responses);
+        $this->parse(...$responses);
         self::assertSame($before, [$this->dump(), $this->dump('*', 'price_point'), $this->dump('*', 'source_place')], 'In the order they were fetched.');
-        $this->apply(...array_reverse($responses));
+        $this->parse(...array_reverse($responses));
         self::assertSame($before, [$this->dump(), $this->dump('*', 'price_point'), $this->dump('*', 'source_place')], 'Backwards.');
 
         $this->forgetColumnsAddedLater();
-        $this->apply(...$responses);
+        $this->parse(...$responses);
         self::assertSame($before[0], $this->dump());
     }
 
     public function testAPlaceWithoutAnIdIsFoundByItsNameUnderItsParent(): void
     {
         $vrbani = [[null, 'Trešnjevka - jug'], [null, 'Vrbani']];
-        $this->apply(
+        $this->parse(
             $this->respond('08:00', [
                 ['id' => 'A', 'price' => 900, 'places' => $vrbani],
                 ['id' => 'B', 'price' => 800, 'places' => [[null, 'Trnje'], [null, 'Vrbani']]],
@@ -273,7 +273,7 @@ final class ApplyResponseTest extends KernelTestCase
         $response = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
 
         try {
-            $this->apply($response);
+            $this->parse($response);
             self::fail('A block is thrown.');
         } catch (SourceBlocked) {
         }
@@ -290,8 +290,8 @@ final class ApplyResponseTest extends KernelTestCase
         new Filesystem()->dumpFile($this->dir.'/njuskalo/2026-12-13/'.$sha.'.gz', 'damaged');
 
         try {
-            $this->apply($response);
-            self::fail('A damaged body stops the apply.');
+            $this->parse($response);
+            self::fail('A damaged body stops the parse.');
         } catch (ArchiveUnreadable) {
         }
 
@@ -310,10 +310,10 @@ final class ApplyResponseTest extends KernelTestCase
         return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("2026-12-13 $time UTC"))->id ?? throw new \LogicException();
     }
 
-    private function apply(int ...$responses): void
+    private function parse(int ...$responses): void
     {
         foreach ($responses as $response) {
-            ($this->apply)($this->response($response), new \DateTimeImmutable('2026-12-13 18:00 UTC'));
+            $this->parser->parse($this->response($response), new \DateTimeImmutable('2026-12-13 18:00 UTC'));
         }
     }
 

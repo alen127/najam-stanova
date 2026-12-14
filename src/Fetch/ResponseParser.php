@@ -16,8 +16,8 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-/** Applying a response twice is the same as applying it once. */
-final readonly class ApplyResponse
+/** Parsing a response twice is the same as parsing it once. */
+final readonly class ResponseParser
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -33,7 +33,7 @@ final readonly class ApplyResponse
      * @throws SourceBlocked     after recording it on the response
      * @throws ArchiveUnreadable when the body cannot be read: the response stays unparsed, and no parser is blamed
      */
-    public function __invoke(FetchResponse $response, \DateTimeImmutable $now): ParsedPage|ParserFailed
+    public function parse(FetchResponse $response, \DateTimeImmutable $now): ParsedPage|ParserFailed
     {
         $place = $response->run->place;
         $adapter = $this->adapters->get($place->source->value);

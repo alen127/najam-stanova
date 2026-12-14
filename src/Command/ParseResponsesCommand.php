@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Archive\ArchiveUnreadable;
-use App\Fetch\ApplyResponse;
-use App\Fetch\Reparse;
+use App\Fetch\ReparseScope;
+use App\Fetch\ResponseParser;
 use App\Repository\FetchResponseRepository;
 use App\Source\ParsedPage;
 use App\Source\SourceBlocked;
@@ -22,7 +22,7 @@ final readonly class ParseResponsesCommand
 {
     public function __construct(
         private FetchResponseRepository $responses,
-        private ApplyResponse $apply,
+        private ResponseParser $parser,
         private ClockInterface $clock,
         private ServicesResetterInterface $resetter,
     ) {
@@ -35,9 +35,9 @@ final readonly class ParseResponsesCommand
         #[Option('Every response')] bool $all = false,
     ): int {
         $which = match ([$pending, $failed, $all]) {
-            [true, false, false] => Reparse::Pending,
-            [false, true, false] => Reparse::Failed,
-            [false, false, true] => Reparse::All,
+            [true, false, false] => ReparseScope::Pending,
+            [false, true, false] => ReparseScope::Failed,
+            [false, false, true] => ReparseScope::All,
             default => null,
         };
         if (null === $which) {
@@ -54,7 +54,7 @@ final readonly class ParseResponsesCommand
                 continue;
             }
             try {
-                $result = ($this->apply)($this->responses->find($response['id']) ?? throw new \LogicException(), $this->clock->now());
+                $result = $this->parser->parse($this->responses->find($response['id']) ?? throw new \LogicException(), $this->clock->now());
                 if (!$result instanceof ParsedPage) {
                     $errors[$response['id']] = $result->error;
                 } elseif ([] !== $result->skipped) {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Fetch;
 
 use App\Archive\ResponseArchive;
-use App\Fetch\ApplyResponse;
+use App\Fetch\ResponseParser;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
 use App\Tests\Factory\FetchRunFactory;
@@ -15,7 +15,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
-final class ApplyOglasnikPageTest extends KernelTestCase
+final class ParseOglasnikPageTest extends KernelTestCase
 {
     public function testTheZagrebPageBecomesOneHundredListingsEachWithItsPlace(): void
     {
@@ -23,13 +23,13 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         $em = $container->get(EntityManagerInterface::class);
         $connection = $em->getConnection();
         $archive = $container->get(ResponseArchive::class);
-        $apply = $container->get(ApplyResponse::class);
+        $parser = $container->get(ResponseParser::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
         $run = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()]);
         $body = (string) file_get_contents(__DIR__.'/../fixtures/oglasnik/zagreb.html');
         $response = $archive->store($run, new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
 
-        $page = $apply($response, new \DateTimeImmutable('2026-12-13 15:00:01 UTC'));
+        $page = $parser->parse($response, new \DateTimeImmutable('2026-12-13 15:00:01 UTC'));
         self::assertInstanceOf(ParsedPage::class, $page);
         self::assertCount(100, $page->items);
 
@@ -45,8 +45,8 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         self::assertSame(0, $connection->fetchOne('SELECT COUNT(*) FROM listing l JOIN source_place p ON p.id = l.place_id WHERE p.location_id <> ?', [ZagrebStory::city()->id]), 'Every listing is in Zagreb until its place is mapped.');
 
         $before = [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')];
-        $apply($response, new \DateTimeImmutable('2026-12-13 16:00 UTC'));
-        self::assertSame($before, [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')], 'Applying the page again changes nothing.');
+        $parser->parse($response, new \DateTimeImmutable('2026-12-13 16:00 UTC'));
+        self::assertSame($before, [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')], 'Parsing the page again changes nothing.');
     }
 
     private function dump(Connection $connection, string $table): string

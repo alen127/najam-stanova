@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Fetch\FetchList;
+use App\Fetch\ListFetcher;
 use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
 use App\Source\Source;
@@ -20,7 +20,7 @@ final readonly class FetchCommand
 {
     public function __construct(
         private SourcePlaceRepository $places,
-        private FetchList $list,
+        private ListFetcher $fetcher,
         private LockFactory $locks,
     ) {
     }
@@ -49,7 +49,7 @@ final readonly class FetchCommand
             return Command::FAILURE;
         }
         try {
-            $run = $this->list->newest($place, $pages);
+            $run = $this->fetcher->fetchNewest($place, $pages);
         } finally {
             $lock->release();
         }
