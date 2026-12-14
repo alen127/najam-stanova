@@ -7,8 +7,6 @@ namespace App\Entity;
 use App\Repository\SourcePlaceRepository;
 use App\Source\PlaceRef;
 use App\Source\Source;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -29,10 +27,6 @@ class SourcePlace
     #[ORM\Column]
     public private(set) bool $mapped;
 
-    /** @var Collection<int, self> */
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'parent')]
-    private Collection $children;
-
     public function __construct(
         #[ORM\Column(length: 16, enumType: Source::class)]
         public private(set) Source $source,
@@ -41,7 +35,7 @@ class SourcePlace
         public private(set) ?string $externalId,
         #[ORM\Column]
         public private(set) string $name,
-        #[ORM\ManyToOne(inversedBy: 'children'), ORM\JoinColumn(foreignKeyName: 'source_place_parent')]
+        #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'source_place_parent')]
         public private(set) ?self $parent,
         Location $location,
         /** The fetch asks the site for the listings of this place. Set for the cities that this instance follows. */
@@ -50,22 +44,14 @@ class SourcePlace
     ) {
         $this->location = $location;
         $this->mapped = true;
-        $this->children = new ArrayCollection();
     }
 
     public static function discovered(self $parent, PlaceRef $ref): self
     {
         $place = new self($parent->source, $ref->externalId, $ref->name, $parent, $parent->location);
         $place->mapped = false;
-        $parent->children->add($place);
 
         return $place;
-    }
-
-    public function mapTo(Location $location): void
-    {
-        $this->mapped = true;
-        $this->moveTo($location);
     }
 
     public function watch(bool $watched): void
@@ -77,13 +63,5 @@ class SourcePlace
     public function depth(): int
     {
         return null === $this->parent ? 0 : 1 + $this->parent->depth();
-    }
-
-    private function moveTo(Location $location): void
-    {
-        $this->location = $location;
-        foreach ($this->children as $child) {
-            $child->mapped || $child->moveTo($location);
-        }
     }
 }

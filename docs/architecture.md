@@ -58,9 +58,9 @@ of our locations.
 
 - The fetch never writes `location`. It adds every place that a site names to `source_place`, unmapped, with
   the location of its parent. A listing with an unknown district is still in its city.
-- Mapping a place (`SourcePlace::mapTo()`) changes one row, and the unmapped places below it follow. No response
-  is parsed again and no listing row is written, so a mapping also reaches listings whose bodies retention has
-  removed.
+- Mapping a place is not built yet. A mapping is meant to change one row, and the unmapped places below it
+  follow. No response is parsed again and no listing row is written, so a mapping also reaches listings whose
+  bodies retention has removed.
 - A site's id finds its place anywhere in the tree. A name (Njuškalo's list has names only) finds it only under
   its parent, because "Centar" is a place in several cities. So the only unique key is `(source, external_id)`.
 - A mapped place does not have to lie inside the location of its parent. Oglasnik lists Kostrena under Rijeka,
@@ -185,10 +185,10 @@ text by itself.
 - Reconcile runs (`FetchMode::Reconcile`, `FetchRunRepository::reconcileFrom()`): a number of pages from where the
   last one stopped, whatever the watermark. They are the only way an old listing is read again.
 - The detail fetch and `listing_detail`, as above.
-- The unmapped places as a list for a person, and a rule that maps a place by name: an unmapped place under a
-  mapped parent gets the one location directly below the parent's with the same name, compared without case,
-  diacritics, punctuation and OpenStreetMap's "Gradska četvrt", "Gradski kotar" and "Mjesni odbor". A near
-  spelling waits for a person, because a wrong automatic mapping is silent.
+- Mapping a place, the unmapped places as a list for a person, and a rule that maps a place by name: an
+  unmapped place under a mapped parent gets the one location directly below the parent's with the same name,
+  compared without case, diacritics, punctuation and OpenStreetMap's "Gradska četvrt", "Gradski kotar" and
+  "Mjesni odbor". A near spelling waits for a person, because a wrong automatic mapping is silent.
 - Neighbourhoods in `location`. They are points in OpenStreetMap, and placing a point in its district needs the
   outlines.
 - Marks per user (saved, hidden, later) in `listing_mark`, photos in `listing_photo`, and dedupe as `flat` and
