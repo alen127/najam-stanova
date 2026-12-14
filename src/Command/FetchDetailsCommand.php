@@ -9,6 +9,7 @@ use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
 use App\Source\Source;
 use Symfony\Component\Clock\ClockInterface;
+use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -40,7 +41,7 @@ final readonly class FetchDetailsCommand
             return Command::INVALID;
         }
         try {
-            $deadline = $this->clock->now()->modify($until);
+            $deadline = new DatePoint($until, reference: $this->clock->now());
         } catch (\DateMalformedStringException $e) {
             $io->error(\sprintf('--until: %s', $e->getMessage()));
 

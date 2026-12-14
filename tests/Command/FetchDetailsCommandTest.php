@@ -290,6 +290,18 @@ final class FetchDetailsCommandTest extends KernelTestCase
         self::assertSame(['https://example.invalid/new'], $this->requested, 'The listing stays in the queue.');
     }
 
+    public function testAnUntilInAnotherTimezoneThanTheClockIsTheSameInstant(): void
+    {
+        $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
+        $this->listRun(RunOutcome::CaughtUp, [['id' => 'new', 'price' => 800]]);
+        self::mockTime($this->clock->now()->setTimezone(new \DateTimeZone('Europe/Zagreb')));
+        $this->answers = [$this->detail('new')];
+
+        $this->details(['--until' => '2026-12-13T12:02:00+00:00']);
+
+        self::assertSame(['https://example.invalid/new'], $this->requested);
+    }
+
     public function testADeadlineInsideTheAdapterEndsTheRunCappedAndTheClaimStaysUnanswered(): void
     {
         $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
