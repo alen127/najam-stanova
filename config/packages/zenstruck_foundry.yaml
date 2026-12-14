@@ -6,7 +6,7 @@ when@dev: &dev
             flush_once: true
         orm:
             reset:
-                # Reset the database with migrations if the app has any, otherwise with the schema
+                # Unused: the tests reset the database with App\Tests\Doctrine\TestSchema, which says why.
                 mode: auto
 
     # If you use the `make:factory --test` command, you may need to uncomment the following.
