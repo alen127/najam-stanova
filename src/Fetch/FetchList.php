@@ -37,7 +37,7 @@ final readonly class FetchList
     }
 
     /** After capped runs, a run may read this many times its page limit to reach the watermark. */
-    private const int MOST_PAGES_PER_LIMIT = 4;
+    private const int MOST_PAGES_PER_LIMIT = 2;
 
     /**
      * From page 1 down to the watermark, $pages at most, or more after capped runs. The watermark moves only when the run reached it or the
