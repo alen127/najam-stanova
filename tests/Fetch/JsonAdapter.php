@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Fetch;
 
 use App\Entity\SourcePlace;
+use App\Source\DetailData;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
@@ -12,8 +13,11 @@ use App\Source\RawResponse;
 use App\Source\SourceAdapter;
 
 /**
- * A site whose list is a JSON array, one object per listing, so that a test can write each response it needs.
- * Set $broken to make the parser throw, or $misreadPrices to make it add that much to every price.
+ * A site whose response is JSON, one object per listing and one per detail, so that a test can write each
+ * response it needs. Set $broken to make the parser throw, or $misreadPrices to make it add that much to every price.
+ *
+ * @phpstan-type JsonAd array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}
+ * @phpstan-type JsonDetail array{id: string, description?: string, photos?: list<string>, attributes?: list<array{label: string, values: non-empty-list<string>}>, rooms?: float}
  */
 final class JsonAdapter implements SourceAdapter
 {
@@ -21,11 +25,12 @@ final class JsonAdapter implements SourceAdapter
     public int $misreadPrices = 0;
 
     /**
-     * @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads
+     * @param list<JsonAd>     $ads
+     * @param list<JsonDetail> $details
      */
-    public static function body(array $ads): string
+    public static function body(array $ads, array $details = []): string
     {
-        return json_encode($ads, \JSON_THROW_ON_ERROR);
+        return json_encode(['ads' => $ads, 'details' => $details], \JSON_THROW_ON_ERROR);
     }
 
     public function fetchPage(SourcePlace $place, int $page): RawResponse
@@ -38,10 +43,10 @@ final class JsonAdapter implements SourceAdapter
         if (null !== $this->broken) {
             throw $this->broken;
         }
-        /** @var list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
-        $ads = json_decode($response->body, true, flags: \JSON_THROW_ON_ERROR);
+        /** @var array{ads: list<JsonAd>, details: list<JsonDetail>} $body */
+        $body = json_decode($response->body, true, flags: \JSON_THROW_ON_ERROR);
         $items = [];
-        foreach ($ads as $ad) {
+        foreach ($body['ads'] as $ad) {
             $items[] = new ListingData(
                 externalId: $ad['id'],
                 url: 'https://example.invalid/'.$ad['id'],
@@ -63,7 +68,14 @@ final class JsonAdapter implements SourceAdapter
                 promoted: false,
             );
         }
+        $details = array_map(static fn (array $detail): DetailData => new DetailData(
+            externalId: $detail['id'],
+            description: $detail['description'] ?? null,
+            photos: $detail['photos'] ?? [],
+            attributes: $detail['attributes'] ?? [],
+            rooms: $detail['rooms'] ?? null,
+        ), $body['details']);
 
-        return new ParsedPage($items, true);
+        return new ParsedPage($items, true, details: $details);
     }
 }

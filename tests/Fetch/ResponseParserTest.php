@@ -11,6 +11,7 @@ use App\Entity\FetchRun;
 use App\Entity\Listing;
 use App\Fetch\ListingStore;
 use App\Fetch\ResponseParser;
+use App\Source\ParsedPage;
 use App\Source\ParserFailed;
 use App\Source\RawResponse;
 use App\Source\Source;
@@ -24,6 +25,10 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
+/**
+ * @phpstan-import-type JsonAd from JsonAdapter
+ * @phpstan-import-type JsonDetail from JsonAdapter
+ */
 final class ResponseParserTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
@@ -298,16 +303,125 @@ final class ResponseParserTest extends KernelTestCase
         self::assertSame([null, null], $this->connection->fetchNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The response waits, unparsed and without an error.');
     }
 
+    public function testAListingKeepsTheFirstResponseThatHadItInWhateverOrderTheyAreParsed(): void
+    {
+        $morning = $this->respond('08:00', [['id' => 'A', 'price' => 900]]);
+        $noon = $this->respond('12:00', [['id' => 'A', 'price' => 900], ['id' => 'B', 'price' => 800]]);
+
+        $this->parse($noon, $morning, $noon);
+
+        self::assertSame([['A', $morning], ['B', $noon]], $this->connection->fetchAllNumeric('SELECT external_id, first_response_id FROM listing ORDER BY external_id'));
+    }
+
+    public function testAListingFromBeforeTheFirstResponseColumnNeverGetsOne(): void
+    {
+        $morning = $this->respond('08:00', [['id' => 'A', 'price' => 900]]);
+        $noon = $this->respond('12:00', [['id' => 'A', 'price' => 900]]);
+        $this->parse($noon);
+        $this->connection->executeStatement('UPDATE listing SET first_response_id = NULL');
+        $this->em->clear();
+
+        $this->parse($morning, $noon);
+
+        self::assertNull($this->listing('A', 'first_response_id')['first_response_id']);
+    }
+
+    public function testAPageCreatesItsListingsAndTheDetailsItCarries(): void
+    {
+        $response = $this->respond('15:00', [['id' => 'A', 'price' => 900], ['id' => 'B', 'price' => 800]], [
+            ['id' => 'B', 'description' => "Stan B.\nBez ljubimaca.", 'photos' => ['https://example.invalid/b1.jpg', 'https://example.invalid/b2.jpg'], 'attributes' => [['label' => 'Grijanje', 'values' => ['Plin', 'Klima']]], 'rooms' => 2.5],
+        ]);
+
+        $this->parse($response);
+
+        self::assertSame([[
+            'external_id' => 'B',
+            'response_id' => $response,
+            'description' => "Stan B.\nBez ljubimaca.",
+            'photos' => ['https://example.invalid/b1.jpg', 'https://example.invalid/b2.jpg'],
+            'attributes' => [['label' => 'Grijanje', 'values' => ['Plin', 'Klima']]],
+            'rooms' => 2.5,
+            'gone' => 0,
+        ]], $this->details());
+        self::assertSame(['2026-12-13 18:00:00', null], $this->connection->fetchNumeric('SELECT parsed_at, parse_error FROM fetch_response'));
+    }
+
+    public function testADetailWithoutItsListingInTheResponseFindsTheListingOfAnEarlierResponse(): void
+    {
+        $list = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
+        $detail = $this->respond('15:10', [], [['id' => 'A', 'description' => 'Stan A']]);
+
+        $this->parse($list, $detail);
+
+        self::assertSame([['A', $detail, 'Stan A']], array_map(static fn (array $row): array => [$row['external_id'], $row['response_id'], $row['description']], $this->details()));
+        self::assertSame(['last_seen_at' => '2026-12-13 15:00:00', 'last_response_id' => $list], $this->listing('A', 'last_seen_at, last_response_id'), 'A detail is no sighting of the listing.');
+    }
+
+    public function testADetailParsedTwiceIsWrittenOnce(): void
+    {
+        $list = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
+        $detail = $this->respond('15:10', [], [['id' => 'A', 'description' => 'Stan A', 'rooms' => 1.0]]);
+        $this->parse($list, $detail);
+        $once = $this->details();
+
+        $this->parse($detail, $list, $detail);
+
+        self::assertCount(1, $once);
+        self::assertSame($once, $this->details());
+    }
+
+    /** @return iterable<string, array{bool}> */
+    public static function detailOrders(): iterable
+    {
+        yield 'in the order fetched' => [false];
+        yield 'the later first' => [true];
+    }
+
+    #[DataProvider('detailOrders')]
+    public function testTheLaterDetailReplacesEveryColumnInWhateverOrderTheyAreParsed(bool $laterFirst): void
+    {
+        $list = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
+        $earlier = $this->respond('15:10', [], [['id' => 'A', 'description' => 'Stari opis', 'photos' => ['https://example.invalid/a.jpg'], 'rooms' => 1.0]]);
+        $later = $this->respond('15:20', [], [['id' => 'A', 'description' => 'Novi opis']]);
+
+        $this->parse($list, ...($laterFirst ? [$later, $earlier] : [$earlier, $later]));
+
+        self::assertSame([[
+            'external_id' => 'A',
+            'response_id' => $later,
+            'description' => 'Novi opis',
+            'photos' => [],
+            'attributes' => [],
+            'rooms' => null,
+            'gone' => 0,
+        ]], $this->details());
+    }
+
+    public function testADetailWhoseListingIsUnknownIsALineInTheParseErrorAndNoRow(): void
+    {
+        $response = $this->respond('15:00', [['id' => 'A', 'price' => 900]], [['id' => 'A', 'description' => 'Stan A'], ['id' => 'Z', 'description' => 'Stan Z']]);
+
+        $page = $this->parser->parse($this->response($response), new \DateTimeImmutable('2026-12-13 18:00 UTC'));
+
+        self::assertInstanceOf(ParsedPage::class, $page);
+        self::assertSame(['detail Z: no listing has this id'], $page->skipped);
+        self::assertSame('detail Z: no listing has this id', $this->connection->fetchOne('SELECT parse_error FROM fetch_response'));
+        self::assertSame(['A'], array_column($this->details(), 'external_id'));
+    }
+
     private function forgetColumnsAddedLater(): void
     {
         $this->connection->executeStatement("UPDATE listing SET floor = NULL, floor_to = NULL, title = ''");
         $this->em->clear();
     }
 
-    /** @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
-    private function respond(string $time, array $ads): int
+    /**
+     * @param list<JsonAd>     $ads
+     * @param list<JsonDetail> $details
+     */
+    private function respond(string $time, array $ads, array $details = []): int
     {
-        return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("2026-12-13 $time UTC"))->id ?? throw new \LogicException();
+        return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads, $details)), new \DateTimeImmutable("2026-12-13 $time UTC"))->id ?? throw new \LogicException();
     }
 
     private function parse(int ...$responses): void
@@ -340,6 +454,15 @@ final class ResponseParserTest extends KernelTestCase
         $this->em->clear();
 
         return $this->em->getRepository(Listing::class)->findOneBy(['externalId' => $id]) ?? throw new \LogicException("No listing $id.");
+    }
+
+    /** @return list<array<string, mixed>> the detail rows, with their JSON decoded */
+    private function details(): array
+    {
+        /** @var list<array{external_id: string, response_id: int, description: ?string, photos: string, attributes: string, rooms: ?float, gone: int}> $rows */
+        $rows = $this->connection->fetchAllAssociative('SELECT l.external_id, d.response_id, d.description, d.photos, d.attributes, d.rooms, d.gone FROM listing_detail d JOIN listing l ON l.id = d.listing_id ORDER BY l.external_id');
+
+        return array_map(static fn (array $row): array => array_replace($row, ['photos' => json_decode($row['photos'], true), 'attributes' => json_decode($row['attributes'], true)]), $rows);
     }
 
     private function dump(string $columns = '*', string $table = 'listing'): string

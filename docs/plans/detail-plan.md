@@ -34,21 +34,23 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U1 Contract
 
-- [ ] **Depends on:** nothing.
-- [ ] **Files:** `src/Source/DetailData.php`, `src/Source/DetailAdapter.php`, `src/Source/ListingData.php`
+- [x] **Depends on:** nothing.
+- [x] **Files:** `src/Source/DetailData.php`, `src/Source/DetailAdapter.php`, `src/Source/ListingData.php`
   (`checkFlat()`), `src/Source/ParsedPage.php`, `src/Entity/ListingDetail.php`, `src/Entity/DetailClaim.php`,
   `src/Entity/FetchResponse.php` (`detailOf`), `src/Entity/Listing.php` (`firstResponse`),
   `src/Fetch/FetchMode.php` (`Detail`), `src/Fetch/ListingStore.php`, `src/Repository/ListingDetailRepository.php`,
   `src/Repository/DetailClaimRepository.php`, one migration, their tests.
-- [ ] **Change:** design sections 1, 2.1 (the interface only), 4 (the store path) and 7.
-- [ ] **Result:** the schema has `listing_detail` and `detail_claim`; a response that carries a detail writes one
+- [x] **Change:** design sections 1, 2.1 (the interface only), 4 (the store path) and 7.
+- [x] **Result:** the schema has `listing_detail` and `detail_claim`; a response that carries a detail writes one
   `listing_detail` row; nothing visible changes.
-- [ ] **Unit:** design section 8, unit 1.
-- [ ] **Live:** on a copy of the live database, `doctrine:migrations:migrate` then `doctrine:schema:validate` and
+- [x] **Unit:** design section 8, unit 1.
+- [x] **Live:** on a copy of the live database, `doctrine:migrations:migrate` then `doctrine:schema:validate` and
   `doctrine:migrations:diff`. Pass: validate is OK, the diff is empty, the row counts of every old table are
-  equal before and after, `PRAGMA foreign_key_check` is empty, and the SQL has no `__temp__` table.
-- [ ] **Perf:** `app:responses:parse --all` on that copy. Pass: within 20% of its time on `main` (measured first
-  on the same copy).
+  equal before and after, `PRAGMA foreign_key_check` is empty, and the SQL has no `__temp__` table. Measured: all
+  of these hold, on 2,596 listings, 444 responses and 2,682 price points.
+- [x] **Perf:** `app:responses:parse --all` on that copy. Pass: within 20% of its time on `main` (measured first
+  on the same copy). Measured, median of 5: 9.55 s on `main`, 9.57 s with U1. The `listing` and `price_point`
+  rows are the same as after the run on `main`.
 
 ### U2 Oglasnik details
 

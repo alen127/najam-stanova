@@ -42,15 +42,21 @@ final readonly class ListingData
         public \DateTimeImmutable $bumpedAt,
         public bool $promoted,
     ) {
-        if ((null === $lat) !== (null === $lon) || (null === $lat) !== (null === $precision) || null !== $lat && null !== $lon && !self::isInCroatia($lat, $lon)) {
-            throw new \InvalidArgumentException('A point is a latitude, a longitude and a precision, in Croatia. A placeholder such as (1, 1) must be null.');
-        }
+        self::checkFlat($rooms, $floor, $floorTo, $lat, $lon, $precision);
         if ('' === $externalId || !str_starts_with($url, 'https://') || '' === $title) {
             throw new \InvalidArgumentException('A listing needs an id, an https URL and a title.');
         }
         // The sites use 0 and 1 where a seller left a required number empty.
         if (null !== $priceEur && $priceEur < 2 || null !== $previousPriceEur && $previousPriceEur < 2 || null !== $areaM2 && $areaM2 <= 1.0) {
             throw new \InvalidArgumentException('A placeholder price or area must be null.');
+        }
+    }
+
+    /** The rules of the flat's values that a list and a detail share. */
+    public static function checkFlat(?float $rooms, ?float $floor, ?float $floorTo, ?float $lat, ?float $lon, ?LocationPrecision $precision): void
+    {
+        if ((null === $lat) !== (null === $lon) || (null === $lat) !== (null === $precision) || null !== $lat && null !== $lon && !self::isInCroatia($lat, $lon)) {
+            throw new \InvalidArgumentException('A point is a latitude, a longitude and a precision, in Croatia. A placeholder such as (1, 1) must be null.');
         }
         if (null !== $rooms && ($rooms < 0.0 || 0.0 !== fmod($rooms, 0.5))) {
             throw new \InvalidArgumentException('Rooms are off the scale.');

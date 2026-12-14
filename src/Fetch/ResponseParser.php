@@ -52,10 +52,10 @@ final readonly class ResponseParser
             return $failed;
         }
 
-        $this->store->save($response, $page->items);
-        $response->parsed($now, [] === $page->skipped ? null : implode("\n", $page->skipped));
+        $skipped = [...$page->skipped, ...$this->store->save($response, $page)];
+        $response->parsed($now, [] === $skipped ? null : implode("\n", $skipped));
         $this->em->flush();
 
-        return $page;
+        return new ParsedPage($page->items, $page->last, $skipped, $page->details);
     }
 }

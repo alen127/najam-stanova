@@ -103,6 +103,14 @@ class Listing
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $lastSeenAt;
 
+    /**
+     * The id of the first response that had this listing, without a foreign key: a key would rebuild listing
+     * (docs/architecture.md, SQLite). Null for a listing that existed before the column, which the detail queue
+     * never takes.
+     */
+    #[ORM\Column(nullable: true)]
+    public private(set) ?int $firstResponseId;
+
     /** The last response with this listing: the columns above describe it. */
     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
     public private(set) FetchResponse $lastResponse;
@@ -113,6 +121,7 @@ class Listing
         $this->externalId = $data->externalId;
         $this->publishedAt = $data->publishedAt;
         $this->firstSeenAt = $response->fetchedAt;
+        $this->firstResponseId = $response->id;
         $this->lastResponse = $response;
         $this->prices = new ArrayCollection();
         if (null !== $data->previousPriceEur && $data->previousPriceEur !== $data->priceEur) {
@@ -125,13 +134,17 @@ class Listing
     /**
      * Any other response that has the listing. Applying the same response twice is the same as applying it once.
      * A response after $lastResponse is news. $lastResponse itself, parsed again, refreshes the columns.
-     * An older response puts its price into the history and can move firstSeenAt and publishedAt back, no more.
+     * An older response puts its price into the history and can move firstSeenAt, firstResponseId and publishedAt
+     * back, no more.
      */
     public function observe(SourcePlace $place, ListingData $data, FetchResponse $response): void
     {
         // Index gives the first publication only until the first renewal, so the earliest known date is kept.
         if (null !== $data->publishedAt && (null === $this->publishedAt || $data->publishedAt < $this->publishedAt)) {
             $this->publishedAt = $data->publishedAt;
+        }
+        if (null !== $this->firstResponseId && $response->sortKey() < [$this->firstSeenAt->getTimestamp(), $this->firstResponseId]) {
+            $this->firstResponseId = $response->id;
         }
         if ($response->fetchedAt < $this->firstSeenAt) {
             $this->firstSeenAt = $response->fetchedAt;
