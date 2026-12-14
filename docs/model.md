@@ -2133,8 +2133,8 @@ the precedence is a change of the view and needs no data to be rewritten. `later
 detail's rooms, floor and point win over the list's, the earliest first publication is kept, and the price and
 the seller type stay the list's when a detail exists.
 
-A detail parser fills a column only where the detail is the better source. Index's detail says one room for a
-studio that its list calls 0, so for a studio it leaves `rooms` empty and the view falls back to the list.
+A detail parser fills a column only where the detail is the better source. Index's detail has the same
+`numberOfRooms` as its list (0 for a studio); only the label that the site shows for 0 is "1".
 A detail response is archived like a list page, and `parse()` knows it by its URL, so `fetch_response` gets no
 column. The adapters that have a detail get a second, optional interface.
 
