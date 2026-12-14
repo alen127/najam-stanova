@@ -1,0 +1,4465 @@
+{
+    "jsonapi": {
+        "version": "1.0"
+    },
+    "data": {
+        "type": "classified-page",
+        "id": "12065383",
+        "attributes": {
+            "title": "Stan: Zagreb (Remetinec) 73 m2  + VRT 70M2 + PARKING",
+            "categoryId": 10920,
+            "forceWeb": false,
+            "state": "active",
+            "userType": "c2c",
+            "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-oglas-12065383",
+            "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-oglas-12065383",
+            "ownerId": 1000001,
+            "isOnlinePaymentEnabled": false,
+            "savedCount": 11
+        },
+        "relationships": {
+            "displayElements": {
+                "data": [
+                    {
+                        "type": "media-gallery-display-element",
+                        "id": "gallery-12065383"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-1"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "main-title"
+                    },
+                    {
+                        "type": "price-display-element",
+                        "id": "price"
+                    },
+                    {
+                        "type": "call-to-action-group-display-element",
+                        "id": "call-to-action-group-display-element"
+                    },
+                    {
+                        "type": "featured-display-element",
+                        "id": "credit-page-28"
+                    },
+                    {
+                        "type": "banner-display-element",
+                        "id": "banner-display-element"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-location-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-2"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-4"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-5"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-6"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-7"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-8"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-9"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-10"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-11"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-12"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-13"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-14"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-4"
+                    },
+                    {
+                        "type": "map-display-element",
+                        "id": "map"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-5"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-2"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "expandable-text-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-6"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "12065383-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-16"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-24"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-17"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-25"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-18"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-26"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-19"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-27"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-20"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-28"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "report-classified"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-22"
+                    },
+                    {
+                        "type": "other-classifieds-display-element",
+                        "id": "other-classifieds-display-element"
+                    },
+                    {
+                        "type": "contact-info-display-element",
+                        "id": "1000001"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-23"
+                    },
+                    {
+                        "type": "similarity-display-element",
+                        "id": "similarity-display-element-id"
+                    },
+                    {
+                        "type": "recommended-ads-display-element-item",
+                        "id": "12065383"
+                    }
+                ]
+            },
+            "actions": {
+                "data": [
+                    {
+                        "type": "dial-phone-number-action",
+                        "id": "36c1ecc1c65c3ffa30c8f877528c8dd8c8ecca0b"
+                    },
+                    {
+                        "type": "callback-action",
+                        "id": "ef0f0b5fdd06dbb776f20bde144e71adb0cca704"
+                    }
+                ]
+            }
+        },
+        "meta": {
+            "categoryHierarchy": {
+                "level0": 1,
+                "level1": 10920,
+                "level2": 0,
+                "level3": 0,
+                "level4": 0
+            },
+            "tracking": {
+                "xiti": {
+                    "siteNumber": 563795,
+                    "xtn2": 2,
+                    "xtpage": "iznajmljivanje-stanova::zagreb::oglas-12065383"
+                },
+                "customerDataPlatform": {
+                    "active_promotions": [],
+                    "is_promoted_listing": false,
+                    "listing_category_l1_name": "Nekretnine",
+                    "listing_category_l2_name": "Iznajmljivanje stanova",
+                    "listing_category_path": "Nekretnine > Iznajmljivanje stanova",
+                    "listing_currency": "EUR",
+                    "listing_deep_link": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-oglas-12065383",
+                    "listing_id": "12065383",
+                    "listing_image_url": "https:\/\/www.njuskalo.hr\/image-360x360c\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg",
+                    "listing_price": 800,
+                    "listing_price_display": "price",
+                    "listing_title": "Stan: Zagreb (Remetinec) 73 m2  + VRT 70M2 + PARKING",
+                    "seller_id": "1000001",
+                    "seller_type": "c2c"
+                }
+            }
+        }
+    },
+    "included": [
+        {
+            "type": "imageVariation",
+            "id": "227893926-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227893926-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227893926-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227893926",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227893926-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227893926-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227893926-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227893954-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893954.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227893954-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893954.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227893954-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893954.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227893954",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893954.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227893954-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227893954-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227893954-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894153-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894153.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894153-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894153.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894153-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894153.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227894153",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894153.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227894153-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894153-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894153-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894154-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894154.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894154-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894154.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894154-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894154.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227894154",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894154.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227894154-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894154-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894154-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894155-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894155.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894155-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894155.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227894155-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894155.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227894155",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227894155.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227894155-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894155-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227894155-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914964-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914964.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914964-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914964.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914964-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914964.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914964",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914964.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914964-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914964-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914964-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914959-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914959.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914959-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914959.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914959-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914959.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914959",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914959.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914959-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914959-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914959-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914965-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914965.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914965-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914965.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914965-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914965.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914965",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914965.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914965-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914965-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914965-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914988-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914988.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914988-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914988.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914988-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914988.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914988",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914988.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914988-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914988-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914988-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914989-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914989.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914989-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914989.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914989-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914989.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914989",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914989.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914989-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914989-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914989-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914995-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914995.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914995-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914995.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227914995-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914995.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227914995",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227914995.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227914995-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914995-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227914995-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915159-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915159.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915159-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915159.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915159-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915159.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915159",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915159.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915159-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915159-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915159-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915000-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915000.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915000-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915000.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915000-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915000.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915000",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915000.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915000-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915000-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915000-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915001-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915001.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915001-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915001.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915001-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915001.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915001",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915001.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915001-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915001-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915001-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915160-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915160.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915160-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915160.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915160-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915160.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915160",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915160.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915160-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915160-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915160-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915165-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915165.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915165-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915165.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915165-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915165.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915165",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915165.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915165-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915165-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915165-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915166-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915166.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915166-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915166.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915166-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915166.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915166",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915166.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915166-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915166-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915166-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915167-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915167.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915167-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915167.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915167-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915167.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915167",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915167.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915167-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915167-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915167-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915168-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915168.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915168-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915168.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915168-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915168.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915168",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915168.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915168-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915168-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915168-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915169-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915169.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915169-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915169.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "227915169-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915169.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "227915169",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227915169.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "227915169-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915169-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "227915169-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "media-gallery-display-element",
+            "id": "gallery-12065383",
+            "relationships": {
+                "mediaItems": {
+                    "data": [
+                        {
+                            "type": "mediaItem",
+                            "id": "227893926"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227893954"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227894153"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227894154"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227894155"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914964"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914959"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914965"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914988"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914989"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227914995"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915159"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915000"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915001"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915160"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915165"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915166"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915167"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915168"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "227915169"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-1",
+            "attributes": {
+                "separatorType": "block",
+                "style": "full"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "main-title",
+            "attributes": {
+                "label": "Stan: Zagreb (Remetinec) 73 m2  + VRT 70M2 + PARKING (iznajmljivanje)",
+                "textAttributes": {
+                    "style": "header"
+                }
+            }
+        },
+        {
+            "type": "price-display-element",
+            "id": "price",
+            "attributes": {
+                "primary": "800 \u20ac",
+                "label": null,
+                "escrow": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "action": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "type": "dial-phone-number-action",
+            "id": "36c1ecc1c65c3ffa30c8f877528c8dd8c8ecca0b",
+            "attributes": {
+                "title": "Nazovi ogla\u0161iva\u010da",
+                "classifiedId": 12065383,
+                "phoneNumbers": [
+                    {
+                        "label": "091\/555-0101 (Izmišljena)",
+                        "number": "+385915550101"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "callback-action",
+            "id": "ef0f0b5fdd06dbb776f20bde144e71adb0cca704",
+            "attributes": {
+                "title": "Po\u0161alji poruku",
+                "callbackActionUrl": "https:\/\/iapi.njuskalo.hr\/ccapi\/v2\/classified-callback-message-action\/12065383"
+            }
+        },
+        {
+            "type": "call-to-action-group-display-element",
+            "id": "call-to-action-group-display-element",
+            "relationships": {
+                "actions": {
+                    "data": [
+                        {
+                            "type": "dial-phone-number-action",
+                            "id": "36c1ecc1c65c3ffa30c8f877528c8dd8c8ecca0b"
+                        },
+                        {
+                            "type": "callback-action",
+                            "id": "ef0f0b5fdd06dbb776f20bde144e71adb0cca704"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "external-url-action",
+            "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080",
+            "attributes": {
+                "title": "Zatra\u017ei vi\u0161e ponuda stambenih kredita!",
+                "url": "https:\/\/krediti.kompare.hr\/krediti\/kreditni-upitnik\/njuskalo"
+            }
+        },
+        {
+            "type": "featured-display-element",
+            "id": "credit-page-28",
+            "attributes": {
+                "image": "https:\/\/www.njuskalo.hr\/scripts\/get_credit_page_logo.php?image_id=277838284",
+                "trackingData": {
+                    "pageId": 28,
+                    "categoryId": 10920,
+                    "offererId": 37,
+                    "linkId": 47
+                },
+                "name": "Kompare.hr"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "external-url-action",
+                        "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080"
+                    }
+                }
+            }
+        },
+        {
+            "type": "banner-display-element",
+            "id": "banner-display-element"
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-1",
+            "attributes": {
+                "label": "Osnovne informacije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-location-1",
+            "attributes": {
+                "label": "Lokacija:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-location-1",
+            "attributes": {
+                "label": "Grad Zagreb, Novi Zagreb - Zapad, Oto\u010dec",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-location-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-location-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-location-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-1",
+            "attributes": {
+                "label": "Tip stana:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-1",
+            "attributes": {
+                "label": "U stambenoj zgradi",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-2",
+            "attributes": {
+                "label": "Broj eta\u017ea:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-2",
+            "attributes": {
+                "label": "Jednoeta\u017eni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-2",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-2"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-2"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-3",
+            "attributes": {
+                "label": "Broj soba:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-3",
+            "attributes": {
+                "label": "3-sobni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-3",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-3"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-3"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-4",
+            "attributes": {
+                "label": "Kat:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-4",
+            "attributes": {
+                "label": "Visoko prizemlje",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-4",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-4"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-4"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-5",
+            "attributes": {
+                "label": "Ukupni broj katova:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-5",
+            "attributes": {
+                "label": "2",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-5",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-5"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-5"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-6",
+            "attributes": {
+                "label": "Stambena povr\u0161ina:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-6",
+            "attributes": {
+                "label": "73 m\u00b2",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-6",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-6"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-6"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-7",
+            "attributes": {
+                "label": "Godina izgradnje:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-7",
+            "attributes": {
+                "label": "2009.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-7",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-7"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-7"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-8",
+            "attributes": {
+                "label": "Namje\u0161tenost i stanje:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-8",
+            "attributes": {
+                "label": "Potpuno namje\u0161ten",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-8",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-8"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-8"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-9",
+            "attributes": {
+                "label": "Dostupno od:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-9",
+            "attributes": {
+                "label": "01.12.2026.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-9",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-9"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-9"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-10",
+            "attributes": {
+                "label": "Dostupnost kroz godinu:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-10",
+            "attributes": {
+                "label": "Dostupno cijele godine",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-10",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-10"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-10"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-11",
+            "attributes": {
+                "label": "Broj parkirnih mjesta:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-11",
+            "attributes": {
+                "label": "1",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-11",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-11"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-11"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-12",
+            "attributes": {
+                "label": "Balkon\/Lo\u0111a\/Terasa:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-12",
+            "attributes": {
+                "label": "Balkon",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-12",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-12"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-12"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-13",
+            "attributes": {
+                "label": "Energetski razred:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-13",
+            "attributes": {
+                "label": "A",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-13",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-13"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-13"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-14",
+            "attributes": {
+                "label": "Iznos mjese\u010dnog najma:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-14",
+            "attributes": {
+                "label": "800 EUR",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-14",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-14"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-14"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-4",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "12065383",
+            "attributes": {
+                "title": "Stan: Zagreb (Remetinec) 73 m2  + VRT 70M2 + PARKING",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 73 m2",
+                    "Novi Zagreb - Zapad, Oto\u010dec"
+                ],
+                "coordinates": {
+                    "lat": 45.76172,
+                    "lng": 15.947072
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51919137",
+            "attributes": {
+                "title": "Stan: Zagreb (Remetinec), 51.00 m2",
+                "formattedPrice": {
+                    "primary": "1.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-17",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 51 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76309457318118,
+                    "lng": 15.945874394781855
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-51.00-m2-slika-288977712.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49893231",
+            "attributes": {
+                "title": "Najam, Stan, 2-sobni, Grad Zagreb, Novi Zagreb - Zapad, Lani\u0161te",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 40 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.764020853689516,
+                    "lng": 15.935658784515866
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-najam-zagreb-zapad-laniste-40m2-2-sobni-slika-293584509.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "40248477",
+            "attributes": {
+                "title": "Dvije 2-krevetne sobe + zajedni\u010dki prostor - Zagreb, Sv. Klara",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-07-18",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.763157106674406,
+                    "lng": 15.960596374095346
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-radnike-8-lezaja-zagreb-sv-klara-100.00-m2-slika-192163622.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47500252",
+            "attributes": {
+                "title": "Remetinec,najam dvosobnog stana na tre\u0107em katu zgrade s liftom - 48m2",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 48 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.762313887343325,
+                    "lng": 15.93774914462929
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/remetinec-najam-dvosobnog-stana-trecem-katu-zgrade-liftom-48m2-slika-254971423.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52591212",
+            "attributes": {
+                "title": "Stan: Zagreb (Lani\u0161te), 55.00 m2",
+                "formattedPrice": {
+                    "primary": "640 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-30",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.764112737809064,
+                    "lng": 15.947345005317159
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-55.00-m2-slika-293862624.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "42982410",
+            "attributes": {
+                "title": "Stan: Zagreb (Remetinec), 49.00 m2, novogradnja",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-19",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 49 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.765340795,
+                    "lng": 15.94063671
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-49.00-m2-novogradnja-slika-214410207.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51963429",
+            "attributes": {
+                "title": "Stan 43.5 m\u00b2 s gara\u017enim parkirnim mjestom \u2013 Arena Centar",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 43.5 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76820242242186,
+                    "lng": 15.939798304299487
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-37-m-pokraj-arena-centra-garaznim-parkirnim-mjestom-slika-289444200.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52653450",
+            "attributes": {
+                "title": "Stan: Zagreb (Lani\u0161te), 40.00 m2",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 40 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.767754,
+                    "lng": 15.94496
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-40.00-m2-slika-294400574.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50579559",
+            "attributes": {
+                "title": "Dvosoban stan s loggiom i gara\u017enim mjestom",
+                "formattedPrice": {
+                    "primary": "1.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76897453265077,
+                    "lng": 15.94062592737981
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/dvosoban-stan-loggiom-garaznim-mjestom-slika-287460337.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50954036",
+            "attributes": {
+                "title": "Stan \/ Apartman pogodan za poslovni prostor: Zagreb (Remetinec)",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 36.52 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76371028303186,
+                    "lng": 15.941050730404754
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-apartman-pogodan-poslovni-prostor-zagreb-remetinec-slika-281804119.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52207828",
+            "attributes": {
+                "title": "NAJAM JARU\u0160\u010cICA 2-S 45 m2 + LO\u0110A + GPM",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.767594061328,
+                    "lng": 15.942717790604
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-jaruscica-2-45-m2-loda-gpm-slika-291177816.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51361457",
+            "attributes": {
+                "title": "Stan: Zagreb (Glogovec), 50.00 m2",
+                "formattedPrice": {
+                    "primary": "200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-08-26",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.760524862851,
+                    "lng": 15.956493616104
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-glogovec-50.00-m2-slika-284044439.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48448181",
+            "attributes": {
+                "title": "3 soban stan + parking Jaru\u0161\u010dica\/Remetine\u010dki gaj, 62 m2",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2025-10-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 5. kat",
+                    "Stambena povr\u0161ina: 62 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76725187732509,
+                    "lng": 15.940096678054614
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/3-soban-stan-parking-jaruscica-remetinecki-gaj-62-m2-slika-260936562.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52010905",
+            "attributes": {
+                "title": "Prvi najam 2s stana s parkirnim mjestom",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 45 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76334716713127,
+                    "lng": 15.943568862459605
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/prvi-najam-2s-stana-parkirnim-mjestom-slika-289729057.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52011729",
+            "attributes": {
+                "title": "Remetinec, Naletili\u0107a, novi 2 sobni stan, nikad kori\u0161ten",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 46 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76748136199444,
+                    "lng": 15.934072033280254
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/remetinec-naletelica-2-sobni-stan-nikad-koristen-slika-289740234.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52655054",
+            "attributes": {
+                "title": "Lani\u0161te, 3-soban stan, 65.00 m2 + GARA\u017dA (iznajmljivanje)",
+                "formattedPrice": {
+                    "primary": "950 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 65 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.768759249008,
+                    "lng": 15.944241311835
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-3-soban-stan-65.00-m2-garaza-iznajmljivanje-slika-295031439.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47921767",
+            "attributes": {
+                "title": "Najam, Stan, 3-sobni, Grad Zagreb, Novi Zagreb - Zapad, Sveta Klara",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.75324108832561,
+                    "lng": 15.949459111866215
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-sveta-klara-stan-60m2-najam-novogradnja-prvi-najam-slika-293597175.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51678901",
+            "attributes": {
+                "title": "Lani\u0161te, 3-S stan 60 m2, penthouse, 6. kat, gara\u017ea, lift",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 6. kat",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.76784745602318,
+                    "lng": 15.940369535439034
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-3-stan-60-m2-penthouse-6-kat-garaza-lift-slika-287465559.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52198302",
+            "attributes": {
+                "title": "Stan: Zagreb (Sveta Klara), 37.00 m2",
+                "formattedPrice": {
+                    "primary": "450 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 37 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.757489585374,
+                    "lng": 15.958516001701
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-sveta-klara-37.00-m2-slika-290957912.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52694688",
+            "attributes": {
+                "title": "NOVOGRADNJA | \u010cETVEROSOBAN STAN ZA NAJAM | ZAGREB | 100 m\u00b2 | REMETINEC",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko prizemlje",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.76818725643257,
+                    "lng": 15.934435914875229
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-100.00-m2-slika-294673021.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49196265",
+            "attributes": {
+                "title": "LANI\u0160TE, ARENA- dvosoban stan s gara\u017eom",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-01",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 5. kat",
+                    "Stambena povr\u0161ina: 57 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77181940054367,
+                    "lng": 15.949247301803629
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-arena-dvosoban-stan-garazom-slika-287401117.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50644030",
+            "attributes": {
+                "title": "POSLOVNI PROSTOR \/ STAN \u2013 JARU\u0160\u010cICA 9A \u2013 37 m\u00b2 + GARA\u017dA = 750\u20ac",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 37 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.772993360532006,
+                    "lng": 15.945267128625872
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-37.00-m2-novogradnja-slika-288499147.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48417595",
+            "attributes": {
+                "title": "Iznajmljivanje stana, Novi Zagreb, Trokut, 850\u20ac",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 64.7 m2",
+                    "Novi Zagreb - Zapad, Trokut"
+                ],
+                "coordinates": {
+                    "lat": 45.773500997307785,
+                    "lng": 15.957722599000938
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/iznajmljivanje-stanova-velika-gorica-600-slika-293861468.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52760768",
+            "attributes": {
+                "title": "Stan: Zagreb (Lani\u0161te), 55.00 m2",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.775139024206496,
+                    "lng": 15.942891598020086
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-55.00-m2-slika-295079763.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52518243",
+            "attributes": {
+                "title": "Moderan stan na Lani\u0161tu",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77001196494319,
+                    "lng": 15.94523533183905
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/moderan-stan-lanistu-slika-293682639.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51951826",
+            "attributes": {
+                "title": "Stan: Zagreb (Lani\u0161te), 56.00 m2",
+                "formattedPrice": {
+                    "primary": "820 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-11",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 7. kat",
+                    "Stambena povr\u0161ina: 56 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.771672185,
+                    "lng": 15.944289425
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-56.00-m2-slika-289252725.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51530222",
+            "attributes": {
+                "title": "Stan: Jaru\u0161\u010dica \/ Arena Centar \u2013 3-soban stan 70,48 m\u00b2",
+                "formattedPrice": {
+                    "primary": "1.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-09-24",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 70.48 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.76822672772377,
+                    "lng": 15.941617570218785
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-70.00-m2-slika-285383549.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52716238",
+            "attributes": {
+                "title": "Lani\u0161te, Remetine\u010dka, 3-sobni stan, potpuno novoure\u0111en, prvi najam !",
+                "formattedPrice": {
+                    "primary": "1.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 60.12 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77373136719564,
+                    "lng": 15.939334647141775
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-slika-294803148.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52751622",
+            "attributes": {
+                "title": "Stan: Zagreb (Lani\u0161te), 39.00 m2",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 39 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.76803276672099,
+                    "lng": 15.942830562775896
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-laniste-39.00-m2-slika-295041249.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52386784",
+            "attributes": {
+                "title": "LANI\u0160TE, TROSOBAN STAN 62m2 PARKING,LIFT,KOMPLETNO NAMJE\u0160TEN",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-19",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 5. kat",
+                    "Stambena povr\u0161ina: 61 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77142443020086,
+                    "lng": 15.950204941829904
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-trosoban-stan-62m2-parking-lift-kompletno-namjesten-slika-292121819.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52381152",
+            "attributes": {
+                "title": "Stan: Zagreb (Jaru\u0161\u010dica\/Lani\u0161te), 40.00 m2",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 40 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.76776549051702,
+                    "lng": 15.950264586282186
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remetinec-40.00-m2-slika-292089318.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52670739",
+            "attributes": {
+                "title": "2s stan u novogradnji s loggiom i gara\u017enim mjestom",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-06",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77130811064793,
+                    "lng": 15.942195895988275
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/2s-stan-novogradnji-loggiom-garaznim-mjestom-slika-294501209.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52146504",
+            "attributes": {
+                "title": "STAN + PARKING, NAJAM, ZAGREB, LANI\u0160TE, 40m2 + 15m2, 2-SOBAN",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 40 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.767476658532814,
+                    "lng": 15.940455919345446
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-parking-najam-zagreb-laniste-40m2-15m2-2-soban-slika-290579184.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "43393603",
+            "attributes": {
+                "title": "USELJIVO OD 1.2. 2027. Luksuzan stan novogradnja, Sveta Klara, 74 m2",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 74 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.76512773679191,
+                    "lng": 15.957442649635603
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/luksuzno-ureden-suncani-stan-novogradnji-otok-53-m2-slika-294872461.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52453489",
+            "attributes": {
+                "title": "Stan: Zagreb (Jaru\u0161\u010dica, 50 m\u00b2), 50 m od Arena Centra (098 1300 985)",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 45 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.768944928486,
+                    "lng": 15.936259031296
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-blato-45.00-m2-slika-293223911.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52262738",
+            "attributes": {
+                "title": "Zagreb, Lani\u0161te dvosoban stan NKP 33 m2",
+                "formattedPrice": {
+                    "primary": "600 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-26",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 7. kat",
+                    "Stambena povr\u0161ina: 33 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77234115303984,
+                    "lng": 15.946212296024632
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-laniste-dvosoban-stan-nkp-33-m2-slika-291344122.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "43587512",
+            "attributes": {
+                "title": "LANI\u0160TE, trosoban stan, 53 m2, novogradnja + GARA\u017dA",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 53 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.771748,
+                    "lng": 15.941554
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-trosoban-stan-53-m2-novogradnja-garaza-slika-219318011.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47812992",
+            "attributes": {
+                "title": "Najam, Stan, 2-sobni, Grad Zagreb, Novi Zagreb - Zapad, Sveta Klara",
+                "formattedPrice": {
+                    "primary": "200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko prizemlje",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.76484790843317,
+                    "lng": 15.95800633207426
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-najam-zagreb-zapad-sveta-klara-50m2-2-sobni-slika-293590926.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51751837",
+            "attributes": {
+                "title": "Stan: Zagreb (Savski gaj), 60.00 m2",
+                "formattedPrice": {
+                    "primary": "600 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u ku\u0107i, 2. kat",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Novi Zagreb - Zapad, Savski gaj"
+                ],
+                "coordinates": {
+                    "lat": 45.771470282232,
+                    "lng": 15.955348611764
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-savski-gaj-60.00-m2-slika-287620354.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "46667232",
+            "attributes": {
+                "title": "Stan novogradnja 72,44 m2 + gara\u017eno parkirno mjesto",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-06",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 72.44 m2",
+                    "Novi Zagreb - Zapad, Remetinec"
+                ],
+                "coordinates": {
+                    "lat": 45.770623111824264,
+                    "lng": 15.932885616988246
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-novogradnja-72.44-m2-garazno-parkirno-mjesto-slika-284530420.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52474730",
+            "attributes": {
+                "title": "STAN ZA NAJAM \u2013 ZAGREB, LANI\u0160TE",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-28",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.7714550757077,
+                    "lng": 15.943777018289072
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-najam-zagreb-laniste-slika-293647771.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50826711",
+            "attributes": {
+                "title": "Stan: Zagreb, Novi Zagreb - Lani\u0161te",
+                "formattedPrice": {
+                    "primary": "560 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-06-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 36 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.773023525543,
+                    "lng": 15.948629379272
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-zagreb-laniste-35-m2-slika-294797498.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52432927",
+            "attributes": {
+                "title": "Novi Zagreb - zapad, Lani\u0161te, najam, 39 m2",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 39 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.775089772350995,
+                    "lng": 15.94328852455003
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-zapad-laniste-najam-39-m2-slika-293038875.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52099739",
+            "attributes": {
+                "title": "PROSTRAN DVOETA\u017dNI STAN S DVIJE TERASE, PARKIRANJEM ZA DVA AUTOMOBILA",
+                "formattedPrice": {
+                    "primary": "950 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 110 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.758129,
+                    "lng": 15.962828
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/prostran-dvoetazni-stan-dvije-terase-parkiranjem-dva-automobila-slika-290132224.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "42057788",
+            "attributes": {
+                "title": "Stan: Zagreb (Sveta Klara), trosoban, namje\u0161ten, dostupan 01.01.2027",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Novi Zagreb - Zapad, Sveta Klara"
+                ],
+                "coordinates": {
+                    "lat": 45.753551550257185,
+                    "lng": 15.96370209147277
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-sveta-klara-trosoban-namjesten-prvi-najam-slika-207563797.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51688574",
+            "attributes": {
+                "title": "Lani\u0161te, \u010detverosoban stan 80 m\u00b2 s loggiom i 2 vanjska parkinga",
+                "formattedPrice": {
+                    "primary": "1.300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-09-30",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 86 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77318682,
+                    "lng": 15.9498835
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-cetverosoban-stan-80-m-loggiom-2-vanjska-parkinga-slika-290594967.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52162769",
+            "attributes": {
+                "title": "Zagreb, Lani\u0161te, prvi najam modernog dvosobnog stana 50 m\u00b2",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-05",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.773607,
+                    "lng": 15.94664666
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-laniste-prvi-najam-modernog-dvosobnog-stana-50-m-slika-290673739.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51842708",
+            "attributes": {
+                "title": "Zagreb, Lani\u0161te, NOVOGRADNJA, odli\u010dan trosoban stan 80,79 m\u00b2 gara\u017eno p",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 6. kat",
+                    "Stambena povr\u0161ina: 80.79 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.7737417,
+                    "lng": 15.9475157
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-laniste-novogradnja-odlican-trosoban-stan-80.79-m-garazno-p-slika-288553666.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52172733",
+            "attributes": {
+                "title": "Lani\u0161te - moderan 2-sobni stan (50 m2) - blizini Arene Zagreb",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Novi Zagreb - Zapad, Lani\u0161te"
+                ],
+                "coordinates": {
+                    "lat": 45.77373725319759,
+                    "lng": 15.949026709548251
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/laniste-moderan-2-sobni-stan-50-m2-blizini-arene-zagreb-slika-291809146.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52682767",
+            "attributes": {
+                "title": "SAVSKI GAJ - stan 58 m2 + VPM - NAJAM - useljiv odmah",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 57.76 m2",
+                    "Novi Zagreb - Zapad, Savski gaj"
+                ],
+                "coordinates": {
+                    "lat": 45.76962446772719,
+                    "lng": 15.954594244023243
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/savski-gaj-stan-58-m2-vpm-najam-useljiv-odmah-slika-294600594.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-action",
+            "id": "map-action",
+            "relationships": {
+                "currentClassified": {
+                    "data": {
+                        "type": "map-classified-list-item",
+                        "id": "12065383"
+                    }
+                },
+                "classifiedsNearby": {
+                    "data": [
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51919137"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49893231"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "40248477"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47500252"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52591212"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "42982410"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51963429"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52653450"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50579559"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50954036"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52207828"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51361457"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48448181"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52010905"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52011729"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52655054"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47921767"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51678901"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52198302"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52694688"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49196265"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50644030"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48417595"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52760768"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52518243"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51951826"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51530222"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52716238"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52751622"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52386784"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52381152"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52670739"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52146504"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "43393603"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52453489"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52262738"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "43587512"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47812992"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51751837"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "46667232"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52474730"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50826711"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52432927"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52099739"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "42057788"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51688574"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52162769"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51842708"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52172733"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52682767"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "map-display-element",
+            "id": "map",
+            "attributes": {
+                "label": "Mapa",
+                "approximateLocationRadius": 500,
+                "textAttributes": {
+                    "style": "linkDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-map-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "map-action",
+                        "id": "map-action"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-5",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-2",
+            "attributes": {
+                "label": "Op\u0161irnije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "expandable-text-1",
+            "attributes": {
+                "label": "Najam je mogu\u0107 studentima i zaposlenima. Do centra grada treba deset minuta javnim prijevozom. Agencijska provizija se ne napla\u0107uje. Uz stan ide i jedno parkirno mjesto u gara\u017ei. Stan je potpuno namje\u0161ten i spreman za useljenje. Polog iznosi jednu mjese\u010dnu najamninu. Stan ima balkon s pogledom na park. Mogu\u0107 je samo dugoro\u010dni najam. Kuhinja je opremljena pe\u0107nicom, hladnjakom i perilicom posu\u0111a. Slobodan je od po\u010detka sljede\u0107eg mjeseca. Najam je mogu\u0107 studentima i zaposlenima. U cijenu je uklju\u010deno kori\u0161tenje spremi\u0161ta u podrumu. Do centra grada treba deset minuta javnim prijevozom. Agencijska provizija se ne napla\u0107uje. Uz stan ide i jedno parkirno mjesto u gara\u017ei.",
+                "textAttributes": {
+                    "style": "body"
+                },
+                "expandable": {
+                    "alwaysVisibleLines": 6,
+                    "delta": 6
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-6",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-15",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-15",
+            "attributes": {
+                "label": "\u2022 Eta\u017eno plinsko centralno\n\u2022 Klima ure\u0111aj: Da",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-15",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-15"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-15"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-7",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-16",
+            "attributes": {
+                "label": "Podaci o objektu:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-16",
+            "attributes": {
+                "label": "\u2022 Gradski plin\n\u2022 Gradski vodovod\n\u2022 Gradska kanalizacija",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-16",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-16"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-16"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-8",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-17",
+            "attributes": {
+                "label": "Tro\u0161kovi:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-17",
+            "attributes": {
+                "label": "\u2022 Najmoprimac ne pla\u0107a agencijsku proviziju\n\u2022 Iznos pologa: 850 EUR",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-17",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-17"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-17"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-9",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-18",
+            "attributes": {
+                "label": "Dozvole i potvrde:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-18",
+            "attributes": {
+                "label": "\u2022 Vlasni\u010dki list\n\u2022 Uporabna dozvola\n\u2022 Gra\u0111evinska dozvola",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-18",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-18"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-18"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-10",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-19",
+            "attributes": {
+                "label": "Vrsta parkinga:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-19",
+            "attributes": {
+                "label": "\u2022 Vanjsko ne-natkriveno mjesto",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-19",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-19"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-19"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-11",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-20",
+            "attributes": {
+                "label": "Funkcionalnosti i karakteristike stana:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-20",
+            "attributes": {
+                "label": "\u2022 Perilica posu\u0111a\n\u2022 Protuprovalna vrata\n\u2022 Kada",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-20",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-20"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-20"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-12",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-21",
+            "attributes": {
+                "label": "Orijentacija stana:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-21",
+            "attributes": {
+                "label": "\u2022 Jug\n\u2022 Zapad\n\u2022 Istok",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-21",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-21"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-21"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-13",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-22",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-22",
+            "attributes": {
+                "label": "\u2022 Broj kupaonica s WC-om: 1",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-22",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-22"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-22"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-14",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-23",
+            "attributes": {
+                "label": "Ostali objekti i povr\u0161ine:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-23",
+            "attributes": {
+                "label": "\u2022 Dvori\u0161te\/vrt\n\u2022 Spremi\u0161te\/\u0161upa",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-23",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-23"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-23"
+                    }
+                }
+            }
+        },
+        {
+            "type": "show-display-elements-action",
+            "id": "2d0325bd1566c2bcf3c829c846e8c03a25712617",
+            "relationships": {
+                "displayElements": {
+                    "data": [
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-15"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-7"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-16"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-8"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-17"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-9"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-18"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-10"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-19"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-11"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-20"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-12"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-21"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-13"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-22"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-14"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-23"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "12065383-1",
+            "attributes": {
+                "label": "Dodatne informacije",
+                "textAttributes": {
+                    "style": "actionDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-additional-details-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "show-display-elements-action",
+                        "id": "2d0325bd1566c2bcf3c829c846e8c03a25712617"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-16",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-3",
+            "attributes": {
+                "label": "Informacije o oglasu",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-24",
+            "attributes": {
+                "label": "\u0160ifra oglasa:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-24",
+            "attributes": {
+                "label": "12065383",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-24",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-24"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-24"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-17",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-25",
+            "attributes": {
+                "label": "Oglas objavljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-25",
+            "attributes": {
+                "label": "14.12.2026. u 09:18",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-25",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-25"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-25"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-18",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-26",
+            "attributes": {
+                "label": "Do isteka jo\u0161:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-26",
+            "attributes": {
+                "label": "142 dana, 0 h, 52 min",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-26",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-26"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-26"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-19",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-27",
+            "attributes": {
+                "label": "Oglas spremljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-27",
+            "attributes": {
+                "label": "11 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-27",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-27"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-27"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-20",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-28",
+            "attributes": {
+                "label": "Oglas prikazan:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-28",
+            "attributes": {
+                "label": "8927 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-28",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-28"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-28"
+                    }
+                }
+            }
+        },
+        {
+            "type": "report-classified-action",
+            "id": "report-classified-action-12065383",
+            "attributes": {
+                "classifiedId": "12065383"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "report-classified",
+            "attributes": {
+                "label": "Prijavi oglas",
+                "textAttributes": {
+                    "style": "link"
+                }
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "report-classified-action",
+                        "id": "report-classified-action-12065383"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-22",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "browse-action",
+            "id": "10920",
+            "attributes": {
+                "category": {
+                    "id": "10920",
+                    "name": "Iznajmljivanje stanova"
+                }
+            }
+        },
+        {
+            "type": "other-classifieds-display-element",
+            "id": "other-classifieds-display-element",
+            "attributes": {
+                "label": "Pogledaj ostale oglase u rubrici",
+                "actionLabel": "Iznajmljivanje stanova"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "browse-action",
+                        "id": "10920"
+                    }
+                }
+            }
+        },
+        {
+            "type": "internal-url-action",
+            "id": "12346c5a278f0d473b4f0cd3c711ccbbf7b3b4a5",
+            "attributes": {
+                "title": null,
+                "url": "https:\/\/iapi.njuskalo.hr\/korisnik\/izmisljeni.korisnik"
+            }
+        },
+        {
+            "type": "public-profile-page-action",
+            "id": "1000001",
+            "attributes": {
+                "publicProfile": {
+                    "id": "1000001"
+                }
+            }
+        },
+        {
+            "type": "user-classifieds-action",
+            "id": "1000001",
+            "attributes": {
+                "seller": {
+                    "id": "1000001",
+                    "name": "izmisljeni.korisnik",
+                    "type": "seller"
+                }
+            }
+        },
+        {
+            "type": "contact-info-display-element",
+            "id": "1000001",
+            "attributes": {
+                "profileImage": null,
+                "locationLabel": "10000 Zagreb",
+                "verification": {
+                    "isVerified": true,
+                    "label": "Korisnik je verificirao broj u dr\u017eavi: Hrvatska"
+                },
+                "usernameLabel": "izmisljeni.korisnik",
+                "emailLabel": null,
+                "storeLabel": null,
+                "userClassifiedsLabel": "Svi oglasi ovog ogla\u0161iva\u010da",
+                "additionalInfoLabel": null,
+                "userIsBlockedViaMessaging": false,
+                "isActive": true,
+                "adOwnerIsResidentialSeller": {
+                    "isAdOwnerResidentialSeller": true,
+                    "label": "Korisnik nije trgovac te na njega nisu primjenjive EU odredbe o za\u0161titi potro\u0161a\u010da"
+                },
+                "averageRatingAsSeller": 0,
+                "reviewsCountAsSeller": 0
+            },
+            "relationships": {
+                "usernameAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "12346c5a278f0d473b4f0cd3c711ccbbf7b3b4a5"
+                    }
+                },
+                "emailAction": {
+                    "data": null
+                },
+                "storeAction": {
+                    "data": null
+                },
+                "userClassifiedsAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "12346c5a278f0d473b4f0cd3c711ccbbf7b3b4a5"
+                    }
+                },
+                "usernameProfileAction": {
+                    "data": {
+                        "type": "public-profile-page-action",
+                        "id": "1000001"
+                    }
+                },
+                "publicReviewsPageAction": {
+                    "data": null
+                },
+                "realUserClassifiedsAction": {
+                    "data": {
+                        "type": "user-classifieds-action",
+                        "id": "1000001"
+                    }
+                },
+                "phoneNumbersAction": {
+                    "data": {
+                        "type": "dial-phone-number-action",
+                        "id": "36c1ecc1c65c3ffa30c8f877528c8dd8c8ecca0b"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-23",
+            "attributes": {
+                "separatorType": "block",
+                "style": "full"
+            }
+        },
+        {
+            "type": "similar-classifieds-action",
+            "id": "similar-classifieds-action-id",
+            "attributes": {
+                "similarTo": "12065383"
+            }
+        },
+        {
+            "type": "similarity-display-element",
+            "id": "similarity-display-element-id",
+            "attributes": {
+                "label": "Sli\u010dni oglasi",
+                "actionLabel": "Prika\u017ei sve sli\u010dne oglase",
+                "requestId": "",
+                "limit": 12
+            },
+            "relationships": {
+                "classifieds": {
+                    "data": []
+                },
+                "labelAction": {
+                    "data": {
+                        "type": "similar-classifieds-action",
+                        "id": "similar-classifieds-action-id"
+                    }
+                }
+            }
+        },
+        {
+            "type": "recommended-ads-display-element-item",
+            "id": "12065383",
+            "attributes": {
+                "label": "Drugi su gledali jo\u0161"
+            }
+        }
+    ]
+}

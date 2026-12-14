@@ -13,6 +13,9 @@
 //     and never while the worker runs a Njuškalo fetch. Needs NJUSKALO_CLIENT_ID and NJUSKALO_CLIENT_SECRET, and
 //     KERNEL_SECRET (the app's kernel.secret, which gives the worker's fingerprint) in the environment.
 //     Stops at the first answer that is neither 200 JSON nor a JSON 404 or 410.
+// php prototype/detail-njuskalo.php parse
+//     Reads every saved detail through NjuskaloAdapter::parseDetail(), no network, and prints how each sample was
+//     classed and how many samples fill each column and attribute, beside the count of docs/sources/njuskalo.md.
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Entity\Location;
@@ -25,6 +28,7 @@ use App\Source\RawResponse;
 use App\Source\Source;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Component\Clock\Clock;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
@@ -49,6 +53,7 @@ function adapter(bool $network = false): NjuskaloAdapter
         getenv('NJUSKALO_CLIENT_ID') ?: '',
         getenv('NJUSKALO_CLIENT_SECRET') ?: '',
         getenv('KERNEL_SECRET') ?: 'prototype',
+        new Clock(),
     );
 }
 
@@ -67,10 +72,10 @@ function runningFetches(): int
 function fetch(array $ids): void
 {
     $adapter = adapter(true);
-    // NjuskaloAdapter has no detail request yet: its private token() and send() make the same request as the app.
+    // The private token() and send() make the request of fetchDetail(), and give the response with its info.
     $get = function (string $url): Symfony\Contracts\HttpClient\ResponseInterface {
         return $this->send('GET', $url, [
-            'Authorization' => 'Bearer ' . $this->token(),
+            'Authorization' => 'Bearer ' . $this->token(null),
             'Accept' => 'application/vnd.api+json',
             'Content-Type' => 'application/vnd.api+json',
             'X-Client-Application-Version' => self::APP_VERSION,
@@ -543,7 +548,66 @@ function inventory(): void
     file_put_contents(DETAILS . '/inventory.json', json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION) . "\n");
 }
 
+/** Every saved detail through parseDetail(): the class of each answer and the fill of each column, against the docs. */
+function parse(): void
+{
+    $adapter = adapter();
+    // The number of samples that fill each, from docs/sources/njuskalo.md ("Fields"), and 0 where the design says so.
+    $expected = ['description' => 18, 'photos' => 18, 'rooms' => 18, 'point' => 18, 'point approximate' => 13, 'floor' => 0, 'published_at' => 0, 'gone' => 1,
+        'Tip stana' => 18, 'Broj etaža' => 18, 'Ukupni broj katova' => 10, 'Netto površina' => 5, 'Namještenost i stanje' => 12,
+        'Kućni ljubimci dozvoljeni' => 1, 'Dostupno od' => 7, 'Dostupnost kroz godinu' => 9, 'Energetski razred' => 6, 'Godina izgradnje' => 9,
+        'Godina zadnje renovacije' => 8, 'Balkon/Lođa/Terasa' => 7, 'Broj parkirnih mjesta' => 4, 'Grijanje' => 12, 'Klima uređaj' => 9,
+        'Dodatni izvor grijanja' => 3, 'Broj kupaonica s WC-om' => 14, 'Broj WC-a' => 7, 'Broj kupaonica bez WC-a' => 2, 'Iznos pologa' => 8,
+        'Prosječni iznos režija' => 6, 'Režije uključene u cijenu najma' => 2, 'Iznos provizije koju plaća najmoprimac' => 1, 'Vrsta parkinga' => 9,
+        'Orijentacija stana' => 10, 'Ostali objekti i površine' => 7, 'Dozvole i potvrde' => 6, 'Funkcionalnosti i karakteristike stana' => 6,
+        'Ulica' => 0, 'Lokacija' => 0, 'Broj soba' => 0, 'Kat' => 0, 'Stambena površina' => 0, 'Iznos mjesečnog najma' => 0, 'Šifra oglasa' => 0,
+        'Šifra objekta' => 0, 'Oglas objavljen' => 0, 'Do isteka još' => 0, 'Oglas prikazan' => 0, 'Oglas spremljen' => 0];
+    $classes = $filled = [];
+    $photos = [];
+    foreach (samples() as $s) {
+        $meta = json_decode((string) @file_get_contents($s['file'] . '.meta'), true);
+        $raw = new RawResponse('https://iapi.njuskalo.hr/', $meta['status'] ?? 200, ['content-type' => ['application/vnd.api+json']], file_get_contents($s['file']));
+        try {
+            $d = $adapter->parseDetail($raw, $s['id']);
+        } catch (App\Source\SourceBlocked) {
+            $classes['blocked'][] = $s['id'];
+            continue;
+        } catch (UnexpectedValueException) {
+            $classes['unknown'][] = $s['id'];
+            continue;
+        } catch (Throwable $e) {
+            $classes['threw ' . $e::class . ': ' . $e->getMessage()][] = $s['id'];
+            continue;
+        }
+        $classes[$d->gone ? 'gone' : 'detail'][] = $s['id'];
+        $photos[] = count($d->photos);
+        $has = ['description' => null !== $d->description, 'photos' => [] !== $d->photos, 'rooms' => null !== $d->rooms, 'point' => null !== $d->lat,
+            'point approximate' => App\Entity\LocationPrecision::Approximate === $d->precision, 'floor' => null !== $d->floor,
+            'published_at' => null !== $d->publishedAt, 'gone' => $d->gone];
+        foreach ($d->attributes as $a) {
+            $has[$a['label']] = true;
+        }
+        foreach (array_keys(array_filter($has)) as $key) {
+            $filled[$key] = ($filled[$key] ?? 0) + 1;
+        }
+    }
+    echo "## Classes\n\n";
+    foreach ($classes as $class => $ids) {
+        printf("- %s: %d (%s)\n", $class, count($ids), implode(', ', $ids));
+    }
+    printf("\nPhotos per sample: %d to %d.\n\n| Column or attribute | Docs | Parsed | |\n| --- | ---: | ---: | --- |\n", min($photos), max($photos));
+    $mismatches = 0;
+    foreach ($expected + $filled as $key => $_) {
+        $docs = $expected[$key] ?? null;
+        $got = $filled[$key] ?? 0;
+        $mismatches += (int) (null !== $docs && $docs !== $got);
+        printf("| %s | %s | %d | %s |\n", $key, $docs ?? '-', $got, null === $docs ? 'not in the docs' : ($docs === $got ? 'same' : '**differs**'));
+    }
+    printf("\n%d of %d counts differ from the docs.\n", $mismatches, count($expected));
+}
+
 match ($argv[1] ?? 'inventory') {
+    'parse' => parse(),
     'fetch' => fetch(array_slice($argv, 2)),
     'list' => listAds($argv[2], array_slice($argv, 3)),
     'inventory' => inventory(),

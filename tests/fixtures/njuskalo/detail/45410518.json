@@ -1,0 +1,3612 @@
+{
+    "jsonapi": {
+        "version": "1.0"
+    },
+    "data": {
+        "type": "classified-page",
+        "id": "45410518",
+        "attributes": {
+            "title": "Trosoban stan Mlinovi",
+            "categoryId": 10920,
+            "forceWeb": false,
+            "state": "inactive",
+            "userType": "c2c",
+            "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/trosoban-stan-mlinovi-oglas-45410518",
+            "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/trosoban-stan-mlinovi-oglas-45410518",
+            "ownerId": 1000001,
+            "isOnlinePaymentEnabled": false,
+            "savedCount": 35
+        },
+        "relationships": {
+            "displayElements": {
+                "data": [
+                    {
+                        "type": "media-gallery-display-element",
+                        "id": "gallery-45410518"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-1"
+                    },
+                    {
+                        "type": "status-display-element",
+                        "id": "status-10920"
+                    },
+                    {
+                        "type": "similarity-display-element",
+                        "id": "similarity-display-element-id"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "main-title"
+                    },
+                    {
+                        "type": "price-display-element",
+                        "id": "price"
+                    },
+                    {
+                        "type": "call-to-action-group-display-element",
+                        "id": "call-to-action-group-display-element"
+                    },
+                    {
+                        "type": "featured-display-element",
+                        "id": "credit-page-28"
+                    },
+                    {
+                        "type": "banner-display-element",
+                        "id": "banner-display-element"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-location-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-2"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-4"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-5"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-6"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-7"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-8"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-9"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-10"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-11"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-4"
+                    },
+                    {
+                        "type": "map-display-element",
+                        "id": "map"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-5"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-2"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "expandable-text-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-6"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "45410518-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-16"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-18"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-17"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-19"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-18"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-20"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-19"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-21"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-20"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-22"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-22"
+                    },
+                    {
+                        "type": "contact-info-display-element",
+                        "id": "1000001"
+                    },
+                    {
+                        "type": "recommended-ads-display-element-item",
+                        "id": "45410518"
+                    }
+                ]
+            },
+            "actions": {
+                "data": []
+            }
+        },
+        "meta": {
+            "categoryHierarchy": {
+                "level0": 1,
+                "level1": 10920,
+                "level2": 0,
+                "level3": 0,
+                "level4": 0
+            },
+            "tracking": {
+                "xiti": {
+                    "siteNumber": 563795,
+                    "xtn2": 2,
+                    "xtpage": "iznajmljivanje-stanova::zagreb::oglas-45410518"
+                },
+                "customerDataPlatform": {
+                    "active_promotions": [],
+                    "is_promoted_listing": false,
+                    "listing_category_l1_name": "Nekretnine",
+                    "listing_category_l2_name": "Iznajmljivanje stanova",
+                    "listing_category_path": "Nekretnine > Iznajmljivanje stanova",
+                    "listing_currency": "EUR",
+                    "listing_deep_link": "https:\/\/www.njuskalo.hr\/nekretnine\/trosoban-stan-mlinovi-oglas-45410518",
+                    "listing_id": "45410518",
+                    "listing_image_url": "https:\/\/www.njuskalo.hr\/image-360x360c\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg",
+                    "listing_price": 900,
+                    "listing_price_display": "price",
+                    "listing_title": "Trosoban stan Mlinovi",
+                    "seller_id": "1000001",
+                    "seller_type": "c2c"
+                }
+            }
+        }
+    },
+    "included": [
+        {
+            "type": "imageVariation",
+            "id": "233624520-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624520-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624520-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624520",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624520-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624520-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624520-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624526-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624526.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624526-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624526.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624526-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624526.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624526",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624526.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624526-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624526-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624526-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624522-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624522.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624522-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624522.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624522-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624522.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624522",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624522.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624522-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624522-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624522-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624541-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624541.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624541-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624541.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624541-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624541.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624541",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624541.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624541-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624541-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624541-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624529-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624529.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624529-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624529.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624529-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624529.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624529",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624529.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624529-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624529-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624529-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624534-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624534.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624534-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624534.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624534-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624534.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624534",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624534.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624534-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624534-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624534-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624523-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624523.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624523-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624523.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624523-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624523.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624523",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624523.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624523-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624523-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624523-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624540-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624540.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624540-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624540.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624540-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624540.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624540",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624540.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624540-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624540-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624540-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624530-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624530.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624530-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624530.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624530-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624530.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624530",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624530.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624530-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624530-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624530-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624539-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624539.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624539-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624539.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624539-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624539.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624539",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624539.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624539-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624539-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624539-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624536-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624536.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624536-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/trosoban-stan-mlinovi-slika-233624536.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "233624536-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/trosoban-stan-mlinovi-slika-233624536.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "233624536",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/trosoban-stan-mlinovi-slika-233624536.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "233624536-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624536-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "233624536-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "media-gallery-display-element",
+            "id": "gallery-45410518",
+            "relationships": {
+                "mediaItems": {
+                    "data": [
+                        {
+                            "type": "mediaItem",
+                            "id": "233624520"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624526"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624522"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624541"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624529"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624534"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624523"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624540"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624530"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624539"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "233624536"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-1",
+            "attributes": {
+                "separatorType": "block",
+                "style": "full"
+            }
+        },
+        {
+            "type": "browse-action",
+            "id": "10920",
+            "attributes": {
+                "category": {
+                    "id": "10920",
+                    "name": "Iznajmljivanje stanova"
+                }
+            }
+        },
+        {
+            "type": "status-display-element",
+            "id": "status-10920",
+            "attributes": {
+                "titleLabel": "Ovaj oglas je neaktivan.",
+                "subtitleLabel": "Pronju\u0161kaj sli\u010dne oglase",
+                "actionLabel": "Iznajmljivanje stanova",
+                "backButtonLabel": "Natrag na naslovnicu",
+                "classifiedId": 45410518,
+                "hasSimilarAds": true
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "browse-action",
+                        "id": "10920"
+                    }
+                }
+            }
+        },
+        {
+            "type": "similar-classifieds-action",
+            "id": "similar-classifieds-action-id",
+            "attributes": {
+                "similarTo": "45410518"
+            }
+        },
+        {
+            "type": "similarity-display-element",
+            "id": "similarity-display-element-id",
+            "attributes": {
+                "label": "Sli\u010dni oglasi",
+                "actionLabel": "Prika\u017ei sve sli\u010dne oglase",
+                "requestId": "",
+                "limit": 12
+            },
+            "relationships": {
+                "classifieds": {
+                    "data": []
+                },
+                "labelAction": {
+                    "data": {
+                        "type": "similar-classifieds-action",
+                        "id": "similar-classifieds-action-id"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "main-title",
+            "attributes": {
+                "label": "Trosoban stan Mlinovi (iznajmljivanje)",
+                "textAttributes": {
+                    "style": "header"
+                }
+            }
+        },
+        {
+            "type": "price-display-element",
+            "id": "price",
+            "attributes": {
+                "primary": "900 \u20ac",
+                "label": null,
+                "escrow": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "action": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "type": "call-to-action-group-display-element",
+            "id": "call-to-action-group-display-element"
+        },
+        {
+            "type": "external-url-action",
+            "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080",
+            "attributes": {
+                "title": "Zatra\u017ei vi\u0161e ponuda stambenih kredita!",
+                "url": "https:\/\/krediti.kompare.hr\/krediti\/kreditni-upitnik\/njuskalo"
+            }
+        },
+        {
+            "type": "featured-display-element",
+            "id": "credit-page-28",
+            "attributes": {
+                "image": "https:\/\/www.njuskalo.hr\/scripts\/get_credit_page_logo.php?image_id=277838284",
+                "trackingData": {
+                    "pageId": 28,
+                    "categoryId": 10920,
+                    "offererId": 37,
+                    "linkId": 47
+                },
+                "name": "Kompare.hr"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "external-url-action",
+                        "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080"
+                    }
+                }
+            }
+        },
+        {
+            "type": "banner-display-element",
+            "id": "banner-display-element"
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-1",
+            "attributes": {
+                "label": "Osnovne informacije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-location-1",
+            "attributes": {
+                "label": "Lokacija:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-location-1",
+            "attributes": {
+                "label": "Grad Zagreb, Podsljeme, Mlinovi",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-location-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-location-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-location-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-1",
+            "attributes": {
+                "label": "Tip stana:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-1",
+            "attributes": {
+                "label": "U ku\u0107i",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-2",
+            "attributes": {
+                "label": "Broj eta\u017ea:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-2",
+            "attributes": {
+                "label": "Jednoeta\u017eni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-2",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-2"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-2"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-3",
+            "attributes": {
+                "label": "Broj soba:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-3",
+            "attributes": {
+                "label": "3-sobni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-3",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-3"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-3"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-4",
+            "attributes": {
+                "label": "Kat:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-4",
+            "attributes": {
+                "label": "2.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-4",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-4"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-4"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-5",
+            "attributes": {
+                "label": "Ukupni broj katova:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-5",
+            "attributes": {
+                "label": "2",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-5",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-5"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-5"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-6",
+            "attributes": {
+                "label": "Stambena povr\u0161ina:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-6",
+            "attributes": {
+                "label": "62 m\u00b2",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-6",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-6"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-6"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-7",
+            "attributes": {
+                "label": "Godina zadnje renovacije:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-7",
+            "attributes": {
+                "label": "2024.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-7",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-7"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-7"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-8",
+            "attributes": {
+                "label": "Namje\u0161tenost i stanje:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-8",
+            "attributes": {
+                "label": "Potpuno namje\u0161ten",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-8",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-8"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-8"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-9",
+            "attributes": {
+                "label": "Dostupnost kroz godinu:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-9",
+            "attributes": {
+                "label": "Dostupno cijele godine",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-9",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-9"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-9"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-10",
+            "attributes": {
+                "label": "Broj parkirnih mjesta:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-10",
+            "attributes": {
+                "label": "1",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-10",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-10"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-10"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-11",
+            "attributes": {
+                "label": "Iznos mjese\u010dnog najma:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-11",
+            "attributes": {
+                "label": "900 EUR",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-11",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-11"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-11"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-4",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "45410518",
+            "attributes": {
+                "title": "Trosoban stan Mlinovi",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u ku\u0107i, 2. kat",
+                    "Stambena povr\u0161ina: 62 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.851099624013706,
+                    "lng": 15.963105139386935
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/trosoban-stan-mlinovi-slika-233624520.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52614678",
+            "attributes": {
+                "title": "Zagreb, Mlinovi - stan 113m2 s vrtom i parkingom",
+                "formattedPrice": {
+                    "primary": "1.800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-02",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 113 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.852072809597196,
+                    "lng": 15.969755837522158
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-mlinovi-stan-113m2-vrtom-parkingom-slika-294056367.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49029570",
+            "attributes": {
+                "title": "MLINOVI - K. Vrelo - smje\u0161taj za radnike - 6 osoba",
+                "formattedPrice": {
+                    "primary": "200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 103.1 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84489508296895,
+                    "lng": 15.965175813510214
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-k-vrelo-smjestaj-radnike-6-osoba-slika-265386780.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51563981",
+            "attributes": {
+                "title": "Zagreb, Gra\u010dani, prekrasan trosoban stan s parkirnim mjestom 75 m\u00b2",
+                "formattedPrice": {
+                    "primary": "990 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-09-17",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 76 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85129717,
+                    "lng": 15.97418547
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-gracani-prekrasan-trosoban-stan-parkirnim-mjestom-75-m-slika-288451654.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48628844",
+            "attributes": {
+                "title": "Zagreb , Mlinovi - stan za najam ,55 m2",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84562833597564,
+                    "lng": 15.966622010591879
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-mlinovi-stan-najam-55-m2-slika-294995386.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51929686",
+            "attributes": {
+                "title": "GRA\u010cANI 80m2, Gra\u010dansko Borje (lijep 2soban stan + parking)",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-30",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 80 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85643813651473,
+                    "lng": 15.976270381495066
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/gracani-80m2-gracansko-borje-lijep-2soban-stan-parking-slika-289040773.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "46617253",
+            "attributes": {
+                "title": "Atraktivni \u010detverosobni stan Mlinovi 170m2",
+                "formattedPrice": {
+                    "primary": "2.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 170 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.849615230356754,
+                    "lng": 15.967961846862783
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/atraktivni-cetverosobni-stan-mlinovi-170m2-slika-279568393.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52720881",
+            "attributes": {
+                "title": "PODSLJEME, BLIZU MIHALJEVCA, 4-SOBAN S VPM***BEZ PROVIZIJE!***",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-11",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 77.17 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.851463067158,
+                    "lng": 15.974790431213
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/podsljeme-blizu-mihaljevca-4-soban-vpm-bez-provizije-slika-294822984.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52740598",
+            "attributes": {
+                "title": "MLINOVI 100m2, Gra\u0161\u010dica (luksuzan 3soban stan + parking)",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84900254374689,
+                    "lng": 15.973754943860822
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-100m2-grascica-luksuzan-3soban-stan-parking-slika-294983749.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52474310",
+            "attributes": {
+                "title": "Novoure\u0111en stan - Zagreb Mlinovi",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko prizemlje",
+                    "Stambena povr\u0161ina: 61 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.848857315218204,
+                    "lng": 15.966137514851406
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/novoureden-stan-zagreb-mlinovi-slika-293643388.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "42739700",
+            "attributes": {
+                "title": "STAN MLINOVI NAJAM",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 74 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.8439747566459,
+                    "lng": 15.965272594218408
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-mlinovi-najam-slika-212465278.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52763528",
+            "attributes": {
+                "title": "Potpuno namje\u0161ten stan: Zagreb (Mlinovi), 60.00 m2",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84855916967024,
+                    "lng": 15.966540988996883
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-potpuno-namjesten-zagreb-mlinovi-60.00-m2-slika-295098388.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51848504",
+            "attributes": {
+                "title": "Nenamje\u0161ten 4-sobni stan, 105.00 m2",
+                "formattedPrice": {
+                    "primary": "1.350 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-11",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 105 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.848185350141826,
+                    "lng": 15.974639703640726
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/nenamjesten-4-sobni-stan-105.00-m2-slika-288617878.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51542311",
+            "attributes": {
+                "title": "Stan za najam Mlinovi, 3 soban, 85 m2 s parkirnim mjestom",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-22",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 85 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.846153649691914,
+                    "lng": 15.965621940492985
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-slika-285508453.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "39227165",
+            "attributes": {
+                "title": "Ekskluzivan stan  150.00 m2 sa privatnim igralistem i 3 parkirna mjest",
+                "formattedPrice": {
+                    "primary": "2.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-04-21",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 150 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.855666033425564,
+                    "lng": 15.965376319486731
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/ekskluzivan-stan-150.00-m2-privatnim-igralistem-3-parkirna-mjest-slika-185039708.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "45473109",
+            "attributes": {
+                "title": "Najam stana-Gra\u010dani-uklju\u010dene re\u017eije!!!",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-05",
+                "abstracts": [
+                    "Stan u stambenoj zgradi",
+                    "Stambena povr\u0161ina: 45 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.858975682751286,
+                    "lng": 15.967875432972665
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-stana-gracani-ukljucene-rezije-slika-242994382.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48620969",
+            "attributes": {
+                "title": "MLINOVI- 4S stan za najam",
+                "formattedPrice": {
+                    "primary": "2.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-06-03",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 212 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84489473172443,
+                    "lng": 15.970082090155723
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-4s-stan-najam-slika-287401658.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52651223",
+            "attributes": {
+                "title": "GRA\u010cANI, TRAMVAJ, 4-SOBAN STAN, TERASE, VRT, 2VPM***BEZ PROVIZIJE!!!**",
+                "formattedPrice": {
+                    "primary": "1.350 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 150 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.8505789,
+                    "lng": 15.9752771
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/gracani-tramvaj-4-soban-stan-terase-vrt-2vpm-bez-provizije-slika-294354946.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52462621",
+            "attributes": {
+                "title": "PODSLJEME, BLIZU MIHALJEVCA, 4-SOBAN S VPM***BEZ PROVIZIJE!***",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-27",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 77.17 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85921414580224,
+                    "lng": 15.969465844626868
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/podsljeme-blizu-mihaljevca-4-soban-vpm-bez-provizije-slika-293550624.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51778467",
+            "attributes": {
+                "title": "GRA\u010cANI, TRAMVAJ, 4-SOBAN STAN, TERASE, VRT, 2VPM***BEZ PROVIZIJE!!!**",
+                "formattedPrice": {
+                    "primary": "1.350 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 150 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85412297611491,
+                    "lng": 15.973330875101619
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/gracani-tramvaj-4-soban-stan-terase-vrt-2vpm-bez-provizije-slika-287977654.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51730787",
+            "attributes": {
+                "title": "ATRAKTIVAN I NAMJE\u0160TEN 2-SOBNI STAN 50 m\u00b2 S VLASTITIM PARKINGOM",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85714485126623,
+                    "lng": 15.974462799376933
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/atraktivan-namjesten-2-sobni-stan-50-m-vlastitim-parkingom-slika-287295570.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51825377",
+            "attributes": {
+                "title": "Stan Zagreb Gra\u010dani 110 m2 \u010detverosobni vrt zelenilo adaptiran",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-12",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 110 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85389264826942,
+                    "lng": 15.96738944337913
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-gracani-110-m2-cetverosobni-vrt-zelenilo-adaptiran-slika-288496128.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48059634",
+            "attributes": {
+                "title": "2 soban moderan stan Gra\u010dani",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85518251250775,
+                    "lng": 15.974802933168476
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-2-soban-stan-gracani-slika-258652971.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48204167",
+            "attributes": {
+                "title": "Zagreb, Gra\u010dani, najam 4-sobnog stana s vrtom",
+                "formattedPrice": {
+                    "primary": "1.800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 207.8 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.854911473352566,
+                    "lng": 15.976672048130668
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-gracani-najam-4-sobnog-stana-vrtom-slika-279530343.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "29512115",
+            "attributes": {
+                "title": "Zagreb Gra\u010dani, 50.00 m2, NOVOGRADNJA, PARKIRNO MJESTO",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-26",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85048068446154,
+                    "lng": 15.975742556727173
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-gracani-50.00-m2-novogradnja-slika-121720862.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49009154",
+            "attributes": {
+                "title": "Odli\u010dan dvoeta\u017eni stan 170 m2 sa tri parkirna mjesta Gra\u010danska cesta",
+                "formattedPrice": {
+                    "primary": "1.700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 170 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.849603686251,
+                    "lng": 15.97579541059
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/odlican-dvoetazni-stan-170-m2-tri-parkirna-mjesta-gracanska-cesta-slika-279262952.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52629045",
+            "attributes": {
+                "title": "Mlinovi, dvoeta\u017eni stan 55 m\u00b2, terasa, pogled na Sljeme, parking",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-02",
+                "abstracts": [
+                    "Stan u ku\u0107i, 2. kat",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.85013676058355,
+                    "lng": 15.961190996748607
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-dvoetazni-stan-55-m-terasa-pogled-sljeme-parking-slika-294144960.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51385726",
+            "attributes": {
+                "title": "2s stan s terasom i parkirnim mjestom",
+                "formattedPrice": {
+                    "primary": "1.050 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 79.29 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85446652973251,
+                    "lng": 15.967882562117829
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/2s-stan-terasom-parkirnim-mjestom-slika-287458782.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50051760",
+            "attributes": {
+                "title": "Najam, 3-soban stan, Podsljeme, Gra\u010dani, Gra\u010danska cesta, 103 m2",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 103 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85406978222028,
+                    "lng": 15.974799002453011
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-3-soban-stan-podsljeme-gracani-gracanska-cesta-103-m2-slika-273233830.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50201896",
+            "attributes": {
+                "title": "Zagreb, Mlinovi, prekrasan trosoban stan za najam, vanjsko parkirno mj",
+                "formattedPrice": {
+                    "primary": "1.150 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-03-28",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 68.89 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84611075,
+                    "lng": 15.968971
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-mlinovi-prekrasan-trosoban-stan-najam-vanjsko-parkirno-mj-slika-281631659.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51170947",
+            "attributes": {
+                "title": "MLINOVI-NAJAM,STAN",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 85 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.851082,
+                    "lng": 15.961958
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-najam-stan-slika-286202190.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52310046",
+            "attributes": {
+                "title": "MLINOVI - 111 m2, 3-sobni+ TERETANA + SAUNA + PARKING- novo - luksuzni",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 111 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84743083087425,
+                    "lng": 15.958990507919767
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-111-m2-3-sobni-teretana-sauna-parking-luksuzni-slika-291546340.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52310045",
+            "attributes": {
+                "title": "MLINOVI - 107 m2, 3-sobni+ TERETANA + SAUNA + GARA\u017dA + PARKING - lux",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 110 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84947681119223,
+                    "lng": 15.959951093167536
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-107-m2-3-sobni-teretana-sauna-garaza-parking-lux-slika-291546276.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48081794",
+            "attributes": {
+                "title": "Zagreb, Gra\u010dani - prostrani dvoeta\u017eni stan s vrtom za najam",
+                "formattedPrice": {
+                    "primary": "1.850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi",
+                    "Stambena povr\u0161ina: 207 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85924558388281,
+                    "lng": 15.968395978018359
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-gracani-prostrani-dvoetazni-stan-vrtom-najam-slika-263621221.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "45828531",
+            "attributes": {
+                "title": "1S stan za najam u Mlinovima",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u ku\u0107i",
+                    "Stambena povr\u0161ina: 30 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84952503931884,
+                    "lng": 15.968056979959437
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/1s-stan-najam-mlinovima-slika-279569364.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48530940",
+            "attributes": {
+                "title": "Zagreb, Mlinovi, \u010detverosoban stan 135 m\u00b2 u mirnom i zelenom okru\u017eenju",
+                "formattedPrice": {
+                    "primary": "1.450 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-02-27",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 130 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84787449,
+                    "lng": 15.96304893
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-mlinovi-cetverosoban-stan-135m2-mirnom-zelenom-okruzenju-slika-281506847.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52418421",
+            "attributes": {
+                "title": "Smje\u0161taj za radnike",
+                "formattedPrice": {
+                    "primary": "250 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-11",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85564,
+                    "lng": 15.965094
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-bacun-100.00-m2-slika-292392903.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47492831",
+            "attributes": {
+                "title": "Mlinovi, Prekrasan \u010detevrosoban stan s terasom i parkingom, 150m2",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 167.85 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.847049525133755,
+                    "lng": 15.96899927511506
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-prekrasan-cetevrosoban-stan-terasom-parkingom-150m2-slika-257361157.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "46186008",
+            "attributes": {
+                "title": "Zagreb, Mlinovi, luksuzan \u010detverosoban stan 152 m\u00b2 u duplex ku\u0107i s gar",
+                "formattedPrice": {
+                    "primary": "2.900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 152 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.85078315,
+                    "lng": 15.96085029
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-mlinovi-luksuzan-cetverosoban-stan-152-m2-duplex-kuci-gar-slika-281592057.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "42395195",
+            "attributes": {
+                "title": "GRA\u010cANI, TROSOBAN STAN 60 m2, novogradnja + PARKIRNO MJESTO",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.857179188561,
+                    "lng": 15.969954330739
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/gracani-trosoban-stan-60-m2-novogradnja-parkirno-mjesto-slika-210292376.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "46566851",
+            "attributes": {
+                "title": "Mlinovi - dvosobni  stan za najam",
+                "formattedPrice": {
+                    "primary": "600 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-07-03",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko prizemlje",
+                    "Stambena povr\u0161ina: 65 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84899268995709,
+                    "lng": 15.967848265531321
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/mlinovi-dvosobni-stan-najam-slika-279501103.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "41697951",
+            "attributes": {
+                "title": "Stan: Zagreb (Mlinovi), 70.00 m2",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 70 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.84142693499433,
+                    "lng": 15.96889121797115
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-mlinovi-68.00-m2-slika-294949594.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "37671527",
+            "attributes": {
+                "title": "GRA\u010cANI, 1.5-SOBNI, 28 m2",
+                "formattedPrice": {
+                    "primary": "420 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-19",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 28 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.8544643934509,
+                    "lng": 15.972569397585215
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/gracani-1.5-sobni-28-m2-slika-174358861.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "39830834",
+            "attributes": {
+                "title": "Stan: Zagreb (Gra\u010dani), 52.00 m2",
+                "formattedPrice": {
+                    "primary": "599 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-29",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 52 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85519312521477,
+                    "lng": 15.973711867649524
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-gracani-70.00-m2-slika-293761551.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "48408810",
+            "attributes": {
+                "title": "Zagreb, Gra\u010dani, moderan dvosoban stan 54,69 m2 s vrtom",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 54.69 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.85452321,
+                    "lng": 15.97773637
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-gracani-moderan-dvosoban-stan-54.69-m2-vrtom-slika-281584335.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50529173",
+            "attributes": {
+                "title": "Prekri\u017eje, najam luksuznog 5-sobnog stana 315 m2",
+                "formattedPrice": {
+                    "primary": "3.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 315 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Prekri\u017eje"
+                ],
+                "coordinates": {
+                    "lat": 45.840735694413304,
+                    "lng": 15.965564626106453
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/prekrizje-najam-luksuznog-5-sobnog-stana-315-m2-slika-279528787.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51564018",
+            "attributes": {
+                "title": "Zagreb, Gra\u010dani, predivan trosoban stan povr\u0161ine 99 m\u00b2 s vrtom",
+                "formattedPrice": {
+                    "primary": "750 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-09-17",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, suteren",
+                    "Stambena povr\u0161ina: 99 m2",
+                    "Podsljeme, Gra\u010dani"
+                ],
+                "coordinates": {
+                    "lat": 45.8586329,
+                    "lng": 15.9721681
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-gracani-predivan-trosoban-stan-povrsine-99-m-vrtom-slika-285722715.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52315505",
+            "attributes": {
+                "title": "Najam garsonijere: Zagreb (Mlinovi), 21.00 m2",
+                "formattedPrice": {
+                    "primary": "450 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 21 m2",
+                    "Podsljeme, Mlinovi"
+                ],
+                "coordinates": {
+                    "lat": 45.854680834607024,
+                    "lng": 15.957509131512802
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-garsonijere-zagreb-mlinovi-21.00-m2-slika-294803860.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52557657",
+            "attributes": {
+                "title": "Stan: Zagreb (Remete), 40.00 m2",
+                "formattedPrice": {
+                    "primary": "600 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-29",
+                "abstracts": [
+                    "Stan u ku\u0107i, potkrovlje",
+                    "Stambena povr\u0161ina: 40 m2",
+                    "Maksimir, Remete"
+                ],
+                "coordinates": {
+                    "lat": 45.849055262085,
+                    "lng": 15.980408191681
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-remete-40.00-m2-slika-293762202.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51636097",
+            "attributes": {
+                "title": "Prostran, namje\u0161ten stan u novijoj zgradi na mirnoj lokaciji",
+                "formattedPrice": {
+                    "primary": "1.700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 148 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Medve\u0161\u010dak"
+                ],
+                "coordinates": {
+                    "lat": 45.842910479881,
+                    "lng": 15.969480188083
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/prostran-namjesten-stan-novijoj-zgradi-mirnoj-lokaciji-slika-286423934.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51682179",
+            "attributes": {
+                "title": "PREDIVAN 4-SOBAN STAN S 2 PARKIRNA MJESTA NA TU\u0160KANCU",
+                "formattedPrice": {
+                    "primary": "1.700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-02",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 148 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Prekri\u017eje"
+                ],
+                "coordinates": {
+                    "lat": 45.841214561561245,
+                    "lng": 15.972940264199087
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/predivan-4-soban-stan-2-parkirna-mjesta-tuskancu-slika-286845019.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-action",
+            "id": "map-action",
+            "relationships": {
+                "currentClassified": {
+                    "data": {
+                        "type": "map-classified-list-item",
+                        "id": "45410518"
+                    }
+                },
+                "classifiedsNearby": {
+                    "data": [
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52614678"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49029570"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51563981"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48628844"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51929686"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "46617253"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52720881"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52740598"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52474310"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "42739700"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52763528"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51848504"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51542311"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "39227165"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "45473109"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48620969"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52651223"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52462621"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51778467"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51730787"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51825377"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48059634"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48204167"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "29512115"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49009154"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52629045"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51385726"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50051760"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50201896"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51170947"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52310046"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52310045"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48081794"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "45828531"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48530940"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52418421"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47492831"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "46186008"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "42395195"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "46566851"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "41697951"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "37671527"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "39830834"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "48408810"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50529173"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51564018"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52315505"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52557657"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51636097"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51682179"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "map-display-element",
+            "id": "map",
+            "attributes": {
+                "label": "Mapa",
+                "approximateLocationRadius": 500,
+                "textAttributes": {
+                    "style": "linkDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-map-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "map-action",
+                        "id": "map-action"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-5",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-2",
+            "attributes": {
+                "label": "Op\u0161irnije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "expandable-text-1",
+            "attributes": {
+                "label": "Kuhinja je opremljena pe\u0107nicom, hladnjakom i perilicom posu\u0111a. Stan je svijetao i.\n\nSastoji se od.\n\nRe\u017eije se pla\u0107aju posebno, prema stvarnoj potro\u0161nji. Polog iznosi jednu mjese\u010dnu najamninu. Stan ima balkon s.\nStan je svijetao i tih, okrenut prema jugu. Sastoji se od.\n\nU cijenu je uklju\u010deno kori\u0161tenje.\nZgrada ima lift, a ulaz je pod video nadzorom. Sastoji se od.\n\nKupaonica je nedavno obnovljena i ima tu\u0161 kabinu. Najam je mogu\u0107 studentima i zaposlenima. Do centra grada treba.\n\nParkiranje je osigurano u.",
+                "textAttributes": {
+                    "style": "body"
+                },
+                "expandable": {
+                    "alwaysVisibleLines": 6,
+                    "delta": 6
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-6",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-12",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-12",
+            "attributes": {
+                "label": "\u2022 Eta\u017eno plinsko centralno\n\u2022 Klima ure\u0111aj: Da",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-12",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-12"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-12"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-8",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-13",
+            "attributes": {
+                "label": "Tro\u0161kovi:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-13",
+            "attributes": {
+                "label": "\u2022 Najmoprimac ne pla\u0107a agencijsku proviziju",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-13",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-13"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-13"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-10",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-14",
+            "attributes": {
+                "label": "Vrsta parkinga:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-14",
+            "attributes": {
+                "label": "\u2022 Vanjsko ne-natkriveno mjesto",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-14",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-14"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-14"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-11",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-15",
+            "attributes": {
+                "label": "Funkcionalnosti i karakteristike stana:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-15",
+            "attributes": {
+                "label": "\u2022 Perilica posu\u0111a\n\u2022 Tu\u0161 kabina",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-15",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-15"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-15"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-13",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-16",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-16",
+            "attributes": {
+                "label": "\u2022 Broj kupaonica s WC-om: 1\n\u2022 Broj WC-a: 1",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-16",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-16"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-16"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-14",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-17",
+            "attributes": {
+                "label": "Ostali objekti i povr\u0161ine:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-17",
+            "attributes": {
+                "label": "\u2022 Dvori\u0161te\/vrt",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-17",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-17"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-17"
+                    }
+                }
+            }
+        },
+        {
+            "type": "show-display-elements-action",
+            "id": "6ecb7eb3abb1ebbeec15ac0a8082d3c801eb2881",
+            "relationships": {
+                "displayElements": {
+                    "data": [
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-12"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-8"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-13"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-10"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-14"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-11"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-15"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-13"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-16"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-14"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-17"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "45410518-1",
+            "attributes": {
+                "label": "Dodatne informacije",
+                "textAttributes": {
+                    "style": "actionDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-additional-details-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "show-display-elements-action",
+                        "id": "6ecb7eb3abb1ebbeec15ac0a8082d3c801eb2881"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-16",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-3",
+            "attributes": {
+                "label": "Informacije o oglasu",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-18",
+            "attributes": {
+                "label": "\u0160ifra oglasa:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-18",
+            "attributes": {
+                "label": "45410518",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-18",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-18"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-18"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-17",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-19",
+            "attributes": {
+                "label": "Oglas objavljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-19",
+            "attributes": {
+                "label": "13.12.2026. u 17:31",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-19",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-19"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-19"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-18",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-20",
+            "attributes": {
+                "label": "Do isteka jo\u0161:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-20",
+            "attributes": {
+                "label": "oglas istekao",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-20",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-20"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-20"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-19",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-21",
+            "attributes": {
+                "label": "Oglas spremljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-21",
+            "attributes": {
+                "label": "35 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-21",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-21"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-21"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-20",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-22",
+            "attributes": {
+                "label": "Oglas prikazan:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-22",
+            "attributes": {
+                "label": "5363 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-22",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-22"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-22"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-22",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "internal-url-action",
+            "id": "1c5c62adca94df2f68b6c5dd6601e2bd6549dd86",
+            "attributes": {
+                "title": null,
+                "url": "https:\/\/iapi.njuskalo.hr\/korisnik\/izmisljeni.korisnik"
+            }
+        },
+        {
+            "type": "public-profile-page-action",
+            "id": "1000001",
+            "attributes": {
+                "publicProfile": {
+                    "id": "1000001"
+                }
+            }
+        },
+        {
+            "type": "user-classifieds-action",
+            "id": "1000001",
+            "attributes": {
+                "seller": {
+                    "id": "1000001",
+                    "name": "izmisljeni.korisnik",
+                    "type": "seller"
+                }
+            }
+        },
+        {
+            "type": "contact-info-display-element",
+            "id": "1000001",
+            "attributes": {
+                "profileImage": null,
+                "locationLabel": null,
+                "verification": null,
+                "usernameLabel": "izmisljeni.korisnik",
+                "emailLabel": null,
+                "storeLabel": null,
+                "userClassifiedsLabel": "Svi oglasi ovog ogla\u0161iva\u010da",
+                "additionalInfoLabel": null,
+                "userIsBlockedViaMessaging": false,
+                "isActive": true,
+                "adOwnerIsResidentialSeller": {
+                    "isAdOwnerResidentialSeller": true,
+                    "label": "Korisnik nije trgovac te na njega nisu primjenjive EU odredbe o za\u0161titi potro\u0161a\u010da"
+                },
+                "averageRatingAsSeller": 0,
+                "reviewsCountAsSeller": 0
+            },
+            "relationships": {
+                "usernameAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "1c5c62adca94df2f68b6c5dd6601e2bd6549dd86"
+                    }
+                },
+                "emailAction": {
+                    "data": null
+                },
+                "storeAction": {
+                    "data": null
+                },
+                "userClassifiedsAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "1c5c62adca94df2f68b6c5dd6601e2bd6549dd86"
+                    }
+                },
+                "usernameProfileAction": {
+                    "data": {
+                        "type": "public-profile-page-action",
+                        "id": "1000001"
+                    }
+                },
+                "publicReviewsPageAction": {
+                    "data": null
+                },
+                "realUserClassifiedsAction": {
+                    "data": {
+                        "type": "user-classifieds-action",
+                        "id": "1000001"
+                    }
+                },
+                "phoneNumbersAction": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "type": "recommended-ads-display-element-item",
+            "id": "45410518",
+            "attributes": {
+                "label": "Drugi su gledali jo\u0161"
+            }
+        }
+    ]
+}

@@ -6,7 +6,10 @@ namespace App\Tests\Source\Njuskalo;
 
 use App\Entity\Location;
 use App\Entity\LocationKind;
+use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
+use App\Source\DeadlineReached;
+use App\Source\DetailData;
 use App\Source\ListingData;
 use App\Source\Njuskalo\NjuskaloAdapter;
 use App\Source\ParsedPage;
@@ -17,20 +20,30 @@ use App\Source\SourceBlocked;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\JsonStreamer\Exception\UnexpectedValueException;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\RateLimiter\Exception\MaxWaitDurationExceededException;
+use Symfony\Component\RateLimiter\LimiterInterface;
+use Symfony\Component\RateLimiter\Policy\NoLimiter;
+use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/** The fixtures are ad-browse pages that Njuškalo's app API sent on 13 December 2026, saved as they came. */
+/**
+ * The fixtures are ad-browse pages that Njuškalo's app API sent on 13 December 2026, saved as they came, and in
+ * detail/ three classified-page responses of 14 December 2026. In those, the seller's name, id, phone numbers and
+ * location and the street are replaced with made-up values. The descriptions are as the sellers wrote them.
+ */
 final class NjuskaloAdapterTest extends KernelTestCase
 {
     private const string FIXTURES = __DIR__.'/../../fixtures/njuskalo/';
     private const array JSON = ['content-type' => ['application/vnd.api+json']];
+    private const string DETAIL = 'https://iapi.njuskalo.hr/ccapi/v2/classified-page/12065383?include=360View';
 
     public function testTheZagrebPagesGiveThirtyListingsEachWithTheFieldsTheSiteFills(): void
     {
@@ -238,7 +251,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     public function testWithoutCredentialsNothingIsSent(): void
     {
         $client = new MockHttpClient();
-        $adapter = new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), self::limiter(), '', '', 'app secret');
+        $adapter = new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), self::limiter(), '', '', 'app secret', new MockClock());
 
         try {
             $adapter->fetchPage(self::zagreb(), 1);
@@ -249,9 +262,239 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(0, $client->getRequestsCount());
     }
 
-    private static function adapter(HttpClientInterface $client = new MockHttpClient(), ?RateLimiterFactoryInterface $limiter = null): NjuskaloAdapter
+    public function testTheDetailGivesRoomsPointPhotosDescriptionAndTheAttributesThatNoColumnShows(): void
     {
-        return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), 'id', 'secret', 'app secret');
+        $detail = self::detail('12065383.json');
+
+        self::assertSame(
+            ['12065383', 3.0, 45.76172, 15.947072, LocationPrecision::Exact, null, null, null, false],
+            [$detail->externalId, $detail->rooms, $detail->lat, $detail->lon, $detail->precision, $detail->floor, $detail->floorTo, $detail->publishedAt, $detail->gone],
+        );
+        self::assertStringStartsWith('Iznajmljuje se lijep i udoban stan površine 73 m2 u visokom prizemlju urbane vile', (string) $detail->description);
+        self::assertCount(20, $detail->photos);
+        self::assertSame('https://www.njuskalo.hr/image-xlsize/nekretnine/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg', $detail->photos[0]);
+        self::assertSame([
+            ['label' => 'Tip stana', 'values' => ['U stambenoj zgradi']],
+            ['label' => 'Broj etaža', 'values' => ['Jednoetažni']],
+            ['label' => 'Ukupni broj katova', 'values' => ['2']],
+            ['label' => 'Godina izgradnje', 'values' => ['2009.']],
+            ['label' => 'Namještenost i stanje', 'values' => ['Potpuno namješten']],
+            ['label' => 'Dostupno od', 'values' => ['01.12.2026.']],
+            ['label' => 'Dostupnost kroz godinu', 'values' => ['Dostupno cijele godine']],
+            ['label' => 'Broj parkirnih mjesta', 'values' => ['1']],
+            ['label' => 'Balkon/Lođa/Terasa', 'values' => ['Balkon']],
+            ['label' => 'Energetski razred', 'values' => ['A']],
+            ['label' => 'Grijanje', 'values' => ['Etažno plinsko centralno']],
+            ['label' => 'Klima uređaj', 'values' => ['Da']],
+            ['label' => 'Podaci o objektu', 'values' => ['Gradski plin', 'Gradski vodovod', 'Gradska kanalizacija']],
+            ['label' => 'Troškovi', 'values' => ['Najmoprimac ne plaća agencijsku proviziju']],
+            ['label' => 'Iznos pologa', 'values' => ['850 EUR']],
+            ['label' => 'Dozvole i potvrde', 'values' => ['Vlasnički list', 'Uporabna dozvola', 'Građevinska dozvola']],
+            ['label' => 'Vrsta parkinga', 'values' => ['Vanjsko ne-natkriveno mjesto']],
+            ['label' => 'Funkcionalnosti i karakteristike stana', 'values' => ['Perilica posuđa', 'Protuprovalna vrata', 'Kada']],
+            ['label' => 'Orijentacija stana', 'values' => ['Jug', 'Zapad', 'Istok']],
+            ['label' => 'Broj kupaonica s WC-om', 'values' => ['1']],
+            ['label' => 'Ostali objekti i površine', 'values' => ['Dvorište/vrt', 'Spremište/šupa']],
+        ], $detail->attributes);
+    }
+
+    public function testTheDetailKeepsNoStreetNoSellerAndNoFloorPlanAmongThePhotos(): void
+    {
+        $detail = self::detail('35871494.json');
+        $labels = array_column($detail->attributes, 'label');
+        $text = json_encode($detail->attributes, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_UNICODE);
+
+        self::assertSame([2.0, LocationPrecision::Approximate], [$detail->rooms, $detail->precision]);
+        self::assertSame([], array_intersect(['Ulica', 'Lokacija', 'Šifra oglasa', 'Oglas objavljen', 'Oglas prikazan', 'Kat', 'Broj soba', 'Stambena površina', 'Iznos mjesečnog najma'], $labels));
+        self::assertStringNotContainsString('Izmišljena ulica', $text);
+        self::assertStringNotContainsString('izmisljeni.korisnik', $text.$detail->description);
+        self::assertCount(14, $detail->photos);
+        self::assertStringNotContainsString('162249366', implode(' ', $detail->photos), 'The floor plan is a gallery of its own.');
+    }
+
+    public function testAnInactiveAdIsGoneWithWhatTheResponseStillHas(): void
+    {
+        $detail = self::detail('45410518.json');
+
+        self::assertSame([true, 3.0, 11], [$detail->gone, $detail->rooms, \count($detail->photos)]);
+        self::assertNotNull($detail->description);
+        self::assertContains(['label' => 'Broj WC-a', 'values' => ['1']], $detail->attributes);
+    }
+
+    #[DataProvider('goneStates')]
+    public function testTheStatesThatTheAppKnowsAreGone(string $state): void
+    {
+        self::assertTrue(self::detail('12065383.json', ['"state": "active"' => '"state": "'.$state.'"'])->gone);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function goneStates(): iterable
+    {
+        yield 'sold' => ['sold'];
+        yield 'deleted' => ['deleted'];
+    }
+
+    public function testAnUnknownStateThrows(): void
+    {
+        $this->expectException(\UnexpectedValueException::class);
+        self::detail('12065383.json', ['"state": "active"' => '"state": "archived"']);
+    }
+
+    public function testThePointOfTheMapIsNoneOutsideCroatia(): void
+    {
+        $detail = self::detail('12065383.json', ['"lat": 45.76172' => '"lat": 1']);
+
+        self::assertSame([null, null, null], [$detail->lat, $detail->lon, $detail->precision]);
+    }
+
+    public function testTheDetailOfAnotherListingThrows(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'detail/12065383.json');
+
+        $this->expectException(\UnexpectedValueException::class);
+        self::adapter()->parseDetail(new RawResponse(self::DETAIL, 200, self::JSON, $body), '12065384');
+    }
+
+    #[DataProvider('blocks')]
+    public function testABlockOfADetailThrowsSourceBlocked(RawResponse $block): void
+    {
+        $this->expectException(SourceBlocked::class);
+        self::adapter()->parseDetail($block, '12065383');
+    }
+
+    /** @return iterable<string, array{RawResponse}> */
+    public static function unknownAnswers(): iterable
+    {
+        yield 'not found' => [new RawResponse(self::DETAIL, 404, self::JSON, '{"errors":[{"status":"404"}]}')];
+        yield 'gone' => [new RawResponse(self::DETAIL, 410, self::JSON, '{"errors":[{"status":"410"}]}')];
+        yield 'server error' => [new RawResponse(self::DETAIL, 500, self::JSON, '{}')];
+    }
+
+    #[DataProvider('unknownAnswers')]
+    public function testAnyOtherStatusIsNotAKnownAnswer(RawResponse $answer): void
+    {
+        $this->expectException(\UnexpectedValueException::class);
+        self::adapter()->parseDetail($answer, '12065383');
+    }
+
+    public function testFetchDetailAsksForTheClassifiedPageWithTheTokenAndCookiesOfTheList(): void
+    {
+        $client = new MockHttpClient([
+            new MockResponse('{"access_token":"T0KEN","expires_in":21600}', ['response_headers' => ['Content-Type: application/json', 'Set-Cookie: __uzma=abc']]),
+            new MockResponse('{"data":[]}'),
+            $detail = new MockResponse('{"data":{}}', ['response_headers' => ['Content-Type: application/vnd.api+json']]),
+        ]);
+        $adapter = self::adapter($client);
+
+        $adapter->fetchPage(self::zagreb(), 1);
+        $raw = $adapter->fetchDetail('12065383', 'https://www.njuskalo.hr/nekretnine/stan-oglas-12065383', new \DateTimeImmutable('2026-12-14 21:00:00 UTC'));
+
+        self::assertSame(['GET', self::DETAIL], [$detail->getRequestMethod(), $detail->getRequestUrl()]);
+        self::assertSame([self::DETAIL, 200, '{"data":{}}'], [$raw->url, $raw->status, $raw->body]);
+        self::assertSame(['Bearer T0KEN', '__uzma=abc', '10005613'], [self::sent($detail, 'authorization'), self::sent($detail, 'cookie'), self::sent($detail, 'x-client-application-version')]);
+        self::assertSame(3, $client->getRequestsCount());
+    }
+
+    public function testA401OfADetailDropsTheToken(): void
+    {
+        $json = ['response_headers' => ['Content-Type: application/json']];
+        $client = new MockHttpClient([
+            new MockResponse('{"access_token":"OLD","expires_in":21600}', $json),
+            new MockResponse('{"errors":[{"status":"401"}]}', ['http_code' => 401] + $json),
+            new MockResponse('{"access_token":"NEW","expires_in":21600}', $json),
+            $detail = new MockResponse('{}'),
+        ]);
+        $adapter = self::adapter($client);
+        $deadline = new \DateTimeImmutable('2026-12-14 21:00:00 UTC');
+
+        $adapter->fetchDetail('12065383', '', $deadline);
+        $adapter->fetchDetail('12065383', '', $deadline);
+
+        self::assertSame([4, 'Bearer NEW'], [$client->getRequestsCount(), self::sent($detail, 'authorization')]);
+    }
+
+    public function testNoRequestIsSentWhenTheDeadlineIsTooClose(): void
+    {
+        [$adapter, $client, $clock] = $this->slow();
+
+        try {
+            $adapter->fetchDetail('12065383', '', $clock->now()->modify('+1 second'));
+            self::fail('The deadline was not reached.');
+        } catch (DeadlineReached) {
+        }
+        self::assertSame(0, $client->getRequestsCount());
+    }
+
+    public function testAColdTokenThatLeavesNoTimeForTheDetailSendsTheTokenOnly(): void
+    {
+        [$adapter, $client, $clock] = $this->slow();
+        $deadline = $clock->now()->modify('+80 seconds');
+
+        try {
+            $adapter->fetchDetail('12065383', '', $deadline);
+            self::fail('The deadline was not reached.');
+        } catch (DeadlineReached) {
+        }
+        self::assertSame(1, $client->getRequestsCount());
+        self::assertLessThanOrEqual($deadline, $clock->now());
+    }
+
+    public function testAColdTokenAndTheDetailFitInTwoMinutesAndEachRequestEndsByTheDeadline(): void
+    {
+        [$adapter, $client, $clock, $sent] = $this->slow();
+        $deadline = $clock->now()->modify('+120 seconds');
+
+        $adapter->fetchDetail('12065383', '', $deadline);
+
+        // Each request waits 29 s for the limiter. The token takes 1 s, so 120 - 29 and 120 - 29 - 1 - 29 are left.
+        self::assertSame([['POST', 91.0], ['GET', 61.0]], $sent->getArrayCopy());
+        self::assertSame(2, $client->getRequestsCount());
+        self::assertLessThanOrEqual($deadline, $clock->now());
+    }
+
+    /**
+     * An adapter whose limiter makes every request wait 29 s and refuses a longer wait than maxTime, as
+     * TokenBucketLimiter does. The token takes 1 s and the detail 15 s.
+     *
+     * @return array{NjuskaloAdapter, MockHttpClient, MockClock, \ArrayObject<int, array{string, mixed}>}
+     */
+    private function slow(): array
+    {
+        $clock = new MockClock('2026-12-14 20:00:00 UTC');
+        /** @var \ArrayObject<int, array{string, mixed}> $sent */
+        $sent = new \ArrayObject();
+        $client = new MockHttpClient(static function (string $method, string $url, array $options) use ($clock, $sent): MockResponse {
+            $sent[] = [$method, $options['max_duration'] ?? null];
+            $clock->sleep('POST' === $method ? 1 : 15);
+
+            return new MockResponse('POST' === $method ? '{"access_token":"T0KEN","expires_in":21600}' : '{}', ['response_headers' => ['Content-Type: application/json']]);
+        });
+        $limiter = $this->createStub(LimiterInterface::class);
+        $limiter->method('reserve')->willReturnCallback(static function (int $tokens = 1, ?float $maxTime = null) use ($clock) {
+            if (null !== $maxTime && 29 > $maxTime) {
+                throw new MaxWaitDurationExceededException('wait', new RateLimit(0, $clock->now(), false, 1));
+            }
+            $clock->sleep(29);
+
+            return new NoLimiter()->reserve();
+        });
+        $factory = $this->createStub(RateLimiterFactoryInterface::class);
+        $factory->method('create')->willReturn($limiter);
+
+        return [self::adapter($client, $factory, $clock), $client, $clock, $sent];
+    }
+
+    private static function adapter(HttpClientInterface $client = new MockHttpClient(), ?RateLimiterFactoryInterface $limiter = null, MockClock $clock = new MockClock('2026-12-14 20:00:00 UTC')): NjuskaloAdapter
+    {
+        return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), 'id', 'secret', 'app secret', $clock);
+    }
+
+    /** @param array<string, string> $replacements */
+    private static function detail(string $fixture, array $replacements = []): DetailData
+    {
+        $body = strtr((string) file_get_contents(self::FIXTURES.'detail/'.$fixture), $replacements);
+
+        return self::adapter()->parseDetail(new RawResponse(self::DETAIL, 200, self::JSON, $body), basename($fixture, '.json'));
     }
 
     private static function limiter(?int $tokens = null): RateLimiterFactoryInterface

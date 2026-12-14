@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace App\Source\Njuskalo;
 
+use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
+use App\Source\Deadline;
+use App\Source\DetailAdapter;
+use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
+use App\Source\Njuskalo\Detail\Document;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
@@ -14,6 +19,7 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\JsonStreamer\Exception\ExceptionInterface as JsonStreamerException;
@@ -23,9 +29,12 @@ use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-/** The API of Njuškalo's Android app, as docs/sources/njuskalo.md describes it: an anonymous token, then ad-browse. */
+/**
+ * The API of Njuškalo's Android app, as docs/sources/njuskalo.md describes it: an anonymous token, then ad-browse
+ * for the list and classified-page for the detail.
+ */
 #[AsTaggedItem(Source::Njuskalo->value)]
-final class NjuskaloAdapter implements SourceAdapter
+final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
 {
     private const string API = 'https://iapi.njuskalo.hr/ccapi';
     private const int PAGE_SIZE = 30;
@@ -34,6 +43,9 @@ final class NjuskaloAdapter implements SourceAdapter
     private const string APP_VERSION = '10005613';
     private const string USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)';
     private const int SECONDS_BEFORE_TOKEN_EXPIRY = 300;
+    private const int TIMEOUT = 30;
+    /** The detail's labels of what a column of the page shows, of an address, of the ad's own data and of counters. */
+    private const array LEFT_OUT = ['Lokacija', 'Broj soba', 'Kat', 'Stambena površina', 'Iznos mjesečnog najma', 'Ulica', 'Šifra oglasa', 'Šifra objekta', 'Oglas objavljen', 'Do isteka još', 'Oglas prikazan', 'Oglas spremljen'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -47,6 +59,7 @@ final class NjuskaloAdapter implements SourceAdapter
         private readonly string $clientSecret,
         #[Autowire('%kernel.secret%')]
         private readonly string $secret,
+        private readonly ClockInterface $clock,
     ) {
     }
 
@@ -59,17 +72,13 @@ final class NjuskaloAdapter implements SourceAdapter
             'sort' => 'new',
             'include' => 'adListItems.image.variations,badges,category,mainImage.browseVariation,user',
         ]);
-        $response = $this->send('GET', $url, [
-            'Authorization' => 'Bearer '.$this->token(),
-            'Accept' => 'application/vnd.api+json',
-            'Content-Type' => 'application/vnd.api+json',
-            'X-Client-Application-Version' => self::APP_VERSION,
-        ]);
-        if (401 === $response->getStatusCode()) {
-            $this->cache->deleteItem('njuskalo.token');
-        }
 
-        return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false));
+        return $this->get($url);
+    }
+
+    public function fetchDetail(string $externalId, string $url, \DateTimeImmutable $deadline): RawResponse
+    {
+        return $this->get(self::API.'/v2/classified-page/'.$externalId.'?include=360View', $deadline);
     }
 
     public function parse(RawResponse $response, SourcePlace $place): ParsedPage
@@ -94,6 +103,82 @@ final class NjuskaloAdapter implements SourceAdapter
         }
 
         return new ParsedPage($items, null === $document->links->next, $skipped);
+    }
+
+    /**
+     * Only a state that the app's code knows is gone (docs/sources/njuskalo.md). No sample has a 404, so a 404
+     * is not known to be gone either.
+     */
+    public function parseDetail(RawResponse $response, string $externalId): DetailData
+    {
+        $type = $response->headers['content-type'][0] ?? '';
+        if (!str_contains($type, 'json') || 1 === preg_match('/captcha|perfdrive/i', $response->body) || \in_array($response->status, [401, 403, 429], true)) {
+            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
+        }
+        if (200 !== $response->status) {
+            throw new \UnexpectedValueException(\sprintf('HTTP %d is not a known answer to a detail request.', $response->status));
+        }
+        /** @var Document $document */
+        $document = $this->reader->read($response->body, Type::object(Document::class));
+        if ($document->data->id !== $externalId) {
+            throw new \UnexpectedValueException(\sprintf('The response is the detail of ad %s.', $document->data->id));
+        }
+        $gone = match ($state = $document->data->attributes->state) {
+            'active' => false,
+            'inactive', 'sold', 'deleted' => true,
+            default => throw new \UnexpectedValueException(\sprintf('The ad is in the unknown state "%s".', $state)),
+        };
+        $included = [];
+        foreach ($document->included as $resource) {
+            $included[$resource->type.' '.$resource->id] = $resource;
+        }
+        $text = static fn (?ResourceId $id): string => trim($included['text-display-element '.$id?->id]->attributes->label ?? '');
+        $attributes = [];
+        $rooms = null;
+        foreach ($document->included as $resource) {
+            if ('key-value-display-element' !== $resource->type) {
+                continue;
+            }
+            $label = rtrim($text($resource->relationships->key['data'] ?? null), ':');
+            $value = $text($resource->relationships->value['data'] ?? null);
+            if ('Broj soba' === $label) {
+                $rooms = Labels::rooms($value);
+            }
+            // A vertical group has "• Name" lines, its flags, and "• Name: value" lines. Such a line is an attribute
+            // of its own, because two groups are labelled "Grijanje:" and the second holds the bathrooms.
+            $vertical = 'vertical' === $resource->attributes->contentMode;
+            foreach ($vertical ? explode("\n", $value) : [$value] as $line) {
+                $pair = $vertical ? explode(': ', trim(ltrim(trim($line), '•')), 2) : [$line];
+                [$name, $line] = 2 === \count($pair) ? $pair : [$label, $pair[0]];
+                if ('' !== $line && !\in_array($name, self::LEFT_OUT, true)) {
+                    $attributes[$resource->id.' '.$name]['label'] = $name;
+                    $attributes[$resource->id.' '.$name]['values'][] = $line;
+                }
+            }
+        }
+        $photos = [];
+        foreach ($included['media-gallery-display-element gallery-'.$externalId]->relationships->mediaItems['data'] ?? [] as $id) {
+            $item = $included['mediaItem '.$id->id]->attributes ?? null;
+            if (isset($item->mediaType, $item->href) && 'image' === $item->mediaType) {
+                $photos[] = $item->href;
+            }
+        }
+        $map = $included['map-classified-list-item '.$externalId]->attributes ?? null;
+        $point = $map->coordinates ?? null;
+        $point = null !== $point && ListingData::isInCroatia($point->lat, $point->lng) ? $point : null;
+        $description = trim($included['text-display-element expandable-text-1']->attributes->label ?? '');
+
+        return new DetailData(
+            externalId: $externalId,
+            description: '' === $description ? null : $description,
+            photos: $photos,
+            attributes: array_values($attributes),
+            rooms: $rooms,
+            lat: $point?->lat,
+            lon: $point?->lng,
+            precision: null === $point ? null : (false === ($map->isApproximateLocationOnMap ?? null) ? LocationPrecision::Exact : LocationPrecision::Approximate),
+            gone: $gone,
+        );
     }
 
     /** @param array<string, Included> $included by "type id" */
@@ -149,7 +234,22 @@ final class NjuskaloAdapter implements SourceAdapter
         );
     }
 
-    private function token(): string
+    private function get(string $url, ?\DateTimeImmutable $deadline = null): RawResponse
+    {
+        $response = $this->send('GET', $url, [
+            'Authorization' => 'Bearer '.$this->token($deadline),
+            'Accept' => 'application/vnd.api+json',
+            'Content-Type' => 'application/vnd.api+json',
+            'X-Client-Application-Version' => self::APP_VERSION,
+        ], deadline: $deadline);
+        if (401 === $response->getStatusCode()) {
+            $this->cache->deleteItem('njuskalo.token');
+        }
+
+        return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false));
+    }
+
+    private function token(?\DateTimeImmutable $deadline): string
     {
         $item = $this->cache->getItem('njuskalo.token');
         if ($item->isHit() && \is_string($token = $item->get())) {
@@ -162,7 +262,7 @@ final class NjuskaloAdapter implements SourceAdapter
             'Authorization' => 'Basic '.base64_encode($this->clientId.':'.$this->clientSecret),
             'Accept' => 'application/json',
             'Content-Type' => 'application/x-www-form-urlencoded;charset=UTF-8',
-        ], 'grant_type=client_credentials');
+        ], 'grant_type=client_credentials', $deadline);
         $token = null;
         if (200 === $response->getStatusCode()) {
             try {
@@ -184,9 +284,9 @@ final class NjuskaloAdapter implements SourceAdapter
      *
      * @param array<string, string> $headers
      */
-    private function send(string $method, string $url, array $headers, ?string $body = null): ResponseInterface
+    private function send(string $method, string $url, array $headers, ?string $body = null, ?\DateTimeImmutable $deadline = null): ResponseInterface
     {
-        $this->njuskaloRequestLimiter->create()->reserve()->wait();
+        $bounds = Deadline::wait($this->njuskaloRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
         $jar = $this->cache->getItem('njuskalo.cookies');
         /** @var array<string, string> $cookies */
         $cookies = $jar->isHit() ? $jar->get() : [];
@@ -196,7 +296,7 @@ final class NjuskaloAdapter implements SourceAdapter
         if ([] !== $cookies) {
             $headers['Cookie'] = implode('; ', array_map(static fn (string $name, string $value): string => $name.'='.$value, array_keys($cookies), $cookies));
         }
-        $response = $this->client->request($method, $url, ['headers' => $headers, 'max_redirects' => 0, 'timeout' => 30] + (null === $body ? [] : ['body' => $body]));
+        $response = $this->client->request($method, $url, ['headers' => $headers, 'max_redirects' => 0, 'timeout' => self::TIMEOUT] + $bounds + (null === $body ? [] : ['body' => $body]));
         foreach ($response->getHeaders(false)['set-cookie'] ?? [] as $setCookie) {
             if (1 === preg_match('/^([^=;\s]+)=([^;]*)/', $setCookie, $m)) {
                 $cookies[$m[1]] = $m[2];

@@ -1,0 +1,4142 @@
+{
+    "jsonapi": {
+        "version": "1.0"
+    },
+    "data": {
+        "type": "classified-page",
+        "id": "35871494",
+        "attributes": {
+            "title": "Stan: Zagreb (Britanac), 60.00 m2",
+            "categoryId": 10920,
+            "forceWeb": false,
+            "state": "active",
+            "userType": "c2c",
+            "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-britanac-60.00-m2-oglas-35871494",
+            "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-britanac-60.00-m2-oglas-35871494",
+            "ownerId": 1000001,
+            "isOnlinePaymentEnabled": false,
+            "savedCount": 69
+        },
+        "relationships": {
+            "displayElements": {
+                "data": [
+                    {
+                        "type": "media-gallery-display-element",
+                        "id": "gallery-35871494"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-1"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "main-title"
+                    },
+                    {
+                        "type": "price-display-element",
+                        "id": "price"
+                    },
+                    {
+                        "type": "call-to-action-group-display-element",
+                        "id": "call-to-action-group-display-element"
+                    },
+                    {
+                        "type": "featured-display-element",
+                        "id": "credit-page-28"
+                    },
+                    {
+                        "type": "banner-display-element",
+                        "id": "banner-display-element"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-location-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-1"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-2"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-4"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-5"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-6"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-7"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-8"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-9"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-10"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-11"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-12"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-13"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-2"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "ground-plan-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-4"
+                    },
+                    {
+                        "type": "map-display-element",
+                        "id": "map"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-5"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-2"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "expandable-text-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-6"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "35871494-1"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-16"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "section-title-3"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-22"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-17"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-23"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-18"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-24"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-19"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-25"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-20"
+                    },
+                    {
+                        "type": "key-value-display-element",
+                        "id": "keyvalue-id-26"
+                    },
+                    {
+                        "type": "text-display-element",
+                        "id": "report-classified"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-22"
+                    },
+                    {
+                        "type": "other-classifieds-display-element",
+                        "id": "other-classifieds-display-element"
+                    },
+                    {
+                        "type": "contact-info-display-element",
+                        "id": "1000001"
+                    },
+                    {
+                        "type": "separator-display-element",
+                        "id": "separator-23"
+                    },
+                    {
+                        "type": "similarity-display-element",
+                        "id": "similarity-display-element-id"
+                    },
+                    {
+                        "type": "recommended-ads-display-element-item",
+                        "id": "35871494"
+                    }
+                ]
+            },
+            "actions": {
+                "data": [
+                    {
+                        "type": "callback-action",
+                        "id": "872db6e57faeaf5d672c1f000bec181f29f6a9b5"
+                    }
+                ]
+            }
+        },
+        "meta": {
+            "categoryHierarchy": {
+                "level0": 1,
+                "level1": 10920,
+                "level2": 0,
+                "level3": 0,
+                "level4": 0
+            },
+            "tracking": {
+                "xiti": {
+                    "siteNumber": 563795,
+                    "xtn2": 2,
+                    "xtpage": "iznajmljivanje-stanova::zagreb::oglas-35871494"
+                },
+                "customerDataPlatform": {
+                    "active_promotions": [],
+                    "is_promoted_listing": false,
+                    "listing_category_l1_name": "Nekretnine",
+                    "listing_category_l2_name": "Iznajmljivanje stanova",
+                    "listing_category_path": "Nekretnine > Iznajmljivanje stanova",
+                    "listing_currency": "EUR",
+                    "listing_deep_link": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-britanac-60.00-m2-oglas-35871494",
+                    "listing_id": "35871494",
+                    "listing_image_url": "https:\/\/www.njuskalo.hr\/image-360x360c\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg",
+                    "listing_price": 650,
+                    "listing_price_display": "price",
+                    "listing_title": "Stan: Zagreb (Britanac), 60.00 m2",
+                    "seller_id": "1000001",
+                    "seller_type": "c2c"
+                }
+            }
+        }
+    },
+    "included": [
+        {
+            "type": "imageVariation",
+            "id": "162249377-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249377-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249377-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249377",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249377-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249377-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249377-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249418-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249418.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249418-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249418.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249418-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249418.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249418",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249418.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249418-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249418-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249418-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249392-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249392.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249392-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249392.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249392-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249392.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249392",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249392.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249392-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249392-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249392-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249388-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249388.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249388-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249388.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249388-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249388.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249388",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249388.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249388-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249388-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249388-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249373-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249373.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249373-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249373.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249373-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249373.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249373",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249373.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249373-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249373-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249373-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249382-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249382.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249382-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249382.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249382-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249382.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249382",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249382.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249382-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249382-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249382-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249396-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249396.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249396-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249396.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249396-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249396.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249396",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249396.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249396-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249396-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249396-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249370-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249370.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249370-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249370.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249370-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249370.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249370",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249370.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249370-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249370-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249370-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249368-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249368.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249368-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249368.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249368-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249368.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249368",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249368.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249368-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249368-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249368-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249406-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249406.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249406-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249406.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249406-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249406.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249406",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249406.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249406-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249406-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249406-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249424-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249424.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249424-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249424.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249424-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249424.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249424",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249424.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249424-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249424-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249424-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249400-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249400.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249400-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249400.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249400-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249400.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249400",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249400.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249400-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249400-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249400-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249412-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249412.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249412-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249412.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249412-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249412.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249412",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249412.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249412-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249412-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249412-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249372-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249372.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249372-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249372.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249372-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249372.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249372",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249372.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249372-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249372-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249372-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "media-gallery-display-element",
+            "id": "gallery-35871494",
+            "relationships": {
+                "mediaItems": {
+                    "data": [
+                        {
+                            "type": "mediaItem",
+                            "id": "162249377"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249418"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249392"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249388"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249373"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249382"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249396"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249370"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249368"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249406"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249424"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249400"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249412"
+                        },
+                        {
+                            "type": "mediaItem",
+                            "id": "162249372"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-1",
+            "attributes": {
+                "separatorType": "block",
+                "style": "full"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "main-title",
+            "attributes": {
+                "label": "Stan: Zagreb (Britanac), 60.00 m2 (iznajmljivanje)",
+                "textAttributes": {
+                    "style": "header"
+                }
+            }
+        },
+        {
+            "type": "price-display-element",
+            "id": "price",
+            "attributes": {
+                "primary": "650 \u20ac",
+                "label": null,
+                "escrow": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "action": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "type": "callback-action",
+            "id": "872db6e57faeaf5d672c1f000bec181f29f6a9b5",
+            "attributes": {
+                "title": "Po\u0161alji poruku",
+                "callbackActionUrl": "https:\/\/iapi.njuskalo.hr\/ccapi\/v2\/classified-callback-message-action\/35871494"
+            }
+        },
+        {
+            "type": "call-to-action-group-display-element",
+            "id": "call-to-action-group-display-element",
+            "relationships": {
+                "actions": {
+                    "data": [
+                        {
+                            "type": "callback-action",
+                            "id": "872db6e57faeaf5d672c1f000bec181f29f6a9b5"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "external-url-action",
+            "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080",
+            "attributes": {
+                "title": "Zatra\u017ei vi\u0161e ponuda stambenih kredita!",
+                "url": "https:\/\/krediti.kompare.hr\/krediti\/kreditni-upitnik\/njuskalo"
+            }
+        },
+        {
+            "type": "featured-display-element",
+            "id": "credit-page-28",
+            "attributes": {
+                "image": "https:\/\/www.njuskalo.hr\/scripts\/get_credit_page_logo.php?image_id=277838284",
+                "trackingData": {
+                    "pageId": 28,
+                    "categoryId": 10920,
+                    "offererId": 37,
+                    "linkId": 47
+                },
+                "name": "Kompare.hr"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "external-url-action",
+                        "id": "a81cfe02bcf0e16ca5ae61dae11adf5f15bf5080"
+                    }
+                }
+            }
+        },
+        {
+            "type": "banner-display-element",
+            "id": "banner-display-element"
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-1",
+            "attributes": {
+                "label": "Osnovne informacije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-location-1",
+            "attributes": {
+                "label": "Lokacija:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-location-1",
+            "attributes": {
+                "label": "Grad Zagreb, Gornji Grad - Medve\u0161\u010dak, Britanac",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-location-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-location-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-location-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-1",
+            "attributes": {
+                "label": "Ulica:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-1",
+            "attributes": {
+                "label": "Izmi\u0161ljena ulica",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-1",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-1"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-1"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-2",
+            "attributes": {
+                "label": "Tip stana:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-2",
+            "attributes": {
+                "label": "U stambenoj zgradi",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-2",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-2"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-2"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-3",
+            "attributes": {
+                "label": "Broj eta\u017ea:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-3",
+            "attributes": {
+                "label": "Jednoeta\u017eni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-3",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-3"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-3"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-4",
+            "attributes": {
+                "label": "Broj soba:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-4",
+            "attributes": {
+                "label": "2-sobni",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-4",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-4"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-4"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-5",
+            "attributes": {
+                "label": "Kat:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-5",
+            "attributes": {
+                "label": "Suteren",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-5",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-5"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-5"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-6",
+            "attributes": {
+                "label": "Ukupni broj katova:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-6",
+            "attributes": {
+                "label": "5",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-6",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-6"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-6"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-7",
+            "attributes": {
+                "label": "Stambena povr\u0161ina:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-7",
+            "attributes": {
+                "label": "60 m\u00b2",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-7",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-7"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-7"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-8",
+            "attributes": {
+                "label": "Godina izgradnje:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-8",
+            "attributes": {
+                "label": "1936.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-8",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-8"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-8"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-9",
+            "attributes": {
+                "label": "Godina zadnje renovacije:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-9",
+            "attributes": {
+                "label": "2021.",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-9",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-9"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-9"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-10",
+            "attributes": {
+                "label": "Namje\u0161tenost i stanje:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-10",
+            "attributes": {
+                "label": "Potpuno namje\u0161ten",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-10",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-10"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-10"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-11",
+            "attributes": {
+                "label": "Ku\u0107ni ljubimci dozvoljeni:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-11",
+            "attributes": {
+                "label": "Da",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-11",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-11"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-11"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-12",
+            "attributes": {
+                "label": "Energetski razred:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-12",
+            "attributes": {
+                "label": "D",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-12",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-12"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-12"
+                    }
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-13",
+            "attributes": {
+                "label": "Iznos mjese\u010dnog najma:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-13",
+            "attributes": {
+                "label": "650 EUR",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-13",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-13"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-13"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-2",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249366-xlsize",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249366.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249366-small",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-small\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249366.jpg"
+            }
+        },
+        {
+            "type": "imageVariation",
+            "id": "162249366-big",
+            "attributes": {
+                "href": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249366.jpg"
+            }
+        },
+        {
+            "type": "mediaItem",
+            "id": "162249366",
+            "attributes": {
+                "mediaType": "image",
+                "href": "https:\/\/www.njuskalo.hr\/image-xlsize\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249366.jpg"
+            },
+            "relationships": {
+                "variations": {
+                    "data": [
+                        {
+                            "type": "imageVariation",
+                            "id": "162249366-xlsize"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249366-small"
+                        },
+                        {
+                            "type": "imageVariation",
+                            "id": "162249366-big"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "media-gallery-display-element",
+            "id": "ground-plan-35871494",
+            "relationships": {
+                "mediaItems": {
+                    "data": [
+                        {
+                            "type": "mediaItem",
+                            "id": "162249366"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "show-display-elements-action",
+            "id": "0aa866a12d955fe5b5caa14c20218653ed5ab7f0",
+            "relationships": {
+                "displayElements": {
+                    "data": [
+                        {
+                            "type": "media-gallery-display-element",
+                            "id": "ground-plan-35871494"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "ground-plan-1",
+            "attributes": {
+                "label": "Tlocrt",
+                "textAttributes": {
+                    "style": "linkDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-ground-plan-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "show-display-elements-action",
+                        "id": "0aa866a12d955fe5b5caa14c20218653ed5ab7f0"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-4",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "35871494",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 60.00 m2",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, suteren",
+                    "Stambena povr\u0161ina: 60 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81436293655466,
+                    "lng": 15.959681343991315
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-60.00-m2-slika-162249377.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50832453",
+            "attributes": {
+                "title": "Stan najam: Britanac \/ Pantov\u010dak \u2013 100 m\u00b2, 4 sobe, gara\u017ea + 2 balkona",
+                "formattedPrice": {
+                    "primary": "1.550 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81146558392734,
+                    "lng": 15.959948187823247
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-100.36-m2-slika-279913290.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52750039",
+            "attributes": {
+                "title": "Krajiska 12 . Stan 1kat . Novoure\u0111eni stan,blizina svega",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 58 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.816298646611514,
+                    "lng": 15.968167354926154
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/krajiska-12-stan-1kat-novouredenu-stan-svom-dostupnim-sadrzajim-slika-295029894.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51719797",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac Klaiceva 44 ), 35.00 m2",
+                "formattedPrice": {
+                    "primary": "670 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-10-11",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 35 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81294,
+                    "lng": 15.96473
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-35.00-m2-slika-287207168.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "39848432",
+            "attributes": {
+                "title": "Britanac - privatan parking - 50m2",
+                "formattedPrice": {
+                    "primary": "1.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 50 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.80959250805972,
+                    "lng": 15.960909022977342
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-50.00-m2-slika-189266757.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50399261",
+            "attributes": {
+                "title": "OSUN\u010cANI 2-SOBAN STAN U CENTRU ZAGREBA",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 58 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81047256236102,
+                    "lng": 15.967079465696163
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/osuncani-2-soban-stan-centru-zagreba-slika-276114047.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51853881",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 131.00 m2",
+                "formattedPrice": {
+                    "primary": "2.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-01",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 131 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.813321007622804,
+                    "lng": 15.96504628711351
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-131.00-m2-slika-288737109.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52591441",
+            "attributes": {
+                "title": "Stan: Zagreb (Kraljevec), 3s 100.00 m2 najam",
+                "formattedPrice": {
+                    "primary": "1.800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81225549376102,
+                    "lng": 15.96344029653833
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-kraljevec-3s-100.00-m2-najam-slika-293867017.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47275724",
+            "attributes": {
+                "title": "Stan: Zagreb Britanac, 124.00 m2 ODLI\u010cAN S DUPLOM GARA\u017dOM",
+                "formattedPrice": {
+                    "primary": "2.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-10",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 124 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.809318423937135,
+                    "lng": 15.96773882229461
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-124.00-m2-odlican-duplom-garazom-slika-286068119.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50160164",
+            "attributes": {
+                "title": "3-SOBAN STAN S TERASOM BRITANAC \/ TU\u0160KANAC",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-09",
+                "abstracts": [
+                    "Stan u ku\u0107i, 1. kat",
+                    "Stambena povr\u0161ina: 65 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.8091991348884,
+                    "lng": 15.962978727410043
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/3-soban-stan-terasom-britanac-tuskanac-slika-287846305.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "37511211",
+            "attributes": {
+                "title": "Zagreb Britanac, LUKSUZAN DVOETA\u017dAN 131.00 m2",
+                "formattedPrice": {
+                    "primary": "2.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-26",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 131 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81496744029419,
+                    "lng": 15.962087127857261
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanac-luksuzan-dvoetazan-110.00-m2-slika-288269366.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47768648",
+            "attributes": {
+                "title": "Stan: Zagreb (Donji grad), 115.00 m2",
+                "formattedPrice": {
+                    "primary": "300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 115 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81293856,
+                    "lng": 15.964730205
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-donji-grad-95.00-m2-slika-256239365.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52180616",
+            "attributes": {
+                "title": "Najam Britanski trg, 3-sbnog stana 80m2",
+                "formattedPrice": {
+                    "primary": "1.150 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-26",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 80 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.812930464693565,
+                    "lng": 15.961013070588933
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-britanski-trg-3-sbnog-stana-80m2-slika-290796052.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52746643",
+            "attributes": {
+                "title": "Zagreb, Britanac, PRVI NAJAM, moderan dvosoban stan 55 m\u00b2, vanjsko par",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.8131309,
+                    "lng": 15.9650128
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanac-prvi-najam-moderan-dvosoban-stan-55-m-vanjsko-par-slika-295011496.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52451239",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 37.00 m2",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 37 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.81265,
+                    "lng": 15.965603
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-37.00-m2-slika-293087433.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52649485",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 37.00 m2 - PRILIKA!!!",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 37 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81009997151329,
+                    "lng": 15.961922775028635
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-37.00-m2-slika-294328554.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50831827",
+            "attributes": {
+                "title": "Zagreb, Britanski trg, luksuzan \u010detverosoban stan, prvi najam",
+                "formattedPrice": {
+                    "primary": "4.900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-06-19",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 198 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81359372,
+                    "lng": 15.9643638
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanski-trg-luksuzan-cetverosoban-stan-prvi-najam-slika-281629085.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52112240",
+            "attributes": {
+                "title": "Stan: Zagreb centar, 85.00 m2",
+                "formattedPrice": {
+                    "primary": "1.850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-03",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 85 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.811957174924785,
+                    "lng": 15.962706026920825
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-85.00-m2-slika-290262072.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52198846",
+            "attributes": {
+                "title": "Stan: Ilica 75, Zagreb (Britanac), 55.00 m2",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-30",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.812139589485,
+                    "lng": 15.964527540637
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-ilica-75-zagreb-britanac-55.00-m2-slika-290961768.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51797195",
+            "attributes": {
+                "title": "Zagreb, Britanac- Najam 2-eta\u017eni stan od 105m2 u centru Zagreba sa par",
+                "formattedPrice": {
+                    "primary": "2.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 135 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81311046684228,
+                    "lng": 15.962780374094944
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanac-najam-2-etazni-stan-105m2-centru-zagreba-par-slika-288105309.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50605488",
+            "attributes": {
+                "title": "Trosoban stan s balkonom u Centru",
+                "formattedPrice": {
+                    "primary": "2.300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 83 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81535908956596,
+                    "lng": 15.964066488834451
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/trosoban-stan-balkonom-centru-slika-287460868.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50887042",
+            "attributes": {
+                "title": "Britanac (Radni\u010dki dol), 45 m\u00b2 \u2013 loft, 2 balkona, zelenilo",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-28",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 4. kat",
+                    "Stambena povr\u0161ina: 45 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.814045,
+                    "lng": 15.96424
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/oaza-mira-zelenila-britancu-slika-293706227.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52630089",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 56.00 m2",
+                "formattedPrice": {
+                    "primary": "800 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 56 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.814398224362094,
+                    "lng": 15.959270855257373
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-56.00-m2-slika-294152196.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51755021",
+            "attributes": {
+                "title": "2s stan s parkirnim mjestom",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 48.5 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.814358795529195,
+                    "lng": 15.967557162070557
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/2s-stan-parkirnim-mjestom-slika-287662489.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52780389",
+            "attributes": {
+                "title": "Stan: Zagreb (Britanac), 78.00 m2",
+                "formattedPrice": {
+                    "primary": "1.100 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko potkrovlje",
+                    "Stambena povr\u0161ina: 78 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81750212489369,
+                    "lng": 15.968274544394028
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-britanac-78.00-m2-slika-295160993.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52453617",
+            "attributes": {
+                "title": "Stan: Zagreb (Donji grad), 27.00 m2",
+                "formattedPrice": {
+                    "primary": "580 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 27 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.80962451508961,
+                    "lng": 15.967228087467273
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-donji-grad-27.00-m2-slika-293186739.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52648560",
+            "attributes": {
+                "title": "Zagreb Centar Meduli\u0107eva ul. trosoban stan 94 m\u00b2 + GM",
+                "formattedPrice": {
+                    "primary": "1.300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-03",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 94 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.814750902432394,
+                    "lng": 15.971369749656493
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-centar-meduliceva-ul-trosoban-stan-94-m-gm-slika-294322099.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "47715440",
+            "attributes": {
+                "title": "Zagreb, Britanski trg, novi luksuzni 3-soban stan",
+                "formattedPrice": {
+                    "primary": "2.400 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 85 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.812730273476184,
+                    "lng": 15.968255891067965
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanski-trg-luksuzni-3-soban-stan-slika-291541006.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52195094",
+            "attributes": {
+                "title": "Zagreb, Ilica, komforan trosoban stan 70 m\u00b2, novija zgrada",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 70 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8123581,
+                    "lng": 15.9628086
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-ilica-komforan-trosoban-stan-70-m-slika-290933974.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "50795799",
+            "attributes": {
+                "title": "Zagreb, Britanski trg, 4-soban stan, gara\u017ea",
+                "formattedPrice": {
+                    "primary": "2.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-18",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 121 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81579921956557,
+                    "lng": 15.962784819104062
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-britanski-trg-4-soban-stan-garaza-slika-279527774.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49573252",
+            "attributes": {
+                "title": "Zagreb, Ilica, moderan studio apartman u centru grada, 31 m\u00b2",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 31.4 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8124105,
+                    "lng": 15.9626539
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-ilica-moderan-studio-apartman-centru-grada-31-m-slika-281596864.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49573195",
+            "attributes": {
+                "title": "Zagreb, Ilica, moderan studio apartman u centru grada, 28 m\u00b2",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 28 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8124105,
+                    "lng": 15.9626539
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-ilica-moderan-studio-apartman-centru-grada-28-m-slika-281554107.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49573200",
+            "attributes": {
+                "title": "Zagreb, Ilica, moderan studio apartman u centru grada, 32 m\u00b2",
+                "formattedPrice": {
+                    "primary": "700 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 32.5 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8124105,
+                    "lng": 15.9626539
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-ilica-moderan-studio-apartman-centru-grada-32-m-slika-281567171.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "49573263",
+            "attributes": {
+                "title": "Zagreb, Ilica, moderan dvosoban apartman u centru grada, 42 m\u00b2",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 42.14 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8124105,
+                    "lng": 15.9626539
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-ilica-moderan-dvosoban-apartman-centru-grada-42-m-slika-281627159.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52215384",
+            "attributes": {
+                "title": "Stan: Zagreb (Donji grad), 22.00 m2",
+                "formattedPrice": {
+                    "primary": "650 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-11",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, visoko prizemlje",
+                    "Stambena povr\u0161ina: 38 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.812492,
+                    "lng": 15.962438
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-donji-grad-22.00-m2-slika-291938497.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "45028818",
+            "attributes": {
+                "title": "Dvosoban stan s vrtom (15.11.)",
+                "formattedPrice": {
+                    "primary": "780 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-04",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, prizemlje",
+                    "Stambena povr\u0161ina: 53 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81635701183707,
+                    "lng": 15.959183565875536
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/dvosoban-stan-vrtom-slika-287462507.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52175711",
+            "attributes": {
+                "title": "Najam, Stan, Britanac, Nazorova, 4s, 136m2",
+                "formattedPrice": {
+                    "primary": "2.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 136 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.814649,
+                    "lng": 15.96539
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-stan-britanac-nazorova-4s-136m2-slika-290757672.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "42774454",
+            "attributes": {
+                "title": "Najam, stan, Zagreb, Gornji Grad, Britanac, Ulica Pantov\u010dak, 110 m2",
+                "formattedPrice": {
+                    "primary": "1.550 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 110 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81421211769839,
+                    "lng": 15.962682940009557
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-stan-zagreb-gornji-grad-britanac-ulica-pantovcak-110-m2-slika-216928336.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52682962",
+            "attributes": {
+                "title": "Najam, Stan, 2-sobni, Grad Zagreb, Donji Grad",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 65 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.80940051259811,
+                    "lng": 15.960068469197846
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-donji-grad-65.00-m2-iznajmljivanje-slika-294603013.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52744628",
+            "attributes": {
+                "title": "CENTAR, ILICA, BLIZINA TRGA F.TU\u0110MANA, 2-SOBAN***BEZ PROVIZIJE!!!***",
+                "formattedPrice": {
+                    "primary": "850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 63.83 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Centar"
+                ],
+                "coordinates": {
+                    "lat": 45.812543940887,
+                    "lng": 15.961818368262
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/centar-ilica-blizina-trga-f-tudmana-2-soban-bez-provizije-slika-294995941.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51170616",
+            "attributes": {
+                "title": "Zagreb centar \u2013 najam, tramvajska zona, Britanac",
+                "formattedPrice": {
+                    "primary": "730 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-03",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 48 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.816095337174445,
+                    "lng": 15.961084583020066
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-centar-najam-tramvajska-zona-britanac-slika-282514893.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "41555423",
+            "attributes": {
+                "title": "Moderan 3-sobni stan, CENTAR, kod Vinogradske bolnice! Pet Friendly!",
+                "formattedPrice": {
+                    "primary": "1.500 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-12",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 130 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81065966408934,
+                    "lng": 15.970663318931875
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/moderan-3-sobni-stan-centar-kod-vinogradske-bolnice-pet-friendly-slika-202972463.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "43623543",
+            "attributes": {
+                "title": "Najam, 4-soban stan, Zagreb, Gornji Grad, Britanac, Pantov\u010dak, 200 m2",
+                "formattedPrice": {
+                    "primary": "2.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, visoko prizemlje",
+                    "Stambena povr\u0161ina: 200 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Britanac"
+                ],
+                "coordinates": {
+                    "lat": 45.81383802658476,
+                    "lng": 15.961734957171302
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-stan-zagreb-gornji-grad-britanac-pantovcak-200-m2-slika-219647297.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "41699161",
+            "attributes": {
+                "title": "Najam, stan, Zagreb, Donji Grad, Centar, Prilaz Gjure De\u017eeli\u0107a, 70 m2",
+                "formattedPrice": {
+                    "primary": "1.300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-13",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 70 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.810743844960655,
+                    "lng": 15.965744081270998
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/najam-stan-zagreb-donji-grad-centar-dezeliceva-70-m2-slika-278994275.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "36090074",
+            "attributes": {
+                "title": "Reprezentativni stan (238 m2) u vili na Pantov\u010daku sa oku\u0107nicom",
+                "formattedPrice": {
+                    "primary": "3.850 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u ku\u0107i, prizemlje",
+                    "Stambena povr\u0161ina: 238 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Pantov\u010dak"
+                ],
+                "coordinates": {
+                    "lat": 45.814907290963,
+                    "lng": 15.962845087051
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-pantovcak-stan-najam-pantovcak-slika-279267323.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "44119641",
+            "attributes": {
+                "title": "Zagreb, De\u017eeli\u0107eva, luksuzan \u010detverosoban stan za najam, neto korisne",
+                "formattedPrice": {
+                    "primary": "3.000 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 115 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8105659,
+                    "lng": 15.9640455
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-dezeliceva-luksuzan-cetverosoban-stan-najam-nkp-240-m2-slika-281612981.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52136245",
+            "attributes": {
+                "title": "Pantov\u010dak kod Britanca - 4-sobni stan (110 m2) + GARA\u017dA + 2 BALKONA",
+                "formattedPrice": {
+                    "primary": "1.550 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-07",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Gornji Grad - Medve\u0161\u010dak, Pantov\u010dak"
+                ],
+                "coordinates": {
+                    "lat": 45.81239623468275,
+                    "lng": 15.965862393959927
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/pantovcak-kod-britanca-4-sobni-stan-110-m2-garaza-2-balkona-slika-290486681.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51448538",
+            "attributes": {
+                "title": "Zagreb, Centar, Dalmatinska ulica, trosoban stan 86 m\u00b2, drugi kat",
+                "formattedPrice": {
+                    "primary": "1.200 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-09-05",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 2. kat",
+                    "Stambena povr\u0161ina: 86 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8116736,
+                    "lng": 15.9677472
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-centar-dalmatinska-ulica-trosoban-stan-86-m-drugi-kat-slika-294937892.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52684315",
+            "attributes": {
+                "title": "Zagreb, Centar, De\u017eeli\u0107eva luksuzan dvosoban stan 55 m\u00b2 s parkirnim mj",
+                "formattedPrice": {
+                    "primary": "900 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-08",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 3. kat",
+                    "Stambena povr\u0161ina: 55 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.8105914,
+                    "lng": 15.9635706
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/zagreb-centar-dezeliceva-luksuzan-dvosoban-stan-55-m-parkirnim-mj-slika-295013827.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "51107194",
+            "attributes": {
+                "title": "Stan: Zagreb (Donji grad), 100.00 m2",
+                "formattedPrice": {
+                    "primary": "1.400 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-11-20",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 100 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.81022149741488,
+                    "lng": 15.971615903701288
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/stan-zagreb-donji-grad-100.00-m2-slika-282268252.jpg",
+                "isApproximateLocationOnMap": true
+            }
+        },
+        {
+            "type": "map-classified-list-item",
+            "id": "52612454",
+            "attributes": {
+                "title": "Centar - luksuzni 3-sobni stan (71 m2) - De\u017eeli\u0107eva - od 28.12.2026.",
+                "formattedPrice": {
+                    "primary": "1.300 \u20ac",
+                    "secondary": ""
+                },
+                "dateCreated": "2026-12-14",
+                "abstracts": [
+                    "Stan u stambenoj zgradi, 1. kat",
+                    "Stambena povr\u0161ina: 71 m2",
+                    "Donji Grad, Donji grad"
+                ],
+                "coordinates": {
+                    "lat": 45.81064086498,
+                    "lng": 15.963092667984
+                },
+                "imageUrl": "https:\/\/www.njuskalo.hr\/image-200x150\/nekretnine\/centar-luksuzni-3-sobni-stan-71-m2-dezeliceva-28.12.2026-slika-294045174.jpg",
+                "isApproximateLocationOnMap": false
+            }
+        },
+        {
+            "type": "map-action",
+            "id": "map-action",
+            "relationships": {
+                "currentClassified": {
+                    "data": {
+                        "type": "map-classified-list-item",
+                        "id": "35871494"
+                    }
+                },
+                "classifiedsNearby": {
+                    "data": [
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50832453"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52750039"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51719797"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "39848432"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50399261"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51853881"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52591441"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47275724"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50160164"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "37511211"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47768648"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52180616"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52746643"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52451239"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52649485"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50831827"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52112240"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52198846"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51797195"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50605488"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50887042"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52630089"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51755021"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52780389"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52453617"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52648560"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "47715440"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52195094"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "50795799"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49573252"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49573195"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49573200"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "49573263"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52215384"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "45028818"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52175711"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "42774454"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52682962"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52744628"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51170616"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "41555423"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "43623543"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "41699161"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "36090074"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "44119641"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52136245"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51448538"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52684315"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "51107194"
+                        },
+                        {
+                            "type": "map-classified-list-item",
+                            "id": "52612454"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "map-display-element",
+            "id": "map",
+            "attributes": {
+                "label": "Mapa",
+                "approximateLocationRadius": 500,
+                "textAttributes": {
+                    "style": "linkDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-map-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "map-action",
+                        "id": "map-action"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-5",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-2",
+            "attributes": {
+                "label": "Op\u0161irnije",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "expandable-text-1",
+            "attributes": {
+                "label": "U blizini su.\nKu\u0107ni ljubimci nisu dozvoljeni.\n\nParkiranje je osigurano u dvori\u0161tu zgrade. Mogu\u0107 je samo dugoro\u010dni najam. Za razgledavanje se javite porukom kroz oglas. Kuhinja je opremljena pe\u0107nicom, hladnjakom i.\nPrijava boravka je.\nIznajmljuje se.\nNajam je mogu\u0107 studentima i.\nMogu\u0107 je samo.\nStan je svijetao i.\nParkiranje je osigurano u.\n\nMogu\u0107 je samo.\nMogu\u0107 je samo dugoro\u010dni najam. Za razgledavanje se javite.\nKu\u0107ni ljubimci. \nStan je svijetao i tih.\n\nIznajmljuje se.\nStan ima balkon s.\nNajam je mogu\u0107 studentima i zaposlenima. Do.\nU cijenu je uklju\u010deno kori\u0161tenje spremi\u0161ta u podrumu. Do centra grada treba deset.\n\nZa razgledavanje se javite porukom kroz.\nMogu\u0107 je samo dugoro\u010dni najam. Kuhinja.\nNajam je mogu\u0107 studentima i zaposlenima. Do centra grada treba deset minuta javnim prijevozom.",
+                "textAttributes": {
+                    "style": "body"
+                },
+                "expandable": {
+                    "alwaysVisibleLines": 6,
+                    "delta": 6
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-6",
+            "attributes": {
+                "separatorType": "block",
+                "style": "padded"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-14",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-14",
+            "attributes": {
+                "label": "\u2022 Eta\u017eno plinsko centralno",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-14",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-14"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-14"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-7",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-15",
+            "attributes": {
+                "label": "Podaci o objektu:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-15",
+            "attributes": {
+                "label": "\u2022 Gradski plin\n\u2022 Gradski vodovod\n\u2022 Gradska kanalizacija",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-15",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-15"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-15"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-8",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-16",
+            "attributes": {
+                "label": "Tro\u0161kovi:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-16",
+            "attributes": {
+                "label": "\u2022 Prosje\u010dni iznos re\u017eija: 150 EUR\n\u2022 Iznos pologa: 650 EUR",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-16",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-16"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-16"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-9",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-17",
+            "attributes": {
+                "label": "Dozvole i potvrde:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-17",
+            "attributes": {
+                "label": "\u2022 Vlasni\u010dki list\n\u2022 Gra\u0111evinska dozvola\n\u2022 Uporabna dozvola",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-17",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-17"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-17"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-11",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-18",
+            "attributes": {
+                "label": "Funkcionalnosti i karakteristike stana:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-18",
+            "attributes": {
+                "label": "\u2022 Perilica posu\u0111a\n\u2022 Kada",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-18",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-18"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-18"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-12",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-19",
+            "attributes": {
+                "label": "Orijentacija stana:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-19",
+            "attributes": {
+                "label": "\u2022 Istok",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-19",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-19"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-19"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-13",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-20",
+            "attributes": {
+                "label": "Grijanje:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-20",
+            "attributes": {
+                "label": "\u2022 Broj kupaonica s WC-om: 1",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-20",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-20"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-20"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-14",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-21",
+            "attributes": {
+                "label": "Ostali objekti i povr\u0161ine:",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-21",
+            "attributes": {
+                "label": "\u2022 Dvori\u0161te\/vrt",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-21",
+            "attributes": {
+                "contentMode": "vertical"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-21"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-21"
+                    }
+                }
+            }
+        },
+        {
+            "type": "show-display-elements-action",
+            "id": "d067db56e9f29141091e6cbdedd02cd0b97cc593",
+            "relationships": {
+                "displayElements": {
+                    "data": [
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-14"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-7"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-15"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-8"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-16"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-9"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-17"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-11"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-18"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-12"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-19"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-13"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-20"
+                        },
+                        {
+                            "type": "separator-display-element",
+                            "id": "separator-14"
+                        },
+                        {
+                            "type": "key-value-display-element",
+                            "id": "keyvalue-id-21"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "35871494-1",
+            "attributes": {
+                "label": "Dodatne informacije",
+                "textAttributes": {
+                    "style": "actionDisclosure"
+                },
+                "iconUrl": "https:\/\/www.njuskalo.hr\/static\/images\/mobile-apps\/icons\/xxhdpi\/detailview\/icon-additional-details-new.png"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "show-display-elements-action",
+                        "id": "d067db56e9f29141091e6cbdedd02cd0b97cc593"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-16",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "section-title-3",
+            "attributes": {
+                "label": "Informacije o oglasu",
+                "textAttributes": {
+                    "style": "caption"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-22",
+            "attributes": {
+                "label": "\u0160ifra oglasa:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-22",
+            "attributes": {
+                "label": "35871494",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-22",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-22"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-22"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-17",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-23",
+            "attributes": {
+                "label": "Oglas objavljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-23",
+            "attributes": {
+                "label": "14.12.2026. u 20:33",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-23",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-23"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-23"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-18",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-24",
+            "attributes": {
+                "label": "Do isteka jo\u0161:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-24",
+            "attributes": {
+                "label": "16 dana, 13 h, 38 min",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-24",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-24"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-24"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-19",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-25",
+            "attributes": {
+                "label": "Oglas spremljen:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-25",
+            "attributes": {
+                "label": "69 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-25",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-25"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-25"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-20",
+            "attributes": {
+                "separatorType": "line",
+                "style": null
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-key-26",
+            "attributes": {
+                "label": "Oglas prikazan:",
+                "textAttributes": {
+                    "style": "subheadline"
+                }
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "keyvalue-value-26",
+            "attributes": {
+                "label": "17216 puta",
+                "textAttributes": {
+                    "style": "headline"
+                }
+            }
+        },
+        {
+            "type": "key-value-display-element",
+            "id": "keyvalue-id-26",
+            "attributes": {
+                "contentMode": "full"
+            },
+            "relationships": {
+                "key": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-key-26"
+                    }
+                },
+                "value": {
+                    "data": {
+                        "type": "text-display-element",
+                        "id": "keyvalue-value-26"
+                    }
+                }
+            }
+        },
+        {
+            "type": "report-classified-action",
+            "id": "report-classified-action-35871494",
+            "attributes": {
+                "classifiedId": "35871494"
+            }
+        },
+        {
+            "type": "text-display-element",
+            "id": "report-classified",
+            "attributes": {
+                "label": "Prijavi oglas",
+                "textAttributes": {
+                    "style": "link"
+                }
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "report-classified-action",
+                        "id": "report-classified-action-35871494"
+                    }
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-22",
+            "attributes": {
+                "separatorType": "block",
+                "style": "clear"
+            }
+        },
+        {
+            "type": "browse-action",
+            "id": "10920",
+            "attributes": {
+                "category": {
+                    "id": "10920",
+                    "name": "Iznajmljivanje stanova"
+                }
+            }
+        },
+        {
+            "type": "other-classifieds-display-element",
+            "id": "other-classifieds-display-element",
+            "attributes": {
+                "label": "Pogledaj ostale oglase u rubrici",
+                "actionLabel": "Iznajmljivanje stanova"
+            },
+            "relationships": {
+                "action": {
+                    "data": {
+                        "type": "browse-action",
+                        "id": "10920"
+                    }
+                }
+            }
+        },
+        {
+            "type": "internal-url-action",
+            "id": "c2dc9ad8328e1e3b70c7e2edb972d7f8fcd47b1b",
+            "attributes": {
+                "title": null,
+                "url": "https:\/\/iapi.njuskalo.hr\/korisnik\/izmisljeni.korisnik"
+            }
+        },
+        {
+            "type": "public-profile-page-action",
+            "id": "1000001",
+            "attributes": {
+                "publicProfile": {
+                    "id": "1000001"
+                }
+            }
+        },
+        {
+            "type": "user-classifieds-action",
+            "id": "1000001",
+            "attributes": {
+                "seller": {
+                    "id": "1000001",
+                    "name": "izmisljeni.korisnik",
+                    "type": "seller"
+                }
+            }
+        },
+        {
+            "type": "contact-info-display-element",
+            "id": "1000001",
+            "attributes": {
+                "profileImage": null,
+                "locationLabel": "10000 Zagreb",
+                "verification": {
+                    "isVerified": true,
+                    "label": "Korisnik je verificirao broj u dr\u017eavi: Hrvatska"
+                },
+                "usernameLabel": "izmisljeni.korisnik",
+                "emailLabel": null,
+                "storeLabel": null,
+                "userClassifiedsLabel": "Svi oglasi ovog ogla\u0161iva\u010da",
+                "additionalInfoLabel": null,
+                "userIsBlockedViaMessaging": false,
+                "isActive": true,
+                "adOwnerIsResidentialSeller": {
+                    "isAdOwnerResidentialSeller": true,
+                    "label": "Korisnik nije trgovac te na njega nisu primjenjive EU odredbe o za\u0161titi potro\u0161a\u010da"
+                },
+                "averageRatingAsSeller": 0,
+                "reviewsCountAsSeller": 0
+            },
+            "relationships": {
+                "usernameAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "c2dc9ad8328e1e3b70c7e2edb972d7f8fcd47b1b"
+                    }
+                },
+                "emailAction": {
+                    "data": null
+                },
+                "storeAction": {
+                    "data": null
+                },
+                "userClassifiedsAction": {
+                    "data": {
+                        "type": "internal-url-action",
+                        "id": "c2dc9ad8328e1e3b70c7e2edb972d7f8fcd47b1b"
+                    }
+                },
+                "usernameProfileAction": {
+                    "data": {
+                        "type": "public-profile-page-action",
+                        "id": "1000001"
+                    }
+                },
+                "publicReviewsPageAction": {
+                    "data": null
+                },
+                "realUserClassifiedsAction": {
+                    "data": {
+                        "type": "user-classifieds-action",
+                        "id": "1000001"
+                    }
+                },
+                "phoneNumbersAction": {
+                    "data": null
+                }
+            }
+        },
+        {
+            "type": "separator-display-element",
+            "id": "separator-23",
+            "attributes": {
+                "separatorType": "block",
+                "style": "full"
+            }
+        },
+        {
+            "type": "similar-classifieds-action",
+            "id": "similar-classifieds-action-id",
+            "attributes": {
+                "similarTo": "35871494"
+            }
+        },
+        {
+            "type": "similarity-display-element",
+            "id": "similarity-display-element-id",
+            "attributes": {
+                "label": "Sli\u010dni oglasi",
+                "actionLabel": "Prika\u017ei sve sli\u010dne oglase",
+                "requestId": "",
+                "limit": 12
+            },
+            "relationships": {
+                "classifieds": {
+                    "data": []
+                },
+                "labelAction": {
+                    "data": {
+                        "type": "similar-classifieds-action",
+                        "id": "similar-classifieds-action-id"
+                    }
+                }
+            }
+        },
+        {
+            "type": "recommended-ads-display-element-item",
+            "id": "35871494",
+            "attributes": {
+                "label": "Drugi su gledali jo\u0161"
+            }
+        }
+    ]
+}
