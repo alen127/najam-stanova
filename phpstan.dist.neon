@@ -173,6 +173,9 @@ parameters:
                     name: tag
                     value: 'App\Source\SourceAdapter'
 
+rules:
+    - App\Tests\PHPStan\InvokableServiceRule
+
 services:
     -
         class: App\Tests\PHPStan\JsonStreamerUsageProvider
