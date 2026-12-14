@@ -666,7 +666,7 @@ is why a skipped listing says which field was wrong.
 The app's `OglasnikAdapter` does not use `Node`. Symfony JsonStreamer reads each ad into the classes of
 `src/Source/Oglasnik/`, which list the fields of an ad that the adapter reads and their types. A field of another
 type, or a missing one, skips the ad, and the skipped line names the class and the property, such as
-`OglasnikLocation::$id`.
+`App\Source\Oglasnik\Location::$id`.
 
 `NjuskaloAdapter` reads a whole ad-browse page into the classes of `src/Source/Njuskalo/` in one call. A field of
 another type fails the page, not one ad: the response stays in the archive with the error, and the error names
@@ -2169,7 +2169,7 @@ no `CHECK` names the sites.
 | File | What it is |
 |---|---|
 | `proto/verify.sh` | runs everything below and says which passed |
-| `proto/src/Entity/`, `proto/src/Source/`, `proto/src/Doctrine/` | the types of this document, in the app's namespaces |
+| `proto/src/Entity/`, `proto/src/Source/`, `proto/src/Doctrine/` | the types of this document. The app keeps the fetch in `App\Fetch` and the archive in `App\Archive`, which the prototype has in `App\Source` |
 | `proto/later/Entity/` | the entities of the later features |
 | `proto/bootstrap.php` | the entity manager of every script: schema editor API on, the SQLite middleware |
 | `proto/Pipeline.php` | the services of the fetch, wired as the app would wire them, for the scripts |

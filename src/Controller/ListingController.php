@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Listing\ListingSort;
+use App\Listing\SortDirection;
 use App\Repository\ListingRepository;
-use App\Repository\ListingSort;
-use App\Repository\SortDirection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;

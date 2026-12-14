@@ -1,0 +1,204 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Source\Oglasnik;
+
+use App\Entity\Location;
+use App\Entity\LocationKind;
+use App\Entity\SourcePlace;
+use App\Source\ListingData;
+use App\Source\Oglasnik\OglasnikAdapter;
+use App\Source\ParsedPage;
+use App\Source\PlaceRef;
+use App\Source\RawResponse;
+use App\Source\Source;
+use App\Source\SourceBlocked;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+
+/** The fixtures are list pages that Oglasnik sent on 13 December 2026, saved as they came. */
+final class OglasnikAdapterTest extends KernelTestCase
+{
+    private const string FIXTURES = __DIR__.'/../../fixtures/oglasnik/';
+
+    public function testTheZagrebPageGivesOneHundredListingsWithTheFieldsTheSiteFills(): void
+    {
+        $page = self::parse('zagreb.html', self::zagreb());
+
+        $count = static fn (callable $has): int => \count(array_filter($page->items, $has));
+        self::assertSame([], $page->skipped);
+        self::assertFalse($page->last);
+        // The counts of the prototype's prove.php for the same response.
+        self::assertSame([
+            'all' => 100,
+            'no place' => 1,
+            'one place' => 1,
+            'two places' => 98,
+            'price' => 100,
+            'previous price' => 0,
+            'area' => 100,
+            'rooms' => 100,
+            'floor' => 79,
+            'photo' => 100,
+            'published' => 0,
+            'private' => 1,
+            'promoted' => 0,
+        ], [
+            'all' => \count($page->items),
+            'no place' => $count(static fn (ListingData $d): bool => 0 === \count($d->places)),
+            'one place' => $count(static fn (ListingData $d): bool => 1 === \count($d->places)),
+            'two places' => $count(static fn (ListingData $d): bool => 2 === \count($d->places)),
+            'price' => $count(static fn (ListingData $d): bool => null !== $d->priceEur),
+            'previous price' => $count(static fn (ListingData $d): bool => null !== $d->previousPriceEur),
+            'area' => $count(static fn (ListingData $d): bool => null !== $d->areaM2),
+            'rooms' => $count(static fn (ListingData $d): bool => null !== $d->rooms),
+            'floor' => $count(static fn (ListingData $d): bool => null !== $d->floor),
+            'photo' => $count(static fn (ListingData $d): bool => null !== $d->photoUrl),
+            'published' => $count(static fn (ListingData $d): bool => null !== $d->publishedAt),
+            'private' => $count(static fn (ListingData $d): bool => $d->privateSeller),
+            'promoted' => $count(static fn (ListingData $d): bool => $d->promoted),
+        ]);
+    }
+
+    public function testAListingIsReadWithItsUrlFromTheHtmlAndThePlacesBelowTheSearchedOne(): void
+    {
+        $page = self::parse('zagreb.html', self::zagreb());
+
+        self::assertEquals(new ListingData(
+            externalId: '4401265',
+            url: 'https://oglasnik.hr/stanovi-najam/jednosobni-stan-malesnica-oglas-4401265',
+            title: 'Jednosobni stan - Malešnica',
+            places: [new PlaceRef('7662', 'Stenjevec'), new PlaceRef('7665', 'Malešnica')],
+            priceEur: 500,
+            previousPriceEur: null,
+            areaM2: 32.0,
+            rooms: 1.0,
+            floor: 5.0,
+            floorTo: 5.0,
+            lat: null,
+            lon: null,
+            precision: null,
+            privateSeller: true,
+            photoUrl: 'https://media.oglasnik.hr/ads/0d1967d2-6a2d-4548-927a-22218aff814a-listing.jpg',
+            publishedAt: null,
+            bumpedAt: new \DateTimeImmutable('2026-12-13 12:19:26 UTC'),
+            promoted: false,
+        ), $page->items[0]);
+    }
+
+    public function testAPremiumListingIsPromoted(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        $body = preg_replace('/\\\\"product\\\\":\\\\"osnovni\\\\"/', '\"product\":\"premium\"', $body, 1);
+
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
+
+        self::assertSame([true, false], [$page->items[0]->promoted, $page->items[1]->promoted]);
+    }
+
+    public function testAnAdWithAFieldOfAnotherTypeIsSkippedAndTheFieldIsNamed(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        $body = preg_replace('/\\\\"id\\\\":7662,/', '\\"id\\":null,', $body, 1, $count);
+        self::assertSame(1, $count);
+
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
+
+        self::assertCount(99, $page->items);
+        self::assertNotContains('4401265', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
+        self::assertCount(1, $page->skipped);
+        self::assertStringContainsString('App\Source\Oglasnik\Location::$id', $page->skipped[0]);
+    }
+
+    public function testAPageIsTheLastWhenItsNumberFromTheUrlReachesTheTotal(): void
+    {
+        // Zagreb had 1069 listings, so page 11 is the last.
+        $second = self::parse('zagreb-page-2.html', self::zagreb(), page: 2);
+        $eleventh = self::parse('zagreb-page-2.html', self::zagreb(), page: 11);
+
+        self::assertCount(100, $second->items);
+        self::assertSame([], $second->skipped);
+        self::assertSame([false, true], [$second->last, $eleventh->last]);
+    }
+
+    public function testTheLastPageOfAPlaceIsMarkedLast(): void
+    {
+        $osijek = new SourcePlace(Source::Oglasnik, '4122', 'Osijek', new SourcePlace(Source::Oglasnik, '3920', 'Osječko-baranjska', null, self::county()), self::county(), watched: true);
+
+        $page = self::parse('osijek.html', $osijek);
+
+        self::assertCount(54, $page->items);
+        self::assertTrue($page->last);
+    }
+
+    public function testThePageOfOsijekParsedAsZagrebGivesNoListingAndNamesEveryRefusedRecord(): void
+    {
+        $page = self::parse('osijek.html', self::zagreb());
+
+        self::assertSame([], $page->items);
+        self::assertCount(54, $page->skipped);
+        self::assertStringContainsString('not in the place that was searched', $page->skipped[0]);
+    }
+
+    public function testABlockPageThrowsSourceBlocked(): void
+    {
+        $block = new RawResponse(self::url(1), 403, ['server' => ['cloudflare']], '<!DOCTYPE html><title>Just a moment...</title>');
+
+        $this->expectException(SourceBlocked::class);
+        $this->expectExceptionMessage('HTTP 403');
+        self::adapter()->parse($block, self::zagreb());
+    }
+
+    public function testFetchPageAsksForTheNewestListingsOfThePlaceAsFirefoxAndKeepsTheResponseAsItCame(): void
+    {
+        $mock = new MockResponse('<html>moved</html>', ['http_code' => 301, 'response_headers' => ['Location: https://oglasnik.hr/elsewhere']]);
+        $client = new MockHttpClient($mock);
+
+        $response = self::adapter($client)->fetchPage(self::zagreb(), 2);
+
+        self::assertSame(['GET', self::url(2)], [$mock->getRequestMethod(), $mock->getRequestUrl()]);
+        self::assertContains('User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0', (array) $mock->getRequestOptions()['headers']);
+        self::assertSame(0, $mock->getRequestOptions()['max_redirects']);
+        self::assertSame([self::url(2), 301, ['https://oglasnik.hr/elsewhere'], '<html>moved</html>'], [$response->url, $response->status, $response->headers['location'], $response->body]);
+    }
+
+    public function testPageOneIsAskedForWithoutAPageNumber(): void
+    {
+        $client = new MockHttpClient(static fn (string $method, string $url): MockResponse => new MockResponse($url));
+
+        $response = self::adapter($client)->fetchPage(self::zagreb(), 1);
+
+        self::assertSame('https://oglasnik.hr/stanovi-najam?f%5B4%5D%5B7442%5D=true&sort=newest', $response->body);
+    }
+
+    private static function adapter(HttpClientInterface $client = new MockHttpClient()): OglasnikAdapter
+    {
+        return new OglasnikAdapter($client, self::getContainer()->get(StreamReaderInterface::class));
+    }
+
+    private static function parse(string $fixture, SourcePlace $place, int $page = 1): ParsedPage
+    {
+        $body = (string) file_get_contents(self::FIXTURES.$fixture);
+
+        return self::adapter()->parse(new RawResponse(self::url($page), 200, [], $body), $place);
+    }
+
+    private static function url(int $page): string
+    {
+        return 'https://oglasnik.hr/stanovi-najam?f%5B4%5D%5B7442%5D=true&sort=newest'.($page > 1 ? '&page='.$page : '');
+    }
+
+    private static function zagreb(): SourcePlace
+    {
+        return new SourcePlace(Source::Oglasnik, '7442', 'Grad Zagreb', null, self::county(), watched: true);
+    }
+
+    private static function county(): Location
+    {
+        return new Location(LocationKind::County, 'Grad Zagreb', 'osm:r1006');
+    }
+}

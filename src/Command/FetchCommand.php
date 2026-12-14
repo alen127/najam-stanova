@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Fetch\FetchList;
+use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
-use App\Source\FetchList;
-use App\Source\RunOutcome;
 use App\Source\Source;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;

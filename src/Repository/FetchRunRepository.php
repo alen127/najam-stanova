@@ -6,8 +6,8 @@ namespace App\Repository;
 
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
-use App\Source\FetchMode;
-use App\Source\RunOutcome;
+use App\Fetch\FetchMode;
+use App\Fetch\RunOutcome;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

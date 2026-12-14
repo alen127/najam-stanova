@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Archive;
 
+use App\Archive\ArchiveUnreadable;
+use App\Archive\ResponseArchive;
 use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
 use App\Repository\FetchResponseRepository;
-use App\Source\ArchiveUnreadable;
 use App\Source\RawResponse;
-use App\Source\ResponseArchive;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;

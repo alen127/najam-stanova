@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Fetch\FetchMode;
+use App\Fetch\RunOutcome;
 use App\Repository\FetchRunRepository;
-use App\Source\FetchMode;
-use App\Source\RunOutcome;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
