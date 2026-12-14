@@ -25,8 +25,8 @@ final class Ad
     /** In Zagreb, the district. */
     public string $cityId;
     public string $cityName;
-    public string $settlementId;
-    public string $settlementName;
+    public ?string $settlementId = null;
+    public ?string $settlementName = null;
     /** In euros, for the period of $rentPriceType. 1 when the seller left it empty. */
     public float $price;
     public ?float $previousPrice;
@@ -48,10 +48,11 @@ final class Ad
     /** @return list<PlaceRef> */
     public function places(): array
     {
-        return [
-            new PlaceRef($this->countyId, $this->countyName),
-            new PlaceRef($this->cityId, $this->cityName),
-            new PlaceRef($this->settlementId, $this->settlementName),
-        ];
+        $places = [new PlaceRef($this->countyId, $this->countyName), new PlaceRef($this->cityId, $this->cityName)];
+        if (null !== $this->settlementId && null !== $this->settlementName) {
+            $places[] = new PlaceRef($this->settlementId, $this->settlementName);
+        }
+
+        return $places;
     }
 }

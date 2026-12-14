@@ -132,6 +132,15 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertStringContainsString('App\Source\Index\Ad::$legalEntity', $page->skipped[0]);
     }
 
+    public function testAnAdWithoutASettlementIsKeptInItsDistrict(): void
+    {
+        $page = self::parseChanged('zagreb-page-2.data', 5, ['settlementId' => null, 'settlementName' => null]);
+
+        self::assertSame([], $page->skipped);
+        self::assertCount(24, $page->items);
+        self::assertCount(1, $page->items[5]->places);
+    }
+
     public function testThePageOfOsijekParsedAsZagrebGivesNoListingAndNamesEveryRefusedRecord(): void
     {
         $page = self::parse('osijek.data', self::zagreb());
