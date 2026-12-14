@@ -69,6 +69,10 @@ final class NjuskaloAdapter implements SourceAdapter
             'Content-Type' => 'application/vnd.api+json',
             'X-Client-Application-Version' => self::APP_VERSION,
         ]);
+        // The site no longer takes the token. parse() reports the response as a block, and the next run asks for a new one.
+        if (401 === $response->getStatusCode()) {
+            $this->cache->deleteItem('njuskalo.token');
+        }
 
         return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false));
     }

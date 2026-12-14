@@ -194,6 +194,29 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(3, $client->getRequestsCount());
     }
 
+    public function testA401DropsTheTokenSoThatTheNextRunAsksForANewOne(): void
+    {
+        $json = ['response_headers' => ['Content-Type: application/json']];
+        $client = new MockHttpClient([
+            new MockResponse('{"access_token":"OLD","expires_in":21600}', $json),
+            new MockResponse('{"errors":[{"status":"401"}]}', ['http_code' => 401] + $json),
+            new MockResponse('{"access_token":"NEW","expires_in":21600}', $json),
+            $page = new MockResponse('{"data":[]}'),
+        ]);
+        $adapter = self::adapter($client);
+
+        $rejected = $adapter->fetchPage(self::zagreb(), 1);
+        try {
+            $adapter->parse($rejected, self::zagreb());
+            self::fail('The 401 was not reported as a block.');
+        } catch (SourceBlocked $e) {
+            self::assertStringStartsWith('HTTP 401', $e->getMessage());
+        }
+        $adapter->fetchPage(self::zagreb(), 1);
+
+        self::assertSame([4, 'Bearer NEW'], [$client->getRequestsCount(), self::sent($page, 'authorization')]);
+    }
+
     public function testWithoutCredentialsNothingIsSent(): void
     {
         $client = new MockHttpClient();
