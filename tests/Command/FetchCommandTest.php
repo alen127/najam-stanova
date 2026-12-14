@@ -235,6 +235,19 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame(48, $this->connection->fetchOne("SELECT COUNT(*) FROM listing l JOIN source_place s ON s.id = l.place_id JOIN source_place district ON district.id = s.parent_id WHERE l.source = 'index' AND district.parent_id IS NOT NULL"), 'Every listing is in a settlement below a district of Zagreb.');
     }
 
+    public function testAnIndexRunWhoseFollowedRequestRedirectsAgainFails(): void
+    {
+        $redirect = static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/index/zagreb-redirect.data'), ['http_code' => 202]);
+        $this->answers = array_fill(0, 10, $redirect);
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--pages' => 5]);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertCount(2, $this->requested);
+        self::assertSame([['failed', 'UnexpectedValueException: Index redirected the followed request to /nekretnine/najam-stanova/grad-zagreb/pretraga.']], $this->connection->fetchAllNumeric('SELECT outcome, error FROM fetch_run'));
+    }
+
     public function testAnUnknownCityIsRefused(): void
     {
         $tester = $this->tester();

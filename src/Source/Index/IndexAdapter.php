@@ -59,6 +59,9 @@ final class IndexAdapter implements SourceAdapter
             return $response;
         }
         $followed = $this->get($redirect.'.data?'.$query, $response);
+        if (null !== $again = self::redirect($followed)) {
+            throw new \UnexpectedValueException(\sprintf('Index redirected the followed request to %s.', $again));
+        }
         if (200 === $followed->status) {
             $this->redirectPaths->save($known->set($redirect)->expiresAfter(self::SECONDS_TO_KEEP_A_PATH));
         }
