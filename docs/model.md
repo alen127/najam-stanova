@@ -1613,10 +1613,15 @@ which it came back cannot be named any more, so the return is dated at the last 
 One command, `app:responses:parse`, that calls `ApplyResponse` for stored responses in the order
 `(fetched_at, id)`: `--pending` (`parsed_at IS NULL`), `--failed` (`parse_error IS NOT NULL`) or `--all` (a new
 column). It is `ApplyResponse` and nothing else, so the fetch and the replay cannot drift apart. A response whose
-body retention has removed is skipped. Measured: 12 to 16 ms a response over the 11 responses of `prove.php`, of
-which parsing takes 32 ms for an Oglasnik page, 1.5 ms for Index and 0.7 ms for Njuškalo. A year of one city is
-about 35,000 responses, so `--all` over a whole year would take about 8 minutes (an estimate from 14 ms, on this
-machine). With the default retention it is a month.
+body retention has removed is skipped and counted. The command lists the responses that failed, including those
+with some listings skipped, and then exits with an error. Index's 202 redirect is parsed as a page without listings.
+Between two responses the command resets the services, as `messenger:consume` does between messages. Without that
+reset, every flush checks all the listings loaded so far, and the debug mode keeps every query.
+
+Measured on a copy of the live database: `--all` over 396 responses (127 Oglasnik, 168 Index, 101 Njuškalo) takes
+10 to 11 s and 70 MB, about 25 ms a response. Parsing alone takes 32 ms for an Oglasnik page, 1.5 ms for Index and
+0.7 ms for Njuškalo (`prove.php`). A year of one city is about 35,000 responses, so `--all` over a whole year would
+take about 15 minutes (an estimate from 25 ms, on this machine). With the default retention it is a month.
 
 ### Does `listing_raw` stay?
 

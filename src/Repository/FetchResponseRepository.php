@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\FetchResponse;
+use App\Fetch\Reparse;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -26,6 +27,24 @@ final class FetchResponseRepository extends ServiceEntityRepository
             ->setParameter('before', $before)
             ->getQuery()
             ->getResult();
+
+        return $responses;
+    }
+
+    /** @return list<array{id: int, purgedAt: ?\DateTimeImmutable}> in the order of fetching */
+    public function findToReparse(Reparse $which): array
+    {
+        $query = $this->createQueryBuilder('r')
+            ->select('r.id', 'r.purgedAt')
+            ->orderBy('r.fetchedAt')
+            ->addOrderBy('r.id');
+        match ($which) {
+            Reparse::Pending => $query->where('r.parsedAt IS NULL'),
+            Reparse::Failed => $query->where('r.parseError IS NOT NULL'),
+            Reparse::All => null,
+        };
+        /** @var list<array{id: int, purgedAt: ?\DateTimeImmutable}> $responses */
+        $responses = $query->getQuery()->getArrayResult();
 
         return $responses;
     }

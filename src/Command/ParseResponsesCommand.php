@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Command;
+
+use App\Archive\ArchiveUnreadable;
+use App\Fetch\ApplyResponse;
+use App\Fetch\Reparse;
+use App\Repository\FetchResponseRepository;
+use App\Source\ParsedPage;
+use App\Source\SourceBlocked;
+use Symfony\Component\Clock\ClockInterface;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\DependencyInjection\ServicesResetterInterface;
+
+#[AsCommand('app:responses:parse', 'Parse archived responses again, in the order they were fetched, and update the listings from them')]
+final readonly class ParseResponsesCommand
+{
+    public function __construct(
+        private FetchResponseRepository $responses,
+        private ApplyResponse $apply,
+        private ClockInterface $clock,
+        private ServicesResetterInterface $resetter,
+    ) {
+    }
+
+    public function __invoke(
+        SymfonyStyle $io,
+        #[Option('The responses that were never parsed')] bool $pending = false,
+        #[Option('The responses that the parser failed on, wholly or for some listings')] bool $failed = false,
+        #[Option('Every response')] bool $all = false,
+    ): int {
+        $which = match ([$pending, $failed, $all]) {
+            [true, false, false] => Reparse::Pending,
+            [false, true, false] => Reparse::Failed,
+            [false, false, true] => Reparse::All,
+            default => null,
+        };
+        if (null === $which) {
+            $io->error('Give one of --pending, --failed and --all.');
+
+            return Command::INVALID;
+        }
+
+        $parsed = $skipped = 0;
+        $errors = [];
+        foreach ($io->progressIterate($this->responses->findToReparse($which)) as $response) {
+            if (null !== $response['purgedAt']) {
+                ++$skipped;
+                continue;
+            }
+            try {
+                $result = ($this->apply)($response['id'], $this->clock->now());
+                if (!$result instanceof ParsedPage) {
+                    $errors[$response['id']] = $result->error;
+                } elseif ([] !== $result->skipped) {
+                    $errors[$response['id']] = implode("\n", $result->skipped);
+                } else {
+                    ++$parsed;
+                }
+            } catch (SourceBlocked|ArchiveUnreadable $e) {
+                $errors[$response['id']] = $e::class.': '.$e->getMessage();
+            }
+            // As messenger:consume does between messages. Without it every flush checks all the listings loaded so far, and
+            // the debug mode keeps every query.
+            $this->resetter->reset();
+        }
+
+        $summary = \sprintf('%d parsed, %d failed, %d skipped because retention removed their body.', $parsed, \count($errors), $skipped);
+        if ([] !== $errors) {
+            $io->listing(array_map(static fn (int $id, string $error): string => "$id: $error", array_keys($errors), $errors));
+            $io->error($summary);
+
+            return Command::FAILURE;
+        }
+        $io->success($summary);
+
+        return Command::SUCCESS;
+    }
+}
