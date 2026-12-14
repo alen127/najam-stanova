@@ -7,6 +7,7 @@ namespace App\Tests\Source\Oglasnik;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
+use App\Source\DetailData;
 use App\Source\ListingData;
 use App\Source\Oglasnik\OglasnikAdapter;
 use App\Source\ParsedPage;
@@ -20,7 +21,10 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-/** The fixtures are list pages that Oglasnik sent on 13 December 2026, saved as they came. */
+/**
+ * The fixtures are list pages that Oglasnik sent on 13 December 2026, saved as they came, except that the seller's
+ * name, phone, street and house number of ad 4401265 in zagreb.html are made up.
+ */
 final class OglasnikAdapterTest extends KernelTestCase
 {
     private const string FIXTURES = __DIR__.'/../../fixtures/oglasnik/';
@@ -87,6 +91,111 @@ final class OglasnikAdapterTest extends KernelTestCase
             bumpedAt: new \DateTimeImmutable('2026-12-13 12:19:26 UTC'),
             promoted: false,
         ), $page->items[0]);
+    }
+
+    public function testEveryListingGetsADetailWithItsDescriptionAllPhotosAndTheAttributesOfTheSite(): void
+    {
+        $page = self::parse('zagreb.html', self::zagreb());
+
+        self::assertSame(
+            array_map(static fn (ListingData $d): string => $d->externalId, $page->items),
+            array_map(static fn (DetailData $d): string => $d->externalId, $page->details),
+        );
+        $detail = $page->details[0];
+        self::assertSame('Jednosoban stan na Malešnici. Iznajmljujem na duže vrijeme. Cijena najma 500 € + režije. Polog u iznosu od 300 €.', $detail->description);
+        self::assertCount(11, $detail->photos);
+        self::assertSame('https://media.oglasnik.hr/ads/0d1967d2-6a2d-4548-927a-22218aff814a-fullscreen.jpg', $detail->photos[0]);
+        self::assertSame([
+            'Vrsta stana: stan u zgradi',
+            'Namještenost: namješteno',
+            'Grijanje: plin etažno',
+            'Tip gradnje: novogradnja',
+            'Režije: posebno',
+            'Dostupno od: 20.09.2026.',
+            'Stanje nekretnine: odlično',
+            'Godina izgradnje: 1999',
+            'Energetski certifikat: ne',
+            'Tip prozora: drveni',
+            'Vanjska vrata: vrata drvena',
+            'Tip poda: parket lamele',
+            'Broj kupaonica: 1',
+            'Broj sanitarnih čvorova: 1',
+            'Broj parkirališnih mjesta: 20',
+            'Vlasnički list: Da',
+            'Građevinska dozvola: Da',
+            'Uporabna dozvola: Da',
+            'Kućni ljubimci dozvoljeni: ne',
+            'Dodatno: lift | klima | ISDN priključak | ADSL | kablovski pristup | optički pristup | TV antena | satelitski priključak | video nadzor',
+            'Blizina: autobus | bolnica | dom zdravlja | jezero, more ili rijeka | osnovna škola | park ili šuma | sportski objekti | srednja škola | trgovački centar (veliki) | vlak | vrtić',
+        ], array_map(static fn (array $a): string => $a['label'].': '.implode(' | ', $a['values']), $detail->attributes));
+        self::assertEquals([null, null, null, null, null, null, null, false], [$detail->rooms, $detail->floor, $detail->floorTo, $detail->lat, $detail->lon, $detail->precision, $detail->publishedAt, $detail->gone]);
+    }
+
+    public function testALongDescriptionIsReadFromTheTextRowThatTheAdRefersTo(): void
+    {
+        $page = self::parse('zagreb.html', self::zagreb());
+
+        $description = (string) $page->details[2]->description;
+        self::assertSame('7149254', $page->details[2]->externalId);
+        self::assertSame(0x4A9, \strlen($description));
+        self::assertStringStartsWith('VRBIK- VESELKE TENŽERE, STAN ZA NAJAM', $description);
+        self::assertStringEndsWith('uštedjeli vrijeme.', $description);
+    }
+
+    public function testNoAttributeHoldsAColumnAPlaceholderOrThePersonalDataOfTheAd(): void
+    {
+        $madeUp = ['Ana Izmišljena', '+385915550101', 'Ulica Izmišljenih Ruža', '99 z'];
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        foreach ($madeUp as $value) {
+            self::assertStringContainsString($value, $body);
+        }
+
+        $labels = $values = [];
+        foreach ([self::parse('zagreb.html', self::zagreb()), self::parse('zagreb-page-2.html', self::zagreb(), page: 2)] as $page) {
+            foreach ($page->details as $detail) {
+                foreach ($detail->attributes as $attribute) {
+                    $labels[] = $attribute['label'];
+                    $values[$attribute['label']] = [...$values[$attribute['label']] ?? [], ...$attribute['values']];
+                }
+            }
+        }
+
+        self::assertSame([], array_intersect(['Broj soba', 'Površina', 'Kat', 'Ulica', 'Kućni broj'], $labels));
+        $all = array_merge(...array_values($values));
+        self::assertSame([], array_intersect(['[object Object]', 'none', ',none', '', ...$madeUp], $all));
+        self::assertSame([], array_filter($all, static fn (string $v): bool => str_starts_with($v, ',')));
+        self::assertSame(['Da'], array_values(array_unique([...$values['Vlasnički list'], ...$values['Građevinska dozvola'], ...$values['Uporabna dozvola']])));
+        $energy = array_unique($values['Energetski certifikat']);
+        sort($energy);
+        self::assertSame(['A', 'A+', 'B', 'C', 'D', 'ne'], $energy);
+        self::assertSame([], array_intersect($madeUp, $labels));
+    }
+
+    public function testAPhotoUnderAPathWithNoHostIsLeftOut(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        $body = str_replace('https://media.oglasnik.hr/ads/0d1967d2-6a2d-4548-927a-22218aff814a-fullscreen.jpg', '/v2/repository/images/_var/0/d/0d1967d2-GalleryFullscreen.jpg', $body, $count);
+        self::assertSame(4, $count);
+
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], $body), self::zagreb());
+
+        self::assertCount(100, $page->details);
+        self::assertCount(10, $page->details[0]->photos);
+        self::assertSame('https://media.oglasnik.hr/ads/7a56c3d1-5043-4818-b232-dd85890b4a17-fullscreen.jpg', $page->details[0]->photos[0]);
+    }
+
+    public function testAnAdWhoseTextRowIsMissingIsSkippedWithItsDetail(): void
+    {
+        $body = (string) file_get_contents(self::FIXTURES.'zagreb.html');
+        $body = str_replace('\\n1a7:T4a9,', '\\n1ff:T4a9,', $body, $count);
+        self::assertSame(1, $count);
+
+        $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], $body), self::zagreb());
+
+        self::assertSame([99, 99], [\count($page->items), \count($page->details)]);
+        self::assertNotContains('7149254', array_map(static fn (DetailData $d): string => $d->externalId, $page->details));
+        self::assertCount(1, $page->skipped);
+        self::assertStringContainsString('No text row 1a7 in the page.', $page->skipped[0]);
     }
 
     public function testAPremiumListingIsPromoted(): void

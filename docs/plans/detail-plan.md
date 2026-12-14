@@ -54,15 +54,21 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U2 Oglasnik details
 
-- [ ] **Depends on:** U1. **Files:** `src/Source/Oglasnik/`, its tests and fixtures.
-- [ ] **Change:** design sections 1.4 (the Oglasnik column) and 2.2 (Oglasnik).
-- [ ] **Result:** every Oglasnik listing in a kept list page gets a detail with its description, photos and
+- [x] **Depends on:** U1. **Files:** `src/Source/Oglasnik/`, its tests and fixtures.
+- [x] **Change:** design sections 1.4 (the Oglasnik column) and 2.2 (Oglasnik).
+- [x] **Result:** every Oglasnik listing in a kept list page gets a detail with its description, photos and
   attributes, with no request.
-- [ ] **Unit:** design section 8, unit 2.
-- [ ] **Live:** on a copy of the live database and archive, `app:responses:parse --all`. Pass: the number of
+- [x] **Unit:** design section 8, unit 2.
+- [x] **Live:** on a copy of the live database and archive, `app:responses:parse --all`. Pass: the number of
   `listing_detail` rows of Oglasnik listings equals the Oglasnik listings that a kept page names, 0 rows are
-  added to `listing`, and 0 requests leave the machine.
-- [ ] **Perf:** the same run. Pass: within 30% of its time on `main` (Oglasnik pages are the slowest to parse).
+  added to `listing`, and 0 requests leave the machine. Measured: 765 detail rows for the 765 Oglasnik listings
+  of the 139 kept pages, each from the listing's last response, 765 with a description, 753 with photos.
+  `listing`, `price_point` and `source_place` are the same as after the run on `main`. The command ran in a
+  network namespace with no interface (`unshare -rn`), and parsed 444 responses with 0 failures.
+- [x] **Perf:** the same run. Pass: within 30% of its time on `main` (Oglasnik pages are the slowest to parse).
+  Measured, median of 5: 10.07 s on `main`, 10.98 s with U2 (+9%). The adapter alone takes 2.9 s on `main` and
+  3.8 s with U2 for the 139 pages, so the difference is in the adapter: 1.4 ms a page finds the text rows of the
+  descriptions, and the rest reads and maps the parameters.
 
 ### U3 The page (review gate)
 

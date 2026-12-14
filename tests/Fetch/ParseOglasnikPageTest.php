@@ -17,7 +17,7 @@ use Symfony\Component\Filesystem\Filesystem;
 
 final class ParseOglasnikPageTest extends KernelTestCase
 {
-    public function testTheZagrebPageBecomesOneHundredListingsEachWithItsPlace(): void
+    public function testTheZagrebPageBecomesOneHundredListingsEachWithItsPlaceAndItsDetail(): void
     {
         $container = self::getContainer();
         $em = $container->get(EntityManagerInterface::class);
@@ -43,10 +43,12 @@ final class ParseOglasnikPageTest extends KernelTestCase
                 SQL),
         );
         self::assertSame(0, $connection->fetchOne('SELECT COUNT(*) FROM listing l JOIN source_place p ON p.id = l.place_id WHERE p.location_id <> ?', [ZagrebStory::city()->id]), 'Every listing is in Zagreb until its place is mapped.');
+        self::assertSame([100, 100], $connection->fetchNumeric("SELECT COUNT(*), COUNT(d.description) FROM listing l JOIN listing_detail d ON d.listing_id = l.id AND d.response_id = ? WHERE l.source = 'oglasnik'", [$response->id]));
 
-        $before = [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')];
+        $tables = ['listing', 'listing_detail', 'price_point', 'source_place'];
+        $before = array_map(fn (string $table): string => $this->dump($connection, $table), $tables);
         $parser->parse($response, new \DateTimeImmutable('2026-12-13 16:00 UTC'));
-        self::assertSame($before, [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')], 'Parsing the page again changes nothing.');
+        self::assertSame($before, array_map(fn (string $table): string => $this->dump($connection, $table), $tables), 'Parsing the page again changes nothing.');
     }
 
     private function dump(Connection $connection, string $table): string

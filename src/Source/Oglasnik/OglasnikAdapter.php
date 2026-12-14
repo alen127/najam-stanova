@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Source\Oglasnik;
 
 use App\Entity\SourcePlace;
+use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
@@ -24,6 +25,8 @@ final class OglasnikAdapter implements SourceAdapter
     private const int PAGE_SIZE = 100;
     private const int PLACE_FILTER = 4;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
+    /** The parameters that a column of the listing shows. */
+    private const array COLUMNS = ['re_flat_room_number', 're_total_area', 're_floor_number'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -61,13 +64,15 @@ final class OglasnikAdapter implements SourceAdapter
         preg_match_all('#href="(/stanovi-najam/[^"]*-oglas-(\d+))"#', $response->body, $links);
         $urls = array_combine($links[2], $links[1]);
 
-        $items = $skipped = [];
+        $items = $details = $skipped = [];
         for ($at = 0; false !== $start = strpos($flight, '"ad":{"id":', $at); $at = $end) {
             $end = self::endOfObject($flight, $start + 5);
             try {
                 /** @var Ad $ad */
                 $ad = $this->reader->read(substr($flight, $start + 5, $end - $start - 5), Type::object(Ad::class));
-                $items[] = $this->item($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
+                $item = $this->item($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
+                $details[] = self::detail($ad, $flight);
+                $items[] = $item;
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad at byte %d: %s', $start, $e->getMessage());
             }
@@ -79,7 +84,55 @@ final class OglasnikAdapter implements SourceAdapter
         parse_str((string) parse_url($response->url, \PHP_URL_QUERY), $query);
         $page = is_numeric($query['page'] ?? null) ? (int) $query['page'] : 1;
 
-        return new ParsedPage($items, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped);
+        return new ParsedPage($items, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped, $details);
+    }
+
+    private static function detail(Ad $ad, string $flight): DetailData
+    {
+        $description = $ad->description;
+        if (1 === preg_match('/^\$([0-9a-f]+)$/', $description, $id)) {
+            if (1 !== preg_match('/\n'.$id[1].':T([0-9a-f]+),/', $flight, $row, \PREG_OFFSET_CAPTURE)) {
+                throw new \UnexpectedValueException('No text row '.$id[1].' in the page.');
+            }
+            $description = substr($flight, $row[0][1] + \strlen($row[0][0]), (int) hexdec($row[1][0]));
+        }
+        $attributes = [];
+        foreach ($ad->details as $group) {
+            foreach ($group->params as $param) {
+                $value = self::value($param);
+                if (null !== $value && str_starts_with($param->slug, 're_') && !\in_array($param->slug, self::COLUMNS, true)) {
+                    $attributes[$param->slug]['label'] ??= $param->name;
+                    $attributes[$param->slug]['values'][] = $value;
+                }
+            }
+        }
+        $photos = [];
+        foreach ($ad->media as $media) {
+            // The host of a path such as "/v2/repository/images/..." is not known: the last photo of 2 ads in 10,085.
+            if (str_starts_with($media->fullscreen, 'https://')) {
+                $photos[] = $media->fullscreen;
+            }
+        }
+
+        return new DetailData(
+            externalId: (string) $ad->id,
+            description: '' === trim($description) ? null : trim($description),
+            photos: $photos,
+            attributes: array_values($attributes),
+        );
+    }
+
+    private static function value(Param $param): ?string
+    {
+        $text = ltrim($param->formattedText ?? $param->value, ',');
+
+        return match (true) {
+            \in_array($text, ['', 'none', '[object Object]'], true) => null,
+            'CHECKBOX' === $param->typeId && '1' === $text => 'Da',
+            'DATE' === $param->typeId => preg_replace('/^(\d{4})-(\d\d)-(\d\d)$/', '$3.$2.$1.', $text),
+            're_energy_certificate' === $param->slug && 1 === preg_match('/^[a-g](\+|_plus)*$/i', $text) => strtoupper(str_replace('_plus', '+', $text)),
+            default => $text,
+        };
     }
 
     private function item(Ad $ad, string $path, SourcePlace $searched): ListingData

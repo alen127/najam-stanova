@@ -16,6 +16,8 @@ final class Ad
 {
     public int $id;
     public string $title;
+    /** The text, or "$<id>": a reference to a text row of the page, which holds a long text. */
+    public string $description;
     /** @var list<Location> the whole path from the country down to the narrowest place the seller chose */
     public array $location;
     public Price $price;
