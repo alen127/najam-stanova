@@ -21,7 +21,7 @@ final class SeedLocationsCommandTest extends KernelTestCase
         $this->connection = self::getContainer()->get(Connection::class);
     }
 
-    public function testItSeedsZagrebAndTheWatchedOglasnikPlace(): void
+    public function testItSeedsZagrebAndTheWatchedPlacesOfTheSites(): void
     {
         $this->seed();
 
@@ -35,8 +35,11 @@ final class SeedLocationsCommandTest extends KernelTestCase
         self::assertContains('Gornji grad - Medveščak', $districts);
         self::assertSame([17], $this->connection->fetchFirstColumn("SELECT COUNT(*) FROM location WHERE kind = 'district'"));
         self::assertSame(
-            [['oglasnik', '7442', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419']],
-            $this->connection->fetchAllNumeric('SELECT s.source, s.external_id, s.name, s.parent_id, s.mapped, s.watched, l.ref FROM source_place s JOIN location l ON l.id = s.location_id'),
+            [
+                ['oglasnik', '7442', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419'],
+                ['njuskalo', '1153', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419'],
+            ],
+            $this->connection->fetchAllNumeric('SELECT s.source, s.external_id, s.name, s.parent_id, s.mapped, s.watched, l.ref FROM source_place s JOIN location l ON l.id = s.location_id ORDER BY s.id'),
         );
     }
 

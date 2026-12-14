@@ -19,7 +19,10 @@ final readonly class SeedLocationsCommand
 {
     /** Zagreb is at the county level of every site. */
     private const array WATCHED_PLACES_BY_CITY_REF = [
-        'osm:n1551865419' => [['source' => Source::Oglasnik, 'externalId' => '7442', 'name' => 'Grad Zagreb']],
+        'osm:n1551865419' => [
+            ['source' => Source::Oglasnik, 'externalId' => '7442', 'name' => 'Grad Zagreb'],
+            ['source' => Source::Njuskalo, 'externalId' => '1153', 'name' => 'Grad Zagreb'],
+        ],
     ];
 
     public function __construct(
