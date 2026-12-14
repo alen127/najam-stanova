@@ -110,6 +110,16 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
   through the new `parseDetail()`. Pass: every sample parses or is classed gone, unknown or blocked as its
   status says; 0 throw unexpectedly; the counts per column match the fill rates in `docs/sources/`. No request.
 - [ ] **Perf:** n/a: parsing one detail is a few milliseconds and runs once per listing.
+- [x] **U5 Result:** `IndexAdapter` implements `DetailAdapter`. `fetchDetail()` asks for `<url>.data`, follows a
+  stale slug once, and bounds each request by the deadline. `parseDetail()` gives a detail, gone for a 404
+  `adNotFound`, null for a 202, `SourceBlocked` for HTML, a 403 or a 429, and throws on any other answer.
+- [x] **U5 Unit:** 10 tests in `IndexAdapterTest`, on the fixtures `tests/fixtures/index/detail-*.data`.
+- [x] **U5 Live:** `php prototype/detail-index-parse.php` over the 55 saved responses: 53 HTTP 200 give a detail,
+  the 202 gives null, the 404 is gone, 0 throw. On the 38 listings of `inventory.out`: description 38, photos 38,
+  floor 32, `published_at` 38, rooms and point 0, and each attribute is on as many listings as its field is filled,
+  except "Video poziv" (1, because `viewViaVideoCall` is `false` on 2). All 820 Index URLs in a copy of the live
+  database start with `IndexAdapter::BASE` and end with the listing's id.
+- [x] **U5 Perf:** one `parseDetail()` takes 0.7 ms (median) and 2.4 ms (max) over the 55 responses.
 
 ### U7 Schedule
 

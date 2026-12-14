@@ -23,7 +23,6 @@ final readonly class DetailData
      * @param ?\DateTimeImmutable                                        $publishedAt first publication, only when the detail really has it
      * @param bool                                                       $gone        the site answered in a recognized way that the ad is not published
      */
-    // @phpstan-ignore shipmonk.deadMethod (the adapters create it, units U2, U5 and U6 of docs/plans/detail-plan.md)
     public function __construct(
         public string $externalId,
         public ?string $description = null,

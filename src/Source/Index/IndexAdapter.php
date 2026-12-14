@@ -7,6 +7,9 @@ namespace App\Source\Index;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
 use App\Source\Deadline;
+use App\Source\DetailAdapter;
+use App\Source\DetailData;
+use App\Source\Labels;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
@@ -22,11 +25,11 @@ use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * Reads the data of Index's search page, React Router's "single fetch": the path of the page with ".data", in the
- * turbo-stream format. docs/sources/index.md has the details.
+ * Reads the data of Index's search page and of an ad's page, React Router's "single fetch": the path of the page
+ * with ".data", in the turbo-stream format. docs/sources/index.md has the details.
  */
 #[AsTaggedItem(Source::Index->value)]
-final class IndexAdapter implements SourceAdapter
+final class IndexAdapter implements SourceAdapter, DetailAdapter
 {
     private const string BASE = 'https://www.index.hr/oglasi';
     /** The search without a place in its path. For a place it answers with a redirect to the path of the place. */
@@ -35,6 +38,8 @@ final class IndexAdapter implements SourceAdapter
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
     private const int TIMEOUT = 30;
+    /** Fields of the form that a column of the page shows, and propertyCode, the agency's own code. */
+    private const array LEFT_OUT = ['numberOfRooms', 'area', 'flatFloorPosition', 'propertyCode'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -102,6 +107,72 @@ final class IndexAdapter implements SourceAdapter
         return new ParsedPage($items, null === $listing['nextPage'], $skipped);
     }
 
+    // @phpstan-ignore shipmonk.deadMethod (DetailFetcher calls it, unit U4 of docs/plans/detail-plan.md)
+    public function fetchDetail(string $externalId, string $url, \DateTimeImmutable $deadline): RawResponse
+    {
+        if (!str_starts_with($url, self::BASE.'/')) {
+            throw new \InvalidArgumentException(\sprintf('%s is not an address of Index oglasi.', $url));
+        }
+        $response = $this->get(substr($url, \strlen(self::BASE)).'.data', deadline: $deadline);
+        $redirect = self::redirect($response);
+        if (null === $redirect) {
+            return $response;
+        }
+        $followed = $this->get($redirect.'.data', $response, $deadline);
+        if (null !== $again = self::redirect($followed)) {
+            throw new \UnexpectedValueException(\sprintf('Index redirected the followed request to %s.', $again));
+        }
+
+        return $followed;
+    }
+
+    // @phpstan-ignore shipmonk.deadMethod (ResponseParser calls it, unit U4 of docs/plans/detail-plan.md)
+    public function parseDetail(RawResponse $response, string $externalId): ?DetailData
+    {
+        if (null !== self::redirect($response)) {
+            return null;
+        }
+        // The site's own app can refuse with a turbo-stream body, so a 403 or a 429 is a block whatever it says.
+        if (\in_array($response->status, [403, 429], true) || !str_starts_with($response->body, '[')) {
+            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));
+        }
+        if (404 === $response->status && \is_array(self::at(TurboStream::decode($response->body), 'routes/ad-detail', 'error', 'args', 0, 'adNotFound'))) {
+            return new DetailData($externalId, gone: true);
+        }
+        if (200 !== $response->status) {
+            throw new \UnexpectedValueException(\sprintf('HTTP %d is not a known answer to a detail request.', $response->status));
+        }
+        $data = self::at(TurboStream::decode($response->body), 'routes/ad-detail', 'data');
+        $decoded = self::at($data, 'ad');
+        /** @var DetailAd $ad */
+        $ad = $this->reader->read(json_encode($decoded, \JSON_THROW_ON_ERROR), Type::object(DetailAd::class));
+        if ((string) $ad->code !== $externalId) {
+            throw new \UnexpectedValueException(\sprintf('The detail is of listing %d, not of %s.', $ad->code, $externalId));
+        }
+        /** @var Form $form */
+        $form = $this->reader->read(json_encode(self::at($data, 'category'), \JSON_THROW_ON_ERROR), Type::object(Form::class));
+        $attributes = self::titled($form->section, $decoded);
+        foreach ($form->groups as $group) {
+            array_push($attributes, ...match ($group->type) {
+                'ValueWithTitle' => self::titled($group->attributes, $decoded),
+                'ValueOnly' => self::flags($group->attributeGroups, $decoded),
+                default => [],
+            });
+        }
+        $floor = self::floor($ad->flatFloorPosition);
+        $description = trim($ad->description ?? '');
+
+        return new DetailData(
+            externalId: $externalId,
+            description: '' === $description ? null : $description,
+            photos: array_map(self::photo(...), $ad->images),
+            attributes: $attributes,
+            floor: $floor,
+            floorTo: $floor,
+            publishedAt: $ad->postedTime,
+        );
+    }
+
     private static function filter(SourcePlace $place): string
     {
         return match ($place->depth()) {
@@ -166,7 +237,7 @@ final class IndexAdapter implements SourceAdapter
             lon: $point ? $ad->longitude : null,
             precision: $point ? ($ad->isPreciseLocation ? LocationPrecision::Exact : LocationPrecision::Approximate) : null,
             privateSeller: !$ad->legalEntity,
-            photoUrl: isset($ad->images[0]) ? self::BASE.'/api/image/direct/'.$ad->images[0] : null,
+            photoUrl: isset($ad->images[0]) ? self::photo($ad->images[0]) : null,
             // A renewed ad that is not promoted shows the renewal in postedTime too: its first publication is unknown.
             publishedAt: $ad->postedTime == $ad->renewalTime ? null : $ad->postedTime,
             bumpedAt: $ad->renewalTime ?? $ad->postedTime,
@@ -178,6 +249,85 @@ final class IndexAdapter implements SourceAdapter
     private static function monthly(float $price, int $rentPriceType): ?int
     {
         return 1 === $rentPriceType && $price > 1 ? (int) round($price) : null;
+    }
+
+    private static function photo(string $path): string
+    {
+        return self::BASE.'/api/image/direct/'.$path;
+    }
+
+    /**
+     * A value that no option matches gives no attribute: the schema does not say what it means.
+     *
+     * @param list<FormAttribute> $fields
+     *
+     * @return list<array{label: string, values: non-empty-list<string>}>
+     */
+    private static function titled(array $fields, mixed $ad): array
+    {
+        $attributes = [];
+        foreach ($fields as $field) {
+            $value = self::at($ad, $field->field);
+            if (\in_array($field->field, self::LEFT_OUT, true) || null === $value) {
+                continue;
+            }
+            $values = [] === $field->options ? self::text($field, $value) : array_values(array_map(
+                static fn (FormOption $option): string => $option->title,
+                array_filter($field->options, static fn (FormOption $option): bool => \in_array($option->value, \is_array($value) ? $value : [$value], true)),
+            ));
+            if ([] !== $values) {
+                $attributes[] = ['label' => $field->title, 'values' => $values];
+            }
+        }
+
+        return $attributes;
+    }
+
+    /** @return list<string> */
+    private static function text(FormAttribute $field, mixed $value): array
+    {
+        return match (true) {
+            'Year' === $field->type && \is_string($value) => [new \DateTimeImmutable($value)->setTimezone(new \DateTimeZone('Europe/Zagreb'))->format('Y')],
+            \is_int($value), \is_float($value) => [trim(str_replace('.', ',', (string) $value).' '.$field->unit)],
+            \is_string($value) && '' !== trim($value) => [trim(trim($value).' '.$field->unit)],
+            default => [],
+        };
+    }
+
+    /**
+     * @param list<FormGroup> $groups
+     *
+     * @return list<array{label: string, values: non-empty-list<string>}>
+     */
+    private static function flags(array $groups, mixed $ad): array
+    {
+        $attributes = [];
+        foreach ($groups as $group) {
+            $titles = [];
+            foreach ($group->attributes as $flag) {
+                if (true === self::at($ad, $flag->field)) {
+                    $titles[] = $flag->title;
+                }
+            }
+            if ([] !== $titles) {
+                $attributes[] = ['label' => $group->name, 'values' => $titles];
+            }
+        }
+
+        return $attributes;
+    }
+
+    private static function floor(?int $position): ?float
+    {
+        return match ($position) {
+            31 => Labels::FLOORS['suteren'],
+            1 => Labels::FLOORS['prizemlje'],
+            2 => Labels::FLOORS['visoko prizemlje'],
+            28 => Labels::FLOORS['potkrovlje'],
+            29 => Labels::FLOORS['visoko potkrovlje'],
+            30 => Labels::FLOORS['penthouse'],
+            default => null !== $position && $position >= 3 && $position <= 27 ? $position - 2.0 : null,
+        };
     }
 
     private static function at(mixed $value, int|string ...$keys): mixed
