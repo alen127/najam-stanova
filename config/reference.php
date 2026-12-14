@@ -174,6 +174,77 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     resources?: Param|string|array<Param|string|list<mixed>>,
  * }
+ * @psalm-type MessengerConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     routing?: array<Param|string|list<scalar|Param|null>>,
+ *     serializer?: array{
+ *         default_serializer?: scalar|Param|null, // Service id to use as the default serializer for the transports. // Resolved at compile time // Default: "messenger.transport.native_php_serializer"
+ *         signing_secret?: Param|string|list<scalar|Param|null>,
+ *         symfony_serializer?: array{
+ *             service?: scalar|Param|null, // Service id of the Symfony serializer behind the messenger.transport.symfony_serializer service, e.g. "serializer.api" for the named serializer "api". // Resolved at compile time // Default: null
+ *             format?: scalar|Param|null, // Serialization format for the messenger.transport.symfony_serializer service (which is not the serializer used by default). // Default: "json"
+ *             context?: array<mixed>,
+ *         },
+ *     },
+ *     transports?: array<Param|string|array{ // Default: []
+ *         dsn?: scalar|Param|null,
+ *         serializer?: scalar|Param|null, // Service id of a custom serializer to use. // Resolved at compile time // Default: null
+ *         sign?: bool|Param, // Whether to sign every message sent to this transport with its trust level, and to refuse any message received from it that is unsigned, or signed as unverified when this is not a failure transport. Handlers with the "sign" option require it on the transports their messages come from. // Resolved at compile time // Default: false
+ *         claim_check?: array{
+ *             cache_pool?: scalar|Param|null, // Service id of the dedicated cache pool used to store claims. Pools declared under "framework.cache.pools" must define a "default_lifetime". // Resolved at compile time
+ *             max_size?: int|Param, // Maximum encoded message size in bytes before using a claim check.
+ *         },
+ *         options?: array<mixed>,
+ *         failure_transport?: scalar|Param|null, // Transport name to send failed messages to (after all retries have failed). // Resolved at compile time // Default: null
+ *         outbox?: scalar|Param|null, // Name or DSN of the transport that stores the messages inside the current database transaction; consume that transport to forward them to this one. A value that is not the name of a configured transport is a DSN, used to create the "orders.outbox" transport for an "orders" transport. // Default: null
+ *         inbox?: bool|array{ // Records the handled messages in a database table, in the transaction of their handlers, so that a redelivered message is not handled twice. Needs the "identity_stamps" option and a middleware that runs the handlers in a transaction.
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             connection?: scalar|Param|null, // Name of the Doctrine DBAL connection of that transaction, the default connection when not set. // Resolved at compile time // Default: null
+ *             table_name?: scalar|Param|null, // Default: "messenger_inbox"
+ *             retention?: int|Param, // Number of seconds a record is kept, which must exceed the time the transport can take to redeliver a message. // Default: 604800
+ *         },
+ *         retry_strategy?: Param|string|array{
+ *             service?: scalar|Param|null, // Service id to override the retry strategy entirely. // Resolved at compile time // Default: null
+ *             max_retries?: int|Param, // Default: 3
+ *             delay?: int|Param, // Time in ms to delay (or the initial value when multiplier is used). // Default: 1000
+ *             multiplier?: float|Param, // If greater than 1, delay will grow exponentially for each retry: this delay = (delay * (multiple ^ retries)). // Default: 2
+ *             max_delay?: int|Param, // Max time in ms that a retry should ever be delayed (0 = infinite). // Default: 0
+ *             jitter?: float|Param, // Randomness to apply to the delay (between 0 and 1). // Default: 0.1
+ *         },
+ *         cooldown_strategy?: Param|bool|string|array{ // Stops consuming this transport for a while after its messages fail. With the default strategy, each worker counts its own failures.
+ *             enabled?: bool|Param, // Resolved at compile time // Default: false
+ *             service?: scalar|Param|null, // Service id to override the cooldown strategy entirely. // Resolved at compile time // Default: null
+ *             failure_threshold?: int|Param, // Number of failures in a row that start a cooldown. // Default: 5
+ *             delay?: int|Param, // Duration in ms of the first cooldown (or the initial value when multiplier is used). // Default: 1000
+ *             multiplier?: float|Param, // If greater than 1, the cooldown will grow exponentially for each further failure in a row: this delay = (delay * (multiplier ^ (failures - failure_threshold))). // Default: 2
+ *             max_delay?: int|Param, // Max duration in ms of a cooldown (0 = infinite). // Default: 60000
+ *             jitter?: float|Param, // Randomness to apply to the duration (between 0 and 1). // Default: 0.1
+ *         },
+ *         rate_limiter?: scalar|Param|null, // Rate limiter name to use when processing messages. // Resolved at compile time // Default: null
+ *         priority?: int|Param, // Order in which "messenger:consume --all" consumes this transport, higher comes first. // Resolved at compile time // Default: 0
+ *     }>,
+ *     failure_transport?: scalar|Param|null, // Transport name to send failed messages to (after all retries have failed). // Resolved at compile time // Default: null
+ *     stop_worker_on_signals?: Param|int|string|list<scalar|Param|null>,
+ *     reject_redelivered_messages?: bool|Param, // Whether redeliveries should be rejected and retried through a new message instead of being handled directly. This mostly makes sense for AMQP, which redelivers messages that were neither acknowledged nor rejected. Disabling it avoids losing a message when the retry or the failure transport is unreachable, at the risk of a redelivery loop that blocks the queue. // Resolved at compile time // Default: true
+ *     deduplication?: array{
+ *         lock_factory?: scalar|Param|null, // The service ID of the lock factory used to deduplicate messages, "lock.factory" when not set. // Resolved at compile time // Default: null
+ *     },
+ *     identity_stamps?: bool|Param, // Adds a message id and a causation id to dispatched messages, and a correlation id at the start of each flow. // Resolved at compile time // Default: false
+ *     default_bus?: scalar|Param|null, // Resolved at compile time // Default: null
+ *     buses?: array<array{ // Default: {"messenger.bus.default":{"default_middleware":{"enabled":true,"allow_no_handlers":false,"allow_no_senders":true},"middleware":[],"messages":[],"unwrap_exceptions":false}}
+ *         default_middleware?: Param|bool|string|array{
+ *             enabled?: bool|Param, // Resolved at compile time // Default: true
+ *             allow_no_handlers?: bool|Param, // Default: false
+ *             allow_no_senders?: bool|Param, // Default: true
+ *         },
+ *         middleware?: Param|string|list<Param|string|array{ // Default: []
+ *             id?: scalar|Param|null, // Resolved at compile time
+ *             arguments?: list<mixed>,
+ *         }>,
+ *         messages?: Param|string|list<scalar|Param|null>,
+ *         unwrap_exceptions?: bool|Param, // Whether the application gets the exception of the failing handler instead of a HandlerFailedException when it dispatches a message. // Resolved at compile time // Default: false
+ *     }>,
+ * }
  * @psalm-type TypeInfoConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     aliases?: array<scalar|Param|null>,
@@ -190,6 +261,16 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  * @psalm-type PropertyInfoConfig = bool|array{ // Property info configuration
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     with_constructor_extractor?: bool|Param, // Registers the constructor extractor. // Resolved at compile time // Default: true
+ * }
+ * @psalm-type SchedulerConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     use_messenger_routing?: bool|Param|null, // Whether scheduled messages are routed to the Messenger senders configured for their class, as any other dispatched message is. A class with no sender configured still runs in the scheduler worker, and a "transports" option set on a task still wins. // Resolved at compile time // Default: null
+ *     schedules?: array<array{ // Default: []
+ *         stateful?: bool|Param, // Whether the schedule keeps its state in the "cache.scheduler" pool and, when locks are enabled, runs in only one worker at a time. // Resolved at compile time // Default: false
+ *         cache_pool?: scalar|Param|null, // The cache pool that stores the state of the schedule, so that a restarted worker resumes where the previous one stopped. // Resolved at compile time // Default: null
+ *         lock_factory?: scalar|Param|null, // The service ID of the lock factory used to run the schedule in only one worker at a time. // Resolved at compile time // Default: null
+ *         process_only_last_missed_run?: bool|Param, // Whether a task that missed several runs runs only once instead of once per missed run. // Resolved at compile time // Default: false
+ *     }>,
  * }
  * @psalm-type JsonStreamerConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
@@ -221,6 +302,30 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         formats?: list<scalar|Param|null>,
  *         extensions?: list<scalar|Param|null>,
  *     },
+ * }
+ * @psalm-type RateLimiterConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     builder?: array{ // Configuration for the RateLimiterBuilder service.
+ *         lock_factory?: scalar|Param|null, // The service ID of the lock factory to use with the RateLimiterBuilder. // Resolved at compile time // Default: "auto"
+ *         cache_pool?: scalar|Param|null, // The cache pool to use with RateLimiterBuilder. // Resolved at compile time // Default: "cache.rate_limiter"
+ *         storage_service?: scalar|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool". // Resolved at compile time // Default: null
+ *     },
+ *     limiters?: array<array{ // Default: []
+ *         lock_factory?: scalar|Param|null, // The service ID of the lock factory used by this limiter (or null to disable locking). // Resolved at compile time // Default: "auto"
+ *         cache_pool?: scalar|Param|null, // The cache pool to use for storing the current limiter state. // Resolved at compile time // Default: "cache.rate_limiter"
+ *         storage_service?: scalar|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool". // Resolved at compile time // Default: null
+ *         policy?: "fixed_window"|"token_bucket"|"sliding_window"|"compound"|"no_limit"|Param, // The algorithm to be used by this limiter. // Resolved at compile time
+ *         limiters?: Param|string|array<array{ // Default: []
+ *             key?: scalar|Param|null, // The key to pass to this limiter, instead of the one passed to the compound limiter's create() method. // Default: null
+ *         }>,
+ *         limit?: int|Param, // The maximum allowed hits in a fixed interval or burst.
+ *         interval?: scalar|Param|null, // Configures the fixed interval if "policy" is set to "fixed_window" or "sliding_window". The value must be a number followed by "second", "minute", "hour", "day", "week" or "month" (or their plural equivalent).
+ *         rate?: array{ // Configures the fill rate if "policy" is set to "token_bucket".
+ *             interval?: scalar|Param|null, // Configures the rate interval. The value must be a number followed by "second", "minute", "hour", "day", "week" or "month" (or their plural equivalent).
+ *             amount?: int|Param, // Amount of tokens to add each interval. // Default: 1
+ *         },
+ *         anchor_at?: scalar|Param|null, // Aligns the "fixed_window" policy to a calendar (e.g. "2024-01-05 00:00:00 UTC" combined with `interval: 1 month` resets the counter on the 5th of each month). UTC if not specified. // Default: null
+ *     }>,
  * }
  * @psalm-type HttpClientConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
@@ -423,12 +528,12 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     web_link?: mixed,
  *     lock?: LockConfig,
  *     semaphore?: mixed,
- *     messenger?: mixed,
- *     scheduler?: mixed,
+ *     messenger?: MessengerConfig,
+ *     scheduler?: SchedulerConfig,
  *     http_client?: HttpClientConfig,
  *     mailer?: mixed,
  *     notifier?: mixed,
- *     rate_limiter?: mixed,
+ *     rate_limiter?: RateLimiterConfig,
  *     uid?: mixed,
  *     html_sanitizer?: mixed,
  *     webhook?: mixed,
@@ -993,11 +1098,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     router?: RouterConfig,
  *     cache?: CacheConfig,
  *     lock?: LockConfig,
+ *     messenger?: MessengerConfig,
  *     type_info?: TypeInfoConfig,
  *     property_access?: PropertyAccessConfig,
  *     property_info?: PropertyInfoConfig,
+ *     scheduler?: SchedulerConfig,
  *     json_streamer?: JsonStreamerConfig,
  *     asset_mapper?: AssetMapperConfig,
+ *     rate_limiter?: RateLimiterConfig,
  *     http_client?: HttpClientConfig,
  *     framework?: FrameworkConfig,
  *     twig?: TwigConfig,
@@ -1014,11 +1122,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         lock?: LockConfig,
+ *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         scheduler?: SchedulerConfig,
  *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
+ *         rate_limiter?: RateLimiterConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
@@ -1037,11 +1148,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         lock?: LockConfig,
+ *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         scheduler?: SchedulerConfig,
  *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
+ *         rate_limiter?: RateLimiterConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
@@ -1059,11 +1173,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
  *         lock?: LockConfig,
+ *         messenger?: MessengerConfig,
  *         type_info?: TypeInfoConfig,
  *         property_access?: PropertyAccessConfig,
  *         property_info?: PropertyInfoConfig,
+ *         scheduler?: SchedulerConfig,
  *         json_streamer?: JsonStreamerConfig,
  *         asset_mapper?: AssetMapperConfig,
+ *         rate_limiter?: RateLimiterConfig,
  *         http_client?: HttpClientConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,

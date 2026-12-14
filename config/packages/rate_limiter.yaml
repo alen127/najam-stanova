@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema.json
+rate_limiter:
+    limiters:
+        # A pause between two pages of one site, keyed by the site, for every run and place of that site.
+        source_page:
+            policy: token_bucket
+            limit: 1
+            rate:
+                interval: '5 seconds'
+
+when@test:
+    rate_limiter:
+        limiters:
+            source_page:
+                policy: no_limit

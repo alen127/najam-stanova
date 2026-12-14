@@ -10,6 +10,7 @@ use App\Entity\SourcePlace;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
 /** Fetches pages of the list of one watched place. Every page is stored before it is parsed. */
@@ -24,6 +25,7 @@ final readonly class FetchList
         /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
         #[AutowireLocator(SourceAdapter::class)]
         private ServiceProviderInterface $adapters,
+        private RateLimiterFactoryInterface $sourcePageLimiter,
     ) {
     }
 
@@ -48,10 +50,12 @@ final readonly class FetchList
         });
 
         $adapter = $this->adapters->get($place->source->value);
+        $limiter = $this->sourcePageLimiter->create($place->source->value);
         $outcome = FetchMode::Newest === $mode && null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
         $newest = $to = $error = null;
         try {
             for ($page = $from; $page < $from + $pages; ++$page) {
+                $limiter->reserve()->wait();
                 $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $this->clock->now());
                 $to = $page;
                 $parsed = ($this->apply)($responseId, $this->clock->now());

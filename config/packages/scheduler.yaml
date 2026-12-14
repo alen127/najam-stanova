@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema.json
+scheduler:
+    # A scheduled message whose class has no transport runs in the worker that consumes the schedule.
+    use_messenger_routing: true
+
+    schedules:
+        default:
+            # The state is in the "cache.app" pool, under APP_SHARE_DIR, which compose.yaml puts in the data volume.
+            stateful: true
+            process_only_last_missed_run: true

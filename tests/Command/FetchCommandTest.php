@@ -15,6 +15,8 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 final class FetchCommandTest extends KernelTestCase
@@ -29,6 +31,8 @@ final class FetchCommandTest extends KernelTestCase
     private Connection $connection;
     /** @var list<string> the URLs that the site was asked for */
     private array $requested = [];
+    /** @var list<float> when the site was asked, by the system's clock, which the rate limiter uses */
+    private array $requestedAt = [];
     /** @var list<\Closure(): ResponseInterface> what the site answers next, one per request */
     private array $answers = [];
 
@@ -40,6 +44,7 @@ final class FetchCommandTest extends KernelTestCase
         $this->connection = $container->get(Connection::class);
         $container->set('http_client', new MockHttpClient(function (string $method, string $url): ResponseInterface {
             $this->requested[] = $url;
+            $this->requestedAt[] = microtime(true);
 
             return (array_shift($this->answers) ?? throw new \LogicException("No answer for $url."))();
         }));
@@ -117,6 +122,18 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_2]], $this->runs());
         self::assertSame([['UnexpectedValueException: No "ad" object in the page.'], [null]], $this->connection->fetchAllNumeric('SELECT parse_error FROM fetch_response ORDER BY id'));
         self::assertSame(100, $this->rows('listing'));
+    }
+
+    public function testThePagesOfOneSiteAreAPauseApart(): void
+    {
+        // The test environment has no pause (config/packages/rate_limiter.yaml): this one is shorter than the real one.
+        self::getContainer()->set('limiter.source_page', new RateLimiterFactory(['id' => 'source_page', 'policy' => 'token_bucket', 'limit' => 1, 'rate' => ['interval' => '1 second']], new InMemoryStorage()));
+        $this->answers = [$this->page('zagreb.html'), $this->page('zagreb-page-2.html')];
+
+        $this->fetch(['--pages' => 2]);
+
+        self::assertCount(2, $this->requestedAt);
+        self::assertGreaterThanOrEqual(0.95, $this->requestedAt[1] - $this->requestedAt[0]);
     }
 
     public function testABlockEndsTheRunAsBlocked(): void
