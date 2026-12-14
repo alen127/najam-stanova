@@ -179,6 +179,25 @@ final class FetchCommandTest extends KernelTestCase
             && $record->context['exception'] instanceof TransportExceptionInterface));
     }
 
+    public function testAPageThatCannotBeSavedEndsTheRunAsFailedAndSavesNothingOfThePage(): void
+    {
+        $this->connection->executeStatement("CREATE TRIGGER fail_insert BEFORE INSERT ON listing BEGIN SELECT RAISE(ABORT, 'simulated write failure'); END");
+        $places = $this->rows('source_place');
+        $this->answers = [$this->page('zagreb.html')];
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertSame([['failed', null]], $this->runs());
+        $error = $this->connection->fetchOne('SELECT error FROM fetch_run');
+        self::assertIsString($error);
+        self::assertStringContainsString('simulated write failure', $error);
+        self::assertSame([[null, null]], $this->connection->fetchAllNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The page is archived and waits, unparsed.');
+        self::assertSame(0, $this->rows('listing'));
+        self::assertSame($places, $this->rows('source_place'), 'The places that the page named are not saved either.');
+    }
+
     public function testASecondRunOfThePlaceIsRefusedWhileTheFirstIsGoing(): void
     {
         $second = null;
