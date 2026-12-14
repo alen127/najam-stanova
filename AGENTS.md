@@ -11,6 +11,24 @@ whether a Symfony component does the job: Lock, Cache, HttpClient, Mailer,
 Messenger, Scheduler, RateLimiter, Workflow... Usually there is one, and
 `composer require` installs it.
 
+## Rules and what enforces them
+
+Each rule comes from a correction. `composer check` fails on the rules that a
+check enforces, and its error names the way to take. To allow one line, write
+`// @phpstan-ignore <identifier> (the reason)` on it or on the line above.
+When the operator corrects you, fix the mistake and add its rule here, with a
+check where one can catch it.
+
+| Rule | Enforced by |
+| --- | --- |
+| Read the time from `ClockInterface`. | PHPStan `app.clock` |
+| Read JSON into typed classes with JsonStreamer. | PHPStan `app.json` |
+| Pace requests with a limiter of `config/packages/rate_limiter.yaml`. | PHPStan `app.pause`; `FetchList` paces every page |
+| Put a query in the entity's repository in `src/Repository/`. | PHPStan `app.query` |
+| Find a site's adapter in the `#[AutowireLocator]` of `SourceAdapter`. | PHPStan `app.adapters`; `SourceAdapter` has no `source()` |
+| Let Foundry reset the test database. | `enabled-auto-reset` in `phpunit.dist.xml`; PHPStan `app.reset` |
+| Write a comment only for what the code can't say (see Code). | Review only |
+
 ## Configuration
 
 - Since Symfony 8.2, each component is configured at its own root key:
