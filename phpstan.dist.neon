@@ -94,3 +94,23 @@ parameters:
             errorIdentifier: app.pause
             allowIn:
                 - tests/*
+        -
+            method:
+                - 'Doctrine\Persistence\ObjectManager::getRepository()'
+                - 'Doctrine\Persistence\ManagerRegistry::getRepository()'
+                - 'Doctrine\ORM\EntityManagerInterface::createQuery()'
+                - 'Doctrine\ORM\EntityManagerInterface::createQueryBuilder()'
+                - 'Doctrine\ORM\EntityManagerInterface::createNativeQuery()'
+                - 'Doctrine\DBAL\Connection::executeQuery()'
+                - 'Doctrine\DBAL\Connection::executeStatement()'
+                - 'Doctrine\DBAL\Connection::fetch*()'
+                - 'Doctrine\DBAL\Connection::iterate*()'
+                - 'Doctrine\DBAL\Connection::prepare()'
+                - 'Doctrine\DBAL\Connection::createQueryBuilder()'
+            message: 'a query belongs to the repository of the entity that it reads'
+            errorTip: 'Add a method to the entity''s ServiceEntityRepository in src/Repository/ and take that repository, as src/Command/FetchCommand.php takes SourcePlaceRepository.'
+            errorIdentifier: app.query
+            allowIn:
+                - src/Repository/*
+                - src/Migrations/*
+                - tests/*
