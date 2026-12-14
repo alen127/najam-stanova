@@ -13,11 +13,30 @@ the place of that county (`county`). The ids are the sites' own. The seed create
 `watched` on every city place: the hourly fetch asks the site for each watched place. A county place is never
 watched. On every site but Zagreb's, the city is below its county.
 
-The `elements` are cut from the OpenStreetMap extracts in `prototype/out/locations/`. To make them again (a new city
-starts as a file with its `sites` only, and a line below):
+The `elements` are cut from the OpenStreetMap extracts in `osm/`: `osm-hr.json` has every county and city of
+Croatia, and `osm-<city>.json` has one city with the areas and places inside it. To add a city:
+
+1. Find the ids of the city and its county on each site, and write them to `data/locations/<city>.json` as `sites`.
+   - Oglasnik: `https://oglasnik.hr/bapi/location/county` lists the counties, and
+     `https://oglasnik.hr/bapi/location/county/<county id>` lists the cities of one county.
+   - Index: `https://www.index.hr/oglasi/lokacije.json?query=<name>&q=<name>&text=<name>&term=<name>&search=<name>`
+     (the site's search box sends all five) lists the places with that name. The city is the entry with
+     `level` 2, and its `countyId` is the county.
+   - Njuškalo: the app API (`docs/sources/njuskalo.md`) lists the counties at
+     `/ccapi/v2/form-data/choice/location` and the cities of a county at
+     `/ccapi/v2/form-data/choice/location?filter[parent]=<county id>`.
+2. Find the city's relation in `osm/osm-hr.json` (`jq '.elements[] | select(.tags.admin_level == "7" and .tags.name
+   == "Grad Varaždin") | .id'`), and fetch its extract from Overpass:
+
+   ```sh
+   curl -sS https://overpass-api.de/api/interpreter --data-urlencode 'data=[out:json][timeout:180];rel(<relation id>)->.c;.c map_to_area->.a;(.c;rel(area.a)[boundary=administrative][admin_level~"^(8|9|10|11)$"];nwr(area.a)[place~"^(suburb|quarter|neighbourhood|city_block|village|hamlet|isolated_dwelling|locality|town|city)$"];);out tags center;' > data/locations/osm/osm-<city>.json
+   ```
+
+   `osm-hr.json` comes from `[out:json][timeout:180];area["ISO3166-1"="HR"][admin_level=2]->.hr;rel(area.hr)[boundary=administrative][admin_level~"^(4|7)$"];out tags center;`.
+3. Add the city and its county code (`ISO3166-2`) to the loop below and run it.
 
 ```sh
-L=prototype/out/locations
+L=data/locations/osm
 keep='def keep: {type, id, tags: (.tags | with_entries(select(.key | IN("name", "admin_level", "place"))))};'
 f=data/locations/zagreb.json
 jq --slurpfile hr $L/osm-hr.json --slurpfile city $L/osm-zagreb.json "$keep"'

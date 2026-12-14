@@ -40,7 +40,7 @@ final class ResponseArchiveTest extends KernelTestCase
 
     public function testAStoredResponseReadsBackByteForByte(): void
     {
-        $page = (string) file_get_contents(\dirname(__DIR__, 2).'/prototype/out/cities/zagreb/oglasnik-list.html');
+        $page = (string) file_get_contents(\dirname(__DIR__, 2).'/tests/fixtures/oglasnik/zagreb.html');
         $raw = new RawResponse('https://www.oglasnik.hr/stanovi-najam?page=1', 200, ['content-type' => ['text/html; charset=utf-8']], $page);
 
         $response = $this->store($raw, '2026-12-13 15:00 UTC');

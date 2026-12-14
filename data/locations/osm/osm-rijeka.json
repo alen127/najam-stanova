@@ -1,0 +1,1548 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:09:50Z",
+    "timestamp_areas_base": "2026-12-13T16:46:33Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 29098860,
+  "lat": 45.3267976,
+  "lon": 14.4422080,
+  "tags": {
+    "admin_level": "6",
+    "alt_name:el": "Φιούμε",
+    "alt_name:fa": "ریْ یِکا",
+    "alt_name:ja": "フューメ",
+    "alt_name:la": "Tarsaticum;Tharsatica;Tharsaticum;Vitopolis;Flumen;Fanum Sancti Viti;Flumen Sancti Viti;Fanum Sancti Viti Fluminiensis;Flumaria;Tarte;Tersatica",
+    "alt_name:mk": "Фјуме",
+    "capital": "4",
+    "name": "Rijeka",
+    "name:ar": "رييكا",
+    "name:az": "Riyeka",
+    "name:be": "Рыека",
+    "name:bg": "Риека",
+    "name:ce": "Риека",
+    "name:ckb": "ڕیێکا",
+    "name:cv": "Риека",
+    "name:de": "Rijeka",
+    "name:el": "Ριέκα",
+    "name:fa": "رییکا",
+    "name:fur": "Flum",
+    "name:he": "רייקה",
+    "name:hr": "Rijeka",
+    "name:hu": "Fiume",
+    "name:hy": "Ռիեկա",
+    "name:it": "Fiume",
+    "name:ja": "リエカ",
+    "name:ko": "리예카",
+    "name:la": "Tarsatica",
+    "name:lij": "Sciùmme",
+    "name:lt": "Rijeka",
+    "name:mk": "Риека",
+    "name:mr": "रियेका",
+    "name:os": "Риекæ",
+    "name:ru": "Риека",
+    "name:rue": "Риека",
+    "name:sl": "Reka",
+    "name:sr": "Ријека",
+    "name:th": "ริเยกา",
+    "name:tt": "Риека",
+    "name:uk": "Рієка",
+    "name:ur": "ریئکا",
+    "name:uz": "Riyeka",
+    "name:vec": "Fiume",
+    "name:vep": "Rijek",
+    "name:wuu": "里耶卡",
+    "name:xmf": "რიეკა",
+    "name:yue": "里耶卡",
+    "name:zh": "里耶卡",
+    "old_name:de": "Sankt Veit am Flaum",
+    "place": "city",
+    "population": "107964",
+    "population:date": "2021-08-31",
+    "postal_code": "51000",
+    "ref:LOCODE": "HRRJK",
+    "source:population": "DZS 2021",
+    "website": "https://www.rijeka.hr/",
+    "wikidata": "Q1647",
+    "wikipedia": "hr:Rijeka"
+  }
+},
+{
+  "type": "node",
+  "id": 673965492,
+  "lat": 45.3248937,
+  "lon": 14.4595706,
+  "tags": {
+    "name": "Paris",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1214013265,
+  "lat": 45.3541067,
+  "lon": 14.4568952,
+  "tags": {
+    "alt_name:it": "Pasciaz",
+    "name": "Pašac",
+    "name:it": "Passaz",
+    "place": "suburb",
+    "population": "410",
+    "wikidata": "Q16109947",
+    "wikipedia": "hr:Pašac"
+  }
+},
+{
+  "type": "node",
+  "id": 1739153789,
+  "lat": 45.3520924,
+  "lon": 14.4662156,
+  "tags": {
+    "name": "Svilno",
+    "name:it": "Svilno",
+    "place": "suburb",
+    "population": "896",
+    "wikidata": "Q12643126",
+    "wikipedia": "hr:Svilno"
+  }
+},
+{
+  "type": "node",
+  "id": 1739165777,
+  "lat": 45.3397964,
+  "lon": 14.4662237,
+  "tags": {
+    "name": "Orehovica",
+    "name:it": "Orecovizza",
+    "place": "suburb",
+    "population": "539",
+    "wikidata": "Q7101498",
+    "wikipedia": "hr:Orehovica (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 2684926809,
+  "lat": 45.3534565,
+  "lon": 14.3878601,
+  "tags": {
+    "name": "Gornji Zamet",
+    "name:it": "Zamet Superiore",
+    "place": "suburb",
+    "population": "4829",
+    "wikidata": "Q19704924",
+    "wikipedia": "hr:Gornji Zamet"
+  }
+},
+{
+  "type": "node",
+  "id": 2702842697,
+  "lat": 45.3537019,
+  "lon": 14.4043397,
+  "tags": {
+    "name": "Pehlin",
+    "name:it": "San Giovanni",
+    "place": "suburb",
+    "population": "5553",
+    "wikidata": "Q12639472",
+    "wikipedia": "hr:Pehlin"
+  }
+},
+{
+  "type": "node",
+  "id": 2704112383,
+  "lat": 45.3525337,
+  "lon": 14.4297354,
+  "tags": {
+    "name": "Drenova",
+    "name:it": "Drenova",
+    "place": "suburb",
+    "population": "7624",
+    "wikidata": "Q5306931",
+    "wikipedia": "hr:Drenova"
+  }
+},
+{
+  "type": "node",
+  "id": 2704112665,
+  "lat": 45.3407590,
+  "lon": 14.4292154,
+  "tags": {
+    "name": "Škurinjska Draga",
+    "name:it": "Valscurigne",
+    "place": "suburb",
+    "population": "4674",
+    "wikidata": "Q12646161",
+    "wikipedia": "hr:Škurinjska Draga"
+  }
+},
+{
+  "type": "node",
+  "id": 2710642559,
+  "lat": 45.3412241,
+  "lon": 14.4184046,
+  "tags": {
+    "name": "Podmurvice",
+    "name:it": "Gelsi",
+    "place": "suburb",
+    "population": "5988",
+    "wikidata": "Q16111215",
+    "wikipedia": "hr:Podmurvice"
+  }
+},
+{
+  "type": "node",
+  "id": 2710642560,
+  "lat": 45.3405549,
+  "lon": 14.4094569,
+  "tags": {
+    "name": "Turnić",
+    "name:it": "Torretta",
+    "place": "suburb",
+    "population": "4539",
+    "wikidata": "Q12644002",
+    "wikipedia": "hr:Turnić (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 2710647726,
+  "lat": 45.3473341,
+  "lon": 14.3765462,
+  "tags": {
+    "name": "Diračje",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2710647727,
+  "lat": 45.3406213,
+  "lon": 14.3813927,
+  "tags": {
+    "name": "Kantrida",
+    "name:it": "Cantrida",
+    "old_name:it": "Borgomarina",
+    "place": "suburb",
+    "population": "6005",
+    "wikidata": "Q12634195",
+    "wikipedia": "hr:Kantrida"
+  }
+},
+{
+  "type": "node",
+  "id": 2710647728,
+  "lat": 45.3454753,
+  "lon": 14.3843490,
+  "tags": {
+    "name": "Zamet",
+    "name:it": "Zamét",
+    "place": "suburb",
+    "population": "9152",
+    "wikidata": "Q12645535",
+    "wikipedia": "hr:Zamet"
+  }
+},
+{
+  "type": "node",
+  "id": 2710650198,
+  "lat": 45.3395061,
+  "lon": 14.4050765,
+  "tags": {
+    "name": "Krnjevo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2711206544,
+  "lat": 45.3322783,
+  "lon": 14.4448088,
+  "tags": {
+    "name": "Kozala",
+    "name:it": "Cosala",
+    "place": "suburb",
+    "population": "5284",
+    "wikidata": "Q16115593",
+    "wikipedia": "hr:Kozala"
+  }
+},
+{
+  "type": "node",
+  "id": 2711206546,
+  "lat": 45.3385084,
+  "lon": 14.4330719,
+  "tags": {
+    "name": "Rastočine",
+    "name:it": "Rastocine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2711216128,
+  "lat": 45.3308361,
+  "lon": 14.4644605,
+  "tags": {
+    "name": "Trsat",
+    "name:it": "Tersatto",
+    "name:la": "Tersactum",
+    "official_name": "Grad Trsat",
+    "official_name:it": "Città di Tersatto",
+    "place": "suburb",
+    "population": "2296",
+    "wikidata": "Q2001926",
+    "wikipedia": "hr:Trsat"
+  }
+},
+{
+  "type": "node",
+  "id": 2742302402,
+  "lat": 45.3364968,
+  "lon": 14.4275718,
+  "tags": {
+    "name": "Banderovo",
+    "name:it": "Montegrappa",
+    "place": "suburb",
+    "population": "2235",
+    "wikidata": "Q12627564",
+    "wikipedia": "hr:Banderovo"
+  }
+},
+{
+  "type": "node",
+  "id": 2742307477,
+  "lat": 45.3290842,
+  "lon": 14.4373453,
+  "tags": {
+    "name": "Brajda-Dolac",
+    "name:it": "Braida-Dolaz",
+    "place": "suburb",
+    "population": "4085",
+    "wikidata": "Q17453974",
+    "wikipedia": "hr:Brajda-Dolac"
+  }
+},
+{
+  "type": "node",
+  "id": 2742326233,
+  "lat": 45.3271910,
+  "lon": 14.4547410,
+  "tags": {
+    "name": "Bulevard",
+    "name:it": "Bulevard",
+    "place": "suburb",
+    "population": "2067",
+    "wikidata": "Q12628500",
+    "wikipedia": "hr:Bulevard"
+  }
+},
+{
+  "type": "node",
+  "id": 2742411383,
+  "lat": 45.3236776,
+  "lon": 14.4802426,
+  "tags": {
+    "name": "Gornja Vežica",
+    "name:it": "Vesizza Superiore",
+    "place": "suburb",
+    "population": "6783",
+    "wikidata": "Q12631671",
+    "wikipedia": "hr:Gornja Vežica"
+  }
+},
+{
+  "type": "node",
+  "id": 2742411384,
+  "lat": 45.3228492,
+  "lon": 14.4620949,
+  "tags": {
+    "name": "Krimeja",
+    "name:it": "Crimea",
+    "place": "suburb",
+    "population": "3180",
+    "wikidata": "Q20310499",
+    "wikipedia": "hr:Krimeja"
+  }
+},
+{
+  "type": "node",
+  "id": 2742411385,
+  "lat": 45.3176021,
+  "lon": 14.4674745,
+  "tags": {
+    "name": "Pećine",
+    "name:it": "Pecine",
+    "place": "suburb",
+    "population": "2545",
+    "wikidata": "Q12639652",
+    "wikipedia": "hr:Pećine"
+  }
+},
+{
+  "type": "node",
+  "id": 2742411386,
+  "lat": 45.3200969,
+  "lon": 14.4741276,
+  "tags": {
+    "name": "Podvežica",
+    "name:it": "Vesizza Inferiore",
+    "place": "suburb",
+    "population": "6110",
+    "wikidata": "Q12639933",
+    "wikipedia": "hr:Podvežica"
+  }
+},
+{
+  "type": "node",
+  "id": 2742411395,
+  "lat": 45.3249765,
+  "lon": 14.4640293,
+  "tags": {
+    "name": "Vojak",
+    "name:it": "Casermetta",
+    "place": "suburb",
+    "population": "2854",
+    "wikidata": "Q12644877",
+    "wikipedia": "hr:Vojak"
+  }
+},
+{
+  "type": "node",
+  "id": 2761458357,
+  "lat": 45.3677400,
+  "lon": 14.4169400,
+  "tags": {
+    "name": "Kablari",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2773111497,
+  "lat": 45.3544797,
+  "lon": 14.3334618,
+  "tags": {
+    "name": "Preluk",
+    "name:it": "Preluca",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2773191662,
+  "lat": 45.3461876,
+  "lon": 14.3675526,
+  "tags": {
+    "name": "Marčeljeva draga",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2793358902,
+  "lat": 45.3658196,
+  "lon": 14.4422703,
+  "tags": {
+    "name": "Grohovo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 2835823929,
+  "lat": 45.3559590,
+  "lon": 14.3689504,
+  "tags": {
+    "name": "Srdoči",
+    "name:it": "Sérdoci",
+    "place": "suburb",
+    "population": "6522",
+    "wikidata": "Q49368942",
+    "wikipedia": "hr:Srdoči"
+  }
+},
+{
+  "type": "node",
+  "id": 2835825374,
+  "lat": 45.3536592,
+  "lon": 14.3701465,
+  "tags": {
+    "name": "Blečići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2835827055,
+  "lat": 45.3534975,
+  "lon": 14.3639063,
+  "tags": {
+    "name": "Martinkovac",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2956017759,
+  "lat": 45.3129649,
+  "lon": 14.5236732,
+  "tags": {
+    "name": "Sveti Kuzam",
+    "name:it": "San Cosimo",
+    "old_name": "Bakar-dio (Sveti Kuzam)",
+    "place": "suburb",
+    "population": "240",
+    "wikidata": "Q3506283",
+    "wikipedia": "hr:Sveti Kuzam"
+  }
+},
+{
+  "type": "node",
+  "id": 3065008227,
+  "lat": 45.3389141,
+  "lon": 14.4637481,
+  "tags": {
+    "name": "Žakalj",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826790,
+  "lat": 45.3338546,
+  "lon": 14.4365698,
+  "tags": {
+    "name": "Belveder",
+    "name:it": "Belvedere",
+    "place": "suburb",
+    "population": "3501",
+    "wikidata": "Q12627786",
+    "wikipedia": "hr:Belveder"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826791,
+  "lat": 45.3422419,
+  "lon": 14.4452803,
+  "tags": {
+    "name": "Brašćine-Pulac",
+    "name:it": "Brascine-Pulaz",
+    "place": "suburb",
+    "population": "2338",
+    "wikidata": "Q12628324",
+    "wikipedia": "hr:Brašćine-Pulac"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826792,
+  "lat": 45.3247562,
+  "lon": 14.4437106,
+  "tags": {
+    "name": "Luka",
+    "name:it": "Porto",
+    "place": "suburb",
+    "population": "1318",
+    "wikidata": "Q12635856",
+    "wikipedia": "hr:Luka (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826793,
+  "lat": 45.3230323,
+  "lon": 14.4973005,
+  "tags": {
+    "name": "Draga",
+    "name:it": "Draga",
+    "place": "suburb",
+    "population": "1463",
+    "wikidata": "Q16111989",
+    "wikipedia": "hr:Draga (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826794,
+  "lat": 45.3505999,
+  "lon": 14.3780105,
+  "tags": {
+    "alt_name:it": "Gherbzi;Gherbaz",
+    "name": "Grbci",
+    "name:it": "Gherbizzi",
+    "place": "suburb",
+    "population": "1694",
+    "wikidata": "Q12631832",
+    "wikipedia": "hr:Grbci"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826795,
+  "lat": 45.3351968,
+  "lon": 14.4188247,
+  "tags": {
+    "name": "Mlaka",
+    "name:it": "Mlaca",
+    "place": "suburb",
+    "population": "3992",
+    "wikidata": "Q16115997",
+    "wikipedia": "hr:Mlaka (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826796,
+  "lat": 45.3320652,
+  "lon": 14.4301942,
+  "tags": {
+    "name": "Potok",
+    "name:it": "Fiumara",
+    "place": "suburb",
+    "population": "1448",
+    "wikidata": "Q12640220",
+    "wikipedia": "hr:Potok (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826797,
+  "lat": 45.3274804,
+  "lon": 14.4458442,
+  "tags": {
+    "name": "Školjić-Stari grad",
+    "name:it": "Scoglietto-Cittä Vecchia",
+    "place": "suburb",
+    "population": "1648"
+  }
+},
+{
+  "type": "node",
+  "id": 3427826798,
+  "lat": 45.3506059,
+  "lon": 14.4214656,
+  "tags": {
+    "name": "Škurinje",
+    "name:it": "Scurigne",
+    "place": "suburb",
+    "population": "5751",
+    "wikidata": "Q12646155",
+    "wikipedia": "hr:Škurinje"
+  }
+},
+{
+  "type": "node",
+  "id": 5501207363,
+  "lat": 45.3351366,
+  "lon": 14.4270477,
+  "tags": {
+    "name": "Štranga",
+    "name:it": "Stranga",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6370075045,
+  "lat": 45.3488288,
+  "lon": 14.3580945,
+  "tags": {
+    "name": "Turan",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6961501087,
+  "lat": 45.3471214,
+  "lon": 14.3522204,
+  "tags": {
+    "name": "Kostabella",
+    "name:it": "Costabella",
+    "place": "locality",
+    "source": "http://preglednik.arkod.hr"
+  }
+},
+{
+  "type": "node",
+  "id": 7170346596,
+  "lat": 45.3469493,
+  "lon": 14.4442381,
+  "tags": {
+    "name": "Pulac",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7170346601,
+  "lat": 45.3407234,
+  "lon": 14.4370239,
+  "tags": {
+    "name": "Brašćine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7182570983,
+  "lat": 45.3257537,
+  "lon": 14.4494942,
+  "tags": {
+    "name": "Centar-Sušak",
+    "name:it": "Centro-Sussak",
+    "place": "suburb",
+    "population": "1812",
+    "wikidata": "Q1294457",
+    "wikipedia": "hr:Sušak"
+  }
+},
+{
+  "type": "node",
+  "id": 7201425819,
+  "lat": 45.3243796,
+  "lon": 14.4545358,
+  "tags": {
+    "name": "Piramida",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536390,
+  "lat": 45.3272527,
+  "lon": 14.4851147,
+  "tags": {
+    "name": "Pod Ohrušvom",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536391,
+  "lat": 45.3291014,
+  "lon": 14.4879316,
+  "tags": {
+    "name": "Gušć",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536392,
+  "lat": 45.3262903,
+  "lon": 14.4925344,
+  "tags": {
+    "name": "Tomasići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536393,
+  "lat": 45.3239150,
+  "lon": 14.4947120,
+  "tags": {
+    "name": "Orlići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536397,
+  "lat": 45.3219389,
+  "lon": 14.4992781,
+  "tags": {
+    "name": "Brig",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7204536439,
+  "lat": 45.3165913,
+  "lon": 14.5160872,
+  "tags": {
+    "name": "Tijani",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7212725873,
+  "lat": 45.3707353,
+  "lon": 14.4256110,
+  "tags": {
+    "name": "Podbreg",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7235071629,
+  "lat": 45.3460763,
+  "lon": 14.4079346,
+  "tags": {
+    "name": "Rujevica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7375767180,
+  "lat": 45.3250772,
+  "lon": 14.4792907,
+  "tags": {
+    "name": "Marči",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7416768716,
+  "lat": 45.3574581,
+  "lon": 14.3596837,
+  "tags": {
+    "name": "Bačići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7416929813,
+  "lat": 45.3192907,
+  "lon": 14.4709117,
+  "tags": {
+    "name": "Naselje Vulkan",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7501042708,
+  "lat": 45.3396414,
+  "lon": 14.4015780,
+  "tags": {
+    "name": "Sveti Nikola",
+    "name:it": "San Nicolò",
+    "place": "suburb",
+    "population": "9249",
+    "wikidata": "Q16113709",
+    "wikipedia": "hr:Sveti Nikola (Rijeka)"
+  }
+},
+{
+  "type": "node",
+  "id": 7506949095,
+  "lat": 45.3521571,
+  "lon": 14.4693146,
+  "tags": {
+    "name": "Tutnovo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7506949096,
+  "lat": 45.3513860,
+  "lon": 14.4632031,
+  "tags": {
+    "name": "Grbaste",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7538011731,
+  "lat": 45.3657872,
+  "lon": 14.4050846,
+  "tags": {
+    "name": "Tibljaši",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7556090960,
+  "lat": 45.3632310,
+  "lon": 14.4271821,
+  "tags": {
+    "name": "Gornja Drenova",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8025520197,
+  "lat": 45.3408168,
+  "lon": 14.4218334,
+  "tags": {
+    "name": "Plase",
+    "name:it": "Plasse",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9247537503,
+  "lat": 45.3508954,
+  "lon": 14.4441510,
+  "tags": {
+    "name": "Dražica",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9247537504,
+  "lat": 45.3506542,
+  "lon": 14.4485927,
+  "tags": {
+    "name": "Kovačevo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9247537505,
+  "lat": 45.3575678,
+  "lon": 14.4362116,
+  "tags": {
+    "name": "Veli Umejak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9857848763,
+  "lat": 45.3614624,
+  "lon": 14.4068409,
+  "tags": {
+    "name": "Mistraž",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10720178053,
+  "lat": 45.3396578,
+  "lon": 14.4516471,
+  "tags": {
+    "name": "Sveta Katarina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12137468982,
+  "lat": 45.3672958,
+  "lon": 14.4295722,
+  "tags": {
+    "name": "Lokva",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 14214471045,
+  "lat": 45.3381257,
+  "lon": 14.4411394,
+  "tags": {
+    "name": "Lukovići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "relation",
+  "id": 2260028,
+  "center": {
+    "lat": 45.3457449,
+    "lon": 14.4314484
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Grad Rijeka",
+    "name:it": "Città di Fiume",
+    "population": "107964",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "wikidata": "Q1647",
+    "wikipedia": "en:Rijeka"
+  }
+},
+{
+  "type": "relation",
+  "id": 3398943,
+  "center": {
+    "lat": 45.3401753,
+    "lon": 14.4100791
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Turnić",
+    "name:it": "Torretta",
+    "type": "boundary",
+    "wikidata": "Q12644002"
+  }
+},
+{
+  "type": "relation",
+  "id": 10583684,
+  "center": {
+    "lat": 45.3382337,
+    "lon": 14.4263717
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Banderovo",
+    "name:it": "Montegrappa",
+    "type": "boundary",
+    "wikidata": "Q12627564"
+  }
+},
+{
+  "type": "relation",
+  "id": 10583893,
+  "center": {
+    "lat": 45.3337480,
+    "lon": 14.4363138
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Belveder",
+    "name:it": "Belvedere",
+    "type": "boundary",
+    "wikidata": "Q12627786",
+    "wikipedia": "hr:Belveder"
+  }
+},
+{
+  "type": "relation",
+  "id": 10583894,
+  "center": {
+    "lat": 45.3298289,
+    "lon": 14.4371258
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Brajda-Dolac",
+    "name:it": "Braida-Dolaz",
+    "type": "boundary",
+    "wikidata": "Q17453974"
+  }
+},
+{
+  "type": "relation",
+  "id": 10651378,
+  "center": {
+    "lat": 45.3458639,
+    "lon": 14.4485418
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Malburgo",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Brašćine-Pulac",
+    "name:it": "Brascine-Pulaz",
+    "type": "boundary",
+    "wikidata": "Q12628324"
+  }
+},
+{
+  "type": "relation",
+  "id": 10668159,
+  "center": {
+    "lat": 45.3269657,
+    "lon": 14.4546281
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Bulevard",
+    "type": "boundary",
+    "wikidata": "Q12628500"
+  }
+},
+{
+  "type": "relation",
+  "id": 10668160,
+  "center": {
+    "lat": 45.3268909,
+    "lon": 14.4508394
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Centro-Sansego di Fiume",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Centar-Sušak",
+    "name:it": "Centro-Sussak",
+    "type": "boundary",
+    "wikidata": "Q56299987"
+  }
+},
+{
+  "type": "relation",
+  "id": 10702822,
+  "center": {
+    "lat": 45.3228832,
+    "lon": 14.4987310
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Draga",
+    "name:it": "Draga",
+    "type": "boundary",
+    "wikidata": "Q16111989"
+  }
+},
+{
+  "type": "relation",
+  "id": 10713134,
+  "center": {
+    "lat": 45.3634598,
+    "lon": 14.4303718
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Drenova",
+    "name:it": "Drenova",
+    "type": "boundary",
+    "wikidata": "Q5306931"
+  }
+},
+{
+  "type": "relation",
+  "id": 10721979,
+  "center": {
+    "lat": 45.3261083,
+    "lon": 14.4789453
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Gornja Vežica",
+    "name:it": "Vesizza Superiore",
+    "type": "boundary",
+    "wikidata": "Q12631671"
+  }
+},
+{
+  "type": "relation",
+  "id": 10741958,
+  "center": {
+    "lat": 45.3540854,
+    "lon": 14.3882579
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Gornji Zamet",
+    "name:it": "Zamet Superiore",
+    "type": "boundary",
+    "wikidata": "Q19704924"
+  }
+},
+{
+  "type": "relation",
+  "id": 10754775,
+  "center": {
+    "lat": 45.3306084,
+    "lon": 14.4643789
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Grad Trsat",
+    "name:it": "Tersatto",
+    "type": "boundary",
+    "wikidata": "Q2001926"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755115,
+  "center": {
+    "lat": 45.3512468,
+    "lon": 14.3768030
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Grbci",
+    "name:it": "Gherbizzi",
+    "type": "boundary",
+    "wikidata": "Q12631832"
+  }
+},
+{
+  "type": "relation",
+  "id": 10760682,
+  "center": {
+    "lat": 45.3478284,
+    "lon": 14.3661465
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Kantrida",
+    "type": "boundary",
+    "wikidata": "Q12634195"
+  }
+},
+{
+  "type": "relation",
+  "id": 10760724,
+  "center": {
+    "lat": 45.3325971,
+    "lon": 14.4448782
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Kozala",
+    "name:it": "Cosala",
+    "type": "boundary",
+    "wikidata": "Q16115593"
+  }
+},
+{
+  "type": "relation",
+  "id": 10842245,
+  "center": {
+    "lat": 45.3225327,
+    "lon": 14.4622320
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Krimeja",
+    "name:it": "Crimea",
+    "type": "boundary",
+    "wikidata": "Q20310499"
+  }
+},
+{
+  "type": "relation",
+  "id": 10842410,
+  "center": {
+    "lat": 45.3243845,
+    "lon": 14.4335262
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Luka",
+    "type": "boundary",
+    "wikidata": "Q12635856"
+  }
+},
+{
+  "type": "relation",
+  "id": 10926263,
+  "center": {
+    "lat": 45.3346692,
+    "lon": 14.4177369
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Mlaka",
+    "name:it": "Mlaca",
+    "type": "boundary",
+    "wikidata": "Q16115997"
+  }
+},
+{
+  "type": "relation",
+  "id": 10926391,
+  "center": {
+    "lat": 45.3389100,
+    "lon": 14.4692296
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Orehovica",
+    "name:it": "Orecovizza",
+    "type": "boundary",
+    "wikidata": "Q7101498"
+  }
+},
+{
+  "type": "relation",
+  "id": 10926478,
+  "center": {
+    "lat": 45.3541898,
+    "lon": 14.4548474
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Pašac",
+    "name:it": "Passaz",
+    "type": "boundary",
+    "wikidata": "Q16109947"
+  }
+},
+{
+  "type": "relation",
+  "id": 10968373,
+  "center": {
+    "lat": 45.3177927,
+    "lon": 14.4663500
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Pećine",
+    "name:it": "Pecine",
+    "type": "boundary",
+    "wikidata": "Q12639652"
+  }
+},
+{
+  "type": "relation",
+  "id": 10992575,
+  "center": {
+    "lat": 45.3530303,
+    "lon": 14.4035503
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Pehlin",
+    "name:it": "San Giovanni",
+    "type": "boundary",
+    "wikidata": "Q12639472"
+  }
+},
+{
+  "type": "relation",
+  "id": 11009806,
+  "center": {
+    "lat": 45.3422652,
+    "lon": 14.4152487
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Podmurvice",
+    "name:it": "Gelsi",
+    "type": "boundary",
+    "wikidata": "Q16111215"
+  }
+},
+{
+  "type": "relation",
+  "id": 11010091,
+  "center": {
+    "lat": 45.3201488,
+    "lon": 14.4746040
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Podvežica",
+    "name:it": "Vesizza Inferiore",
+    "type": "boundary",
+    "wikidata": "Q12639933"
+  }
+},
+{
+  "type": "relation",
+  "id": 11010093,
+  "center": {
+    "lat": 45.3327070,
+    "lon": 14.4286257
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Potok",
+    "name:it": "Fiumara",
+    "type": "boundary",
+    "wikidata": "Q12640220"
+  }
+},
+{
+  "type": "relation",
+  "id": 11041620,
+  "center": {
+    "lat": 45.3576992,
+    "lon": 14.3685551
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Srdoči",
+    "name:it": "Sérdoci",
+    "type": "boundary",
+    "wikidata": "Q49368942"
+  }
+},
+{
+  "type": "relation",
+  "id": 11041621,
+  "center": {
+    "lat": 45.3121953,
+    "lon": 14.5249859
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Sveti Kuzam",
+    "name:it": "San Cosimo",
+    "type": "boundary",
+    "wikidata": "Q3506283"
+  }
+},
+{
+  "type": "relation",
+  "id": 11084500,
+  "center": {
+    "lat": 45.3402088,
+    "lon": 14.4009586
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Sveti Nikola",
+    "name:it": "San Nicolò",
+    "type": "boundary",
+    "wikidata": "Q16113709"
+  }
+},
+{
+  "type": "relation",
+  "id": 11090613,
+  "center": {
+    "lat": 45.3517932,
+    "lon": 14.4675243
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Svilno",
+    "name:it": "Svilno",
+    "type": "boundary",
+    "wikidata": "Q12643126"
+  }
+},
+{
+  "type": "relation",
+  "id": 11090614,
+  "center": {
+    "lat": 45.3304368,
+    "lon": 14.4486923
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Školjić-Stari grad",
+    "name:it": "Scoglietto",
+    "type": "boundary",
+    "wikidata": "Q12646143"
+  }
+},
+{
+  "type": "relation",
+  "id": 11118567,
+  "center": {
+    "lat": 45.3561715,
+    "lon": 14.4141597
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Škurinje",
+    "type": "boundary",
+    "wikidata": "Q12646155"
+  }
+},
+{
+  "type": "relation",
+  "id": 11118568,
+  "center": {
+    "lat": 45.3412909,
+    "lon": 14.4305960
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Škurinjska Draga",
+    "name:it": "Valscurigne",
+    "type": "boundary",
+    "wikidata": "Q12646161"
+  }
+},
+{
+  "type": "relation",
+  "id": 11118569,
+  "center": {
+    "lat": 45.3253506,
+    "lon": 14.4638735
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Vojak",
+    "name:it": "Casermetta",
+    "type": "boundary",
+    "wikidata": "Q12644877"
+  }
+},
+{
+  "type": "relation",
+  "id": 11118570,
+  "center": {
+    "lat": 45.3448168,
+    "lon": 14.3821349
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Zamet",
+    "name:it": "Zamet",
+    "type": "boundary",
+    "wikidata": "Q12645535"
+  }
+},
+{
+  "type": "relation",
+  "id": 16380291,
+  "center": {
+    "lat": 45.3457449,
+    "lon": 14.4314484
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "description": "Naselje Rijeka",
+    "name": "Rijeka",
+    "name:it": "Fiume",
+    "population": "107964",
+    "population:date": "2021-08-31",
+    "ref:hr:maticni_broj": "55174",
+    "source:population": "DZS 2021",
+    "type": "boundary"
+  }
+}
+
+  ]
+}

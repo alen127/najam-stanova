@@ -1,0 +1,1457 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:17:01Z",
+    "timestamp_areas_base": "2026-12-13T16:32:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 253924853,
+  "lat": 45.5548793,
+  "lon": 18.6953685,
+  "tags": {
+    "admin_level": "6",
+    "alt_name:ba": "Осийка",
+    "alt_name:de": "Esseg",
+    "alt_name:it": "Essecchio",
+    "alt_name:la": "Mursia;Essecium;Essekinum",
+    "capital": "4",
+    "name": "Osijek",
+    "name:ar": "أوسييك",
+    "name:ba": "Осиек",
+    "name:be": "Осіек",
+    "name:bg": "Осиек",
+    "name:ce": "Осиек",
+    "name:ckb": "ئۆسیێک",
+    "name:de": "Osijek",
+    "name:el": "Όσιγιεκ",
+    "name:en": "Osijek",
+    "name:es": "Osijek",
+    "name:fa": "اوسییک",
+    "name:fr": "Osijek",
+    "name:he": "אוסייק",
+    "name:hr": "Osijek",
+    "name:hu": "Eszék",
+    "name:hy": "Օսյեկ",
+    "name:it": "Essechio",
+    "name:ja": "オシエク",
+    "name:ka": "ოსიეკი",
+    "name:ko": "오시예크",
+    "name:la": "Mursa",
+    "name:lt": "Osijekas",
+    "name:lv": "Osijeka",
+    "name:mk": "Осиек",
+    "name:ml": "ഒസിയെക്ക്",
+    "name:os": "Осиек",
+    "name:ru": "Осиек",
+    "name:sr": "Осијек",
+    "name:sr-Latn": "Osijek",
+    "name:th": "ออซิเยก",
+    "name:tt": "Осиек",
+    "name:uk": "Осієк",
+    "name:ur": "اوسیئک",
+    "name:wuu": "奥西耶克",
+    "name:xmf": "ოსიეკი",
+    "name:yue": "奧西耶克",
+    "name:zh-Hans": "奥西耶克",
+    "name:zh-Hant": "奧西耶克",
+    "old_name:de": "Essegg",
+    "old_name:tr": "Ösek",
+    "place": "city",
+    "population": "75535",
+    "population:date": "2021-08-31",
+    "postal_code": "31000",
+    "source:population": "DZS 2021",
+    "website": "https://www.osijek.hr",
+    "wikidata": "Q1640",
+    "wikipedia": "hr:Osijek"
+  }
+},
+{
+  "type": "node",
+  "id": 303041269,
+  "lat": 45.5017122,
+  "lon": 18.7446066,
+  "tags": {
+    "name": "Tenja",
+    "name:hu": "Ténye",
+    "name:sr": "Тења",
+    "old_name:-1914": "Tenje",
+    "place": "village",
+    "population": "6260",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q1280643",
+    "wikipedia": "hr:Tenja"
+  }
+},
+{
+  "type": "node",
+  "id": 343592051,
+  "lat": 45.5213281,
+  "lon": 18.6762902,
+  "tags": {
+    "name": "Brijest",
+    "place": "village",
+    "population": "1005",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q772586",
+    "wikipedia": "hr:Brijest (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 343592609,
+  "lat": 45.5257228,
+  "lon": 18.8383673,
+  "tags": {
+    "name": "Sarvaš",
+    "name:hu": "Drávaszarvas",
+    "place": "village",
+    "population": "1658",
+    "population:date": "2021-08-31",
+    "postal_code": "31000",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3139003",
+    "wikipedia": "hr:Sarvaš"
+  }
+},
+{
+  "type": "node",
+  "id": 392310243,
+  "lat": 45.5785525,
+  "lon": 18.5865814,
+  "tags": {
+    "alt_name:sk": "Josipovec",
+    "name": "Josipovac",
+    "name:hu": "Józseffalva",
+    "name:sk": "Jozipovec",
+    "name:sr": "Јосиповац",
+    "old_name:de": "Josefsdorf",
+    "place": "village",
+    "population": "3602",
+    "population:date": "2021-08-31",
+    "postal_code": "31221",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3044301",
+    "wikipedia": "hr:Josipovac"
+  }
+},
+{
+  "type": "node",
+  "id": 457705394,
+  "lat": 45.5619223,
+  "lon": 18.6477197,
+  "tags": {
+    "name": "Retfala",
+    "name:hu": "Rétfalu",
+    "name:sr": "Ретфала",
+    "place": "suburb",
+    "population": "12291",
+    "population:date": "2021",
+    "wikidata": "Q3500751",
+    "wikipedia": "hr:Retfala"
+  }
+},
+{
+  "type": "node",
+  "id": 457705397,
+  "lat": 45.5556845,
+  "lon": 18.7195614,
+  "tags": {
+    "loc_name": "DGO",
+    "name": "Donji grad",
+    "name:de": "Unterstadt",
+    "name:sr": "Доњи град",
+    "place": "suburb",
+    "population": "9095",
+    "population:date": "2021",
+    "wikidata": "Q5296207",
+    "wikipedia": "hr:Donji grad (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 457705398,
+  "lat": 45.5458982,
+  "lon": 18.7172246,
+  "tags": {
+    "alt_name": "Jug 2",
+    "name": "Jug II",
+    "name:sr": "Југ II",
+    "place": "suburb",
+    "population": "11091",
+    "population:date": "2021",
+    "wikidata": "Q6304759",
+    "wikipedia": "hr:Jug II"
+  }
+},
+{
+  "type": "node",
+  "id": 457705399,
+  "lat": 45.5464611,
+  "lon": 18.6751442,
+  "tags": {
+    "name": "Bosutsko naselje",
+    "name:sr": "Босутско насеље",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 457709543,
+  "lat": 45.5462699,
+  "lon": 18.7011977,
+  "tags": {
+    "loc_name": "VNO",
+    "name": "Vatrogasno naselje",
+    "name:sr": "Ватрогасно насеље",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 457709545,
+  "lat": 45.5524234,
+  "lon": 18.7305733,
+  "tags": {
+    "name": "Zeleno polje",
+    "name:sr": "Зелено поље",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 457712418,
+  "lat": 45.5466617,
+  "lon": 18.6791665,
+  "tags": {
+    "loc_name": "Bosutsko",
+    "name": "Industrijska četvrt",
+    "name:sr": "Индустријска четврт",
+    "place": "suburb",
+    "population": "6913",
+    "population:date": "2021",
+    "wikidata": "Q6028107",
+    "wikipedia": "hr:Industrijska četvrt (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 457712420,
+  "lat": 45.5613743,
+  "lon": 18.6768992,
+  "tags": {
+    "loc_name": "GGO",
+    "name": "Gornji grad",
+    "name:de": "Oberstadt",
+    "name:sr": "Горњи град",
+    "place": "suburb",
+    "population": "15546",
+    "population:date": "2021",
+    "wikidata": "Q5586739",
+    "wikipedia": "hr:Gornji Grad (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 496941214,
+  "lat": 45.5732675,
+  "lon": 18.6801112,
+  "tags": {
+    "name": "Tvrđavica",
+    "name:hu": "Kisdárda",
+    "name:sr": "Тврђавица",
+    "place": "village",
+    "population": "563",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3500609",
+    "wikipedia": "hr:Tvrđavica"
+  }
+},
+{
+  "type": "node",
+  "id": 500886388,
+  "lat": 45.5424081,
+  "lon": 18.7015339,
+  "tags": {
+    "name": "Uske njive",
+    "name:sr": "Уске њиве",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 515090491,
+  "lat": 45.5247698,
+  "lon": 18.6271627,
+  "tags": {
+    "name": "Briješće",
+    "place": "village",
+    "population": "1153",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q2925552",
+    "wikipedia": "hr:Briješće"
+  }
+},
+{
+  "type": "node",
+  "id": 522925118,
+  "lat": 45.5699143,
+  "lon": 18.6487910,
+  "tags": {
+    "name": "Pampas",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 522937391,
+  "lat": 45.5625471,
+  "lon": 18.7110943,
+  "tags": {
+    "name": "Podravlje",
+    "name:hu": "Jenőfalva",
+    "name:sr": "Подравље",
+    "place": "village",
+    "population": "348",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3393133",
+    "wikipedia": "hr:Podravlje"
+  }
+},
+{
+  "type": "node",
+  "id": 526366626,
+  "lat": 45.5569244,
+  "lon": 18.6997548,
+  "tags": {
+    "loc_name": "VBK",
+    "name": "Vijenac Ivana Meštrovića",
+    "name:sr": "Вијенац Ивана Мештровића",
+    "old_name": "Vijenac Borisa Kidriča",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 728940030,
+  "lat": 45.4753542,
+  "lon": 18.8331936,
+  "tags": {
+    "name": "Klisa",
+    "name:hu": "Klisszapuszta",
+    "place": "village",
+    "population": "242",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3435474",
+    "wikipedia": "hr:Klisa (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 951553416,
+  "lat": 45.5659671,
+  "lon": 18.6198321,
+  "tags": {
+    "name": "Višnjevac",
+    "name:hu": "Adolffalva",
+    "name:sr": "Вишњевац",
+    "old_name": "Adolfovac",
+    "place": "village",
+    "population": "5870",
+    "population:date": "2021-08-31",
+    "postal_code": "31220",
+    "source:population": "DZS 2021",
+    "wikidata": "Q2393687",
+    "wikipedia": "hr:Višnjevac (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 982757996,
+  "lat": 45.5424722,
+  "lon": 18.6659028,
+  "tags": {
+    "name": "Filipovica",
+    "name:sr": "Филиповица",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 982758011,
+  "lat": 45.5384239,
+  "lon": 18.6952954,
+  "tags": {
+    "name": "Stadionsko naselje",
+    "name:sr": "Стадионско насеље",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5676202032,
+  "lat": 45.5397917,
+  "lon": 18.7752096,
+  "tags": {
+    "name": "Nemetin",
+    "name:hu": "Drávanémeti",
+    "place": "village",
+    "population": "77",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3080182",
+    "wikipedia": "hr:Nemetin"
+  }
+},
+{
+  "type": "node",
+  "id": 5732671091,
+  "lat": 45.5465530,
+  "lon": 18.7291996,
+  "tags": {
+    "name": "Bikara",
+    "name:sr": "Бикара",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5758830813,
+  "lat": 45.5517169,
+  "lon": 18.6983755,
+  "tags": {
+    "name": "Sjenjak",
+    "name:sr": "Сјењак",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 5758983369,
+  "lat": 45.5496119,
+  "lon": 18.7000432,
+  "tags": {
+    "name": "Novi grad",
+    "name:sr": "Нови град",
+    "place": "suburb",
+    "population": "12602",
+    "population:date": "2021",
+    "wikidata": "Q7064873",
+    "wikipedia": "hr:Novi Grad (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 5760577458,
+  "lat": 45.5533271,
+  "lon": 18.7083244,
+  "tags": {
+    "name": "Vijenac Ivana Česmičkog",
+    "name:sr": "Вијенац Ивана Чесмичког",
+    "place": "neighbourhood",
+    "short_name": "VIČ"
+  }
+},
+{
+  "type": "node",
+  "id": 5794313022,
+  "lat": 45.5543013,
+  "lon": 18.6975748,
+  "tags": {
+    "name": "Drvljanik",
+    "name:sr": "Дрвљаник",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5794313024,
+  "lat": 45.5340742,
+  "lon": 18.6309611,
+  "tags": {
+    "name": "Cvjetno naselje",
+    "place": "suburb",
+    "population": "1629",
+    "population:date": "2021"
+  }
+},
+{
+  "type": "node",
+  "id": 5794313025,
+  "lat": 45.5582045,
+  "lon": 18.6931047,
+  "tags": {
+    "name": "Tvrđa",
+    "name:de": "Festung",
+    "name:sr": "Тврђа",
+    "place": "suburb",
+    "population": "6155",
+    "population:date": "2021",
+    "wikidata": "Q142028731",
+    "wikipedia": "hr:Tvrđa (Osijek)"
+  }
+},
+{
+  "type": "node",
+  "id": 5939587390,
+  "lat": 45.5522084,
+  "lon": 18.6634300,
+  "tags": {
+    "name": "Našičko naselje",
+    "name:sr": "Нашичко насеље",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5964843997,
+  "lat": 45.5659941,
+  "lon": 18.7046620,
+  "tags": {
+    "name": "Lijeva obala",
+    "name:sr": "Лијева обала",
+    "place": "quarter",
+    "population": "196",
+    "population:date": "2021"
+  }
+},
+{
+  "type": "node",
+  "id": 6161253423,
+  "lat": 45.5494845,
+  "lon": 18.6797995,
+  "tags": {
+    "name": "Krapinsko naselje",
+    "name:sr": "Крапинско насеље",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6289891316,
+  "lat": 45.5598726,
+  "lon": 18.7228092,
+  "tags": {
+    "name": "Vijenac Slavka Kolara",
+    "name:sr": "Вијенац Славка Колара",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6304486152,
+  "lat": 45.5374152,
+  "lon": 18.6838258,
+  "tags": {
+    "name": "Lončarica",
+    "name:sr": "Лончарица",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6742846361,
+  "lat": 45.5659580,
+  "lon": 18.7194163,
+  "tags": {
+    "name": "Grmić",
+    "name:sr": "Грмић",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7214080351,
+  "lat": 45.5624179,
+  "lon": 18.6532067,
+  "tags": {
+    "name": "Žuto naselje",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 7358636075,
+  "lat": 45.5627245,
+  "lon": 18.6664472,
+  "tags": {
+    "alt_name": "Naselje Augusta Cesarca",
+    "loc_name": "Moša",
+    "name": "Vijenac Augusta Cesarca",
+    "place": "neighbourhood",
+    "short_name": "Vijenac"
+  }
+},
+{
+  "type": "node",
+  "id": 7358636076,
+  "lat": 45.5605741,
+  "lon": 18.6650813,
+  "tags": {
+    "alt_name": "Vijenac Vladimira Nazora",
+    "loc_name": "Đema",
+    "name": "Naselje Vladimira Nazora",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8765695870,
+  "lat": 45.5665191,
+  "lon": 18.6467426,
+  "tags": {
+    "name": "Mađarska Retfala",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9537318657,
+  "lat": 45.5458108,
+  "lon": 18.6946015,
+  "tags": {
+    "name": "Gradski vrt",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9775354065,
+  "lat": 45.5506194,
+  "lon": 18.6849842,
+  "tags": {
+    "name": "Vijenac Kraljeve Sutjeske",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10694854046,
+  "lat": 45.5538849,
+  "lon": 18.5777521,
+  "tags": {
+    "name": "Đurđevo polje",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 11505269161,
+  "lat": 45.5477300,
+  "lon": 18.7085191,
+  "tags": {
+    "alt_name": "Jug 1",
+    "name": "Jug I",
+    "name:sr": "Југ I",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11717511950,
+  "lat": 45.5564362,
+  "lon": 18.6529587,
+  "tags": {
+    "name": "Vijenac Petrove gore",
+    "place": "neighbourhood",
+    "short_name": "VPG"
+  }
+},
+{
+  "type": "node",
+  "id": 11717511964,
+  "lat": 45.5566403,
+  "lon": 18.6494261,
+  "tags": {
+    "name": "Vijenac Dinare",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12926147008,
+  "lat": 45.5419119,
+  "lon": 18.6728040,
+  "tags": {
+    "loc_name": "Naselje Slavonija",
+    "name": "Žuto naselje",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13016155290,
+  "lat": 45.5554062,
+  "lon": 18.6709369,
+  "tags": {
+    "name": "Naselje Stanka Vraza",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037503440,
+  "lat": 45.5429824,
+  "lon": 18.7323853,
+  "tags": {
+    "name": "Rastanci",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 13037503444,
+  "lat": 45.5612212,
+  "lon": 18.6698913,
+  "tags": {
+    "alt_name": "Naselje Gorana Zobundžije",
+    "name": "Vijenac Gorana Zobundžije",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037503446,
+  "lat": 45.5514769,
+  "lon": 18.7150505,
+  "tags": {
+    "name": "Naselje Miroslava Krleže",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037517532,
+  "lat": 45.5586780,
+  "lon": 18.6566816,
+  "tags": {
+    "name": "Vijenac Medvednice",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037517533,
+  "lat": 45.5593637,
+  "lon": 18.6692540,
+  "tags": {
+    "name": "Naselje Antuna Gustava Matoša",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037517535,
+  "lat": 45.5580925,
+  "lon": 18.6684640,
+  "tags": {
+    "name": "Vijenac Ljube Babića",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037517537,
+  "lat": 45.5622872,
+  "lon": 18.6577289,
+  "tags": {
+    "name": "Naselje Viševica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13447073959,
+  "lat": 45.5611720,
+  "lon": 18.6865854,
+  "tags": {
+    "name": "Vijenac Ivana Mažuranića",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13447075616,
+  "lat": 45.5544976,
+  "lon": 18.7173159,
+  "tags": {
+    "name": "Vijenac Murse",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14270855932,
+  "lat": 45.5519385,
+  "lon": 18.7051843,
+  "tags": {
+    "name": "Feđika",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14270855935,
+  "lat": 45.5436525,
+  "lon": 18.7067778,
+  "tags": {
+    "name": "Tenjsko naselje",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 237643030,
+  "center": {
+    "lat": 45.5554350,
+    "lon": 18.6708860
+  },
+  "tags": {
+    "alt_name": "Vijenac Stanka Vraza",
+    "name": "Naselje Stanka Vraza",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 237644383,
+  "center": {
+    "lat": 45.5566417,
+    "lon": 18.6493325
+  },
+  "tags": {
+    "name": "Vijenac Dinare",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 237644385,
+  "center": {
+    "lat": 45.5561634,
+    "lon": 18.6525708
+  },
+  "tags": {
+    "name": "Vijenac Petrove gore",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "way",
+  "id": 237645997,
+  "center": {
+    "lat": 45.5580698,
+    "lon": 18.6685522
+  },
+  "tags": {
+    "name": "Vijenac Ljube Babića",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "relation",
+  "id": 8309777,
+  "center": {
+    "lat": 45.5205742,
+    "lon": 18.7102357
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Grad Osijek",
+    "population": "96313",
+    "population:date": "2021-08-31",
+    "short_name": "Osijek",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "vehicle_plate_code": "OS"
+  }
+},
+{
+  "type": "relation",
+  "id": 8436035,
+  "center": {
+    "lat": 45.5470617,
+    "lon": 18.6887768
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Osijek",
+    "population": "75535",
+    "population:date": "2021-08-31",
+    "ref:hr:maticni_broj": "45691",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "wikidata": "Q1640",
+    "wikipedia": "hr:Osijek"
+  }
+},
+{
+  "type": "relation",
+  "id": 8446645,
+  "center": {
+    "lat": 45.5512843,
+    "lon": 18.6975199
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Sjenjak",
+    "place": "quarter",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8446742,
+  "center": {
+    "lat": 45.5355017,
+    "lon": 18.7029495
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Novi grad",
+    "population": "12602",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q7064873",
+    "wikipedia": "hr:Novi grad (Osijek)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8447092,
+  "center": {
+    "lat": 45.5211990,
+    "lon": 18.6792192
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Brijest",
+    "ref:hr:maticni_broj": "5991",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8447093,
+  "center": {
+    "lat": 45.5202041,
+    "lon": 18.6423347
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Briješće",
+    "ref:hr:maticni_broj": "6017",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8447116,
+  "center": {
+    "lat": 45.5720977,
+    "lon": 18.6746237
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Tvrđavica",
+    "ref:hr:maticni_broj": "66605",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8447117,
+  "center": {
+    "lat": 45.5683638,
+    "lon": 18.7210275
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Podravlje",
+    "ref:hr:maticni_broj": "49506",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8448457,
+  "center": {
+    "lat": 45.5532856,
+    "lon": 18.7084102
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Vijenac Ivana Česmičkog",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8448479,
+  "center": {
+    "lat": 45.5469393,
+    "lon": 18.6999687
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Vatrogasno naselje",
+    "place": "quarter",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8448480,
+  "center": {
+    "lat": 45.5426863,
+    "lon": 18.7024734
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Uske njive",
+    "place": "quarter",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8481522,
+  "center": {
+    "lat": 45.5314552,
+    "lon": 18.7891891
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Nemetin",
+    "ref:hr:maticni_broj": "42943",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8481536,
+  "center": {
+    "lat": 45.5318938,
+    "lon": 18.8269346
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Sarvaš",
+    "ref:hr:maticni_broj": "56545",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8481594,
+  "center": {
+    "lat": 45.4845535,
+    "lon": 18.7643254
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Tenja",
+    "ref:hr:maticni_broj": "64564",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8481599,
+  "center": {
+    "lat": 45.4700722,
+    "lon": 18.8272332
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Klisa",
+    "ref:hr:maticni_broj": "28924",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8483330,
+  "center": {
+    "lat": 45.5581164,
+    "lon": 18.6077844
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Višnjevac",
+    "ref:hr:maticni_broj": "69531",
+    "source": "DGU",
+    "type": "boundary",
+    "wikidata": "Q2393687"
+  }
+},
+{
+  "type": "relation",
+  "id": 8483362,
+  "center": {
+    "lat": 45.5706335,
+    "lon": 18.5945703
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name:sk": "Josipovec",
+    "boundary": "administrative",
+    "name": "Josipovac",
+    "name:sk": "Jozipovec",
+    "ref:hr:maticni_broj": "26522",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8490111,
+  "center": {
+    "lat": 45.5585471,
+    "lon": 18.6955755
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Tvrđa",
+    "population": "6155",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q142028731",
+    "wikipedia": "hr:Tvrđa (Osijek)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8490146,
+  "center": {
+    "lat": 45.5541516,
+    "lon": 18.6976172
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Drvljanik",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8526580,
+  "center": {
+    "lat": 45.5569080,
+    "lon": 18.6995826
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Vijenac Ivana Meštrovića",
+    "place": "quarter",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8779546,
+  "center": {
+    "lat": 45.5464813,
+    "lon": 18.6751360
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Bosutsko naselje",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 8786680,
+  "center": {
+    "lat": 45.5439856,
+    "lon": 18.7259412
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Jug II",
+    "population": "11091",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q6304759"
+  }
+},
+{
+  "type": "relation",
+  "id": 8786734,
+  "center": {
+    "lat": 45.5376001,
+    "lon": 18.7587010
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Donji grad",
+    "population": "9095",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q5296207",
+    "wikipedia": "hr:Donji grad (Osijek)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8786794,
+  "center": {
+    "lat": 45.5343003,
+    "lon": 18.6454979
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Industrijska četvrt",
+    "population": "6913",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q6028107",
+    "wikipedia": "hr:Industrijska četvrt (Osijek)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8786830,
+  "center": {
+    "lat": 45.5600668,
+    "lon": 18.6733123
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Gornji grad",
+    "population": "15546",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q5586739",
+    "wikipedia": "hr:Gornji grad (Osijek)"
+  }
+},
+{
+  "type": "relation",
+  "id": 8786946,
+  "center": {
+    "lat": 45.5628700,
+    "lon": 18.6434602
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradska četvrt Retfala",
+    "population": "12291",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q3500751",
+    "wikipedia": "hr:Retfala"
+  }
+},
+{
+  "type": "relation",
+  "id": 8787104,
+  "center": {
+    "lat": 45.5702972,
+    "lon": 18.6929220
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Osijek – lijeva obala",
+    "population": "1107",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q136031800"
+  }
+},
+{
+  "type": "relation",
+  "id": 8787122,
+  "center": {
+    "lat": 45.5242739,
+    "lon": 18.6423347
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Cvjetno",
+    "population": "2782",
+    "population:date": "2021",
+    "type": "boundary",
+    "wikidata": "Q134524954"
+  }
+},
+{
+  "type": "relation",
+  "id": 9346093,
+  "center": {
+    "lat": 45.5572382,
+    "lon": 18.6782257
+  },
+  "tags": {
+    "name": "Blok centar II",
+    "place": "city_block",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539112,
+  "center": {
+    "lat": 45.5706335,
+    "lon": 18.5945703
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Josipovac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539113,
+  "center": {
+    "lat": 45.5672966,
+    "lon": 18.6203644
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Višnjevac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539114,
+  "center": {
+    "lat": 45.5211990,
+    "lon": 18.6792192
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Brijest",
+    "type": "boundary",
+    "wikidata": "Q772586",
+    "wikipedia": "en:Brijest"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539115,
+  "center": {
+    "lat": 45.4845535,
+    "lon": 18.7643254
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Tenja",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539116,
+  "center": {
+    "lat": 45.4700722,
+    "lon": 18.8272332
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Klisa",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15539117,
+  "center": {
+    "lat": 45.5318938,
+    "lon": 18.8269346
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Sarvaš",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18585633,
+  "center": {
+    "lat": 45.5464325,
+    "lon": 18.7085517
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Jug I",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 19549776,
+  "center": {
+    "lat": 45.5341698,
+    "lon": 18.6307001
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Cvjetno naselje",
+    "place": "suburb",
+    "population": "1629",
+    "population:date": "2021",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 21604164,
+  "center": {
+    "lat": 45.5436228,
+    "lon": 18.7065177
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Tenjsko naselje",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+}
+
+  ]
+}

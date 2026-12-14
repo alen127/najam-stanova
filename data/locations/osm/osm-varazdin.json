@@ -1,0 +1,856 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-14T00:33:36Z",
+    "timestamp_areas_base": "2026-12-13T22:12:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 343645893,
+  "lat": 46.3079645,
+  "lon": 16.3378198,
+  "tags": {
+    "alt_name:la": "Opsara;Populi",
+    "capital": "4",
+    "name": "Varaždin",
+    "name:ar": "فاراجدين",
+    "name:az": "Vаrаjdin",
+    "name:ba": "Вараждин",
+    "name:be": "Вараждзін",
+    "name:bg": "Вараждин",
+    "name:ce": "Вараждин",
+    "name:ckb": "ڤاراژدین",
+    "name:cs": "Varaždín",
+    "name:de": "Varaždin",
+    "name:el": "Βάραζντιν",
+    "name:fa": "واراژدین",
+    "name:he": "ואראז'דין",
+    "name:hr": "Varaždin",
+    "name:hu": "Varasd",
+    "name:hy": "Վարաժդին",
+    "name:it": "Varasdino",
+    "name:ja": "ヴァラジュディン",
+    "name:ka": "ვარაჟდინი",
+    "name:ko": "바라주딘",
+    "name:la": "Varasdinum",
+    "name:lmo": "Varasdin",
+    "name:lt": "Varaždinas",
+    "name:lv": "Varaždina",
+    "name:mdf": "Вараждин",
+    "name:mk": "Вараждин",
+    "name:nl": "Varaždin",
+    "name:os": "Вараждин",
+    "name:ru": "Вараждин",
+    "name:sk": "Varaždín",
+    "name:sl": "Varaždin",
+    "name:sq": "Varazhdin",
+    "name:sr": "Вараждин",
+    "name:tt": "Вараждин",
+    "name:uk": "Вараждин",
+    "name:ur": "واراژدن",
+    "name:wuu": "瓦拉日丁",
+    "name:zh": "瓦拉日丁",
+    "old_name:de": "Warasdin",
+    "place": "city",
+    "population": "36187",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "website": "https://www.varazdin.hr/",
+    "wikidata": "Q5420",
+    "wikipedia": "hr:Varaždin"
+  }
+},
+{
+  "type": "node",
+  "id": 436621624,
+  "lat": 46.2649338,
+  "lon": 16.3442624,
+  "tags": {
+    "name": "Črnec Biškupečki",
+    "name:hr": "Črnec Biškupečki",
+    "place": "village",
+    "population": "696",
+    "population:date": "2011-03-31",
+    "short_name": "Črnec",
+    "source:population": "DZS 2011"
+  }
+},
+{
+  "type": "node",
+  "id": 436621625,
+  "lat": 46.2672496,
+  "lon": 16.3189640,
+  "tags": {
+    "name": "Poljana Biškupečka",
+    "place": "village",
+    "population": "452",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011"
+  }
+},
+{
+  "type": "node",
+  "id": 436621626,
+  "lat": 46.2780474,
+  "lon": 16.3198223,
+  "tags": {
+    "name": "Jalkovec",
+    "name:hr": "Jalkovec",
+    "place": "village",
+    "population": "1309",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011",
+    "wikidata": "Q752179"
+  }
+},
+{
+  "type": "node",
+  "id": 436621627,
+  "lat": 46.2859049,
+  "lon": 16.3029011,
+  "tags": {
+    "name": "Gojanec",
+    "name:hr": "Gojanec",
+    "place": "village",
+    "population": "620",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011",
+    "wikidata": "Q752069",
+    "wikipedia": "hr:Gojanec"
+  }
+},
+{
+  "type": "node",
+  "id": 436621634,
+  "lat": 46.3237213,
+  "lon": 16.2961086,
+  "tags": {
+    "name": "Hrašćica",
+    "name:hr": "Hrašćica",
+    "place": "village",
+    "population": "1283",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011",
+    "wikidata": "Q636241",
+    "wikipedia": "en:Hrašćica"
+  }
+},
+{
+  "type": "node",
+  "id": 1394563230,
+  "lat": 46.2817876,
+  "lon": 16.4037313,
+  "tags": {
+    "name": "Zbelava",
+    "place": "village",
+    "population": "504",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011",
+    "wikidata": "Q844373"
+  }
+},
+{
+  "type": "node",
+  "id": 1394563231,
+  "lat": 46.2827214,
+  "lon": 16.3899938,
+  "tags": {
+    "name": "Donji Kućan",
+    "place": "village",
+    "population": "716",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011"
+  }
+},
+{
+  "type": "node",
+  "id": 1394563233,
+  "lat": 46.2768283,
+  "lon": 16.3835354,
+  "tags": {
+    "name": "Gornji Kućan",
+    "place": "village",
+    "population": "1139",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011"
+  }
+},
+{
+  "type": "node",
+  "id": 1394563234,
+  "lat": 46.2894984,
+  "lon": 16.3709440,
+  "tags": {
+    "name": "Kućan Marof",
+    "name:hr": "Kućan Marof",
+    "place": "village",
+    "population": "1388",
+    "population:date": "2011-03-31",
+    "source:population": "DZS 2011",
+    "wikidata": "Q752450"
+  }
+},
+{
+  "type": "node",
+  "id": 2483278168,
+  "lat": 46.2972861,
+  "lon": 16.3134845,
+  "tags": {
+    "name": "Gornje Grabanice",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 4506811645,
+  "lat": 46.3026176,
+  "lon": 16.3176771,
+  "tags": {
+    "name": "Široke ledine",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4940368780,
+  "lat": 46.2856962,
+  "lon": 16.3354777,
+  "tags": {
+    "name": "Biškupec",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 8736312074,
+  "lat": 46.3010667,
+  "lon": 16.3366366,
+  "tags": {
+    "alt_name": "Naselje Đure Salaja",
+    "name": "Đurek",
+    "old_name": "Dugi konec",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 8736312075,
+  "lat": 46.3175110,
+  "lon": 16.3478788,
+  "tags": {
+    "name": "Banfica",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 8736312076,
+  "lat": 46.3079767,
+  "lon": 16.3378696,
+  "tags": {
+    "name": "Centar",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 9749760390,
+  "lat": 46.2787682,
+  "lon": 16.3507869,
+  "tags": {
+    "name": "Brezje",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 9749760391,
+  "lat": 46.3186300,
+  "lon": 16.3114894,
+  "tags": {
+    "name": "Cenjavec",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 9913368657,
+  "lat": 46.3083970,
+  "lon": 16.3289827,
+  "tags": {
+    "name": "Graberje",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9955759404,
+  "lat": 46.3218497,
+  "lon": 16.3254538,
+  "tags": {
+    "name": "Jadanščak",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9958928568,
+  "lat": 46.2935191,
+  "lon": 16.3517958,
+  "tags": {
+    "name": "Zapružje",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 9958928569,
+  "lat": 46.2780776,
+  "lon": 16.3453583,
+  "tags": {
+    "name": "Grlice",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947118,
+  "lat": 46.3171839,
+  "lon": 16.3306660,
+  "tags": {
+    "alt_name": "Teksas",
+    "name": "Texas",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947119,
+  "lat": 46.3049951,
+  "lon": 16.3227275,
+  "tags": {
+    "alt_name": "Čolo",
+    "name": "Zdenčec",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947120,
+  "lat": 46.2928566,
+  "lon": 16.3265648,
+  "tags": {
+    "alt_name": "Beverli Hils",
+    "name": "Beverly Hills",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947121,
+  "lat": 46.2970064,
+  "lon": 16.3387742,
+  "tags": {
+    "name": "Bronx",
+    "old_name": "Varteksovo naselje",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947122,
+  "lat": 46.3030120,
+  "lon": 16.3496788,
+  "tags": {
+    "name": "Poklečan",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 9961947123,
+  "lat": 46.3049915,
+  "lon": 16.3296350,
+  "tags": {
+    "alt_name": "Milički konec",
+    "name": "Brixton",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9962628893,
+  "lat": 46.2933866,
+  "lon": 16.3432274,
+  "tags": {
+    "name": "Varteks",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10288562852,
+  "lat": 46.3193321,
+  "lon": 16.3269637,
+  "tags": {
+    "name": "Livadsko naselje",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10288562853,
+  "lat": 46.3189681,
+  "lon": 16.3297762,
+  "tags": {
+    "name": "Dravska poljana",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10886441402,
+  "lat": 46.2952852,
+  "lon": 16.3234720,
+  "tags": {
+    "alt_name": "Donje Grabanice",
+    "name": "Grabanice",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10936958635,
+  "lat": 46.3152323,
+  "lon": 16.3396580,
+  "tags": {
+    "name": "Sajmište",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10936958637,
+  "lat": 46.3183985,
+  "lon": 16.3376099,
+  "tags": {
+    "name": "Široke ledine",
+    "old_name": "Dravički konec",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 10936958638,
+  "lat": 46.3108833,
+  "lon": 16.3442127,
+  "tags": {
+    "name": "Brodovski konec",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977154,
+  "lat": 46.3111341,
+  "lon": 16.3596794,
+  "tags": {
+    "name": "Ribnjak",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977157,
+  "lat": 46.3123951,
+  "lon": 16.3329490,
+  "tags": {
+    "alt_name": "Ciglenički konec",
+    "name": "Ciglenica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977160,
+  "lat": 46.3019388,
+  "lon": 16.3318941,
+  "tags": {
+    "name": "Vidovski konec",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977162,
+  "lat": 46.3207514,
+  "lon": 16.3126959,
+  "tags": {
+    "name": "Prilogi",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977164,
+  "lat": 46.3007810,
+  "lon": 16.3691937,
+  "tags": {
+    "name": "Posrednjak",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 11293977165,
+  "lat": 46.3276933,
+  "lon": 16.3301896,
+  "tags": {
+    "name": "Donje Macinke",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 11294006573,
+  "lat": 46.2828412,
+  "lon": 16.3393330,
+  "tags": {
+    "name": "Biškupečko sajmišće",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11294025503,
+  "lat": 46.3137223,
+  "lon": 16.3286431,
+  "tags": {
+    "name": "Slopanec",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11294035246,
+  "lat": 46.3307536,
+  "lon": 16.3349974,
+  "tags": {
+    "name": "Vinokovčak",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11534241177,
+  "lat": 46.3118189,
+  "lon": 16.3381592,
+  "tags": {
+    "name": "Za Maltom",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12059435744,
+  "lat": 46.3100249,
+  "lon": 16.3714223,
+  "tags": {
+    "name": "Motičnjak",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12059462519,
+  "lat": 46.2987254,
+  "lon": 16.3250854,
+  "tags": {
+    "name": "Maličko Polje",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 12059462520,
+  "lat": 46.2897546,
+  "lon": 16.3136700,
+  "tags": {
+    "name": "Gornji Čikovec",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380454,
+  "lat": 46.3112637,
+  "lon": 16.3185599,
+  "tags": {
+    "name": "Hallers",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380456,
+  "lat": 46.2969321,
+  "lon": 16.3277975,
+  "tags": {
+    "name": "Jalkovečka",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380461,
+  "lat": 46.3022349,
+  "lon": 16.3440715,
+  "tags": {
+    "name": "Kučanska rampa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380462,
+  "lat": 46.3079336,
+  "lon": 16.3514731,
+  "tags": {
+    "name": "Brooklyn",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380463,
+  "lat": 46.3158977,
+  "lon": 16.3226625,
+  "tags": {
+    "name": "Lajtnerica",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13037380464,
+  "lat": 46.3015475,
+  "lon": 16.3415550,
+  "tags": {
+    "name": "Kozarčeva",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 13039275189,
+  "lat": 46.3141877,
+  "lon": 16.3450628,
+  "tags": {
+    "name": "Naselje Bregec",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13042395907,
+  "lat": 46.3142625,
+  "lon": 16.3219560,
+  "tags": {
+    "name": "Gortanova",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "relation",
+  "id": 8427892,
+  "center": {
+    "lat": 46.3072393,
+    "lon": 16.3646724
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Grad Varaždin",
+    "name:en": "City of Varaždin",
+    "name:hr": "Grad Varaždin",
+    "name:sk": "mesto Varaždín",
+    "population": "43782",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "wikidata": "Q5420",
+    "wikipedia": "hr:Varaždin"
+  }
+},
+{
+  "type": "relation",
+  "id": 13206965,
+  "center": {
+    "lat": 46.3128144,
+    "lon": 16.3425624
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Varaždin",
+    "name:sk": "Varaždín",
+    "population": "36187",
+    "population:date": "2021-08-31",
+    "ref:hr:maticni_broj": "67199",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "wikidata": "Q5420",
+    "wikipedia": "hr:Varaždin"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999053,
+  "center": {
+    "lat": 46.2843858,
+    "lon": 16.3033673
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Gojanec",
+    "ref:hr:maticni_broj": "18104",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999054,
+  "center": {
+    "lat": 46.2795076,
+    "lon": 16.3178215
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Jalkovec",
+    "ref:hr:maticni_broj": "25399",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999055,
+  "center": {
+    "lat": 46.2641470,
+    "lon": 16.3391260
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Črnec Biškupečki",
+    "ref:hr:maticni_broj": "9806",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999056,
+  "center": {
+    "lat": 46.2655971,
+    "lon": 16.3048631
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Poljana Biškupečka",
+    "ref:hr:maticni_broj": "50199",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999057,
+  "center": {
+    "lat": 46.3226050,
+    "lon": 16.2936330
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Hrašćica",
+    "ref:hr:maticni_broj": "23701",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999072,
+  "center": {
+    "lat": 46.2812586,
+    "lon": 16.3980670
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Donji Kućan",
+    "ref:hr:maticni_broj": "13536",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999073,
+  "center": {
+    "lat": 46.2783627,
+    "lon": 16.3814990
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Gornji Kućan",
+    "ref:hr:maticni_broj": "20729",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999074,
+  "center": {
+    "lat": 46.2931581,
+    "lon": 16.3746358
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Kućan Marof",
+    "ref:hr:maticni_broj": "33090",
+    "source": "DGU",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 18999075,
+  "center": {
+    "lat": 46.2809900,
+    "lon": 16.4182301
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Zbelava",
+    "ref:hr:maticni_broj": "72958",
+    "source": "DGU",
+    "type": "boundary"
+  }
+}
+
+  ]
+}

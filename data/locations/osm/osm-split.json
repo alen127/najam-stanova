@@ -1,0 +1,1910 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:08:50Z",
+    "timestamp_areas_base": "2026-12-13T16:46:33Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 305765011,
+  "lat": 43.4994412,
+  "lon": 16.3350946,
+  "tags": {
+    "name": "Slatine",
+    "name:it": "Arona",
+    "old_name:1953-1991": "Slatina",
+    "place": "village",
+    "population": "924",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q1012789",
+    "wikipedia": "hr:Slatine"
+  }
+},
+{
+  "type": "node",
+  "id": 567839521,
+  "lat": 43.5174384,
+  "lon": 16.6092568,
+  "tags": {
+    "name": "Gornje Sitno",
+    "place": "village",
+    "population": "356",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12790125",
+    "wikipedia": "hr:Gornje Sitno"
+  }
+},
+{
+  "type": "node",
+  "id": 1238561990,
+  "lat": 43.5102072,
+  "lon": 16.5924290,
+  "tags": {
+    "name": "Donje Sitno",
+    "place": "village",
+    "population": "289",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12787747",
+    "wikipedia": "hr:Donje Sitno"
+  }
+},
+{
+  "type": "node",
+  "id": 1238561998,
+  "lat": 43.4915559,
+  "lon": 16.6036901,
+  "tags": {
+    "name": "Srinjine",
+    "place": "village",
+    "population": "1199",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q2220200",
+    "wikipedia": "hr:Srinjine"
+  }
+},
+{
+  "type": "node",
+  "id": 1360705444,
+  "lat": 43.5149764,
+  "lon": 16.4323259,
+  "tags": {
+    "alt_name": "Špinut",
+    "name": "Spinut",
+    "name:it": "Spinutti",
+    "place": "quarter",
+    "population": "7445",
+    "wikidata": "Q9396986",
+    "wikipedia": "hr:Spinut"
+  }
+},
+{
+  "type": "node",
+  "id": 1459857911,
+  "lat": 43.5204185,
+  "lon": 16.5391137,
+  "tags": {
+    "name": "Korešnica",
+    "place": "hamlet",
+    "wikidata": "Q12634757",
+    "wikipedia": "hr:Korešnica"
+  }
+},
+{
+  "type": "node",
+  "id": 1467604275,
+  "lat": 43.5116383,
+  "lon": 16.4399659,
+  "tags": {
+    "admin_level": "6",
+    "alt_name:hu": "Spalató",
+    "alt_name:la": "Aspalatus;Palatium Diocletiani;Salona Nova;Spalatium;Spalatrum",
+    "capital": "4",
+    "name": "Split",
+    "name:ar": "سبليت",
+    "name:be": "Спліт",
+    "name:bg": "Сплит",
+    "name:bn": "স্প্লিত",
+    "name:ce": "Сплит",
+    "name:cnr": "Split",
+    "name:cv": "Сплит",
+    "name:de": "Split",
+    "name:el": "Σπλιτ",
+    "name:en": "Split",
+    "name:es": "Split",
+    "name:fa": "اسپلیت",
+    "name:fr": "Split",
+    "name:grc": "Ασπάλαθος",
+    "name:he": "ספליט",
+    "name:hr": "Split",
+    "name:hu": "Split",
+    "name:hy": "Սպլիտ",
+    "name:it": "Spalato",
+    "name:ja": "スプリト",
+    "name:ka": "სპლიტი",
+    "name:kn": "ಸ್ಪ್ಲೀಟ್",
+    "name:ko": "스플리트",
+    "name:la": "Spalatum",
+    "name:lt": "Splitas",
+    "name:lv": "Splita",
+    "name:mk": "Сплит",
+    "name:ml": "സ്പ്ലിറ്റ്",
+    "name:mr": "स्प्लिट",
+    "name:os": "Сплит",
+    "name:ru": "Сплит",
+    "name:sr": "Сплит",
+    "name:sr-Latn": "Split",
+    "name:th": "สปลิต",
+    "name:uk": "Спліт",
+    "name:ur": "سپلیت",
+    "name:vec": "Spàlato",
+    "name:wuu": "色波特",
+    "name:xmf": "სპლიტი",
+    "name:yue": "施普利特",
+    "name:zh-Hans": "斯普利特",
+    "name:zh-Hant": "史普利特",
+    "place": "city",
+    "population": "149830",
+    "population:date": "2021-08-31",
+    "postal_code": "21000",
+    "ref:LOCODE": "HRSPU",
+    "source:population": "DZS 2021",
+    "website": "https://split.hr/",
+    "wikidata": "Q1663",
+    "wikipedia": "hr:Split"
+  }
+},
+{
+  "type": "node",
+  "id": 1549145968,
+  "lat": 43.5127408,
+  "lon": 16.4781935,
+  "tags": {
+    "name": "Visoka",
+    "name:it": "Monticello",
+    "place": "quarter",
+    "population": "6984",
+    "wikidata": "Q9368928",
+    "wikipedia": "hr:Visoka (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1558297088,
+  "lat": 43.5133501,
+  "lon": 16.4388215,
+  "tags": {
+    "is_in": "Split",
+    "name": "Dobri",
+    "name:cnr": "Dobri",
+    "name:it": "Pozzobon",
+    "name:sr": "Добри",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1563641456,
+  "lat": 43.5096862,
+  "lon": 16.4338030,
+  "tags": {
+    "name": "Varoš",
+    "name:it": "Borgo Grande",
+    "place": "quarter",
+    "population": "5697",
+    "wikidata": "Q973952",
+    "wikipedia": "hr:Varoš (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1564203750,
+  "lat": 43.5029865,
+  "lon": 16.4550888,
+  "tags": {
+    "is_in": "Bačvice",
+    "name": "Firule",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1569030860,
+  "lat": 43.5043194,
+  "lon": 16.4962816,
+  "tags": {
+    "name": "Duilovo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1573793084,
+  "lat": 43.5187631,
+  "lon": 16.4455023,
+  "tags": {
+    "name": "Brodarica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1585220467,
+  "lat": 43.5024266,
+  "lon": 16.5224011,
+  "tags": {
+    "name": "Stobreč",
+    "place": "village",
+    "population": "2879",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q1280557",
+    "wikimedia_commons": "Category:Stobreč",
+    "wikipedia": "hr:Stobreč"
+  }
+},
+{
+  "type": "node",
+  "id": 1588286193,
+  "lat": 43.5198164,
+  "lon": 16.5485466,
+  "tags": {
+    "name": "Žrnovnica",
+    "place": "village",
+    "population": "3279",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q612175",
+    "wikipedia": "hr:Žrnovnica (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1606540083,
+  "lat": 43.5132569,
+  "lon": 16.5167955,
+  "tags": {
+    "name": "Kamen",
+    "name:hr": "Kamen",
+    "name:it": "Sasso",
+    "name:sr": "Камен",
+    "name:sr-Latn": "Kamen",
+    "name:uk": "Камен",
+    "place": "village",
+    "population": "1821",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q3443761",
+    "wikipedia": "hr:Kamen (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1630011056,
+  "lat": 43.5064142,
+  "lon": 16.4496541,
+  "tags": {
+    "name": "Plakaluša",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1630011132,
+  "lat": 43.5045466,
+  "lon": 16.4907843,
+  "tags": {
+    "name": "Žnjan",
+    "name:it": "Giugnano",
+    "place": "quarter",
+    "wikidata": "Q16117095",
+    "wikipedia": "hr:Žnjan"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034508,
+  "lat": 43.5038434,
+  "lon": 16.4472256,
+  "tags": {
+    "name": "Bačvice",
+    "name:it": "Botticelle",
+    "place": "quarter",
+    "wikidata": "Q6471233",
+    "wikipedia": "hr:Bačvice"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034514,
+  "lat": 43.5067070,
+  "lon": 16.4600947,
+  "tags": {
+    "name": "Blatine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034521,
+  "lat": 43.5182862,
+  "lon": 16.4563048,
+  "tags": {
+    "alt_name:it": "Caban",
+    "name": "Kman",
+    "name:it": "Caprario",
+    "place": "quarter",
+    "wikidata": "Q11740399",
+    "wikipedia": "hr:Kman"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034556,
+  "lat": 43.5138692,
+  "lon": 16.4562830,
+  "tags": {
+    "loc_name": "Siromašna",
+    "name": "Plokite",
+    "name:it": "Muclalonga",
+    "place": "quarter",
+    "wikidata": "Q11819743",
+    "wikipedia": "hr:Plokite"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034561,
+  "lat": 43.5178055,
+  "lon": 16.4310470,
+  "tags": {
+    "name": "Poljud",
+    "name:cnr": "Poljud",
+    "name:sr": "Пољуд",
+    "place": "neighbourhood",
+    "wikidata": "Q6592028",
+    "wikipedia": "hr:Poljud"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034572,
+  "lat": 43.5169333,
+  "lon": 16.4751395,
+  "tags": {
+    "name": "Pujanke",
+    "name:it": "Contrada Cila",
+    "place": "quarter",
+    "wikidata": "Q11831687",
+    "wikipedia": "hr:Pujanke"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034600,
+  "lat": 43.5155417,
+  "lon": 16.4634358,
+  "tags": {
+    "name": "Sućidar",
+    "name:it": "Seldirini",
+    "place": "quarter",
+    "wikidata": "Q9348517",
+    "wikipedia": "hr:Sućidar"
+  }
+},
+{
+  "type": "node",
+  "id": 1630034612,
+  "lat": 43.5083055,
+  "lon": 16.4609927,
+  "tags": {
+    "name": "Škrape",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051476,
+  "lat": 43.5240388,
+  "lon": 16.4684966,
+  "tags": {
+    "name": "Brda",
+    "name:it": "I Colli",
+    "place": "quarter",
+    "wikidata": "Q11688782",
+    "wikipedia": "hr:Brda (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051481,
+  "lat": 43.5246593,
+  "lon": 16.4593189,
+  "tags": {
+    "name": "Kopilica",
+    "place": "neighbourhood",
+    "wikidata": "Q98801437"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051506,
+  "lat": 43.5064295,
+  "lon": 16.4764883,
+  "tags": {
+    "name": "Križine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051513,
+  "lat": 43.5167376,
+  "lon": 16.4891684,
+  "tags": {
+    "name": "Mejaši",
+    "name:it": "Contrada Cavosoli",
+    "place": "quarter",
+    "population": "5304",
+    "wikidata": "Q11776987",
+    "wikipedia": "hr:Mejaši (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051520,
+  "lat": 43.5088520,
+  "lon": 16.4806658,
+  "tags": {
+    "alt_name:it": "Mirculano",
+    "name": "Mertojak",
+    "name:it": "Martoiago",
+    "place": "quarter",
+    "population": "7503",
+    "wikidata": "Q11777512",
+    "wikipedia": "hr:Mertojak"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051524,
+  "lat": 43.5226151,
+  "lon": 16.4779375,
+  "tags": {
+    "name": "Neslanovac",
+    "name:it": "Vallisella",
+    "place": "quarter",
+    "population": "7500",
+    "wikidata": "Q11790703",
+    "wikipedia": "hr:Neslanovac"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051527,
+  "lat": 43.5208068,
+  "lon": 16.4664805,
+  "tags": {
+    "name": "Ravne njive",
+    "name:it": "Campanana",
+    "place": "quarter",
+    "population": "5812",
+    "wikidata": "Q9304700",
+    "wikipedia": "hr:Ravne njive"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051551,
+  "lat": 43.5261003,
+  "lon": 16.4502040,
+  "tags": {
+    "name": "Stinice",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1630051558,
+  "lat": 43.5051121,
+  "lon": 16.4729201,
+  "tags": {
+    "alt_name:it": "Calameto",
+    "name": "Trstenik",
+    "name:it": "Canneto",
+    "place": "quarter",
+    "population": "7018",
+    "wikidata": "Q9361859",
+    "wikimedia_commons": "Category:Trstenik (Split)",
+    "wikipedia": "hr:Trstenik (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1631722396,
+  "lat": 43.5147396,
+  "lon": 16.4489837,
+  "tags": {
+    "loc_name": "Park",
+    "name": "Bol",
+    "name:it": "Vallo",
+    "place": "quarter",
+    "wikidata": "Q9176480",
+    "wikipedia": "hr:Bol (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1631722400,
+  "lat": 43.5070903,
+  "lon": 16.4454262,
+  "tags": {
+    "name": "Lučac",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745791,
+  "lat": 43.5266292,
+  "lon": 16.4926871,
+  "tags": {
+    "name": "Bilice",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745793,
+  "lat": 43.5260326,
+  "lon": 16.5008040,
+  "tags": {
+    "name": "Dračevac",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745795,
+  "lat": 43.5196011,
+  "lon": 16.4420449,
+  "tags": {
+    "name": "Glavičine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745798,
+  "lat": 43.5184036,
+  "lon": 16.4663294,
+  "tags": {
+    "name": "Kocunar",
+    "name:it": "Cazzana",
+    "place": "quarter",
+    "wikidata": "Q11740737",
+    "wikipedia": "hr:Kocunar"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745821,
+  "lat": 43.5152604,
+  "lon": 16.4401461,
+  "tags": {
+    "name": "Lovret",
+    "name:it": "Lovretti",
+    "place": "quarter",
+    "wikidata": "Q11762900",
+    "wikipedia": "hr:Lovret"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745826,
+  "lat": 43.5095632,
+  "lon": 16.4067055,
+  "tags": {
+    "name": "Sedlo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745833,
+  "lat": 43.5185108,
+  "lon": 16.4371515,
+  "tags": {
+    "name": "Skalice",
+    "place": "neighbourhood",
+    "wikidata": "Q12642203",
+    "wikipedia": "hr:Skalice"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745851,
+  "lat": 43.5084736,
+  "lon": 16.4700776,
+  "tags": {
+    "name": "Smrdečac",
+    "name:cnr": "Smrdečac",
+    "name:sr": "Смрдечац",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745861,
+  "lat": 43.5104659,
+  "lon": 16.4686614,
+  "tags": {
+    "name": "Split 3",
+    "name:it": "Spalato 3",
+    "place": "quarter",
+    "population": "1032",
+    "wikidata": "Q9340352",
+    "wikipedia": "hr:Split 3"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745869,
+  "lat": 43.5168100,
+  "lon": 16.4427636,
+  "tags": {
+    "name": "Sukoišan",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631745874,
+  "lat": 43.5166533,
+  "lon": 16.4371660,
+  "tags": {
+    "name": "Table",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631752735,
+  "lat": 43.5138847,
+  "lon": 16.4872988,
+  "tags": {
+    "name": "Dragovode",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631752747,
+  "lat": 43.5170290,
+  "lon": 16.5018085,
+  "tags": {
+    "name": "Kila",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1631752749,
+  "lat": 43.5047496,
+  "lon": 16.4234602,
+  "tags": {
+    "name": "Meje",
+    "name:it": "San Martino e Cosimo",
+    "place": "quarter",
+    "wikidata": "Q11776988",
+    "wikipedia": "hr:Meje"
+  }
+},
+{
+  "type": "node",
+  "id": 1631752750,
+  "lat": 43.5090223,
+  "lon": 16.5260117,
+  "tags": {
+    "alt_name:it": "Scine",
+    "name": "Šine",
+    "name:it": "Sine",
+    "place": "quarter",
+    "population": "1108",
+    "wikidata": "Q9396942",
+    "wikipedia": "hr:Šine (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 1631759834,
+  "lat": 43.5073498,
+  "lon": 16.4352296,
+  "tags": {
+    "name": "Matejuška",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1808482980,
+  "lat": 43.5080567,
+  "lon": 16.5124127,
+  "tags": {
+    "name": "Sirobuja",
+    "name:it": "Seròbigla",
+    "place": "quarter",
+    "population": "2295",
+    "wikidata": "Q9337256",
+    "wikipedia": "hr:Sirobuja"
+  }
+},
+{
+  "type": "node",
+  "id": 2035223064,
+  "lat": 43.5102819,
+  "lon": 16.4583932,
+  "tags": {
+    "name": "Lokve",
+    "name:it": "San Pietro degli Stagni",
+    "place": "quarter",
+    "wikidata": "Q11762483",
+    "wikipedia": "hr:Lokve (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 2146837998,
+  "lat": 43.5014606,
+  "lon": 16.4439626,
+  "tags": {
+    "name": "Katalinića brig",
+    "place": "neighbourhood",
+    "wikidata": "Q65150672",
+    "wikipedia": "hr:Katalinića brijeg"
+  }
+},
+{
+  "type": "node",
+  "id": 2146837999,
+  "lat": 43.5050735,
+  "lon": 16.4444941,
+  "tags": {
+    "name": "Toć",
+    "name:cnr": "Toć",
+    "name:sr": "Тоћ",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2334803924,
+  "lat": 43.5113275,
+  "lon": 16.4449724,
+  "tags": {
+    "name": "Manuš",
+    "name:hr": "Manuš",
+    "name:lt": "Manušas",
+    "place": "neighbourhood",
+    "wikidata": "Q11764398",
+    "wikipedia": "hr:Manuš"
+  }
+},
+{
+  "type": "node",
+  "id": 2730509834,
+  "lat": 43.5076173,
+  "lon": 16.5157384,
+  "tags": {
+    "fixme": "Approximate position",
+    "name": "Barutana",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 2750995772,
+  "lat": 43.5038969,
+  "lon": 16.4541749,
+  "tags": {
+    "name": "Baterije",
+    "name:cnr": "Baterije",
+    "name:sr": "Батерије",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6735232678,
+  "lat": 43.5076544,
+  "lon": 16.4918271,
+  "tags": {
+    "name": "Pazdigrad",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7246307714,
+  "lat": 43.5073848,
+  "lon": 16.4601556,
+  "tags": {
+    "name": "Blatine-Škrape",
+    "name:it": "Lo Stagno-La Scrappa",
+    "place": "quarter",
+    "population": "6777",
+    "wikidata": "Q9174276",
+    "wikipedia": "hr:Blatine-Škrape"
+  }
+},
+{
+  "type": "node",
+  "id": 7274355915,
+  "lat": 43.5115153,
+  "lon": 16.4664814,
+  "tags": {
+    "name": "Pisano Kame",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141229,
+  "lat": 43.5118665,
+  "lon": 16.5908155,
+  "tags": {
+    "name": "Dračevica",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141230,
+  "lat": 43.5206967,
+  "lon": 16.5719484,
+  "tags": {
+    "name": "Dvori",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141231,
+  "lat": 43.5037126,
+  "lon": 16.6022697,
+  "tags": {
+    "name": "Spaija",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141232,
+  "lat": 43.5010900,
+  "lon": 16.6034070,
+  "tags": {
+    "name": "Visak",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141233,
+  "lat": 43.5009183,
+  "lon": 16.6072252,
+  "tags": {
+    "name": "Filipovići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141234,
+  "lat": 43.4955844,
+  "lon": 16.6107648,
+  "tags": {
+    "name": "Mužinić",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141235,
+  "lat": 43.4978529,
+  "lon": 16.6112415,
+  "tags": {
+    "name": "Sirotkovići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141253,
+  "lat": 43.5290376,
+  "lon": 16.5837130,
+  "tags": {
+    "name": "Lolići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141264,
+  "lat": 43.5274105,
+  "lon": 16.5538380,
+  "tags": {
+    "name": "Privor",
+    "place": "hamlet",
+    "wikidata": "Q97216129",
+    "wikipedia": "hr:Privor (Žrnovnica)"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141265,
+  "lat": 43.5284918,
+  "lon": 16.5490422,
+  "tags": {
+    "name": "Žvoraj",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7575141272,
+  "lat": 43.5313728,
+  "lon": 16.5799541,
+  "tags": {
+    "name": "Mijanovići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7579853522,
+  "lat": 43.5081044,
+  "lon": 16.4526551,
+  "tags": {
+    "name": "Gripe",
+    "name:it": "Grippi",
+    "place": "quarter",
+    "wikidata": "Q9276373",
+    "wikipedia": "hr:Gripe"
+  }
+},
+{
+  "type": "node",
+  "id": 7596939271,
+  "lat": 43.5092019,
+  "lon": 16.4459693,
+  "tags": {
+    "name": "Lučac-Manuš",
+    "name:it": "Luciaz-Manus",
+    "place": "quarter",
+    "wikidata": "Q15279032",
+    "wikimedia_commons": "Category:Lučac-Manuš",
+    "wikipedia": "hr:Lučac-Manuš"
+  }
+},
+{
+  "type": "node",
+  "id": 7599883519,
+  "lat": 43.4841836,
+  "lon": 16.6072903,
+  "tags": {
+    "name": "Tvrčići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7599883520,
+  "lat": 43.4952426,
+  "lon": 16.6008086,
+  "tags": {
+    "name": "Dračje",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7599883521,
+  "lat": 43.4938481,
+  "lon": 16.6057912,
+  "tags": {
+    "name": "Umac",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7599883547,
+  "lat": 43.4959074,
+  "lon": 16.6052365,
+  "tags": {
+    "name": "Lisice",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602711428,
+  "lat": 43.5205879,
+  "lon": 16.5571084,
+  "tags": {
+    "name": "Aljinovići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602711431,
+  "lat": 43.5173682,
+  "lon": 16.5581434,
+  "tags": {
+    "name": "Sinovčići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602711432,
+  "lat": 43.5264375,
+  "lon": 16.5562849,
+  "tags": {
+    "name": "Kovačevići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602711433,
+  "lat": 43.5254876,
+  "lon": 16.5531645,
+  "tags": {
+    "name": "Lolići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602711434,
+  "lat": 43.5256163,
+  "lon": 16.5696540,
+  "tags": {
+    "name": "Amižići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7602713529,
+  "lat": 43.5280671,
+  "lon": 16.5591913,
+  "tags": {
+    "name": "Jerkovići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7749913530,
+  "lat": 43.5088227,
+  "lon": 16.4391915,
+  "tags": {
+    "name": "Grad",
+    "name:it": "Città",
+    "place": "quarter",
+    "wikidata": "Q9275321",
+    "wikipedia": "hr:Grad (Split)"
+  }
+},
+{
+  "type": "node",
+  "id": 7816820103,
+  "lat": 43.5236656,
+  "lon": 16.4807625,
+  "tags": {
+    "name": "Smokovik",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 9578972282,
+  "lat": 43.5272631,
+  "lon": 16.6236867,
+  "tags": {
+    "name": "Šipač",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9581625454,
+  "lat": 43.5317545,
+  "lon": 16.6065031,
+  "tags": {
+    "name": "Smojine staje",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10280971312,
+  "lat": 43.5231075,
+  "lon": 16.4323809,
+  "tags": {
+    "name": "Lora",
+    "place": "neighbourhood",
+    "wikidata": "Q14746601",
+    "wikipedia": "hr:Lora"
+  }
+},
+{
+  "type": "node",
+  "id": 11053750115,
+  "lat": 43.5141275,
+  "lon": 16.5009787,
+  "tags": {
+    "name": "Brnik",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11053750116,
+  "lat": 43.5155076,
+  "lon": 16.4961797,
+  "tags": {
+    "name": "Vrboran",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11071034168,
+  "lat": 43.5186080,
+  "lon": 16.6065804,
+  "tags": {
+    "name": "Gabrići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11071034169,
+  "lat": 43.5167905,
+  "lon": 16.6109063,
+  "tags": {
+    "name": "Grujice",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11071034170,
+  "lat": 43.5154959,
+  "lon": 16.6133954,
+  "tags": {
+    "name": "Peričići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11071034171,
+  "lat": 43.5137661,
+  "lon": 16.6193408,
+  "tags": {
+    "name": "Orišine",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11071034173,
+  "lat": 43.5132334,
+  "lon": 16.6228455,
+  "tags": {
+    "name": "Na Stanu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11688650380,
+  "lat": 43.5205339,
+  "lon": 16.4906102,
+  "tags": {
+    "fixme": "Approximate position",
+    "name": "Stoci",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11688660069,
+  "lat": 43.5229911,
+  "lon": 16.4929769,
+  "tags": {
+    "name": "Mostine",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 11688715177,
+  "lat": 43.5082623,
+  "lon": 16.5067904,
+  "tags": {
+    "name": "Kitožer",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 13103589348,
+  "lat": 43.5140809,
+  "lon": 16.4026298,
+  "tags": {
+    "name": "Bene",
+    "place": "locality",
+    "wikidata": "Q12627797",
+    "wikipedia": "hr:Bene"
+  }
+},
+{
+  "type": "relation",
+  "id": 2826807,
+  "center": {
+    "lat": 43.5120412,
+    "lon": 16.4713511
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Grad Split",
+    "name:it": "Città di Spalato",
+    "population": "160577",
+    "population:date": "2021-08-31",
+    "short_name": "Split",
+    "source:population": "DZS 2021",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 9155119,
+  "center": {
+    "lat": 43.4967453,
+    "lon": 16.3471918
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Slatine",
+    "ref:hr:maticni_broj": "58114",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 10534773,
+  "center": {
+    "lat": 43.5102785,
+    "lon": 16.4682409
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Split 3",
+    "name:it": "Spalato 3",
+    "type": "boundary",
+    "wikidata": "Q9340352",
+    "wikipedia": "hr:Split 3"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755282,
+  "center": {
+    "lat": 43.5047137,
+    "lon": 16.4717948
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Calameto",
+    "boundary": "administrative",
+    "name": "Gradski kotar Trstenik",
+    "name:it": "Canneto",
+    "population": "7018",
+    "type": "boundary",
+    "wikidata": "Q9361859",
+    "wikipedia": "hr:Trstenik (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755317,
+  "center": {
+    "lat": 43.5128011,
+    "lon": 16.4786628
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Visoka",
+    "name:it": "Monticello",
+    "type": "boundary",
+    "wikidata": "Q9368928",
+    "wikipedia": "hr:Visoka (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755318,
+  "center": {
+    "lat": 43.5151833,
+    "lon": 16.4637951
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Sućidar",
+    "name:it": "Seldirini",
+    "type": "boundary",
+    "wikidata": "Q9348517",
+    "wikipedia": "hr:Sućidar"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755319,
+  "center": {
+    "lat": 43.5103104,
+    "lon": 16.4589618
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Lokve",
+    "name:it": "San Pietro degli Stagni",
+    "type": "boundary",
+    "wikidata": "Q11762483",
+    "wikipedia": "hr:Lokve (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 10755320,
+  "center": {
+    "lat": 43.5073774,
+    "lon": 16.4599454
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Blatine-Škrape",
+    "name:it": "Lo Stagno-La Scrappa",
+    "population": "6777",
+    "type": "boundary",
+    "wikidata": "Q9174276",
+    "wikipedia": "hr:Blatine-Škrape"
+  }
+},
+{
+  "type": "relation",
+  "id": 10795438,
+  "center": {
+    "lat": 43.5087195,
+    "lon": 16.4694545
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Smrdečac",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 10795501,
+  "center": {
+    "lat": 43.5117657,
+    "lon": 16.4673530
+  },
+  "tags": {
+    "boundary": "place",
+    "name": "Pisano Kame",
+    "place": "neighbourhood",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 10959099,
+  "center": {
+    "lat": 43.5167870,
+    "lon": 16.4747777
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Pujanke",
+    "name:it": "Contrada Cila",
+    "type": "boundary",
+    "wikidata": "Q11831687",
+    "wikipedia": "hr:Pujanke"
+  }
+},
+{
+  "type": "relation",
+  "id": 11153757,
+  "center": {
+    "lat": 43.5154341,
+    "lon": 16.4590756
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Split",
+    "population": "149830",
+    "population:date": "2021-08-31",
+    "ref:hr:maticni_broj": "59200",
+    "source:population": "DZS 2021",
+    "type": "boundary",
+    "wikidata": "Q1663",
+    "wikipedia": "hr:Split"
+  }
+},
+{
+  "type": "relation",
+  "id": 11159534,
+  "center": {
+    "lat": 43.5112450,
+    "lon": 16.5881701
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Donje Sitno",
+    "ref:hr:maticni_broj": "12947",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11159535,
+  "center": {
+    "lat": 43.5208383,
+    "lon": 16.6077568
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Gornje Sitno",
+    "ref:hr:maticni_broj": "20117",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11164378,
+  "center": {
+    "lat": 43.5081118,
+    "lon": 16.4520642
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Gripe",
+    "name:it": "Grippi",
+    "type": "boundary",
+    "wikidata": "Q9276373",
+    "wikipedia": "hr:Gripe"
+  }
+},
+{
+  "type": "relation",
+  "id": 11170076,
+  "center": {
+    "lat": 43.5065580,
+    "lon": 16.4805495
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Mirculano",
+    "boundary": "administrative",
+    "name": "Gradski kotar Mertojak",
+    "name:it": "Martoiago",
+    "population": "7503",
+    "type": "boundary",
+    "wikidata": "Q11777512",
+    "wikipedia": "hr:Mertojak"
+  }
+},
+{
+  "type": "relation",
+  "id": 11170102,
+  "center": {
+    "lat": 43.5139348,
+    "lon": 16.4564345
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Plokite",
+    "name:it": "Muclalonga",
+    "type": "boundary",
+    "wikidata": "Q11819743",
+    "wikipedia": "hr:Plokite"
+  }
+},
+{
+  "type": "relation",
+  "id": 11174586,
+  "center": {
+    "lat": 43.5164899,
+    "lon": 16.5201710
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Kamen",
+    "population": "1821",
+    "population:date": "2021-08-31",
+    "ref:hr:maticni_broj": "27219",
+    "source:population": "DZS 2021",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11175170,
+  "center": {
+    "lat": 43.5027925,
+    "lon": 16.4529828
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Bačvice",
+    "name:it": "Botticelle",
+    "type": "boundary",
+    "wikidata": "Q6471233",
+    "wikipedia": "hr:Bačvice"
+  }
+},
+{
+  "type": "relation",
+  "id": 11176186,
+  "center": {
+    "lat": 43.5091896,
+    "lon": 16.4460344
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Lučac-Manuš",
+    "name:it": "Luciaz-Manus",
+    "type": "boundary",
+    "wikidata": "Q15279032",
+    "wikipedia": "hr:Lučac-Manuš"
+  }
+},
+{
+  "type": "relation",
+  "id": 11179668,
+  "center": {
+    "lat": 43.5152980,
+    "lon": 16.4484333
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Bol",
+    "name:it": "Vallo",
+    "type": "boundary",
+    "wikidata": "Q9176480",
+    "wikipedia": "hr:Bol (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 11179999,
+  "center": {
+    "lat": 43.4938875,
+    "lon": 16.5878156
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Srinjine",
+    "ref:hr:maticni_broj": "59579",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11180346,
+  "center": {
+    "lat": 43.5048955,
+    "lon": 16.5213701
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Stobreč",
+    "ref:hr:maticni_broj": "60593",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11183105,
+  "center": {
+    "lat": 43.5308958,
+    "lon": 16.5589527
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Žrnovnica",
+    "ref:hr:maticni_broj": "74497",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 11208623,
+  "center": {
+    "lat": 43.5182554,
+    "lon": 16.4676914
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Kocunar",
+    "name:it": "Cazzana",
+    "type": "boundary",
+    "wikidata": "Q11740737",
+    "wikipedia": "hr:Kocunar"
+  }
+},
+{
+  "type": "relation",
+  "id": 11208708,
+  "center": {
+    "lat": 43.5179924,
+    "lon": 16.4558414
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Caban",
+    "boundary": "administrative",
+    "name": "Gradski kotar Kman",
+    "name:it": "Caprario",
+    "type": "boundary",
+    "wikidata": "Q11740399",
+    "wikipedia": "hr:Kman"
+  }
+},
+{
+  "type": "relation",
+  "id": 11232170,
+  "center": {
+    "lat": 43.5205811,
+    "lon": 16.4611745
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Ravne njive",
+    "name:it": "Campanana",
+    "type": "boundary",
+    "wikidata": "Q9304700",
+    "wikipedia": "hr:Ravne njive"
+  }
+},
+{
+  "type": "relation",
+  "id": 11232230,
+  "center": {
+    "lat": 43.5250875,
+    "lon": 16.4658504
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Brda",
+    "name:it": "I Colli",
+    "type": "boundary",
+    "wikidata": "Q11688782",
+    "wikipedia": "hr:Brda (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 11270729,
+  "center": {
+    "lat": 43.5057228,
+    "lon": 16.4943467
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Žnjan",
+    "name:it": "Giugnano",
+    "type": "boundary",
+    "wikidata": "Q16117095",
+    "wikipedia": "hr:Žnjan-Pazdigrad"
+  }
+},
+{
+  "type": "relation",
+  "id": 11349343,
+  "center": {
+    "lat": 43.5106459,
+    "lon": 16.4388563
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Grad",
+    "name:it": "Città",
+    "type": "boundary",
+    "wikidata": "Q9275321",
+    "wikipedia": "hr:Grad (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 11349760,
+  "center": {
+    "lat": 43.5052000,
+    "lon": 16.4106547
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Meje",
+    "name:it": "San Martino e Cosimo",
+    "type": "boundary",
+    "wikidata": "Q11776988",
+    "wikipedia": "hr:Meje"
+  }
+},
+{
+  "type": "relation",
+  "id": 11384047,
+  "center": {
+    "lat": 43.5109250,
+    "lon": 16.4129305
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Varoš",
+    "name:it": "Borgo Grande",
+    "population": "5697",
+    "type": "boundary",
+    "wikidata": "Q973952",
+    "wikipedia": "hr:Varoš (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 11384236,
+  "center": {
+    "lat": 43.5219230,
+    "lon": 16.4157873
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Spinut",
+    "name:it": "Spinutti",
+    "type": "boundary",
+    "wikidata": "Q9396986",
+    "wikipedia": "hr:Spinut"
+  }
+},
+{
+  "type": "relation",
+  "id": 11384270,
+  "center": {
+    "lat": 43.5219656,
+    "lon": 16.4411687
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Lovret",
+    "name:it": "Lovretti",
+    "type": "boundary",
+    "wikidata": "Q11762900",
+    "wikipedia": "hr:Lovret"
+  }
+},
+{
+  "type": "relation",
+  "id": 11509442,
+  "center": {
+    "lat": 43.5240087,
+    "lon": 16.4816579
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Neslanovac",
+    "name:it": "Vallisella",
+    "type": "boundary",
+    "wikidata": "Q11790703",
+    "wikipedia": "hr:Neslanovac"
+  }
+},
+{
+  "type": "relation",
+  "id": 11509512,
+  "center": {
+    "lat": 43.5189490,
+    "lon": 16.4954807
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Mejaši",
+    "name:it": "Contrada Cavosoli",
+    "type": "boundary",
+    "wikidata": "Q11776987",
+    "wikipedia": "hr:Mejaši (Split)"
+  }
+},
+{
+  "type": "relation",
+  "id": 12109207,
+  "center": {
+    "lat": 43.5091669,
+    "lon": 16.5087842
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Gradski kotar Sirobuja",
+    "name:it": "Seròbigla",
+    "population": "2295",
+    "type": "boundary",
+    "wikidata": "Q9337256",
+    "wikipedia": "hr:Sirobuja"
+  }
+},
+{
+  "type": "relation",
+  "id": 12109208,
+  "center": {
+    "lat": 43.5096276,
+    "lon": 16.5251425
+  },
+  "tags": {
+    "admin_level": "9",
+    "alt_name:it": "Scine",
+    "boundary": "administrative",
+    "name": "Gradski kotar Šine",
+    "name:it": "Sine",
+    "population": "1108",
+    "type": "boundary",
+    "wikidata": "Q9396942",
+    "wikipedia": "hr:Šine (Split)"
+  }
+}
+
+  ]
+}

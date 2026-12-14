@@ -1,0 +1,1760 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:18:06Z",
+    "timestamp_areas_base": "2026-12-13T16:32:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 455574039,
+  "lat": 44.1866638,
+  "lon": 15.1615245,
+  "tags": {
+    "alt_name:it": "Porto Schiavina",
+    "name": "Petrčane",
+    "name:it": "Peterzane",
+    "place": "village",
+    "population": "572",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q2451953",
+    "wikipedia": "hr:Petrčane"
+  }
+},
+{
+  "type": "node",
+  "id": 455574059,
+  "lat": 44.1710867,
+  "lon": 15.1940812,
+  "tags": {
+    "name": "Kožino",
+    "place": "village",
+    "population": "800",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q6435693",
+    "wikipedia": "hr:Kožino"
+  }
+},
+{
+  "type": "node",
+  "id": 472290791,
+  "lat": 44.2499532,
+  "lon": 14.8118399,
+  "tags": {
+    "name": "Zapuntel",
+    "place": "village",
+    "population": "42",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12806476",
+    "wikipedia": "hr:Zapuntel"
+  }
+},
+{
+  "type": "node",
+  "id": 472290792,
+  "lat": 44.2258255,
+  "lon": 14.8513392,
+  "tags": {
+    "name": "Brgulje",
+    "name:it": "Berguglie",
+    "place": "village",
+    "population": "63",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12786460",
+    "wikipedia": "hr:Brgulje"
+  }
+},
+{
+  "type": "node",
+  "id": 472290793,
+  "lat": 44.2137509,
+  "lon": 14.8787980,
+  "tags": {
+    "name": "Molat",
+    "name:it": "Melada",
+    "name:ru": "Молат",
+    "place": "village",
+    "population": "85",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12796986",
+    "wikipedia": "hr:Molat (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 807725656,
+  "lat": 44.1495244,
+  "lon": 15.2076684,
+  "tags": {
+    "name": "Diklo",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 1371223321,
+  "lat": 44.2737708,
+  "lon": 14.7660495,
+  "tags": {
+    "name": "Ist",
+    "name:it": "Isto",
+    "name:ru": "Ист",
+    "place": "village",
+    "population": "146",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12791476",
+    "wikipedia": "hr:Ist (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 1492600597,
+  "lat": 44.0501960,
+  "lon": 15.1085999,
+  "tags": {
+    "name": "Veli Iž",
+    "place": "village",
+    "population": "323",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q1408979",
+    "wikipedia": "hr:Veli Iž"
+  }
+},
+{
+  "type": "node",
+  "id": 1694578380,
+  "lat": 44.1674117,
+  "lon": 15.1860217,
+  "tags": {
+    "name": "Primorje",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1765630081,
+  "lat": 44.3900901,
+  "lon": 14.6818081,
+  "tags": {
+    "name": "Šijakovac",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1765655252,
+  "lat": 44.3805921,
+  "lon": 14.6890027,
+  "tags": {
+    "name": "Podgomiline",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1832917478,
+  "lat": 44.1168594,
+  "lon": 15.2353257,
+  "tags": {
+    "admin_level": "6",
+    "alt_name:hy": "Զարա",
+    "alt_name:la": "Iadera",
+    "capital": "4",
+    "name": "Zadar",
+    "name:am": "ዛዳር",
+    "name:an": "Chadra",
+    "name:ar": "زادار",
+    "name:be": "Задар",
+    "name:bg": "Задар",
+    "name:ce": "Задар",
+    "name:ckb": "زادار",
+    "name:cu": "Ꙁадъръ",
+    "name:de": "Zadar",
+    "name:el": "Ζάνταρ",
+    "name:fa": "زادار",
+    "name:he": "זאדאר",
+    "name:hr": "Zadar",
+    "name:hu": "Zára",
+    "name:hy": "Զադար",
+    "name:it": "Zara",
+    "name:ja": "ザダル",
+    "name:ka": "ზადარი",
+    "name:ko": "자다르",
+    "name:la": "Iader",
+    "name:lt": "Zadaras",
+    "name:lv": "Zadara",
+    "name:mk": "Задар",
+    "name:ml": "സാദാർ",
+    "name:os": "Задар",
+    "name:ru": "Задар",
+    "name:scn": "Zara",
+    "name:sq": "Zara",
+    "name:sr": "Задар",
+    "name:th": "ซาดาร์",
+    "name:tt": "Задар",
+    "name:uk": "Задар",
+    "name:ur": "زدار",
+    "name:vec": "Zara",
+    "name:wuu": "扎达尔",
+    "name:xmf": "ზადარი",
+    "name:yue": "扎達爾",
+    "name:zh-Hans": "扎达尔",
+    "name:zh-Hant": "扎達爾",
+    "old_name": "Iader",
+    "old_name:el": "Ζάρα",
+    "place": "city",
+    "population": "67309",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "website": "https://www.grad-zadar.hr/",
+    "wikidata": "Q3370",
+    "wikipedia": "hr:Zadar"
+  }
+},
+{
+  "type": "node",
+  "id": 1959497527,
+  "lat": 44.3434411,
+  "lon": 14.6002873,
+  "tags": {
+    "name": "Premuda",
+    "name:it": "Premuda",
+    "name:ru": "Премуда",
+    "place": "village",
+    "population": "65",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q97216662",
+    "wikipedia": "hr:Premuda (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 2190043086,
+  "lat": 44.0232643,
+  "lon": 15.0604320,
+  "tags": {
+    "name": "Vela Rava",
+    "name:it": "Rava",
+    "place": "hamlet",
+    "wikidata": "Q17480818",
+    "wikipedia": "hr:Vela Rava"
+  }
+},
+{
+  "type": "node",
+  "id": 2190164971,
+  "lat": 44.0394948,
+  "lon": 15.0567630,
+  "tags": {
+    "name": "Mala Rava",
+    "name:it": "Rava Piccola",
+    "place": "hamlet",
+    "wikidata": "Q12795552",
+    "wikipedia": "hr:Mala Rava"
+  }
+},
+{
+  "type": "node",
+  "id": 2228440099,
+  "lat": 44.3745641,
+  "lon": 14.6959039,
+  "tags": {
+    "name": "Silba",
+    "name:it": "Selve",
+    "name:ru": "Силба",
+    "place": "village",
+    "population": "344",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12642101",
+    "wikipedia": "hr:Silba (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 2228441251,
+  "lat": 44.3765421,
+  "lon": 14.7807668,
+  "tags": {
+    "alt_name:de": "Lüb",
+    "name": "Olib",
+    "name:bg": "Олиб",
+    "name:el": "Όλιμπ",
+    "name:it": "Ulbo",
+    "name:ja": "オリブ",
+    "name:ko": "올리브",
+    "name:la": "Aloepus",
+    "name:ru": "Олиб",
+    "name:sr": "Олиб",
+    "name:uk": "Олиб",
+    "name:zh-Hans": "奥利布",
+    "name:zh-Hant": "奧利布",
+    "place": "village",
+    "population": "117",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q11290515",
+    "wikipedia": "hr:Olib (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 2289681657,
+  "lat": 44.1135839,
+  "lon": 15.2900526,
+  "tags": {
+    "name": "Crno",
+    "name:sq": "Tërn",
+    "place": "village",
+    "population": "622",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12761125",
+    "wikipedia": "hr:Crno (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 2291266402,
+  "lat": 44.0221462,
+  "lon": 15.0658314,
+  "tags": {
+    "name": "Rava",
+    "place": "village",
+    "population": "67",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12644485",
+    "wikipedia": "hr:Rava (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 2304916889,
+  "lat": 44.0290025,
+  "lon": 15.1382442,
+  "tags": {
+    "name": "Mali Iž",
+    "place": "village",
+    "population": "193",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q15101833",
+    "wikipedia": "hr:Mali Iž"
+  }
+},
+{
+  "type": "node",
+  "id": 2557798849,
+  "lat": 44.1171574,
+  "lon": 15.2324010,
+  "tags": {
+    "alt_name": "Cerarija",
+    "name": "Voštarnica",
+    "name:it": "Ceraria",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 2818301716,
+  "lat": 44.1026125,
+  "lon": 15.2422371,
+  "tags": {
+    "name": "Arbanasi",
+    "name:it": "Borgo Erizzo",
+    "name:sq": "Arbënesh",
+    "place": "suburb",
+    "wikidata": "Q41804139",
+    "wikipedia": "hr:Arbanasi"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552297,
+  "lat": 44.1319569,
+  "lon": 15.2336457,
+  "tags": {
+    "name": "Belafuža",
+    "name:it": "Bellafusa",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552298,
+  "lat": 44.1297864,
+  "lon": 15.2192793,
+  "tags": {
+    "name": "Dražanica",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552299,
+  "lat": 44.1280555,
+  "lon": 15.2281800,
+  "tags": {
+    "name": "Brodarica",
+    "place": "suburb",
+    "wikidata": "Q65152756",
+    "wikipedia": "hr:Brodarica (Zadar)"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552300,
+  "lat": 44.1174857,
+  "lon": 15.2389111,
+  "tags": {
+    "name": "Višnjik",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552301,
+  "lat": 44.1291060,
+  "lon": 15.2299154,
+  "tags": {
+    "name": "Petrići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552302,
+  "lat": 44.1313963,
+  "lon": 15.2076405,
+  "tags": {
+    "name": "Puntamika",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3399552303,
+  "lat": 44.1268018,
+  "lon": 15.2360744,
+  "tags": {
+    "name": "Špada",
+    "name:it": "Spada",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3673683740,
+  "lat": 44.1157453,
+  "lon": 15.2252403,
+  "tags": {
+    "alt_name": "Varoš",
+    "name": "Poluotok",
+    "place": "suburb",
+    "wikidata": "Q64147980"
+  }
+},
+{
+  "type": "node",
+  "id": 3675018169,
+  "lat": 44.1089501,
+  "lon": 15.2354012,
+  "tags": {
+    "alt_name": "Jazine 1",
+    "name": "Jazine I",
+    "name:it": "Valle de' Ghisi",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3675018170,
+  "lat": 44.1163850,
+  "lon": 15.2492931,
+  "tags": {
+    "name": "Stanovi",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3765023375,
+  "lat": 44.0981752,
+  "lon": 15.2647278,
+  "tags": {
+    "name": "Gaženica",
+    "place": "quarter",
+    "wikidata": "Q5529299"
+  }
+},
+{
+  "type": "node",
+  "id": 3765023406,
+  "lat": 44.1432211,
+  "lon": 15.2432873,
+  "tags": {
+    "name": "Bokanjac",
+    "name:it": "Boccagnazzo",
+    "place": "suburb",
+    "wikidata": "Q61356316",
+    "wikipedia": "hr:Bokanjac"
+  }
+},
+{
+  "type": "node",
+  "id": 3765045202,
+  "lat": 44.1021210,
+  "lon": 15.2820444,
+  "tags": {
+    "name": "Ploča",
+    "name:sq": "Ploça",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3765061886,
+  "lat": 44.1129804,
+  "lon": 15.2611112,
+  "tags": {
+    "name": "Crvene kuće",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3765061890,
+  "lat": 44.1067420,
+  "lon": 15.2692508,
+  "tags": {
+    "name": "Sinjoretovo",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3765061893,
+  "lat": 44.1214640,
+  "lon": 15.2563670,
+  "tags": {
+    "name": "Bili brig",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3770159154,
+  "lat": 44.0930740,
+  "lon": 15.3148345,
+  "tags": {
+    "alt_name": "Babin Dub",
+    "name": "Babindub",
+    "name:it": "Santa Maria della Rovere",
+    "place": "village",
+    "population": "31",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "wikidata": "Q12748633",
+    "wikipedia": "hr:Babindub"
+  }
+},
+{
+  "type": "node",
+  "id": 3821594641,
+  "lat": 44.1271321,
+  "lon": 15.2472110,
+  "tags": {
+    "name": "Plovanija",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3834409075,
+  "lat": 44.1085802,
+  "lon": 15.2527114,
+  "tags": {
+    "name": "Smiljevac",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3839943531,
+  "lat": 44.1260964,
+  "lon": 15.2381830,
+  "tags": {
+    "name": "Maslina",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3839943532,
+  "lat": 44.1294212,
+  "lon": 15.2413918,
+  "tags": {
+    "name": "Skročini",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3839943533,
+  "lat": 44.1356139,
+  "lon": 15.2400265,
+  "tags": {
+    "name": "Vidikovac",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3847956355,
+  "lat": 44.1463093,
+  "lon": 15.2375372,
+  "tags": {
+    "name": "Novi Bokanjac",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3943730649,
+  "lat": 44.0938284,
+  "lon": 15.2911479,
+  "tags": {
+    "name": "Dračevac Zadarski",
+    "place": "suburb",
+    "wikidata": "Q97238367",
+    "wikipedia": "hr:Dračevac Zadarski"
+  }
+},
+{
+  "type": "node",
+  "id": 3944525283,
+  "lat": 44.1047510,
+  "lon": 15.2495936,
+  "tags": {
+    "name": "Ričina",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3944525297,
+  "lat": 44.1236459,
+  "lon": 15.2608333,
+  "tags": {
+    "name": "Pudarica",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3944525298,
+  "lat": 44.1255972,
+  "lon": 15.2510208,
+  "tags": {
+    "name": "Gornji Bilig",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3944541141,
+  "lat": 44.1120011,
+  "lon": 15.2439430,
+  "tags": {
+    "alt_name": "Jazine 2",
+    "name": "Jazine II",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 3944542666,
+  "lat": 44.1387187,
+  "lon": 15.2189607,
+  "tags": {
+    "name": "Donji brig",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 3944542667,
+  "lat": 44.1324803,
+  "lon": 15.2223035,
+  "tags": {
+    "name": "Mocire",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6245520271,
+  "lat": 44.0242477,
+  "lon": 15.1391671,
+  "tags": {
+    "name": "Muće",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6245520272,
+  "lat": 44.0315583,
+  "lon": 15.1301636,
+  "tags": {
+    "name": "Knež",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6245520273,
+  "lat": 44.0335405,
+  "lon": 15.1268884,
+  "tags": {
+    "name": "Porovac",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8602774576,
+  "lat": 44.3380021,
+  "lon": 14.5952297,
+  "tags": {
+    "name": "Krijal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8639960385,
+  "lat": 44.2261680,
+  "lon": 14.8396967,
+  "tags": {
+    "name": "Brgulje",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8640199324,
+  "lat": 44.1864497,
+  "lon": 15.1740431,
+  "tags": {
+    "name": "Gornje Petrčane",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8665240967,
+  "lat": 44.0983033,
+  "lon": 15.2809012,
+  "tags": {
+    "name": "Ćurkovići",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 8669114888,
+  "lat": 44.1429935,
+  "lon": 15.2140208,
+  "tags": {
+    "name": "Diklovac",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 8669114889,
+  "lat": 44.1324168,
+  "lon": 15.2145704,
+  "tags": {
+    "name": "Borik",
+    "place": "quarter"
+  }
+},
+{
+  "type": "node",
+  "id": 9810516675,
+  "lat": 44.1879458,
+  "lon": 15.1593614,
+  "tags": {
+    "name": "Donje Petrčane",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9810516676,
+  "lat": 44.1544632,
+  "lon": 15.2099664,
+  "tags": {
+    "name": "Torovi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9810516677,
+  "lat": 44.1422497,
+  "lon": 15.2287045,
+  "tags": {
+    "name": "Žmirići",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9810516678,
+  "lat": 44.1379363,
+  "lon": 15.2415180,
+  "tags": {
+    "name": "Figurca",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10027058230,
+  "lat": 44.2887995,
+  "lon": 14.7012640,
+  "tags": {
+    "name": "Škarda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10596194395,
+  "lat": 44.4125911,
+  "lon": 14.7664547,
+  "tags": {
+    "name": "Škar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10707809984,
+  "lat": 44.0295875,
+  "lon": 15.1371242,
+  "tags": {
+    "name": "Makovac",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10707819271,
+  "lat": 44.0280378,
+  "lon": 15.1383767,
+  "tags": {
+    "name": "Komoševa",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996578,
+  "lat": 44.0693067,
+  "lon": 15.0884396,
+  "tags": {
+    "name": "Žanić",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996579,
+  "lat": 44.0772501,
+  "lon": 15.0727941,
+  "tags": {
+    "name": "Tomasovac",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996580,
+  "lat": 44.0752402,
+  "lon": 15.0791462,
+  "tags": {
+    "name": "Maževo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996581,
+  "lat": 44.0774290,
+  "lon": 15.0813977,
+  "tags": {
+    "name": "Ošičić",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996582,
+  "lat": 44.0711550,
+  "lon": 15.0774839,
+  "tags": {
+    "name": "Podstraža",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996584,
+  "lat": 44.0609285,
+  "lon": 15.0831344,
+  "tags": {
+    "name": "Soline",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996585,
+  "lat": 44.0620892,
+  "lon": 15.0909951,
+  "tags": {
+    "name": "Bukrovo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996586,
+  "lat": 44.0661017,
+  "lon": 15.0822764,
+  "tags": {
+    "name": "Pančine",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996588,
+  "lat": 44.0601811,
+  "lon": 15.1028581,
+  "tags": {
+    "name": "Zmorašnje Drage",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996589,
+  "lat": 44.0582763,
+  "lon": 15.1070472,
+  "tags": {
+    "name": "Južne Drage",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996594,
+  "lat": 44.0546880,
+  "lon": 15.0975241,
+  "tags": {
+    "name": "Vršak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996595,
+  "lat": 44.0526764,
+  "lon": 15.0889212,
+  "tags": {
+    "name": "Ripišće",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996596,
+  "lat": 44.0510747,
+  "lon": 15.0970497,
+  "tags": {
+    "name": "Grmljice",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996597,
+  "lat": 44.0430275,
+  "lon": 15.1020341,
+  "tags": {
+    "name": "Jurinje",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996599,
+  "lat": 44.0424211,
+  "lon": 15.1109630,
+  "tags": {
+    "name": "Učina",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996600,
+  "lat": 44.0405883,
+  "lon": 15.1157940,
+  "tags": {
+    "name": "Ozrinj",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996601,
+  "lat": 44.0306341,
+  "lon": 15.1145384,
+  "tags": {
+    "name": "Međa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996602,
+  "lat": 44.0383272,
+  "lon": 15.1290212,
+  "tags": {
+    "name": "Tražet",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996603,
+  "lat": 44.0178384,
+  "lon": 15.1461177,
+  "tags": {
+    "name": "Hripe",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10799996604,
+  "lat": 44.0166390,
+  "lon": 15.1355089,
+  "tags": {
+    "name": "Podkozjak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10820272627,
+  "lat": 44.0360224,
+  "lon": 15.1286563,
+  "tags": {
+    "name": "Dolinje",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10989464182,
+  "lat": 44.0563968,
+  "lon": 15.0869144,
+  "tags": {
+    "name": "Rižišće",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10989464183,
+  "lat": 44.0553357,
+  "lon": 15.0973293,
+  "tags": {
+    "name": "Jamina",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 13152153694,
+  "lat": 44.1917792,
+  "lon": 15.1498607,
+  "tags": {
+    "name": "Punta skala",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14133018913,
+  "lat": 44.0310467,
+  "lon": 15.1364310,
+  "tags": {
+    "name": "Malinina",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 14141202945,
+  "lat": 44.0197580,
+  "lon": 15.1335536,
+  "tags": {
+    "name": "Oknenica",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 14141202946,
+  "lat": 44.0215043,
+  "lon": 15.1352197,
+  "tags": {
+    "name": "Ograda",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 14299984441,
+  "lat": 44.0332829,
+  "lon": 15.1187568,
+  "tags": {
+    "name": "Vrtlac",
+    "place": "locality"
+  }
+},
+{
+  "type": "relation",
+  "id": 5404230,
+  "center": {
+    "lat": 44.2151771,
+    "lon": 14.9534687
+  },
+  "tags": {
+    "admin_level": "7",
+    "boundary": "administrative",
+    "name": "Grad Zadar",
+    "name:it": "Città di Zara",
+    "population": "70779",
+    "population:date": "2021-08-31",
+    "source:population": "DZS 2021",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597240,
+  "center": {
+    "lat": 44.1009471,
+    "lon": 15.3203235
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Babindub",
+    "ref:hr:maticni_broj": "442",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597241,
+  "center": {
+    "lat": 44.2268416,
+    "lon": 14.8409191
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Brgulje",
+    "name:it": "Berguglie",
+    "ref:hr:maticni_broj": "5916",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597242,
+  "center": {
+    "lat": 44.1152366,
+    "lon": 15.2991656
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Crno",
+    "name:it": "Cerno",
+    "name:sq": "Tërn",
+    "ref:hr:maticni_broj": "8648",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597243,
+  "center": {
+    "lat": 44.2751968,
+    "lon": 14.7425217
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Ist",
+    "name:it": "Isto",
+    "ref:hr:maticni_broj": "24562",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597694,
+  "center": {
+    "lat": 44.1715111,
+    "lon": 15.1930082
+  },
+  "tags": {
+    "admin_level": "8",
+    "alt_name:it": "Caproli",
+    "boundary": "administrative",
+    "name": "Kožino",
+    "name:it": "Cosino",
+    "ref:hr:maticni_broj": "31356",
+    "type": "boundary",
+    "wikidata": "Q6435693",
+    "wikipedia": "en:Kožino"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597695,
+  "center": {
+    "lat": 44.0198710,
+    "lon": 15.1438326
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Mali Iž",
+    "name:hr": "Mali Iž",
+    "name:it": "Eso Piccolo",
+    "ref:hr:maticni_broj": "38415",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597696,
+  "center": {
+    "lat": 44.2044346,
+    "lon": 14.8999359
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Molat",
+    "ref:hr:maticni_broj": "41726",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597697,
+  "center": {
+    "lat": 44.3872698,
+    "lon": 14.8129944
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Olib",
+    "ref:hr:maticni_broj": "44997",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597698,
+  "center": {
+    "lat": 44.1916258,
+    "lon": 15.1749158
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Petrčane",
+    "ref:hr:maticni_broj": "47767",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597833,
+  "center": {
+    "lat": 44.3573165,
+    "lon": 14.6182116
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Premuda",
+    "ref:hr:maticni_broj": "51586",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597834,
+  "center": {
+    "lat": 44.0248117,
+    "lon": 15.0697593
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Rava",
+    "name:it": "Rava",
+    "ref:hr:maticni_broj": "54429",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597835,
+  "center": {
+    "lat": 44.3643381,
+    "lon": 14.6942398
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Silba",
+    "name:it": "Selve",
+    "ref:hr:maticni_broj": "57606",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597836,
+  "center": {
+    "lat": 44.0570675,
+    "lon": 15.0876063
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Veli Iž",
+    "name:hr": "Veli Iž",
+    "name:it": "Eso Grande",
+    "ref:hr:maticni_broj": "67512",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597837,
+  "center": {
+    "lat": 44.1360678,
+    "lon": 15.2489123
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Zadar",
+    "ref:hr:maticni_broj": "71951",
+    "type": "boundary",
+    "wikidata": "Q3370",
+    "wikipedia": "hr:Zadar"
+  }
+},
+{
+  "type": "relation",
+  "id": 12597838,
+  "center": {
+    "lat": 44.2323639,
+    "lon": 14.8039268
+  },
+  "tags": {
+    "admin_level": "8",
+    "boundary": "administrative",
+    "name": "Zapuntel",
+    "name:it": "Zapuntello",
+    "ref:hr:maticni_broj": "72613",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12600508,
+  "center": {
+    "lat": 44.0962559,
+    "lon": 15.2550385
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Arbanasi",
+    "name:sq": "Komiteti Lokal i Arbëneshit",
+    "type": "boundary",
+    "wikidata": "Q41804139"
+  }
+},
+{
+  "type": "relation",
+  "id": 12607282,
+  "center": {
+    "lat": 44.1297519,
+    "lon": 15.2707468
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Bili brig",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12607283,
+  "center": {
+    "lat": 44.1535164,
+    "lon": 15.2607279
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Bokanjac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12616056,
+  "center": {
+    "lat": 44.1278552,
+    "lon": 15.2295013
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Brodarica",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12620937,
+  "center": {
+    "lat": 44.1137589,
+    "lon": 15.2632913
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Crvene kuće",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12621401,
+  "center": {
+    "lat": 44.1630659,
+    "lon": 15.2245465
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Diklo",
+    "type": "boundary",
+    "wikidata": "Q19933294"
+  }
+},
+{
+  "type": "relation",
+  "id": 12621402,
+  "center": {
+    "lat": 44.0996866,
+    "lon": 15.3093150
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Dračevac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12621403,
+  "center": {
+    "lat": 44.1090040,
+    "lon": 15.2362630
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Jazine I",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12621406,
+  "center": {
+    "lat": 44.1117121,
+    "lon": 15.2433410
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Jazine II",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12628552,
+  "center": {
+    "lat": 44.1255375,
+    "lon": 15.2385496
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Maslina",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12628553,
+  "center": {
+    "lat": 44.1626287,
+    "lon": 15.2494557
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Novi Bokanjac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632262,
+  "center": {
+    "lat": 44.0999985,
+    "lon": 15.2813994
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Ploča",
+    "name:sq": "Ploça",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632263,
+  "center": {
+    "lat": 44.1300438,
+    "lon": 15.2531774
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Plovanija",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632264,
+  "center": {
+    "lat": 44.1136395,
+    "lon": 15.2262483
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Poluotok",
+    "type": "boundary",
+    "wikidata": "Q64147980"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632265,
+  "center": {
+    "lat": 44.1344038,
+    "lon": 15.2165615
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Puntamika",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632318,
+  "center": {
+    "lat": 44.0981496,
+    "lon": 15.2612590
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Ričina",
+    "type": "boundary",
+    "wikidata": "Q123308426"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632477,
+  "center": {
+    "lat": 44.1068232,
+    "lon": 15.2710369
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Sinjoretovo",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632478,
+  "center": {
+    "lat": 44.1094098,
+    "lon": 15.2542359
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Smiljevac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632479,
+  "center": {
+    "lat": 44.1170760,
+    "lon": 15.2471745
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Stanovi",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632480,
+  "center": {
+    "lat": 44.1337089,
+    "lon": 15.2390064
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Vidikovac",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632481,
+  "center": {
+    "lat": 44.1170361,
+    "lon": 15.2389588
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Višnjik",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 12632482,
+  "center": {
+    "lat": 44.1186015,
+    "lon": 15.2318878
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mjesni odbor Voštarnica",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15704056,
+  "center": {
+    "lat": 44.0139730,
+    "lon": 15.1442416
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mali Iž",
+    "type": "boundary"
+  }
+},
+{
+  "type": "relation",
+  "id": 15704057,
+  "center": {
+    "lat": 44.0312939,
+    "lon": 15.1239780
+  },
+  "tags": {
+    "admin_level": "9",
+    "boundary": "administrative",
+    "name": "Mali Iž - Porovac",
+    "type": "boundary"
+  }
+}
+
+  ]
+}
