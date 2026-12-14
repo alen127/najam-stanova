@@ -9,6 +9,10 @@
 //   for f in dev.db dev.db-wal dev.db-shm; do docker compose cp app:/app/var/data/$f /tmp/ogl/; done
 //   php prototype/detail-oglasnik.php /tmp/ogl/oglasnik /tmp/ogl/dev.db > prototype/out/detail-oglasnik.txt
 //
+// With "pages" as a third argument, it prints only section 7: the ad pages that prototype/detail-fetch.php saved in
+// out/details/oglasnik/, each against the newest copy of the same ad in the list pages.
+//   php -d memory_limit=2G prototype/detail-oglasnik.php /tmp/ogl/oglasnik /tmp/ogl/dev.db pages > prototype/out/details/oglasnik/inventory.out
+//
 // Prints counts, labels of the site's own fields and lengths. Never a description, a title, a name, a phone or
 // an address.
 
@@ -25,7 +29,7 @@ use Symfony\Component\JsonStreamer\JsonStreamReader;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-[, $archiveDir, $dbPath] = $argv + [null, null, null];
+[, $archiveDir, $dbPath, $mode] = $argv + [null, null, null, null];
 
 // Paths whose values are personal data or listing text: only their fill and length are printed.
 const PRIVATE_PATHS = ['/^title$/', '/^description$/', '/^user\.(name|slug|shop_title|id)$/', '/^phones/',
@@ -126,6 +130,9 @@ printf("%d responses (%d from the archive, %d saved in out/), %d ad objects, %d 
     count($responses), $archived, count($responses) - $archived, $obs, $n, $n);
 printf("The app's parser skipped %d ads.\n", $skipped);
 printf("Shop blocks with phone and email outside the ads: %d in %d responses.\n\n", $shopKeys, count($responses));
+if ('pages' === $mode) {
+    ob_start();
+}
 
 // ---- 3. Every path of the object.
 
@@ -399,3 +406,163 @@ foreach ($responses as $r) {
 }
 ksort($names);
 printf("response header names: %s\n", json_encode($names));
+
+// ---- 7. The ad pages in out/details/oglasnik/, against the newest copy of the same ad in the list pages.
+
+if ('pages' === $mode) {
+    ob_end_clean();
+}
+
+/** The value that a flight reference such as "$4d:props:children:0:props:images" points to. */
+function flightRef(string $flight, string $ref): mixed
+{
+    $path = explode(':', substr($ref, 1));
+    $id = array_shift($path);
+    // Rows are "<id>:<JSON>\n", or "<id>:T<hex length>,<text>" with no line break after the text.
+    for ($at = 0, $length = strlen($flight); $at < $length;) {
+        $colon = strpos($flight, ':', $at);
+        $rowId = substr($flight, $at, $colon - $at);
+        if (preg_match('/\GT([0-9a-f]+),/', $flight, $m, 0, $colon + 1)) {
+            $at = $colon + 1 + strlen($m[0]) + hexdec($m[1]);
+            continue;
+        }
+        $end = strpos($flight, "\n", $colon) ?: $length;
+        if ($rowId === $id) {
+            $value = json_decode(substr($flight, $colon + 1, $end - $colon - 1), true);
+            foreach ($path as $key) {
+                // A React element is ["$", type, key, props].
+                $value = 'props' === $key && is_array($value) && '$' === ($value[0] ?? null) ? $value[3] : $value[$key] ?? null;
+            }
+
+            return $value;
+        }
+        $at = $end + 1;
+    }
+
+    return null;
+}
+
+$pages = [];
+// The pages that detail-fetch.php saved, each with a meta file.
+foreach (glob(__DIR__ . '/out/details/oglasnik/*.meta.json') as $metaFile) {
+    $meta = json_decode(file_get_contents($metaFile), true);
+    $file = substr($metaFile, 0, -10) . '.html';
+    $head = [];
+    foreach (file("$file.headers", FILE_IGNORE_NEW_LINES) as $line) {
+        if (str_contains($line, ': ')) {
+            [$k, $v] = explode(': ', $line, 2);
+            $head[$k] = $v;
+        }
+    }
+    $body = file_get_contents($file);
+    $flight = '';
+    foreach (array_slice(explode('self.__next_f.push([1,"', $body), 1) as $part) {
+        $flight .= json_decode('"' . substr($part, 0, (int) strpos($part, '"])')) . '"');
+    }
+    preg_match('/-oglas-(\d+)$/', $meta['url'], $m);
+    $id = (int) $m[1];
+    $page = ['file' => basename($file), 'id' => $id, 'status' => $meta['status'], 'bytes' => $meta['bytes_body'], 'wire' => $meta['bytes_on_wire'],
+        'seconds' => $meta['seconds'], 'location' => $head['location'] ?? null, 'title' => preg_match('#<title>([^<]*)#', $body, $t) ? $t[1] : null,
+        'ads' => substr_count($flight, '"ad":{"id":'), 'at' => new DateTimeImmutable($meta['fetched_at'])];
+    $start = strpos($flight, '"ad":{"id":' . $id . ',');
+    if (false !== $start) {
+        $ad = json_decode(substr($flight, $start + 5, $endOfObject->invoke(null, $flight, $start + 5) - $start - 5), true, 512, JSON_THROW_ON_ERROR);
+        foreach (['description', 'media'] as $key) {
+            if (is_string($ad[$key]) && preg_match('/^\$([0-9a-f]+)$/', $ad[$key], $m)
+                && preg_match('/(?:^|\n)' . $m[1] . ':T([0-9a-f]+),/', $flight, $row, PREG_OFFSET_CAPTURE)) {
+                $ad[$key] = substr($flight, $row[0][1] + strlen($row[0][0]), hexdec($row[1][0]));
+            } elseif (is_string($ad[$key]) && str_starts_with($ad[$key], '$') && str_contains($ad[$key], ':')) {
+                $ad[$key] = flightRef($flight, $ad[$key]);
+            }
+        }
+        $page['ad'] = $ad;
+        $page['seenCount'] = preg_match('/"adId":' . $id . ',[^}]*"seenCount":(\d+)/', $flight, $m) ? (int) $m[1] : null;
+        $page['banner'] = preg_match('/"children":"(Ovaj oglas je [^"]*)"/', $flight, $m) ? $m[1] : null;
+    }
+    $pages[] = $page;
+}
+$live = array_filter($pages, fn ($p) => isset($p['ad']));
+echo "\n== 7. Ad pages: " . count($pages) . " responses in out/details/oglasnik/, " . count($live) . " with the ad object\n";
+foreach ($pages as $p) {
+    printf("%-26s HTTP %d, %d bytes (%d on the wire), %.2f s, %d ad objects%s%s%s\n", $p['file'], $p['status'], $p['bytes'], $p['wire'], $p['seconds'], $p['ads'],
+        isset($p['ad']) ? sprintf(', status "%s", active %s', $p['ad']['status'], json_encode($p['ad']['active'])) : '',
+        null !== ($p['banner'] ?? null) ? ", banner \"{$p['banner']}\"" : '',
+        null !== $p['location'] ? ", Location to the same id with another slug: " . json_encode(str_ends_with($p['location'], "-oglas-{$p['id']}")) : (isset($p['ad']) ? '' : ", title \"{$p['title']}\""));
+}
+
+// The same value under another name or shape. Everything else is compared by its path in leaves().
+$renamed = [
+    'price.value' => ['price', fn ($v) => $v],
+    // The list's publish and expire are the time in Europe/Zagreb. The page has the same wall time as a UTC timestamp.
+    'publish' => ['publishedAt', fn ($v) => gmdate('d.m.Y H:i:s', intdiv($v, 1000))],
+    'expire' => ['expiredAt', fn ($v) => gmdate('d.m.Y H:i:s', intdiv($v, 1000))],
+    // The list has the description without its HTML tags.
+    'description' => ['description', 'strip_tags'],
+    // The page's user slugs have no leading slash.
+    'user.slug' => ['user.slug', fn ($v) => '/' . $v],
+    'sort_date' => ['virtualPublishedAt', fn ($v) => $v],
+    'user.shop_title' => ['user.shopTitle', fn ($v) => $v],
+];
+$only = ['page' => [], 'list' => []];
+$same = $differ = $noList = [];
+$timeGaps = [];
+$tags = 0;
+foreach ($live as $p) {
+    $list = $latest[$p['id']]['ad'] ?? null;
+    if (null === $list) {
+        $noList[] = $p['id'];
+        continue;
+    }
+    $page = $p['ad'];
+    // The page's breadcrumbs start with the home page.
+    $page['breadcrumbs'] = array_values(array_filter($page['breadcrumbs'], fn ($b) => 'Naslovnica' !== $b['name']));
+    $tags += preg_match('/<[a-z]+[\s>\/]/i', $page['description']) ? 1 : 0;
+    $pageMedia = array_column($page['media'] ?? [], 'fullscreen');
+    $listMedia = array_column($list['media'], 'fullscreen');
+    $pageLeaves = leaves(array_diff_key($page, ['media' => 1]));
+    $listLeaves = leaves(array_diff_key($list, ['media' => 1]));
+    $pageLeaves['media[].fullscreen'] = [$pageMedia];
+    $listLeaves['media[].fullscreen'] = [$listMedia];
+    foreach ($renamed as $listPath => [$pagePath, $convert]) {
+        $values = array_map($convert, $pageLeaves[$pagePath] ?? []);
+        unset($pageLeaves[$pagePath]);
+        $pageLeaves[$listPath] = $values;
+    }
+    $hours = round(($p['at']->getTimestamp() - $latest[$p['id']]['at']->getTimestamp()) / 3600, 1);
+    foreach (array_diff_key($pageLeaves, $listLeaves) as $path => $values) {
+        $only['page'][$path][] = $values;
+    }
+    foreach (array_diff_key($listLeaves, $pageLeaves) as $path => $values) {
+        $only['list'][$path][] = $values;
+    }
+    foreach (array_intersect_key($pageLeaves, $listLeaves) as $path => $values) {
+        if ($values == $listLeaves[$path]) {
+            $same[$path] = ($same[$path] ?? 0) + 1;
+        } else {
+            $differ[$path][] = "{$p['id']} ($hours h after the list copy)";
+        }
+    }
+    $timeGaps[] = $hours;
+}
+printf("Compared with the list: %d. No list copy for: %s\n", count($live) - count($noList), json_encode($noList));
+echo "Paths on the ad page only, with the pages that fill them (values of the site's flags and enums, else shapes):\n";
+ksort($only['page']);
+foreach ($only['page'] as $path => $seen) {
+    $values = array_merge(...$seen);
+    $private = preg_match('/^user\.(avatar|createdAt|shopId)$|^phones/', $path);
+    printf("  %-30s %2d of %d  %s\n", $path, count(array_filter($seen, fn ($v) => [] !== array_filter($v, 'isFilled'))), count($seen),
+        $private ? implode('|', array_unique(array_map('shape', $values))) : json_encode(array_count_values(array_map(fn ($v) => json_encode($v), $values))));
+}
+echo "Paths in the list object only:\n";
+ksort($only['list']);
+foreach ($only['list'] as $path => $seen) {
+    printf("  %-30s %2d of %d\n", $path, count(array_filter($seen, fn ($v) => [] !== array_filter($v, 'isFilled'))), count($seen));
+}
+echo "Descriptions with an HTML tag on the page: $tags. publish, expire and description below are compared as the comments in the code say.\n";
+echo "Shared paths, the same on the page and in the list: " . json_encode($same) . "\n";
+echo "Shared paths that differ: " . json_encode($differ) . "\n";
+printf("Hours between the newest list copy and the page: %.1f to %.1f\n", min($timeGaps), max($timeGaps));
+printf("seenCount beside the ad on the page: %s. viewCount in the ad: %s\n",
+    json_encode(array_column($live, 'seenCount', 'id')), json_encode(array_map(fn ($p) => $p['ad']['viewCount'], array_column($live, null, 'id'))));
+printf("phones[] on the page: %s; hasPhones: %s\n", json_encode(array_count_values(array_map(fn ($p) => count($p['ad']['phones']), $live))),
+    json_encode(array_count_values(array_map(fn ($p) => json_encode($p['ad']['hasPhones']), $live))));

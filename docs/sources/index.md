@@ -70,8 +70,9 @@ were picked from the app's database: the 5 with the oldest `published_at`, the 6
 the 3 with the lowest codes, 4 with an exact point, 2 without a price and 10 at random
 (`prototype/out/details/index/pick.sql`). One of the 30 answered with a redirect, so 29 of them have a detail.
 `php prototype/detail-index.php` prints every count of this section. Its output is
-`prototype/out/details/index/inventory.out`, and `prototype/detail-index-fetch.php` fetches the listings of
-`list.json` that are not saved yet.
+`prototype/out/details/index/inventory.out`, and `php prototype/detail-fetch.php index` fetches the listings of
+`list.json` that are not saved yet. The 15 listings of "Listings that are gone" are in
+`prototype/out/details/index/gone/` and are not in the counts above.
 
 ### Request
 
@@ -183,18 +184,44 @@ the other 11 are 3 m to 1.1 km from it. The 9 exact points are 22 m to 1 km from
 ### Listings that are gone
 
 None of the 38 listings was gone. That includes the 6 that the app had not seen for the longest time (19 hours, in
-a database of one day of fetches) and ads first published almost three years ago. So what a removed listing returns is not measured. What the response has:
+a database of one day of fetches) and ads first published almost three years ago. The time since the app last saw
+a listing does not say that it is gone: each run reads the newest pages until it reaches ads that it has seen, so
+an old ad is not read again.
+
+`prototype/detail-gone.php` uses a stronger signal. It reads the app's archive and finds the listings that a later
+list page of the same place should have shown (the listing's renewal is between the oldest and the newest
+listing of the page that are not promoted) and did not. In 142 list pages of 775 listings it found 1, code
+7727451, a private ad first published 6 days earlier and missing from the run at 20:06 UTC. Its detail answered
+(measured on 1):
+
+- HTTP 404 with `content-type: text/x-script`, `x-remix-response: yes`, the cookies of a 200, and 1,070 bytes of
+  turbo-stream. It is not a Cloudflare page.
+- `routes/ad-detail` has no `data`, only `error`: an `ErrorResponse` with status 404, the status text "Internal
+  Server Error" and the data `{adNotFound: {adId, module, category, redirectUrl}, notify: true}`. `adId` is the
+  ad's UUID (`id` in the list), `redirectUrl` is `nekretnine/najam-stanova`.
+- `root` has its usual data, with `turnstileSiteKey`. Every response of the site has it, so the word "turnstile" in
+  a body is no sign of a challenge.
+
+A detail fetch can tell a removed listing by the 404 with `adNotFound`, and a block by a body that is not
+turbo-stream, as `IndexAdapter::parse()` does for the list. Whether an expired listing answers the same 404 is not
+measured, and the 404 does not say why the ad is gone.
+
+What a live response has:
 
 - `ad.status` and `ad.redirectData.status` are 1 on all 38. The admin routes include `routes/admin/data/oglas-statusi`
   (`__manifest`), so the site keeps a table of ad statuses. Other values were not seen.
 - `hidden` is false on all 38. `seo.structuredData[0].offers.availability` is `https://schema.org/InStock` on all 38.
 - `expirationPeriod` with `renewalTime ?? postedTime` gives the day an ad runs out, if it is not renewed (inferred
-  from the name). All 38 had at least 14 days left.
+  from the name). All 38 had at least 14 days left. 14 more listings were picked to test the rule
+  (`gone/expiry.sql`): the 5 renewed longest ago (65 to 72 days) and 9 renewed 27 to 33 days ago. All 14
+  answered 200 with `status` 1, and none was near the end of its period: the 7 private ads have
+  `expirationPeriod` 90 and 18 to 61 days left, the 7 business ads 999999. So the rule is still not confirmed. It
+  agrees with the list: the oldest renewal in the app's database is 71.5 days old, under 90.
 - `routes/ad-detail` has no error boundary of its own (`hasErrorBoundary: false` in `__manifest`), so a loader
   that does not find the ad probably answers with an error status through the root route (inferred).
 
-To find out, the detail fetch should keep the status, the redirect and the body of every answer, as the archive
-does. One request for a listing that is known to be removed would settle it.
+The detail fetch should keep the status, the redirect and the body of every answer, as the archive does, so that
+the next expired listing shows what it returns.
 
 ### Personal data
 

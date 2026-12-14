@@ -419,6 +419,31 @@ foreach ($samples as $key => $s) {
     }
 }
 
+// ---- Listings picked as gone or near the end of their period: out/details/index/gone/, not counted above.
+echo "\n# Gone candidates and the expiry rule (details/index/gone/)\n\n";
+$rows = array_column(json_decode(file_get_contents(OUT . '/details/index/gone/list.json'), true), null, 'external_id');
+foreach (glob(OUT . '/details/index/gone/*.data') as $file) {
+    $code = basename($file, '.data');
+    $head = file_get_contents("$file.headers");
+    $meta = json_decode(file_get_contents(OUT . "/details/index/gone/$code.meta.json"), true);
+    preg_match('/^content-type: (.*)$/m', $head, $type);
+    $decoded = TurboStream::decode(file_get_contents($file));
+    $line = sprintf('%s HTTP %d, %d bytes, %s, x-remix-response %s, why "%s": ', $code, $meta['status'], $meta['bytes_body'], trim($type[1] ?? '-'),
+        str_contains($head, 'x-remix-response: yes') ? 'yes' : 'no', $rows[$code]['why']);
+    $error = $decoded['routes/ad-detail']['error'] ?? null;
+    if (null !== $error) {
+        [$data, $status, $text] = $error['args'];
+        $line .= sprintf('routes/ad-detail.error is %s(%d, "%s") with data keys %s, %s', $error['__plugin'], $status, $text,
+            json_encode(array_keys($data)), json_encode(array_map(static fn ($v) => is_array($v) ? array_keys($v) : $v, $data)));
+    } else {
+        $ad = $decoded['routes/ad-detail']['data']['ad'];
+        $ends = $utc($ad['renewalTime'] ?? $ad['postedTime'])->modify("+{$ad['expirationPeriod']} days");
+        $line .= sprintf('status %d, legalEntity %d, expirationPeriod %d, renewal %s, %s days left by the rule', $ad['status'], $ad['legalEntity'],
+            $ad['expirationPeriod'], null === $ad['renewalTime'] ? 'none' : 'set', $ad['expirationPeriod'] > 9999 ? 'unlimited' : round(($ends->getTimestamp() - strtotime($meta['fetched_at'])) / 86400));
+    }
+    echo $line, "\n";
+}
+
 // ---- Personal data.
 echo "\n# Personal data: paths and how many listings fill them (values never printed)\n\n";
 $email = '/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i';

@@ -67,9 +67,9 @@ sati istog dana. Izvorni datum objave lista ne daje.
 ## Detail
 
 Oglasnik needs no detail request for the data below: the list page already holds the whole ad object, with the
-description, every photo and every parameter that the seller filled. The claim above that the ad page shows
-nothing more is not verified. No ad page was ever saved: the browser got Cloudflare Turnstile on the first ad page
-(docs/research/providers.md), and this investigation made no requests.
+description, every photo and every parameter that the seller filled. The ad page holds the same object and nothing
+more about the flat (measured on 19 ad pages, see "The ad page"). It is the only source of the photos when they
+differ (1 of 19) and of the state of an ad that has left the list.
 
 `php prototype/detail-oglasnik.php <archive dir> <copy of dev.db>` makes the inventory, and its output is
 `prototype/out/detail-oglasnik.txt`. The script's header says how to copy the archive out of the Docker volume.
@@ -153,7 +153,7 @@ repeats its slug once for each ticked box. Fill counts are of the 898 ads.
 
 | Attribute | Where | Filled | Typed value |
 |---|---|---|---|
-| description | `description`, a T-row in 414 | 898 | text. Plain text with line breaks (831); no HTML tag in any of the 898, although the older text above says it is often HTML |
+| description | `description`, a T-row in 414 | 898 | text. Plain text with line breaks (831); no HTML tag in any of the 898. The ad page has the same text with its HTML tags (3 of 19), which the list strips |
 | all photos | `media[]` | 879 | a list of URLs; `listing` is the list size, `fullscreen` the largest. 109 photos are on `api.oglasnik.hr/v1/`, the rest on `media.oglasnik.hr/ads/` |
 | deposit | no parameter | 0 | none. 161 descriptions match `polog`, `depozit`, `kaucija` or `jamčevina` |
 | utilities | `re_invoice_payment` | 69 | a bool, included in the rent or not. No amount. 214 descriptions mention `režije` |
@@ -206,16 +206,80 @@ ads.
   for the 835 `trgovina`, `/korisnik/` and no shop title for the 62 `privatni korisnik` and the 1 `tvrtka`.
 - **One ad without a place.** One ad has an empty `location[]`. The app skips it ("The ad is not in the place
   that was searched").
+- **Photos, list and ad page.** For 1 of 19 ads the list page had 19 photos and the ad page 14, 5 of them the same.
+  A second fetch of both, 30 minutes later, gave the same (`6717848-again.html`, `list-split.html` in
+  `prototype/out/details/oglasnik/`). `sort_date` did not move. The list probably comes from a search index that
+  the photo change did not update (inferred).
+
+### The ad page
+
+`php prototype/detail-fetch.php oglasnik` fetched 21 ad pages with the request of `OglasnikAdapter::fetchPage()`
+(the Firefox `User-Agent` and `Accept-Language`, no cookie, no redirect followed), 10 s apart. The pages are in
+`prototype/out/details/oglasnik/`: 18 live ads (in each of the 6 watched cities, the ad renewed last, the median
+and the oldest: `pick.sql`), 2 ads that left the list pages (`prototype/detail-gone.php`, see "Gone") and 1 live ad
+under a wrong slug. `php prototype/detail-oglasnik.php <archive dir> <copy of dev.db> pages` compares each page
+with the newest copy of the same ad in the list pages, 0.1 to 19.6 hours older. Its output is
+`prototype/out/details/oglasnik/inventory.out`.
+
+- **No challenge.** Cloudflare challenged none of the 23 requests (21 pages, a second fetch of one page, one list
+  page): no `cf-mitigated` header, no challenge page, no `Set-Cookie`. The Turnstile of
+  docs/research/providers.md was met by a browser, not by this request.
+- **Request.** `GET https://oglasnik.hr/stanovi-najam/<slug>-oglas-<id>`, the URL that the app stores. A live ad
+  answers 200 with HTML of 134 to 170 KB (median 144 KB), 21 to 28 KB gzipped on the wire (median 23 KB), in 0.17
+  to 0.32 s. The headers are those of the list pages (`server: cloudflare`, `cf-ray`, `cache-control: private,
+  no-cache, no-store`).
+- **Slug.** Only the id matters. A wrong slug answers 307 with `Location` at the ad's URL with its own slug (1 of 1).
+- **Data.** The page has the same flight text as a list page, with one `"ad":{...}` object of the ad. The `<head>`
+  has `og:` and `twitter:` tags (title, the start of the description, the first photo) and no JSON-LD.
+
+The object on the ad page against the list's, on 19 pages:
+
+| Ad page | List | Measured |
+|---|---|---|
+| `price` (int) | `price.value` | equal on 19 |
+| `publishedAt` (ms) | `publish` | the same wall time written as UTC, so 1 or 2 hours late as an instant; equal on 19 |
+| `expiredAt` (ms) | `expire` | as `publishedAt`; equal on 19 |
+| `virtualPublishedAt` (s) | `sort_date` | equal on 19 |
+| `description` | `description` | HTML (`<p>`, `<br>`) on 3 pages; the list has the text without the tags. Equal after `strip_tags()` on 19 |
+| `media`, a reference to the gallery's `images[]` of `{fullscreen, listing}` | `media[]` | the same photos on 18, see "Disagreements" for the 19th |
+| `user.shopTitle`, `user.slug` without the leading `/` | `user.shop_title`, `user.slug` | equal on 19 |
+| `status` | none | `active` 18, `expired` 1 |
+| `viewCount` | none | 4 on 16, 116 to 258 on 3. The page shows another counter, `seenCount` (1 to 104), beside the ad. Neither is explained |
+| `canContactForm`, `canReportAd`, `canFavoriteAd` | none | `canContactForm` false on 5 (4 shops and the expired ad); the other two false on the expired ad only |
+| `hasPhones`, `type` | none | true on 19; `ad` on 19 |
+| `user.avatar`, `user.createdAt`, `user.shopId`, `user.usernamePublic` | none | 19, 19, 16, 19 |
+| `phones[]` | `phones[]` | empty on 19 pages: the page shows the numbers after a click |
+| none | `price.eur`, `price.hrk`, `product_tier`, `sort`, `score` | |
+
+Every parameter of `details[]`, `list[]` and `searchable`, `location[]` with its points, the title, `product`,
+`user.type` and the moderation fields are equal on the 19.
+
+The ad page adds nothing about the flat. It has no deposit, no total floors, no first publication and no point of
+the flat: no map, and the only points are the place centres of `location[]`.
 
 ### Gone, expired, rented
 
-No sample shows a gone ad. All 898 have `active`, `activeCategory` and `moderation` true, and `restricted` and
-`owner.manualDeactivation` false, so the list shows live ads only. The names of these fields suggest how an ad
-page would mark a removed ad, which is a guess until an ad page is fetched. `expire` was never in the past when the
-page was fetched. It is 4 days to more than a year after `sort_date`: up to 31 days for 68, 32 to 120 for 228,
-121 to 365 for 416, more than a year for 186. No field says "rented". All 142 responses were 200. The adapter
-follows no redirect (`max_redirects: 0`), so a redirect would show as a non-200 response. What the ad page of a
-removed ad returns (404, a redirect to the list, or a page with `active` false) is not known.
+All 898 list objects have `active`, `activeCategory` and `moderation` true, and `restricted` and
+`owner.manualDeactivation` false, so the list shows live ads only. `expire` was never in the past when the page was
+fetched. It is 4 days to more than a year after `sort_date`: up to 31 days for 68, 32 to 120 for 228, 121 to 365
+for 416, more than a year for 186. No field says "rented".
+
+`prototype/detail-gone.php` reads the app's archive and finds the ads that a later list page of the same place
+should have shown (the ad's `sort_date` is between the oldest and the newest ad of the page that are not promoted)
+and did not. It found 2 of 765 ads in one day of fetches. Their ad pages:
+
+- **Expired.** Ad 7197467 was on the list at 17:04 UTC and missing at 18:01. Its `expire` was 17:17 UTC. 3.6 hours
+  later its page answered 200 (242 KB) with the same object and `status` `expired`, `active` false,
+  `canContactForm`, `canReportAd` and `canFavoriteAd` false, a banner "Ovaj oglas je istekao!" and 17 other ads
+  below it. `activeCategory`, `moderation`, `restricted` and `owner.manualDeactivation` kept their live values.
+- **Removed.** Ad 7198389 was missing at 18:01 UTC with 2 days left before its `expire`. Its page answered 404 with
+  HTML of 38 KB, the site's title, the text "Stranica koju tražite ne postoji!" and no ad object. That text is in
+  every page of the site (21 of 21), so only the status tells a removed ad.
+
+So for a fetch of the ad page (measured on 1 each): 200 with `status` `active` is live, 200 with `status` `expired`
+is expired, 404 is removed. Whether a removed and a rented ad differ, and which other `status` values exist, is
+not known. The list's `expire` gives the end of an ad without any request. The adapter follows no redirect
+(`max_redirects: 0`); a stale slug shows as 307 (see "The ad page").
 
 ### Personal data
 
@@ -227,6 +291,8 @@ The whole object is in the archive, so all of these are kept as long as the arch
 - `params[]` with slug `parameter_4` (street, 24) and `parameter_5` (house number, 20).
 - `description`: 614 match a phone pattern and 477 an e-mail pattern.
 - Outside the ads: a shop block with the shop's phone and e-mail, 284 in the 142 pages.
+- The ad page adds `user.avatar` (19 of 19), `user.createdAt` (19) and `user.shopId` (16), and the description
+  with its HTML. It has no phone number.
 - Photos can show people and watermarks with names. Not counted.
 
 ### Cost
@@ -236,5 +302,6 @@ gzipped (median 164 KB), about 18 KB raw per ad (median). The flight text is 62%
 plain GET with a browser `User-Agent` and `Accept-Language`, with no token and no cookie. The 13 saved header sets
 in `prototype/out/` have no `Set-Cookie`. The responses come through Cloudflare (`server: cloudflare`, `cf-ray`)
 from Next.js (`x-powered-by`), with `cache-control: private, no-cache, no-store`. Reading the detail of an ad costs
-nothing beyond the list page that the fetch reads already. An ad page request was never made, so its size and
-whether Cloudflare challenges it outside a browser are not known.
+nothing beyond the list page that the fetch reads already. An ad page costs about 23 KB gzipped (median of 18),
+14 times the share of one ad in a list page (164 KB for 100 ads). It is needed only to learn why an ad left the
+list.
