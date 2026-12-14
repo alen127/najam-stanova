@@ -15,7 +15,6 @@ use Symfony\Component\RateLimiter\RateLimit;
 
 final class DeadlineTest extends TestCase
 {
-    /** A limiter that makes every request wait 29 s, and refuses a longer wait than maxTime as TokenBucketLimiter does. */
     private function limiter(MockClock $clock): LimiterInterface
     {
         $limiter = $this->createStub(LimiterInterface::class);

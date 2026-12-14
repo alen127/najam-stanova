@@ -446,16 +446,12 @@ final class NjuskaloAdapterTest extends KernelTestCase
 
         $adapter->fetchDetail('12065383', '', $deadline);
 
-        // Each request waits 29 s for the limiter. The token takes 1 s, so 120 - 29 and 120 - 29 - 1 - 29 are left.
         self::assertSame([['POST', 91.0], ['GET', 61.0]], $sent->getArrayCopy());
         self::assertSame(2, $client->getRequestsCount());
         self::assertLessThanOrEqual($deadline, $clock->now());
     }
 
     /**
-     * An adapter whose limiter makes every request wait 29 s and refuses a longer wait than maxTime, as
-     * TokenBucketLimiter does. The token takes 1 s and the detail 15 s.
-     *
      * @return array{NjuskaloAdapter, MockHttpClient, MockClock, \ArrayObject<int, array{string, mixed}>}
      */
     private function slow(): array

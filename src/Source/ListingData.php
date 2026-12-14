@@ -52,7 +52,6 @@ final readonly class ListingData
         }
     }
 
-    /** The rules of the flat's values that a list and a detail share. */
     public static function checkFlat(?float $rooms, ?float $floor, ?float $floorTo, ?float $lat, ?float $lon, ?LocationPrecision $precision): void
     {
         if ((null === $lat) !== (null === $lon) || (null === $lat) !== (null === $precision) || null !== $lat && null !== $lon && !self::isInCroatia($lat, $lon)) {

@@ -105,8 +105,7 @@ class Listing
 
     /**
      * The id of the first response that had this listing, without a foreign key: a key would rebuild listing
-     * (docs/architecture.md, SQLite). Null for a listing that existed before the column, which the detail queue
-     * never takes.
+     * (docs/architecture.md, SQLite).
      */
     #[ORM\Column(nullable: true)]
     public private(set) ?int $firstResponseId;

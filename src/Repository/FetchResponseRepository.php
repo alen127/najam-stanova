@@ -51,10 +51,6 @@ final class FetchResponseRepository extends ServiceEntityRepository
         return $responses;
     }
 
-    /**
-     * The largest response id of the first run of the place that set a watermark. Null before that run. The
-     * listings first seen after this response are new to the detail queue.
-     */
     public function detailBoundary(SourcePlace $place): ?int
     {
         $boundary = $this->createQueryBuilder('f')

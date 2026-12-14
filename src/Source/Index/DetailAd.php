@@ -6,7 +6,6 @@ namespace App\Source\Index;
 
 use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
 
-/** The fields of the ad in a detail that are not read from the form schema. */
 #[JsonStreamable(asList: false)]
 final class DetailAd
 {

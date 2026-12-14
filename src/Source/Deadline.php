@@ -8,7 +8,6 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\RateLimiter\Exception\MaxWaitDurationExceededException;
 use Symfony\Component\RateLimiter\LimiterInterface;
 
-/** The one place that bounds a request by a deadline: the limiter's wait and the request's duration. */
 final class Deadline
 {
     /**

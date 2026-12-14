@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Listing;
 
 /**
- * The one place that says whether a reader gets the list's or the detail's value: DQL over a listing "l"
- * LEFT JOINed with its ListingDetail "d". The detail wins for rooms, floor and point. A floor and a point are
- * taken whole from one side. The first publication is the earlier of the two. Everything else is the list's.
+ * DQL over a listing "l" LEFT JOINed with its ListingDetail "d".
  *
  * An expression has no column affinity in SQLite and DBAL binds a float as text. Compare an expression with
  * ":param + 0", never with ":param": "rooms = 2" matches nothing otherwise (prototype/effective/README.md).

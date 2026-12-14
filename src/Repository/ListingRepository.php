@@ -63,10 +63,6 @@ final class ListingRepository extends ServiceEntityRepository
     }
 
     /**
-     * The listings last seen in a list run of $watched, first seen in a response after $boundary, that have no
-     * claim. A listing is written only by list pages, and a list page belongs to a run of the place that was
-     * searched, so the run's place finds the listings without walking the place tree.
-     *
      * @param int<1, max> $limit
      *
      * @return list<array{externalId: string, url: string}> the newest first

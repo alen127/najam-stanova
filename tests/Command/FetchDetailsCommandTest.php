@@ -33,12 +33,7 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-/**
- * The detail runs of Index's watched Zagreb, with JsonAdapter as Index. The list runs are written as the list
- * fetch writes them: a run, its archived responses parsed, then its outcome and watermark.
- *
- * @phpstan-import-type JsonAd from JsonAdapter
- */
+/** @phpstan-import-type JsonAd from JsonAdapter */
 final class FetchDetailsCommandTest extends KernelTestCase
 {
     use ClockSensitiveTrait;

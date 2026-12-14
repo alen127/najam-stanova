@@ -23,7 +23,6 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-/** Every listing is claimed before its request, and every response is stored before it is parsed. */
 final readonly class DetailFetcher
 {
     public function __construct(
@@ -43,7 +42,6 @@ final readonly class DetailFetcher
     ) {
     }
 
-    /** How long a block of any run of a site stops the detail requests of all its places. */
     private const string COOLDOWN = '-1 hour';
 
     /**
@@ -67,7 +65,6 @@ final readonly class DetailFetcher
         if (!$adapter instanceof DetailAdapter) {
             return null;
         }
-        // No run row: a run that ended Blocked here would extend the cooldown with every call.
         if ($this->runs->blockedSince($place->source, $this->clock->now()->modify(self::COOLDOWN))) {
             $this->logger->info('No detail request for {source} {place}: a run of the site was blocked within the cooldown.', ['source' => $place->source->value, 'place' => $place->name]);
 
@@ -85,7 +82,6 @@ final readonly class DetailFetcher
         $error = null;
         try {
             foreach (\array_slice($queue, 0, $limit) as ['externalId' => $externalId, 'url' => $url]) {
-                // A listing without its claim stays in the queue for the next run.
                 if ($this->clock->now()->modify(\sprintf('+%d seconds', self::SECONDS_PER_DETAIL)) > $until) {
                     $outcome = RunOutcome::Capped;
                     break;

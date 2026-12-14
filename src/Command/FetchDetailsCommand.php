@@ -52,7 +52,6 @@ final readonly class FetchDetailsCommand
 
             return Command::FAILURE;
         }
-        // The lock of app:fetch: a list run and a detail run of one place never overlap.
         $lock = $this->locks->createLock(\sprintf('app:fetch:%d', $place->id));
         if (!$lock->acquire()) {
             $io->error(\sprintf('Another run of %s is fetching %s.', $source->value, $place->name));

@@ -42,7 +42,6 @@ class FetchResponse
         #[ORM\Column(length: 64)]
         public private(set) string $bodySha256,
         \DateTimeImmutable $fetchedAt,
-        /** The external id of the listing whose detail was asked for. Null: a list page. */
         #[ORM\Column(nullable: true)]
         public private(set) ?string $detailOf = null,
     ) {

@@ -10,8 +10,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * What the detail of a listing says, written only by the responses that carry a detail. Listing has no inverse
- * side: an inverse one-to-one is never lazy in Doctrine (prototype/effective/README.md, variant B).
+ * Listing has no inverse side: an inverse one-to-one is never lazy in Doctrine (prototype/effective/README.md,
+ * variant B).
  */
 #[ORM\Entity(repositoryClass: ListingDetailRepository::class)]
 class ListingDetail
@@ -38,11 +38,9 @@ class ListingDetail
     #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
     public private(set) ?LocationPrecision $locationPrecision;
 
-    /** The site's: first publication. */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $publishedAt;
 
-    /** The response said that the ad is not published. */
     #[ORM\Column]
     public private(set) bool $gone;
 
@@ -61,7 +59,6 @@ class ListingDetail
         #[ORM\OneToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_detail_listing')]
         public private(set) Listing $listing,
         DetailData $data,
-        /** The response that the columns describe. Its fetchedAt is the time of the detail. */
         #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_detail_response')]
         public private(set) FetchResponse $response,
     ) {

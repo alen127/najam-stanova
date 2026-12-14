@@ -44,7 +44,6 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
     private const string USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)';
     private const int SECONDS_BEFORE_TOKEN_EXPIRY = 300;
     private const int TIMEOUT = 30;
-    /** The detail's labels of what a column of the page shows, of an address, of the ad's own data and of counters. */
     private const array LEFT_OUT = ['Lokacija', 'Broj soba', 'Kat', 'Stambena površina', 'Iznos mjesečnog najma', 'Ulica', 'Šifra oglasa', 'Šifra objekta', 'Oglas objavljen', 'Do isteka još', 'Oglas prikazan', 'Oglas spremljen'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */

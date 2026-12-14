@@ -28,8 +28,8 @@ final readonly class ListingStore
     }
 
     /**
-     * Saves the items, then the details. The caller flushes, so that the listings, the details and the parsed
-     * response are written in one transaction.
+     * The caller flushes, so that the listings, the details and the parsed response are written in one
+     * transaction.
      *
      * @return list<string> one line for each detail whose listing is not in the database
      */

@@ -69,7 +69,6 @@ final class FetchRunRepository extends ServiceEntityRepository
         return min($most, $base * (1 + $this->cappedInARow($place)));
     }
 
-    /** Whether a run of any place of the site ended Blocked at or after $since. */
     public function blockedSince(Source $source, \DateTimeImmutable $since): bool
     {
         return [] !== $this->createQueryBuilder('r')

@@ -38,7 +38,6 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
     private const int TIMEOUT = 30;
-    /** Fields of the form that a column of the page shows, and propertyCode, the agency's own code. */
     private const array LEFT_OUT = ['numberOfRooms', 'area', 'flatFloorPosition', 'propertyCode'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */

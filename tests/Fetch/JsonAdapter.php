@@ -23,10 +23,6 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * A site whose response is JSON, one object per listing and one per detail, so that a test can write each
  * response it needs. Set $broken to make the parser throw, or $misreadPrices to make it add that much to every price.
  *
- * Its detail answers as a site does: 200 with the detail in the body, 202 a redirect that fetchDetail() follows
- * once, 403 a block, 404 gone, any other status an answer that the parser does not know. Each request ends by the
- * deadline, through Deadline::wait() with a 30 s timeout, as the adapters of the sites do.
- *
  * @phpstan-type JsonAd array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}
  * @phpstan-type JsonDetail array{id: string, description?: string, photos?: list<string>, attributes?: list<array{label: string, values: non-empty-list<string>}>, rooms?: float}
  */
