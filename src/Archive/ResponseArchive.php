@@ -33,12 +33,12 @@ final readonly class ResponseArchive
     }
 
     /** The file first, then the row, so a row always has its body. A file without a row is harmless. */
-    public function store(FetchRun $run, RawResponse $raw, \DateTimeImmutable $now): FetchResponse
+    public function store(FetchRun $run, RawResponse $raw, \DateTimeImmutable $now, ?string $detailOf = null): FetchResponse
     {
         // Set-Cookie is a session with the site (Index's `indexoglasi`, Njuškalo's `__uzm*`), not a fact about the response.
         $headers = array_filter($raw->headers, static fn (string $name): bool => 'set-cookie' !== strtolower($name), \ARRAY_FILTER_USE_KEY);
         $sha = hash('sha256', $raw->body);
-        $response = new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now);
+        $response = new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now, $detailOf);
         $path = $this->path($response);
         if (null === $this->verifiedBody($path, $sha)) {
             $this->files->mkdir(\dirname($path), 0700);

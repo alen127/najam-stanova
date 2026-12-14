@@ -27,7 +27,10 @@ class FetchRun
     #[ORM\Column(length: 16, nullable: true, enumType: RunOutcome::class)]
     public private(set) ?RunOutcome $outcome = null;
 
-    /** Why the run is Blocked or Failed: the first thing that went wrong, as it was thrown. */
+    /**
+     * Why the run is Blocked or Failed, or why a detail run reached its deadline inside a request: the first thing
+     * that went wrong, as it was thrown.
+     */
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public private(set) ?string $error = null;
 

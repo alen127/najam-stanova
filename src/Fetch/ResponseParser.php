@@ -7,6 +7,7 @@ namespace App\Fetch;
 use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
 use App\Entity\FetchResponse;
+use App\Source\DetailAdapter;
 use App\Source\ParsedPage;
 use App\Source\ParserFailed;
 use App\Source\Source;
@@ -38,8 +39,17 @@ final readonly class ResponseParser
         $place = $response->run->place;
         $adapter = $this->adapters->get($place->source->value);
         $raw = $this->archive->read($response);
+        $detailOf = $response->detailOf;
+        if (null !== $detailOf && !$adapter instanceof DetailAdapter) {
+            throw new \LogicException(\sprintf('Response %d is a detail, and %s gives no details.', $response->id, $place->source->value));
+        }
         try {
-            $page = $adapter->parse($raw, $place);
+            if (null === $detailOf) {
+                $page = $adapter->parse($raw, $place);
+            } else {
+                $detail = $adapter->parseDetail($raw, $detailOf);
+                $page = new ParsedPage([], false, details: null === $detail ? [] : [$detail]);
+            }
         } catch (\Throwable $e) {
             $failed = new ParserFailed($e::class.': '.$e->getMessage());
             $response->parsed($now, $failed->error);

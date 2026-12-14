@@ -107,7 +107,6 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         return new ParsedPage($items, null === $listing['nextPage'], $skipped);
     }
 
-    // @phpstan-ignore shipmonk.deadMethod (DetailFetcher calls it, unit U4 of docs/plans/detail-plan.md)
     public function fetchDetail(string $externalId, string $url, \DateTimeImmutable $deadline): RawResponse
     {
         if (!str_starts_with($url, self::BASE.'/')) {
@@ -126,7 +125,6 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         return $followed;
     }
 
-    // @phpstan-ignore shipmonk.deadMethod (ResponseParser calls it, unit U4 of docs/plans/detail-plan.md)
     public function parseDetail(RawResponse $response, string $externalId): ?DetailData
     {
         if (null !== self::redirect($response)) {

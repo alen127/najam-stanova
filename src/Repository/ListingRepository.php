@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Entity\DetailClaim;
 use App\Entity\Listing;
 use App\Entity\ListingDetail;
 use App\Entity\LocationPrecision;
+use App\Entity\SourcePlace;
 use App\Listing\Effective;
 use App\Listing\ListingSort;
 use App\Listing\ListingView;
@@ -58,6 +60,35 @@ final class ListingRepository extends ServiceEntityRepository
         $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
 
         return [$listings, (int) $total];
+    }
+
+    /**
+     * The listings last seen in a list run of $watched, first seen in a response after $boundary, that have no
+     * claim. A listing is written only by list pages, and a list page belongs to a run of the place that was
+     * searched, so the run's place finds the listings without walking the place tree.
+     *
+     * @param int<1, max> $limit
+     *
+     * @return list<array{externalId: string, url: string}> the newest first
+     */
+    public function findDetailQueue(SourcePlace $watched, int $boundary, int $limit): array
+    {
+        /** @var list<array{externalId: string, url: string}> $queue */
+        $queue = $this->createQueryBuilder('l')
+            ->select('l.externalId', 'l.url')
+            ->join('l.lastResponse', 'lr')
+            ->join('lr.run', 'lrun')
+            ->where('lrun.place = :watched')
+            ->andWhere('l.firstResponseId > :boundary')
+            ->andWhere(\sprintf('NOT EXISTS (SELECT c.id FROM %s c WHERE c.source = l.source AND c.externalId = l.externalId)', DetailClaim::class))
+            ->orderBy('l.firstResponseId', 'DESC')
+            ->setParameter('watched', $watched)
+            ->setParameter('boundary', $boundary)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getArrayResult();
+
+        return $queue;
     }
 
     /**

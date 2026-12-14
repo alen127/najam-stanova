@@ -24,7 +24,6 @@ final class DetailClaimRepository extends ServiceEntityRepository
      *
      * @return bool false when the listing was already claimed, by this run or any other
      */
-    // @phpstan-ignore shipmonk.deadMethod (DetailFetcher calls it, unit U4 of docs/plans/detail-plan.md)
     public function claim(FetchRun $run, Source $source, string $externalId): bool
     {
         return 1 === $this->getEntityManager()->getConnection()->executeStatement(

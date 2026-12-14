@@ -6,6 +6,7 @@ namespace App\Tests\Repository;
 
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
+use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
 use App\Repository\FetchRunRepository;
 use App\Tests\Factory\FetchRunFactory;
@@ -55,9 +56,18 @@ final class FetchRunRepositoryTest extends KernelTestCase
         self::assertSame(4, $this->runs->pagesFor($this->place, 2, 4), 'Never above the most.');
     }
 
-    private function finished(RunOutcome $outcome, string $newest): void
+    public function testADetailRunNeitherAddsPagesNorEndsAChainOfCappedListRuns(): void
     {
-        FetchRunFactory::new(['place' => $this->place])
+        $this->finished(RunOutcome::Capped, '18:00');
+        $this->finished(RunOutcome::Capped, '19:00', FetchMode::Detail);
+        $this->finished(RunOutcome::CaughtUp, '20:00', FetchMode::Detail);
+
+        self::assertSame(4, $this->runs->pagesFor($this->place, 2, 10));
+    }
+
+    private function finished(RunOutcome $outcome, string $newest, FetchMode $mode = FetchMode::Newest): void
+    {
+        FetchRunFactory::new(['place' => $this->place, 'mode' => $mode])
             ->afterInstantiate(static fn (FetchRun $run) => $run->finish($outcome, new \DateTimeImmutable('2026-12-13 23:01 UTC'), 1, new \DateTimeImmutable("2026-12-13 $newest UTC")))
             ->create();
     }

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\FetchResponse;
+use App\Entity\FetchRun;
+use App\Entity\SourcePlace;
 use App\Fetch\ReparseScope;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -47,5 +49,21 @@ final class FetchResponseRepository extends ServiceEntityRepository
         $responses = $query->getQuery()->getArrayResult();
 
         return $responses;
+    }
+
+    /**
+     * The largest response id of the first run of the place that set a watermark. Null before that run. The
+     * listings first seen after this response are new to the detail queue.
+     */
+    public function detailBoundary(SourcePlace $place): ?int
+    {
+        $boundary = $this->createQueryBuilder('f')
+            ->select('MAX(f.id)')
+            ->where(\sprintf('f.run = (SELECT MIN(w.id) FROM %s w WHERE w.place = :place AND w.newestBumpedAt IS NOT NULL)', FetchRun::class))
+            ->setParameter('place', $place)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return null === $boundary ? null : (int) $boundary;
     }
 }

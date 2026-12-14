@@ -6,7 +6,9 @@ namespace App\Repository;
 
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
+use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
+use App\Source\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -40,9 +42,11 @@ final class FetchRunRepository extends ServiceEntityRepository
         $outcomes = $this->createQueryBuilder('r')
             ->select('r.outcome')
             ->where('r.place = :place')
+            ->andWhere('r.mode = :newest')
             ->andWhere('r.outcome IS NOT NULL')
             ->orderBy('r.id', 'DESC')
             ->setParameter('place', $place)
+            ->setParameter('newest', FetchMode::Newest)
             ->setMaxResults(100)
             ->getQuery()
             ->getSingleColumnResult();
@@ -63,5 +67,22 @@ final class FetchRunRepository extends ServiceEntityRepository
     public function pagesFor(SourcePlace $place, int $base, int $most): int
     {
         return min($most, $base * (1 + $this->cappedInARow($place)));
+    }
+
+    /** Whether a run of any place of the site ended Blocked at or after $since. */
+    public function blockedSince(Source $source, \DateTimeImmutable $since): bool
+    {
+        return [] !== $this->createQueryBuilder('r')
+            ->select('r.id')
+            ->join('r.place', 'p')
+            ->where('p.source = :source')
+            ->andWhere('r.outcome = :blocked')
+            ->andWhere('r.finishedAt >= :since')
+            ->setParameter('source', $source)
+            ->setParameter('blocked', RunOutcome::Blocked)
+            ->setParameter('since', $since)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getResult();
     }
 }

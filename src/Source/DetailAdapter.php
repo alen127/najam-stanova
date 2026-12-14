@@ -18,7 +18,6 @@ interface DetailAdapter
      * @throws \UnexpectedValueException when the followed request redirects again, as fetchPage() does
      * @throws \Throwable                when there is no response at all
      */
-    // @phpstan-ignore shipmonk.deadMethod (DetailFetcher calls it, unit U4 of docs/plans/detail-plan.md)
     public function fetchDetail(string $externalId, string $url, \DateTimeImmutable $deadline): RawResponse;
 
     /**
@@ -30,6 +29,5 @@ interface DetailAdapter
      * @throws \Throwable    when the response cannot be read, is an answer that the parser does not know, or is
      *                       the detail of another listing
      */
-    // @phpstan-ignore shipmonk.deadMethod (ResponseParser calls it, unit U4 of docs/plans/detail-plan.md)
     public function parseDetail(RawResponse $response, string $externalId): ?DetailData;
 }
