@@ -155,17 +155,19 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U7 Schedule
 
-- [ ] **Depends on:** U4. **Files:** `src/Fetch/FetchSchedule.php`, its test, and the docs of design section 9
+- [x] **Depends on:** U4. **Files:** `src/Fetch/FetchSchedule.php`, its test, and the docs of design section 9
   (`docs/architecture.md`, `docs/pravno.md`, `docs/prije-objave.md`, the three `docs/sources/` files).
-- [ ] **Change:** design section 3.3.
-- [ ] **Result:** each hourly batch runs every list first, then the detail runs of Index and Njuškalo, each with
+- [x] **Change:** design section 3.3.
+- [x] **Result:** each hourly batch runs every list first, then the detail runs of Index and Njuškalo, each with
   `--limit=30` and a deadline one minute before the next batch.
-- [ ] **Unit:** design section 8, unit 7.
-- [ ] **Live:** `debug:scheduler` in the worktree's app lists the batch; one batch run by the worker of the
+- [x] **Unit:** design section 8, unit 7 (`FetchScheduleTest`: every list message before every detail message, details only for Index and Njuškalo with `--limit=30` and `--until` one minute before `nextTriggerAt`, the log line of each batch).
+- [ ] **Live (moved to D):** `debug:scheduler` in the worktree's app lists the batch; one batch run by the worker of the
   worktree against a copy of the live database, with the detail adapters faked. Pass: the log line has
   `triggeredAt` and `nextTriggerAt`; every list run starts before the first detail run.
-- [ ] **Perf:** the time from the batch's first list start to its last list finish, in that run. Pass: within
+- [ ] **Perf (moved to D):** the time from the batch's first list start to its last list finish, in that run. Pass: within
   the baseline's p90 (5.1 min) plus the fake details' time, and no list run starts after a detail run.
+  A worker run on a copy with faked detail sites waited on the real hourly trigger and the real 30 s pacing, so it
+  was stopped. D measures the same on the live worker.
 
 ### I Interrogate
 
