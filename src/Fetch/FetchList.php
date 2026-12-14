@@ -15,6 +15,7 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -33,6 +34,7 @@ final readonly class FetchList
         #[AutowireLocator(SourceAdapter::class)]
         private ServiceProviderInterface $adapters,
         private RateLimiterFactoryInterface $sourcePageLimiter,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -98,6 +100,8 @@ final readonly class FetchList
             [$outcome, $error] = [RunOutcome::Blocked, $e->getMessage()];
         } catch (\Throwable $e) {
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];
+            // The run keeps only the message. The trace of a network or database failure cannot be reproduced later.
+            $this->logger->error('Run {run} of {source} {place} failed.', ['run' => $runId, 'source' => $place->source->value, 'place' => $place->name, 'exception' => $e]);
         }
 
         $finishedAt = $this->clock->now();

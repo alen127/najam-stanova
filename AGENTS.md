@@ -57,8 +57,9 @@ check where one can catch it.
   exposes the env vars of the running containers, and `bin/console` alone
   doesn't see them. `symfony serve -d` starts a web server.
 - There's no need to clear the cache in dev: the kernel rebuilds what changed.
-- When something fails, read `var/log/dev.log` and the profiler (`/_profiler`
-  lists the last requests) before changing code.
+- When something fails, read the warnings and errors in `var/data/log/` (in the
+  `data` volume of the containers) and the profiler (`/_profiler` lists the
+  last requests) before changing code.
 - Makers (`bin/console make:*`) ask for missing arguments, and a
   non-interactive shell then waits forever. Pass all the arguments, with
   `--no-interaction`.

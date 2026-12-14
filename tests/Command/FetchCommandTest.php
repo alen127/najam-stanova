@@ -6,6 +6,8 @@ namespace App\Tests\Command;
 
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
+use Monolog\Handler\TestHandler;
+use Monolog\LogRecord;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -18,6 +20,7 @@ use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\FlockStore;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
+use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 final class FetchCommandTest extends KernelTestCase
@@ -159,6 +162,21 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['blocked', null]], $this->runs());
         self::assertSame([[403, 'App\Source\SourceBlocked: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
         self::assertSame(0, $this->rows('listing'));
+    }
+
+    public function testAFailedRunIsLoggedWithItsException(): void
+    {
+        $this->answers = [static fn (): MockResponse => new MockResponse('', ['error' => 'Connection refused'])];
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertSame([['failed', null]], $this->runs());
+        $log = self::getContainer()->get('monolog.handler.records'); // @phpstan-ignore symfonyContainer.serviceNotFound (only `when@test` in config/packages/monolog.yaml has this handler)
+        \assert($log instanceof TestHandler);
+        self::assertTrue($log->hasErrorThatPasses(static fn (LogRecord $record): bool => 'Run 1 of oglasnik Grad Zagreb failed.' === $record->message
+            && $record->context['exception'] instanceof TransportExceptionInterface));
     }
 
     public function testASecondRunOfThePlaceIsRefusedWhileTheFirstIsGoing(): void
