@@ -668,6 +668,10 @@ The app's `OglasnikAdapter` does not use `Node`. Symfony JsonStreamer reads each
 type, or a missing one, skips the ad, and the skipped line names the class and the property, such as
 `OglasnikLocation::$id`.
 
+`NjuskaloAdapter` reads a whole ad-browse page into the classes of `src/Source/Njuskalo/` in one call. A field of
+another type fails the page, not one ad: the response stays in the archive with the error, and the error names
+the class and the property. A missing field still skips only its ad.
+
 ### The write path
 
 ```php
@@ -2000,7 +2004,7 @@ decoded first three pages of Index. Counts over all five cities are from `php pr
 | `priceEur` | `price.value`. 0 and 1 are placeholders: null. | `price`, when `rentPriceType` is 1 (a month; all 222 saved ads). Another period, or the placeholder 1: null. | `price`. Null when 1, or when `isPriceOnRequest` or `hidePrice` (never seen in 155). |
 | `previousPriceEur` | none | `previousPrice` (7 of 48). 1 is a placeholder here too: null. | none |
 | `areaM2` | parameter `re_total_area` (100). 1 is a placeholder: null. | `summary.area` (48) | highlight `livingArea`, label `"66.5 m²"` (30) |
-| `rooms` | parameter `re_flat_room_number`: `garsonijera`, `2-sobni`, `5-sobni i više` (100). The title is not read, also where it says more ("2,5s" beside `2-sobni`). | `summary.numberOfRooms`, an integer 0 to 5 (48) | "Soba: 3-3.5" or "Soba: 4+" in `abstract[]`, on the cards of some agencies: the lower end. Else from the title when it names them (17 of 30), a guess. Else null. The detail has "Broj soba". |
+| `rooms` | parameter `re_flat_room_number`: `garsonijera`, `2-sobni`, `5-sobni i više` (100). The title is not read, also where it says more ("2,5s" beside `2-sobni`). | `summary.numberOfRooms`, an integer 0 to 5 (48) | highlight `roomCount`, "Soba: 2-2.5" or "Soba: 4+", on the cards of some agencies (2 of 295): the lower end. Else from the title when it names them (17 of 30), a guess. Else null. The detail has "Broj soba". |
 | `floor`, `floorTo` | parameter `re_floor_number` (79 of 100), also a range: "6. - 10. kat" | **not in the list** (0). The detail has a number whose meaning is not known yet. | the `abstract[]` entry that reads as a floor (30), also "Potkrovlje" and "Penthouse" |
 | `lat`, `lon`, `precision` | none | `latitude`, `longitude`, and `isPreciseLocation` for exact or approximate. A point outside Croatia is a placeholder ((1, 1) was seen): null. | none in the list. The detail has an approximate point. |
 | `privateSeller` | `user.type` is `privatni korisnik` (1 of 100). `trgovina` and `tvrtka` are not. | not `legalEntity` (33 of 48) | included `ad-user`: `isAdOwnerResidentialSeller` (15 of 30) |

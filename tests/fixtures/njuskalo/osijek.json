@@ -1,0 +1,3620 @@
+{
+    "jsonapi": {
+        "version": "1.0"
+    },
+    "meta": {
+        "total": 143,
+        "searchByImageEnabledPage": false,
+        "displayType": "list",
+        "metaTitle": "Iznajmljivanje stanova Osijek",
+        "metaDescription": "Nekretnine > mjese\u010dno iznajmljivanje stanova Osijek. Velik izbor stanova za mjese\u010dno iznajmljivanje u malim oglasima sa slikom, opisom i cijenom mjese\u010dnog najma stana Osijek.",
+        "description": "<a href=\"\/nekretnine\">Nju\u0161kalo nekretnine<\/a>: mjese\u010dno iznajmljivanje stanova, mjese\u010dni najam stanova Osijek.",
+        "keywords": "iznajmljivanje stanova, najam stanova, stanovi iznajmljivanje, stanovi najam, stan najam",
+        "heading": "Iznajmljivanje stanova Osijek",
+        "fbIconName": "ikone_fb_90x90_nekretnine_stanovi.jpg",
+        "customerDataPlatform": []
+    },
+    "links": {
+        "self": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1451&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=0",
+        "first": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1451&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=0",
+        "last": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1451&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=120",
+        "prev": null,
+        "next": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1451&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=30"
+    },
+    "data": [
+        {
+            "type": "ad",
+            "id": "52695223",
+            "attributes": {
+                "title": "Stan za najam - Osijek Jug 2 33m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "33 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "33.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 370,
+                "formattedPrice": "370,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T20:16:46+00:00",
+                "firstCreatedAt": "2026-12-08T16:13:01+00:00",
+                "expiresAt": "2027-06-06T15:15:22+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-najam-osijek-jug-2-33m2-oglas-52695223",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-najam-osijek-jug-2-33m2-oglas-52695223",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Jug II - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3931189"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294677150"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "40922743",
+            "attributes": {
+                "title": "Studentski smjestaj - u neposrednoj blizini Kampusa",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "500 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2023",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "500.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 270,
+                "formattedPrice": "270,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:31:06+00:00",
+                "firstCreatedAt": "2023-07-09T11:05:07+00:00",
+                "expiresAt": "2027-06-05T19:03:30+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-500.00-m2-novogradnja-oglas-40922743",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-500.00-m2-novogradnja-oglas-40922743",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Novi Grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "314793"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "201766148"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "44987408",
+            "attributes": {
+                "title": "Luksuzan stan\/ured s galerijom i spa & relax zonom \u2013 u srcu grada",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "100 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "100.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1150,
+                "formattedPrice": "1.150,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:08:43+00:00",
+                "firstCreatedAt": "2024-09-20T08:20:44+00:00",
+                "expiresAt": "2027-05-03T21:56:48+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/luksuzni-stan-wellness-relax-zonom-centru-oglas-44987408",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/luksuzni-stan-wellness-relax-zonom-centru-oglas-44987408",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2320652"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_video"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "229722574"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "10010189",
+            "attributes": {
+                "title": "GARSONJERA 26 m2; BLIZINA KAMPUSA",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "26 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2015",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "26.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 350,
+                "formattedPrice": "350,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:55:31+00:00",
+                "firstCreatedAt": "2013-12-09T15:16:30+00:00",
+                "expiresAt": "2027-03-22T13:06:08+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-23-m2-osijek-oglas-10010189",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-23-m2-osijek-oglas-10010189",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "331289"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_video"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "39195338"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51701054",
+            "attributes": {
+                "title": "Luksuzan stan uz Dravu i promenadu,zeleni vrt, parking, prvo useljenje",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2026",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 1300,
+                "formattedPrice": "1.300,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T17:21:01+00:00",
+                "firstCreatedAt": "2026-10-01T21:35:13+00:00",
+                "expiresAt": "2027-05-31T07:04:03+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-51701054",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-51701054",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "732889"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "287047797"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52265913",
+            "attributes": {
+                "title": "Moderan stan u centru grada s parkingom!",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "62.07 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "62.07 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T16:37:01+00:00",
+                "firstCreatedAt": "2026-11-12T03:17:40+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/moderan-stan-centru-grada-parkingom-oglas-52265913",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/moderan-stan-centru-grada-parkingom-oglas-52265913",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "857"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291403676"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "50844028",
+            "attributes": {
+                "title": "Iznajmljujem stan",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "78 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "78.00 m\u00b2"
+                    }
+                ],
+                "price": 699,
+                "formattedPrice": "699,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T16:25:03+00:00",
+                "firstCreatedAt": "2026-06-21T16:17:01+00:00",
+                "expiresAt": "2026-12-18T17:20:12+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/iznajmljujem-stan-oglas-50844028",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/iznajmljujem-stan-oglas-50844028",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2908102"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "284851703"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "44093144",
+            "attributes": {
+                "title": "iznajmljivanje stana",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "58 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1978",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "58.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 600,
+                "formattedPrice": "600,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T13:58:33+00:00",
+                "firstCreatedAt": "2024-06-12T15:02:45+00:00",
+                "expiresAt": "2026-12-14T20:21:34+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/iznajmljivanje-stana-oglas-44093144",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/iznajmljivanje-stana-oglas-44093144",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retfala - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3228167"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "223003966"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52761845",
+            "attributes": {
+                "title": "Najam stana - \u0106i\u0107arijska 42m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "42 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "42.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "5. kat"
+                    }
+                ],
+                "price": 450,
+                "formattedPrice": "450,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T13:51:22+00:00",
+                "firstCreatedAt": "2026-12-13T13:49:20+00:00",
+                "expiresAt": "2027-02-11T13:51:22+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-stana-42-m2-namjesten-oglas-52761845",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-stana-42-m2-namjesten-oglas-52761845",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retfala - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2526819"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "295086896"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "44035288",
+            "attributes": {
+                "title": "Stan na Sjenjaku, 63m2, 11 kat",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "63 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "63.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "11. kat"
+                    }
+                ],
+                "price": 600,
+                "formattedPrice": "600,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T13:23:43+00:00",
+                "firstCreatedAt": "2024-06-06T20:53:56+00:00",
+                "expiresAt": "2027-06-11T12:23:43+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-sjenjaku-63m2-11-kat-oglas-44035288",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-sjenjaku-63m2-11-kat-oglas-44035288",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Sjenjak - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2356210"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "222573684"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52322426",
+            "attributes": {
+                "title": "Stan: Osijek, 32.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "32 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "32.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 500,
+                "formattedPrice": "500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T12:58:48+00:00",
+                "firstCreatedAt": "2026-11-14T11:20:00+00:00",
+                "expiresAt": "2027-01-08T13:15:30+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-32.00-m2-oglas-52322426",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-32.00-m2-oglas-52322426",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retfala - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1210179"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291665014"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52553202",
+            "attributes": {
+                "title": "Stan: Osijek, Tvr\u0111a, 75.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "75 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1997",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "75.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 100,
+                "formattedPrice": "100,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T10:57:11+00:00",
+                "firstCreatedAt": "2026-11-29T08:05:45+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-tvrda-75.00-m2-oglas-52553202",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-tvrda-75.00-m2-oglas-52553202",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Tvr\u0111a - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3028006"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "293736116"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51409119",
+            "attributes": {
+                "title": "Stan: Osijek, 135.00 m2, novogradnja",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "150 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2025",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "150.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Penthouse"
+                    }
+                ],
+                "price": 1700,
+                "formattedPrice": "1.700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T09:16:46+00:00",
+                "firstCreatedAt": "2026-09-01T07:26:41+00:00",
+                "expiresAt": "2027-02-28T08:27:49+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-150.00-m2-novogradnja-oglas-51409119",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-150.00-m2-novogradnja-oglas-51409119",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2945762"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "287592944"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52123170",
+            "attributes": {
+                "title": "Osijek, Retfala \u2013 NOVOGRADNJA, PRVI NAJAM, balkon, parking, lift",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "40 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2026",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "40.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T09:02:41+00:00",
+                "firstCreatedAt": "2026-11-01T13:08:34+00:00",
+                "expiresAt": "2027-04-30T12:11:03+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/osijek-retfala-novogradnja-prvi-najam-balkon-parking-lift-oglas-52123170",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/osijek-retfala-novogradnja-prvi-najam-balkon-parking-lift-oglas-52123170",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retfala - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1879324"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "290350474"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "40977360",
+            "attributes": {
+                "title": "iznajmljuje se trosoban stan vukovarska 103 Osijek",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "65 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2005",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "65.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 700,
+                "formattedPrice": "700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T08:58:12+00:00",
+                "firstCreatedAt": "2023-07-16T20:21:19+00:00",
+                "expiresAt": "2027-03-05T18:04:30+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/iznajmljuje-se-trosoban-stan-vukovarska-103-osijek-oglas-40977360",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/iznajmljuje-se-trosoban-stan-vukovarska-103-osijek-oglas-40977360",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "911708"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "198250643"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52667432",
+            "attributes": {
+                "title": "Prekrasan funkcionalan i opremljen stan Osijek, Sjenjak 72.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "72 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "72.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 750,
+                "formattedPrice": "750,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T19:53:11+00:00",
+                "firstCreatedAt": "2026-12-05T11:50:38+00:00",
+                "expiresAt": "2027-06-03T10:52:08+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-72.00-m2-oglas-52667432",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-72.00-m2-oglas-52667432",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Sjenjak - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3262656"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294477680"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51742349",
+            "attributes": {
+                "title": "Stan: Osijek, 75.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "75 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2024",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "75.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 810,
+                "formattedPrice": "810,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T19:14:42+00:00",
+                "firstCreatedAt": "2026-10-05T12:38:36+00:00",
+                "expiresAt": "2027-04-03T12:41:19+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-75.00-m2-oglas-51742349",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-75.00-m2-oglas-51742349",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2030855"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "287365805"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "49956283",
+            "attributes": {
+                "title": "\u010cETVEROSOBNI STAN, 114 m2,  U RETFALI, 900 eura",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "114 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2025",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "114.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 900,
+                "formattedPrice": "900,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T16:57:03+00:00",
+                "firstCreatedAt": "2026-03-03T17:27:49+00:00",
+                "expiresAt": "2026-12-17T22:22:04+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-100-m2-retfali-900-eura-oglas-49956283",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-100-m2-retfali-900-eura-oglas-49956283",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retfala - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "817425"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "272684383"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "43005596",
+            "attributes": {
+                "title": "Stan: Osijek, 24.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "24 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2009",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "24.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 265,
+                "formattedPrice": "265,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T10:41:53+00:00",
+                "firstCreatedAt": "2024-02-29T09:02:47+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-24.00-m2-oglas-43005596",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-24.00-m2-oglas-43005596",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Bosutsko naselje - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "300362"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "281222779"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51998981",
+            "attributes": {
+                "title": "Stan: Osijek, 50.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50.22 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2010",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.22 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 600,
+                "formattedPrice": "600,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T10:06:51+00:00",
+                "firstCreatedAt": "2026-10-25T10:50:46+00:00",
+                "expiresAt": "2027-04-23T09:53:34+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-51998981",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-51998981",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3346097"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "289637976"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52694822",
+            "attributes": {
+                "title": "CENTAR! KOMFORAN TROSOBAN STAN 85m2! U\u017dI CENTAR! GARA\u017dA! DIZALO!",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "85 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "85.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 1000,
+                "formattedPrice": "1.000,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T09:22:31+00:00",
+                "firstCreatedAt": "2026-12-08T15:20:55+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/centar-komforan-trosoban-stan-85m2-uzi-centar-garaza-dizalo-oglas-52694822",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/centar-komforan-trosoban-stan-85m2-uzi-centar-garaza-dizalo-oglas-52694822",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1104464"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294673862"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51970979",
+            "attributes": {
+                "title": "CENTAR! PROSTRAN DVOSOBAN DVOETA\u017dNI STAN 55m2! KOMPLETNO NAMJE\u0160TEN!",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "55 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "55.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Potkrovlje"
+                    }
+                ],
+                "price": 500,
+                "formattedPrice": "500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T09:22:31+00:00",
+                "firstCreatedAt": "2026-10-22T16:13:18+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/centar-prostran-dvosoban-dvoetazni-stan-55m2-kompletno-namjesten-oglas-51970979",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/centar-prostran-dvosoban-dvoetazni-stan-55m2-kompletno-namjesten-oglas-51970979",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1104464"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "289425788"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "43099487",
+            "attributes": {
+                "title": "Stan 120m2  + 60m2 Europske avenije 10 , Osijek",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "120 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1906",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Djelomi\u010dno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "120.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 650,
+                "formattedPrice": "650,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T08:50:33+00:00",
+                "firstCreatedAt": "2024-03-06T22:14:54+00:00",
+                "expiresAt": "2027-05-30T08:08:21+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-120-m2-europske-avenije-10-osijek-oglas-43099487",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-120-m2-europske-avenije-10-osijek-oglas-43099487",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "718301"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "215842497"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52473041",
+            "attributes": {
+                "title": "NAJAM STAN OSIJEK, 120m2, ure\u0111en i namje\u0161ten, 3 parkirna mjesta",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "120 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "120.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 200,
+                "formattedPrice": "200,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-12T07:09:55+00:00",
+                "firstCreatedAt": "2026-11-27T16:55:23+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-stan-osijek-120m2-ureden-namjesten-3-parkirna-mjesta-oglas-52473041",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-stan-osijek-120m2-ureden-namjesten-3-parkirna-mjesta-oglas-52473041",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3414769"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "293635637"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51320960",
+            "attributes": {
+                "title": "Stan: Osijek, 76.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "76.9 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "76.90 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 750,
+                "formattedPrice": "750,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T23:19:46+00:00",
+                "firstCreatedAt": "2026-08-21T12:34:45+00:00",
+                "expiresAt": "2027-04-18T12:37:38+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-76.00-m2-oglas-51320960",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-76.00-m2-oglas-51320960",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3843725"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "283725987"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "35324016",
+            "attributes": {
+                "title": "Stan: Osijek, garsonijera, centar",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "25 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2024",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "25.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 350,
+                "formattedPrice": "350,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T18:14:05+00:00",
+                "firstCreatedAt": "2021-08-23T09:20:12+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-garsonijera-centar-oglas-35324016",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-garsonijera-centar-oglas-35324016",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2596021"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "158268744"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52693254",
+            "attributes": {
+                "title": "Stan: Osijek, 50.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2023",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 700,
+                "formattedPrice": "700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T16:58:01+00:00",
+                "firstCreatedAt": "2026-12-08T11:27:09+00:00",
+                "expiresAt": "2027-02-06T11:27:50+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-52693254",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-50.00-m2-oglas-52693254",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2945762"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294661005"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "46811253",
+            "attributes": {
+                "title": "Stan:Osijek, 85.00 m2, Novo adaptiran, komforan. Top lokacija!",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "85 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1930",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "85.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Visoko prizemlje"
+                    }
+                ],
+                "price": 790,
+                "formattedPrice": "790,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T14:45:50+00:00",
+                "firstCreatedAt": "2025-04-14T20:07:29+00:00",
+                "expiresAt": "2027-02-09T14:45:50+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-85.00-m2-adaptiran-komforan-top-lokacija-oglas-46811253",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-85.00-m2-adaptiran-komforan-top-lokacija-oglas-46811253",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1251516"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "247066560"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "50775867",
+            "attributes": {
+                "title": "Dvosoban stan, Gornji grad",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "47 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "47.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 700,
+                "formattedPrice": "700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T14:41:04+00:00",
+                "firstCreatedAt": "2026-06-10T13:47:29+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/dvosoban-stan-gornji-grad-oglas-50775867",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/dvosoban-stan-gornji-grad-oglas-50775867",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gornji grad \/ Centar - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2213327"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "279333766"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52379535",
+            "attributes": {
+                "title": "Stan Osijek (Cvjetno naselje), 130m2, 4-sobni",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "130 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2025",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "130.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 1100,
+                "formattedPrice": "1.100,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-11T13:50:29+00:00",
+                "firstCreatedAt": "2026-11-18T17:22:47+00:00",
+                "expiresAt": "2027-01-17T17:25:45+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-osijek-cvjetno-naselje-130m2-4-sobni-oglas-52379535",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-osijek-cvjetno-naselje-130m2-4-sobni-oglas-52379535",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Cvjetno naselje - Osijek",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3205969"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "292079056"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        }
+    ],
+    "included": [
+        {
+            "type": "ad-user",
+            "id": "3931189",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_1",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-category",
+            "id": "10920",
+            "attributes": {
+                "urlAlias": "iznajmljivanje-stanova",
+                "title": "Iznajmljivanje stanova"
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_map",
+            "attributes": {
+                "badgeType": "map",
+                "label": "Prika\u017ei na mapi"
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294677150_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-najam-osijek-jug-2-33m2-slika-294677150.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294677150",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294677150_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "314793",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_2",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_ground_plan",
+            "attributes": {
+                "badgeType": "ground_plan",
+                "label": "Tlocrt"
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_201766148_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-500.00-m2-novogradnja-slika-201766148.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "201766148",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_201766148_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2320652",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_3",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-3-logo-2320652.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_video",
+            "attributes": {
+                "badgeType": "video",
+                "label": "Video"
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_229722574_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/luksuzni-stan-wellness-relax-zonom-centru-slika-229722574.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "229722574",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_229722574_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "331289",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_4",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_39195338_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-23-m2-osijek-slika-39195338.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "39195338",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_39195338_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "732889",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_5",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_287047797_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-50.00-m2-slika-287047797.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "287047797",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_287047797_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "857",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 1 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-1-logo-857.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291403676_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/moderan-stan-centru-grada-parkingom-slika-291403676.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291403676",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291403676_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2908102",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_6",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_284851703_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/iznajmljujem-stan-slika-284851703.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "284851703",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_284851703_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3228167",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_7",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_223003966_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/iznajmljivanje-stana-slika-223003966.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "223003966",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_223003966_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2526819",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_8",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_295086896_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-stana-42-m2-namjesten-slika-295086896.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "295086896",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_295086896_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2356210",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_9",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_222573684_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-sjenjaku-63m2-11-kat-slika-222573684.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "222573684",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_222573684_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1210179",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_10",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291665014_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-32.00-m2-slika-291665014.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291665014",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291665014_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3028006",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 2 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-2-logo-3028006.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_293736116_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-tvrda-75.00-m2-slika-293736116.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "293736116",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_293736116_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2945762",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_11",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_287592944_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-150.00-m2-novogradnja-slika-287592944.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "287592944",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_287592944_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1879324",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_12",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_290350474_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/osijek-retfala-novogradnja-prvi-najam-balkon-parking-lift-slika-290350474.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "290350474",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_290350474_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "911708",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_13",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_198250643_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/iznajmljuje-se-trosoban-stan-vukovarska-103-osijek-slika-198250643.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "198250643",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_198250643_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3262656",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_14",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294477680_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-72.00-m2-slika-294477680.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294477680",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294477680_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2030855",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_15",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_287365805_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-75.00-m2-slika-287365805.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "287365805",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_287365805_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "817425",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_16",
+                "logoUrl": null,
+                "payprotectAverageRating": 5,
+                "payprotectReviewsCount": 2
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_272684383_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-100-m2-retfali-900-eura-slika-272684383.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "272684383",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_272684383_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "300362",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 3 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-3-logo-300362.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_281222779_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-24.00-m2-slika-281222779.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "281222779",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_281222779_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3346097",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_17",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_289637976_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-50.00-m2-slika-289637976.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "289637976",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_289637976_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1104464",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 4 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-4-logo-1104464.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294673862_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/centar-komforan-trosoban-stan-85m2-uzi-centar-garaza-dizalo-slika-294673862.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294673862",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294673862_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_289425788_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/centar-prostran-dvosoban-dvoetazni-stan-55m2-kompletno-namjesten-slika-289425788.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "289425788",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_289425788_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "718301",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_18",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_215842497_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-120-m2-europske-avenije-10-osijek-slika-215842497.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "215842497",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_215842497_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3414769",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 5 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-5-logo-3414769.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_293635637_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-stan-osijek-120m2-ureden-namjesten-3-parkirna-mjesta-slika-293635637.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "293635637",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_293635637_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3843725",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_19",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_283725987_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-76.00-m2-slika-283725987.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "283725987",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_283725987_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2596021",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 6 d.o.o.",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_158268744_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-garsonijera-centar-slika-158268744.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "158268744",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_158268744_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294661005_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-50.00-m2-slika-294661005.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294661005",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294661005_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1251516",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_20",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_247066560_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-85.00-m2-adaptiran-komforan-top-lokacija-slika-247066560.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "247066560",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_247066560_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2213327",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 7 d.o.o.",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_279333766_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/dvosoban-stan-gornji-grad-slika-279333766.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "279333766",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_279333766_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3205969",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_21",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_292079056_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-osijek-cvjetno-naselje-130m2-4-sobni-slika-292079056.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "292079056",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_292079056_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        }
+    ]
+}

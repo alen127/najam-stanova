@@ -1,0 +1,3561 @@
+{
+    "jsonapi": {
+        "version": "1.0"
+    },
+    "meta": {
+        "total": 3954,
+        "searchByImageEnabledPage": false,
+        "displayType": "list",
+        "metaTitle": "Iznajmljivanje stanova Grad Zagreb",
+        "metaDescription": "Nekretnine > mjese\u010dno iznajmljivanje stanova Grad Zagreb. Velik izbor stanova za mjese\u010dno iznajmljivanje u malim oglasima sa slikom, opisom i cijenom mjese\u010dnog najma stana Grad Zagreb.",
+        "description": "<a href=\"\/nekretnine\">Nju\u0161kalo nekretnine<\/a>: mjese\u010dno iznajmljivanje stanova, mjese\u010dni najam stanova Grad Zagreb.",
+        "keywords": "iznajmljivanje stanova, najam stanova, stanovi iznajmljivanje, stanovi najam, stan najam",
+        "heading": "Iznajmljivanje stanova Grad Zagreb",
+        "fbIconName": "ikone_fb_90x90_nekretnine_stanovi.jpg",
+        "customerDataPlatform": []
+    },
+    "links": {
+        "self": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1153&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=30",
+        "first": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1153&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=0",
+        "last": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1153&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=3930",
+        "prev": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1153&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=0",
+        "next": "https:\/\/iapi.njuskalo.hr\/ccapi\/v4\/ad-browse?include=adListItems.image.variations,badges,category,mainImage.browseVariation,user&filter%5BmainCategoryId%5D=10920&filter%5BlocationIds%5D=1153&sort=new&page%5Blimit%5D=30&page%5Boffset%5D=60"
+    },
+    "data": [
+        {
+            "type": "ad",
+            "id": "52310045",
+            "attributes": {
+                "title": "MLINOVI - 107 m2, 3-sobni+ TERETANA + SAUNA + GARA\u017dA + PARKING - lux",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "110 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2008",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "110.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1500,
+                "formattedPrice": "1.500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T20:01:41+00:00",
+                "firstCreatedAt": "2026-11-13T00:30:55+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/mlinovi-107-m2-3-sobni-teretana-sauna-garaza-parking-lux-oglas-52310045",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/mlinovi-107-m2-3-sobni-teretana-sauna-garaza-parking-lux-oglas-52310045",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Mlinovi - Podsljeme",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1807828"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291546276"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52211919",
+            "attributes": {
+                "title": "\u0160ALATA - Vo\u0107arska - 77 m2, 3-sobna KU\u0106A U NIZU+ VRT+ TERASA+ PARKING",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "77 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Djelomi\u010dno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "77.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Visoko prizemlje"
+                    }
+                ],
+                "price": 1200,
+                "formattedPrice": "1.200,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T20:01:41+00:00",
+                "firstCreatedAt": "2026-11-11T00:40:37+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/salata-vocarska-77-m2-3-sobna-kuca-nizu-vrt-terasa-parking-oglas-52211919",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/salata-vocarska-77-m2-3-sobna-kuca-nizu-vrt-terasa-parking-oglas-52211919",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "\u0160alata - Gornji Grad - Medve\u0161\u010dak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1807828"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291213384"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51220197",
+            "attributes": {
+                "title": "\u0160ALATA - 160 m2, 4-sobni + 4 BALKONA + GARA\u017dA + 3 PARKINGA - lux",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "160 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1980",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Djelomi\u010dno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "160.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 2500,
+                "formattedPrice": "2.500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T20:01:41+00:00",
+                "firstCreatedAt": "2026-08-15T23:12:06+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/salata-160-m2-4-sobni-4-balkona-garaza-3-parkinga-lux-oglas-51220197",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/salata-160-m2-4-sobni-4-balkona-garaza-3-parkinga-lux-oglas-51220197",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "\u0160alata - Gornji Grad - Medve\u0161\u010dak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1807828"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "283199790"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52659553",
+            "attributes": {
+                "title": "KVATERNIKOV TRG - Vla\u0161ka - 58 m2, 2-sobni + BALKON - novoure\u0111eni",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "58 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1971",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "58.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "10. kat"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T20:01:40+00:00",
+                "firstCreatedAt": "2026-12-05T00:33:13+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/kvaternikov-trg-vlaska-58-m2-2-sobni-balkon-novouredeni-oglas-52659553",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/kvaternikov-trg-vlaska-58-m2-2-sobni-balkon-novouredeni-oglas-52659553",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1807828"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294448766"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51686957",
+            "attributes": {
+                "title": "MAKSIMIR - Remete - 176 m2, 5-sobni + TERASA 30.00 m2 + 3 PARKINGA",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "176 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "176.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1200,
+                "formattedPrice": "1.200,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T20:01:40+00:00",
+                "firstCreatedAt": "2026-09-30T00:00:51+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/maksimir-remete-176-m2-5-sobni-terasa-30.00-m2-3-parkinga-oglas-51686957",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/maksimir-remete-176-m2-5-sobni-terasa-30.00-m2-3-parkinga-oglas-51686957",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Remete - Maksimir",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1807828"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "286902838"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51753080",
+            "attributes": {
+                "title": "Stan u ku\u0107i: Remetski Kamenjak , 90.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "90 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "90.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1000,
+                "formattedPrice": "1.000,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:55:41+00:00",
+                "firstCreatedAt": "2026-10-06T17:23:14+00:00",
+                "expiresAt": "2027-04-05T11:00:20+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-stubicke-toplice-50.00-m2-oglas-51753080",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-stubicke-toplice-50.00-m2-oglas-51753080",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Medve\u0161\u010dak - Gornji Grad - Medve\u0161\u010dak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3804844"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "292191713"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "3449057",
+            "attributes": {
+                "title": "Stan: Zagreb (Vrhovec), 63 m2, 250 metara sjeverno od Ilice",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "63 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1935",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "63.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 640,
+                "formattedPrice": "640,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:55:08+00:00",
+                "firstCreatedAt": "2011-08-31T19:31:53+00:00",
+                "expiresAt": "2027-01-06T19:21:07+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-vrhovec-63-m2-oglas-3449057",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-vrhovec-63-m2-oglas-3449057",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Vrhovec - \u010crnomerec",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "811585"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "203365738"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "45569753",
+            "attributes": {
+                "title": "Iznajmljivanje stana na Tresnjevci,BEZ AGENCIJSKE PROVIZIJE750\u20ac",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2016",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 750,
+                "formattedPrice": "750,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:53:38+00:00",
+                "firstCreatedAt": "2024-11-24T08:01:32+00:00",
+                "expiresAt": "2027-01-18T06:51:40+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/iznajmljivanje-stana-tresnjevci-bez-provizije-700-mj-oglas-45569753",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/iznajmljivanje-stana-tresnjevci-bez-provizije-700-mj-oglas-45569753",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "\u010crnomerec - \u010crnomerec",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2291773"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "235428157"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "31806166",
+            "attributes": {
+                "title": "Centar, Ilica - novoure\u0111en stan s odvojenom spava\u0107om sobom",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "30 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "30.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 600,
+                "formattedPrice": "600,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:50:13+00:00",
+                "firstCreatedAt": "2020-06-25T09:45:41+00:00",
+                "expiresAt": "2027-02-11T19:50:13+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/centar-ilica-novoureden-stan-dnevni-kuhinja-te-odvojena-spavaca-oglas-31806166",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/centar-ilica-novoureden-stan-dnevni-kuhinja-te-odvojena-spavaca-oglas-31806166",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2135817"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_video"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "225460019"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52187973",
+            "attributes": {
+                "title": "Svetice, luksuzan stan za najam 104,22m2 s velikom lo\u0111om i tri gara\u017ena",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "104.22 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2025",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "104.22 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "7. kat"
+                    }
+                ],
+                "price": 2500,
+                "formattedPrice": "2.500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:45:54+00:00",
+                "firstCreatedAt": "2026-11-07T23:33:35+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/svetice-luksuzan-stan-najam-104.22m2-velikom-lodom-tri-garazna-oglas-52187973",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/svetice-luksuzan-stan-najam-104.22m2-velikom-lodom-tri-garazna-oglas-52187973",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Svetice - Maksimir",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "335521"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_video"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "290876968"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51686713",
+            "attributes": {
+                "title": "Sveti Duh, 4-sob stan, luksuzno ure\u0111en, penthouse sa panoramskim pogle",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "130 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2021",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "130.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Penthouse"
+                    }
+                ],
+                "price": 2700,
+                "formattedPrice": "2.700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:45:54+00:00",
+                "firstCreatedAt": "2026-09-29T23:02:08+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/sveti-duh-4-sob-stan-luksuzno-ureden-penthouse-panoramskim-pogle-oglas-51686713",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/sveti-duh-4-sob-stan-luksuzno-ureden-penthouse-panoramskim-pogle-oglas-51686713",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Sveti Duh - \u010crnomerec",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "335521"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "286884670"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "50425883",
+            "attributes": {
+                "title": "Prostrani stan u srcu Zagreba \u2013 elegancija i mir na dlanu, 3-sob, lift",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "164 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "164.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 2000,
+                "formattedPrice": "2.000,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:45:53+00:00",
+                "firstCreatedAt": "2026-04-23T22:37:53+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/prostrani-stan-srcu-zagreba-elegancija-mir-dlanu-oglas-50425883",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/prostrani-stan-srcu-zagreba-elegancija-mir-dlanu-oglas-50425883",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "335521"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "276378295"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52763977",
+            "attributes": {
+                "title": "NOVOGRADNJA 56 m\u00b2| PRVI NAJAM | BALKON, GARA\u017dA + SPREMI\u0160TE | BOROVJE",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "56 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2021",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "56.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 950,
+                "formattedPrice": "950,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:44:23+00:00",
+                "firstCreatedAt": "2026-12-13T19:42:41+00:00",
+                "expiresAt": "2027-01-12T19:44:23+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-borovje-56.00-m2-oglas-52763977",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-borovje-56.00-m2-oglas-52763977",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Borovje - Pe\u0161\u010denica - \u017ditnjak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1210979"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "295099969"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51028838",
+            "attributes": {
+                "title": "STAN SIGET 3-soban PRVO IZNAJMLJIVANJE!!!",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "54 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1964",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "54.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 900,
+                "formattedPrice": "900,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:44:18+00:00",
+                "firstCreatedAt": "2026-07-20T18:02:25+00:00",
+                "expiresAt": "2027-03-18T13:30:19+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-siget-3-soban-prvo-iznajmljivanje-oglas-51028838",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-siget-3-soban-prvo-iznajmljivanje-oglas-51028838",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Siget - Novi Zagreb - Zapad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1706363"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "281462665"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52386113",
+            "attributes": {
+                "title": "Novoure\u0111en penthouse s terasom 37 m\u00b2 i parkingom \u2013 Gornji Stenjevec",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "106.82 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2012",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "106.82 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 1300,
+                "formattedPrice": "1.300,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:37:21+00:00",
+                "firstCreatedAt": "2026-11-19T09:08:38+00:00",
+                "expiresAt": "2027-01-19T07:07:13+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-gornji-stenjevec-106.00-m2-luksuzno-ureden-penthouse-oglas-52386113",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-gornji-stenjevec-106.00-m2-luksuzno-ureden-penthouse-oglas-52386113",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Perjavica - Podsused - Vrap\u010de",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "1505573"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "292179505"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52763877",
+            "attributes": {
+                "title": "Stan: Zagreb (Retkovec), 53.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "53 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "53.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "5. kat"
+                    }
+                ],
+                "price": 650,
+                "formattedPrice": "650,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:34:15+00:00",
+                "firstCreatedAt": "2026-12-13T19:28:11+00:00",
+                "expiresAt": "2027-06-11T18:34:15+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-retkovec-53.00-m2-oglas-52763877",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-retkovec-53.00-m2-oglas-52763877",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Retkovec - Donja Dubrava",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2949608"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "295100570"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "48059634",
+            "attributes": {
+                "title": "2 soban moderan stan Gra\u010dani",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 750,
+                "formattedPrice": "750,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:31:21+00:00",
+                "firstCreatedAt": "2025-09-18T23:04:27+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-2-soban-stan-gracani-oglas-48059634",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-2-soban-stan-gracani-oglas-48059634",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Gra\u010dani - Podsljeme",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2758122"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "258652971"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52423843",
+            "attributes": {
+                "title": "Stan: Zagreb (Perjavica), 50.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "5. kat"
+                    }
+                ],
+                "price": 650,
+                "formattedPrice": "650,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:29:52+00:00",
+                "firstCreatedAt": "2026-11-23T07:44:49+00:00",
+                "expiresAt": "2027-01-22T08:33:13+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-perjavica-50.00-m2-oglas-52423843",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-perjavica-50.00-m2-oglas-52423843",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Perjavica - Podsused - Vrap\u010de",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3801898"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "292369365"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52331497",
+            "attributes": {
+                "title": "SVETI DUH, 120 m2, gara\u017ea ,dvoeta\u017eni atraktivan stan s izuzetnim pogle",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "120 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1991",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "120.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "4. kat"
+                    }
+                ],
+                "price": 1450,
+                "formattedPrice": "1.450,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:22:53+00:00",
+                "firstCreatedAt": "2026-11-15T16:25:55+00:00",
+                "expiresAt": "2027-05-14T17:13:25+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/sveti-duh-120-m2-dvirtazni-atraktivni-stan-oglas-52331497",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/sveti-duh-120-m2-dvirtazni-atraktivni-stan-oglas-52331497",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Sveti Duh - \u010crnomerec",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3764574"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291733685"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52735182",
+            "attributes": {
+                "title": "Novi Zagreb, Trnsko, 52 m2  uz parkirno garazno mjesto, novogradnja",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "52 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2023",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "52.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Visoko prizemlje"
+                    }
+                ],
+                "price": 820,
+                "formattedPrice": "820,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": true,
+                "createdAt": "2026-12-13T19:17:17+00:00",
+                "firstCreatedAt": "2026-12-11T07:22:51+00:00",
+                "expiresAt": "2027-06-09T11:45:52+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/zagreb-trnsko-52-m2-parkirno-garazno-mjesto-novogradnja-oglas-52735182",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/zagreb-trnsko-52-m2-parkirno-garazno-mjesto-novogradnja-oglas-52735182",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Trnsko - Novi Zagreb - Zapad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2304883"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "294945711"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52763528",
+            "attributes": {
+                "title": "Potpuno namje\u0161ten stan: Zagreb (Mlinovi), 60.00 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "60 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "60.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:15:28+00:00",
+                "firstCreatedAt": "2026-12-13T18:35:12+00:00",
+                "expiresAt": "2027-06-11T18:15:28+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-potpuno-namjesten-zagreb-mlinovi-60.00-m2-oglas-52763528",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-potpuno-namjesten-zagreb-mlinovi-60.00-m2-oglas-52763528",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Mlinovi - Podsljeme",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3804844"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "295098388"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52763771",
+            "attributes": {
+                "title": "Vrbani, moderan 3-sob. stan",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "66.5 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2003",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "66.50 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "4. kat"
+                    }
+                ],
+                "price": 900,
+                "formattedPrice": "900,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:14:03+00:00",
+                "firstCreatedAt": "2026-12-13T19:12:05+00:00",
+                "expiresAt": "2027-02-11T19:14:03+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/vrbani-moderan-3-sob-stan-oglas-52763771",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/vrbani-moderan-3-sob-stan-oglas-52763771",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Vrbani - Tre\u0161njevka - Jug",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3234364"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "295100075"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "32839496",
+            "attributes": {
+                "title": "Moderno ure\u0111en stan: Stara Tre\u0161njevka",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "42 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "2012",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "newBuilding",
+                        "label": "Novogradnja",
+                        "tooltip": "Novogradnja"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "42.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:13:23+00:00",
+                "firstCreatedAt": "2020-11-06T14:38:07+00:00",
+                "expiresAt": "2027-06-08T15:10:17+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-tresnjevka-42.00-m2-novogradnja-oglas-32839496",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-tresnjevka-42.00-m2-novogradnja-oglas-32839496",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Tre\u0161njevka - Tre\u0161njevka - Sjever",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "349552"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "254185971"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "48415306",
+            "attributes": {
+                "title": "Najam, \u0160alata, 3 spava\u0107e sobe",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "130 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "130.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Prizemlje"
+                    }
+                ],
+                "price": 2500,
+                "formattedPrice": "2.500,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:04:13+00:00",
+                "firstCreatedAt": "2025-10-09T23:27:08+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-salata-3-spavace-sobe-oglas-48415306",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-salata-3-spavace-sobe-oglas-48415306",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "\u0160alata - Gornji Grad - Medve\u0161\u010dak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2542868"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "265926373"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "51568972",
+            "attributes": {
+                "title": "Dvosoban Stan: Zagreb (Maksimir)",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "37 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "37.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "Visoko prizemlje"
+                    }
+                ],
+                "price": 650,
+                "formattedPrice": "650,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T19:02:01+00:00",
+                "firstCreatedAt": "2026-09-17T15:30:39+00:00",
+                "expiresAt": "2027-05-19T12:15:10+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-maksimir-gornje-svetice-37.00-m2-oglas-51568972",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-maksimir-gornje-svetice-37.00-m2-oglas-51568972",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Maksimir - Maksimir",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "987898"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "293245202"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "49739807",
+            "attributes": {
+                "title": "Najam, 3-soban stan, Donji Grad, Centar, Ulica baruna Trenka, 96 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "96 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1908",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "96.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1550,
+                "formattedPrice": "1.550,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:57:56+00:00",
+                "firstCreatedAt": "2026-02-08T16:43:04+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-3-soban-stan-donji-grad-centar-ulica-baruna-trenka-96-m2-oglas-49739807",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-3-soban-stan-donji-grad-centar-ulica-baruna-trenka-96-m2-oglas-49739807",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2841932"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "272526771"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "43206341",
+            "attributes": {
+                "title": "Dvosoban\/Pre\u010dko,60 m2\/kod shopping centra, 3.kat, klima,lift\/adaptiran",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "60 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1973",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "elevator",
+                        "label": "Lift",
+                        "tooltip": "Lift"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "60.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "3. kat"
+                    }
+                ],
+                "price": 700,
+                "formattedPrice": "700,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:57:56+00:00",
+                "firstCreatedAt": "2024-03-18T22:28:14+00:00",
+                "expiresAt": "2027-04-09T22:58:39+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-precko-60.00-m2-oglas-43206341",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-precko-60.00-m2-oglas-43206341",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Pre\u010dko - Tre\u0161njevka - Jug",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "3178943"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "290489354"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "38324163",
+            "attributes": {
+                "title": "Najam, stan, Zagreb, Donji Grad, Centar, Vla\u0161ka ulica, 72 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "72 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1930",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "72.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 1200,
+                "formattedPrice": "1.200,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:57:56+00:00",
+                "firstCreatedAt": "2022-08-25T16:46:12+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/stan-zagreb-donji-grad-vlaska-72.00-m2-oglas-38324163",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/stan-zagreb-donji-grad-vlaska-72.00-m2-oglas-38324163",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2841932"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "178747741"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "52323547",
+            "attributes": {
+                "title": "Najam, 3-soban stan, Gornji Grad, Ribnjak, Ulica Ribnjak, 50 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "50 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "yearOfConstruction",
+                        "label": "1908",
+                        "tooltip": "Godina izgradnje"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "50.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "1. kat"
+                    }
+                ],
+                "price": 800,
+                "formattedPrice": "800,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:57:16+00:00",
+                "firstCreatedAt": "2026-11-14T14:23:20+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-3-soban-stan-gornji-grad-ribnjak-ulica-ribnjak-50-m2-oglas-52323547",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-3-soban-stan-gornji-grad-ribnjak-ulica-ribnjak-50-m2-oglas-52323547",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Ribnjak - Gornji Grad - Medve\u0161\u010dak",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2841932"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "291674638"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        },
+        {
+            "type": "ad",
+            "id": "49431841",
+            "attributes": {
+                "title": "Najam, 3-soban stan, Zagreb, Donji Grad, Centar, Dra\u0161kovi\u0107eva, 106 m2",
+                "description": null,
+                "highlights": [
+                    {
+                        "id": "livingArea",
+                        "label": "106 m\u00b2",
+                        "tooltip": "Stambena povr\u0161ina"
+                    },
+                    {
+                        "id": "furnishing",
+                        "label": "Potpuno namje\u0161ten",
+                        "tooltip": "Opremljenost"
+                    }
+                ],
+                "abstract": [
+                    {
+                        "caption": null,
+                        "value": "106.00 m\u00b2"
+                    },
+                    {
+                        "caption": null,
+                        "value": "2. kat"
+                    }
+                ],
+                "price": 2000,
+                "formattedPrice": "2.000,00\u00a0\u20ac",
+                "isPriceOnRequest": false,
+                "flatSalePriceMin": null,
+                "flatSalePriceMax": null,
+                "hidePrice": false,
+                "isVauVau": false,
+                "createdAt": "2026-12-13T18:57:16+00:00",
+                "firstCreatedAt": "2026-01-16T15:55:04+00:00",
+                "expiresAt": "2038-01-07T13:27:27+00:00",
+                "webUrl": "https:\/\/www.njuskalo.hr\/nekretnine\/najam-3-soban-stan-zagreb-donji-grad-centar-draskoviceva-106-m2-oglas-49431841",
+                "mobileUrl": "https:\/\/iapi.njuskalo.hr\/nekretnine\/najam-3-soban-stan-zagreb-donji-grad-centar-draskoviceva-106-m2-oglas-49431841",
+                "deadline": null,
+                "distance": null,
+                "belongsToAuthenticatedUser": false,
+                "isComparable": false,
+                "condition": "",
+                "itemSize": null,
+                "location": "Donji grad - Donji Grad",
+                "bankLoanFinancing": null,
+                "priceGrade": null
+            },
+            "relationships": {
+                "user": {
+                    "data": {
+                        "type": "ad-user",
+                        "id": "2841932"
+                    }
+                },
+                "category": {
+                    "data": {
+                        "type": "ad-category",
+                        "id": "10920"
+                    }
+                },
+                "badges": {
+                    "data": [
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_map"
+                        },
+                        {
+                            "type": "ad-badge",
+                            "id": "badge_ground_plan"
+                        }
+                    ]
+                },
+                "mainImage": {
+                    "data": {
+                        "type": "ad-image",
+                        "id": "268375125"
+                    }
+                },
+                "rootCategory": [],
+                "trackingBreadcrumbs": []
+            }
+        }
+    ],
+    "included": [
+        {
+            "type": "ad-user",
+            "id": "1807828",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 1 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-1-logo-1807828.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-category",
+            "id": "10920",
+            "attributes": {
+                "urlAlias": "iznajmljivanje-stanova",
+                "title": "Iznajmljivanje stanova"
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_map",
+            "attributes": {
+                "badgeType": "map",
+                "label": "Prika\u017ei na mapi"
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291546276_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/mlinovi-107-m2-3-sobni-teretana-sauna-garaza-parking-lux-slika-291546276.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291546276",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291546276_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291213384_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/salata-vocarska-77-m2-3-sobna-kuca-nizu-vrt-terasa-parking-slika-291213384.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291213384",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291213384_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_283199790_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/salata-160-m2-4-sobni-4-balkona-garaza-3-parkinga-lux-slika-283199790.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "283199790",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_283199790_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294448766_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/kvaternikov-trg-vlaska-58-m2-2-sobni-balkon-novouredeni-slika-294448766.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294448766",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294448766_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_286902838_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/maksimir-remete-176-m2-5-sobni-terasa-30.00-m2-3-parkinga-slika-286902838.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "286902838",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_286902838_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3804844",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_1",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_292191713_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-stubicke-toplice-50.00-m2-slika-292191713.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "292191713",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_292191713_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "811585",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_2",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_203365738_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-vrhovec-63-m2-slika-203365738.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "203365738",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_203365738_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2291773",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_3",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_235428157_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/iznajmljivanje-stana-tresnjevci-bez-provizije-700-mj-slika-235428157.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "235428157",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_235428157_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2135817",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_4",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_ground_plan",
+            "attributes": {
+                "badgeType": "ground_plan",
+                "label": "Tlocrt"
+            }
+        },
+        {
+            "type": "ad-badge",
+            "id": "badge_video",
+            "attributes": {
+                "badgeType": "video",
+                "label": "Video"
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_225460019_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/centar-ilica-novoureden-stan-dnevni-kuhinja-te-odvojena-spavaca-slika-225460019.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "225460019",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_225460019_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "335521",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 2 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-2-logo-335521.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_290876968_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/svetice-luksuzan-stan-najam-104.22m2-velikom-lodom-tri-garazna-slika-290876968.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "290876968",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_290876968_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_286884670_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/sveti-duh-4-sob-stan-luksuzno-ureden-penthouse-panoramskim-pogle-slika-286884670.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "286884670",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_286884670_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_276378295_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/prostrani-stan-srcu-zagreba-elegancija-mir-dlanu-slika-276378295.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "276378295",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_276378295_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1210979",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_5",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_295099969_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-borovje-56.00-m2-slika-295099969.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "295099969",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_295099969_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1706363",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_6",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_281462665_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-siget-3-soban-prvo-iznajmljivanje-slika-281462665.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "281462665",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_281462665_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "1505573",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_7",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_292179505_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-gornji-stenjevec-106.00-m2-luksuzno-ureden-penthouse-slika-292179505.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "292179505",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_292179505_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2949608",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_8",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_295100570_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-retkovec-53.00-m2-slika-295100570.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "295100570",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_295100570_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2758122",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 3 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-3-logo-2758122.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_258652971_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-2-soban-stan-gracani-slika-258652971.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "258652971",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_258652971_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3801898",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_9",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_292369365_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-perjavica-50.00-m2-slika-292369365.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "292369365",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_292369365_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3764574",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_10",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291733685_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/sveti-duh-120-m2-dvirtazni-atraktivni-stan-slika-291733685.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291733685",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291733685_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2304883",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_11",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_294945711_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/zagreb-trnsko-52-m2-parkirno-garazno-mjesto-novogradnja-slika-294945711.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "294945711",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_294945711_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_295098388_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-potpuno-namjesten-zagreb-mlinovi-60.00-m2-slika-295098388.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "295098388",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_295098388_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3234364",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_12",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_295100075_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/vrbani-moderan-3-sob-stan-slika-295100075.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "295100075",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_295100075_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "349552",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_13",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_254185971_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-tresnjevka-42.00-m2-novogradnja-slika-254185971.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "254185971",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_254185971_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2542868",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 4 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-4-logo-2542868.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_265926373_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-salata-3-spavace-sobe-slika-265926373.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "265926373",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_265926373_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "987898",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_14",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_293245202_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-maksimir-gornje-svetice-37.00-m2-slika-293245202.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "293245202",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_293245202_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "2841932",
+            "attributes": {
+                "isAdOwnerResidentialSeller": false,
+                "displayName": "Izmi\u0161ljena Agencija 5 d.o.o.",
+                "logoUrl": "https:\/\/www.njuskalo.hr\/logo-140x140\/izmisljeni-5-logo-2841932.jpg?quality=100",
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_272526771_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-3-soban-stan-donji-grad-centar-ulica-baruna-trenka-96-m2-slika-272526771.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "272526771",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_272526771_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-user",
+            "id": "3178943",
+            "attributes": {
+                "isAdOwnerResidentialSeller": true,
+                "displayName": "izmisljeni_korisnik_15",
+                "logoUrl": null,
+                "payprotectAverageRating": null,
+                "payprotectReviewsCount": null
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_290489354_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-precko-60.00-m2-slika-290489354.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "290489354",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_290489354_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_178747741_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/stan-zagreb-donji-grad-vlaska-72.00-m2-slika-178747741.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "178747741",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_178747741_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_291674638_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-3-soban-stan-gornji-grad-ribnjak-ulica-ribnjak-50-m2-slika-291674638.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "291674638",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_291674638_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        },
+        {
+            "type": "ad-image-variation",
+            "id": "image_268375125_variation_big",
+            "attributes": {
+                "url": "https:\/\/www.njuskalo.hr\/image-big\/nekretnine\/najam-3-soban-stan-zagreb-donji-grad-centar-draskoviceva-106-m2-slika-268375125.jpg"
+            }
+        },
+        {
+            "type": "ad-image",
+            "id": "268375125",
+            "relationships": {
+                "originalVariation": [],
+                "browseVariation": {
+                    "data": {
+                        "type": "ad-image-variation",
+                        "id": "image_268375125_variation_big"
+                    }
+                },
+                "browseVariation360x360c": [],
+                "browseVariation200x150": []
+            }
+        }
+    ]
+}
