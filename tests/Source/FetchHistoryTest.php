@@ -39,6 +39,14 @@ final class FetchHistoryTest extends KernelTestCase
         self::assertEquals(new \DateTimeImmutable('2026-12-13 19:30 UTC'), $this->history->watermark($this->place));
     }
 
+    public function testTheWatermarkIsTheNewestOfTheRunsThatSetOne(): void
+    {
+        $this->finished(FetchMode::Newest, RunOutcome::Baseline, '19:30');
+        $this->finished(FetchMode::Newest, RunOutcome::CaughtUp, '20:30');
+
+        self::assertEquals(new \DateTimeImmutable('2026-12-13 20:30 UTC'), $this->history->watermark($this->place));
+    }
+
     public function testEveryCappedRunSinceTheWatermarkMovedAddsPagesToTheNext(): void
     {
         $this->finished(FetchMode::Newest, RunOutcome::Capped, '18:00');
