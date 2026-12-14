@@ -337,7 +337,7 @@ call where two bare strings could be swapped. `ListingData` checks its own value
 3. `listing_raw` is gone. It returns if listings must get new columns after their bodies are removed.
 4. The archive holds names and phone numbers, against rule 6 of NOTES.md, for 30 days by default.
 5. gzip, not zstd.
-6. Token responses and Index's redirect answer are not archived.
+6. Token responses are not archived. Index's redirect answer is, as a response that is not parsed.
 7. An attic is a floor number of 100 or more. Everything that shows a floor has to go through `Labels::FLOORS`.
 8. `priceEur` is a rent for a month. An Index ad with a rent for a day has no price here.
 9. `rooms` is a lower bound, and on Oglasnik it can be half a room less than the title says.

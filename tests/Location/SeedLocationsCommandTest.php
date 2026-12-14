@@ -38,6 +38,7 @@ final class SeedLocationsCommandTest extends KernelTestCase
             [
                 ['oglasnik', '7442', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419'],
                 ['njuskalo', '1153', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419'],
+                ['index', '056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb', 'Grad Zagreb', null, 1, 1, 'osm:n1551865419'],
             ],
             $this->connection->fetchAllNumeric('SELECT s.source, s.external_id, s.name, s.parent_id, s.mapped, s.watched, l.ref FROM source_place s JOIN location l ON l.id = s.location_id ORDER BY s.id'),
         );

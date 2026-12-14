@@ -47,3 +47,13 @@ The values come from Index's own filter options: 31 basement, 1 ground floor, 2 
 With `sortOption` 4 in Zagreb, 27 promoted listings fill all of page 1 and the first 3 places of page 2. The first
 regular listing is on page 2, and after it the order by renewal holds. Page 1 alone never shows a new regular
 listing in Zagreb.
+
+## How the app fetches
+
+`IndexAdapter` asks the search path without a place first. Index answers with the 202 redirect, and the adapter
+follows it once to the path of the place, such as `/nekretnine/najam-stanova/grad-zagreb/pretraga.data`. The run
+archives both responses and parses the second. The adapter keeps the path of each place in the app cache for a day,
+so the next pages and runs go to it directly. Requests are 6 seconds apart.
+
+A run of Zagreb needs 2 pages at least: page 1 has only promoted listings, which never end the paging.
+

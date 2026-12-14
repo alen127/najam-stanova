@@ -169,6 +169,28 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
     }
 
+    public function testAnIndexRunFollowsTheRedirectArchivesBothResponsesAndReadsPastThePromotedPage(): void
+    {
+        self::mockTime('2026-12-14 02:00 UTC');
+        $index = static fn (string $fixture, int $status = 200): \Closure => static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/index/'.$fixture), ['http_code' => $status]);
+        $this->answers = [$index('zagreb-redirect.data', 202), $index('zagreb.data'), $index('zagreb-page-2.data')];
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--pages' => 2]);
+
+        $tester->assertCommandIsSuccessful();
+        self::assertStringContainsString('baseline, pages 1 to 2', $tester->getDisplay());
+        self::assertSame(['/pretraga.data', '/grad-zagreb/pretraga.data', '/grad-zagreb/pretraga.data'], array_map(static fn (string $url): string => substr((string) parse_url($url, \PHP_URL_PATH), 32), $this->requested));
+        self::assertSame(
+            [[202, null, null], [200, '2026-12-14 02:00:06', null], [200, '2026-12-14 02:00:12', null]],
+            $this->connection->fetchAllNumeric('SELECT status, parsed_at, parse_error FROM fetch_response ORDER BY id'),
+            'The redirect is archived and not parsed. Six seconds pass between requests.',
+        );
+        self::assertSame([['baseline', '2026-12-13 20:49:50']], $this->runs(), 'The watermark is the newest listing that is not promoted, all on page 2.');
+        self::assertSame(48, $this->rows('listing'));
+        self::assertSame(48, $this->connection->fetchOne("SELECT COUNT(*) FROM listing l JOIN source_place s ON s.id = l.place_id JOIN source_place district ON district.id = s.parent_id WHERE l.source = 'index' AND district.parent_id IS NOT NULL"), 'Every listing is in a settlement below a district of Zagreb.');
+    }
+
     public function testAnUnknownCityIsRefused(): void
     {
         $tester = $this->tester();

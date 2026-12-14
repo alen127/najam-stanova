@@ -56,7 +56,11 @@ final readonly class FetchList
         try {
             for ($page = $from; $page < $from + $pages; ++$page) {
                 $limiter->reserve()->wait();
-                $responseId = $this->archive->store($runId, $adapter->fetchPage($place, $page), $this->clock->now());
+                $raw = $adapter->fetchPage($place, $page);
+                if (null !== $raw->redirectedFrom) {
+                    $this->archive->store($runId, $raw->redirectedFrom, $this->clock->now());
+                }
+                $responseId = $this->archive->store($runId, $raw, $this->clock->now());
                 $to = $page;
                 $parsed = ($this->apply)($responseId, $this->clock->now());
                 if ($parsed instanceof ParserFailed) {

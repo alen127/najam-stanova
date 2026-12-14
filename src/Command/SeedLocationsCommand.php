@@ -22,6 +22,7 @@ final readonly class SeedLocationsCommand
         'osm:n1551865419' => [
             ['source' => Source::Oglasnik, 'externalId' => '7442', 'name' => 'Grad Zagreb'],
             ['source' => Source::Njuskalo, 'externalId' => '1153', 'name' => 'Grad Zagreb'],
+            ['source' => Source::Index, 'externalId' => '056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb', 'name' => 'Grad Zagreb'],
         ],
     ];
 

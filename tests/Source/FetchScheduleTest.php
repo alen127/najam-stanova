@@ -25,6 +25,7 @@ final class FetchScheduleTest extends KernelTestCase
 
     private const string FETCH_ZAGREB = 'app:fetch oglasnik Zagreb --pages=5';
     private const string FETCH_NJUSKALO_ZAGREB = 'app:fetch njuskalo Zagreb --pages=5';
+    private const string FETCH_INDEX_ZAGREB = 'app:fetch index Zagreb --pages=5';
 
     private MockClock $clock;
 
@@ -45,7 +46,6 @@ final class FetchScheduleTest extends KernelTestCase
     {
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $zagreb = $em->getRepository(Location::class)->findOneBy(['name' => 'Zagreb']) ?? throw new \LogicException();
-        $em->persist(new SourcePlace(Source::Index, null, 'Zagreb', null, $zagreb, watched: true));
         $em->persist(new SourcePlace(Source::Njuskalo, null, 'Zagreb', null, $zagreb));
         $em->flush();
 
@@ -54,7 +54,7 @@ final class FetchScheduleTest extends KernelTestCase
         $fetches = array_filter($runs, static fn (array $run): bool => 'app:archive:purge' !== $run[1]);
         self::assertCount(72, $fetches, 'Three watched places, 24 runs.');
         foreach (array_chunk($fetches, 3) as $hour => [[$at, $first], [$sameAt, $second], [$alsoAt, $third]]) {
-            self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, 'app:fetch index Zagreb --pages=5'], [$first, $second, $third]);
+            self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], [$first, $second, $third]);
             self::assertEquals([$at, $at], [$sameAt, $alsoAt]);
             $fullHour = new \DateTimeImmutable('2026-12-14 13:00 UTC')->modify("+$hour hours");
             self::assertGreaterThanOrEqual($fullHour->modify('-10 minutes'), $at);
@@ -77,7 +77,7 @@ final class FetchScheduleTest extends KernelTestCase
 
     public function testAWorkerThatWasDownRunsTheLastMissedFetchOnceWhenItStartsAgain(): void
     {
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB], array_column($this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 75), 1));
+        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 75), 1));
 
         // The worker stops at 13:15 and starts again at 18:20, with the state that the first one left. The kernel stays
         // up: its shutdown would clear the state, which the test kernel does between tests.
@@ -85,9 +85,9 @@ final class FetchScheduleTest extends KernelTestCase
         $restarted = new MessageGenerator($this->schedule(), 'default', $this->clock);
 
         $missed = $this->runFor($restarted, 0);
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB], array_column($missed, 1), 'Five runs were missed, and the worker runs the last one.');
+        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($missed, 1), 'Five runs were missed, and the worker runs the last one.');
         self::assertGreaterThanOrEqual(new \DateTimeImmutable('2026-12-14 17:50 UTC'), $missed[0][0]);
-        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB], array_column($this->runFor($restarted, 60), 1), 'The next run is on time.');
+        self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($this->runFor($restarted, 60), 1), 'The next run is on time.');
     }
 
     private function schedule(): Schedule
