@@ -1715,8 +1715,8 @@ back byte-equal after 14 minutes. `proto/series.php` will count this over the 24
 
 ### What is archived, and personal data
 
-Archived: every response that `parse()` reads, with any status, so also a block page. Not archived: Njuškalo's
-token response (a credential and no listing), Index's 202 answer that only names the next URL, `Set-Cookie`
+Archived: every response that `parse()` reads, with any status, so also a block page and Index's 202 answer that
+only names the next URL. Not archived: Njuškalo's token response (a credential and no listing), `Set-Cookie`
 headers, and anything of a request. `ResponseArchive` is given a response and nothing else, so a request header or
 a token cannot reach it.
 

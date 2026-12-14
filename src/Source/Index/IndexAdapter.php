@@ -68,6 +68,9 @@ final class IndexAdapter implements SourceAdapter
 
     public function parse(RawResponse $response, SourcePlace $place): ParsedPage
     {
+        if (null !== self::redirect($response)) {
+            return new ParsedPage([], false);
+        }
         // Cloudflare answers a block or a challenge with an HTML page, mostly with 403, 429 or 503.
         if (200 !== $response->status || !str_starts_with($response->body, '[')) {
             throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));

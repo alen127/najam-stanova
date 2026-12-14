@@ -72,7 +72,7 @@ final readonly class FetchList
                 $limiter->reserve()->wait();
                 $raw = $adapter->fetchPage($place, $page);
                 if (null !== $raw->redirectedFrom) {
-                    $this->archive->store($runId, $raw->redirectedFrom, $this->clock->now());
+                    ($this->apply)($this->archive->store($runId, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
                 }
                 $responseId = $this->archive->store($runId, $raw, $this->clock->now());
                 $to = $page;

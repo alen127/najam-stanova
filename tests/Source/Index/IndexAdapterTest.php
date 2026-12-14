@@ -180,6 +180,13 @@ final class IndexAdapterTest extends KernelTestCase
         self::adapter()->parse($challenge, self::zagreb());
     }
 
+    public function testARedirectIsAPageWithoutListings(): void
+    {
+        $redirect = new RawResponse(self::SEARCH.self::QUERY.'%7D', 202, [], (string) file_get_contents(self::FIXTURES.'zagreb-redirect.data'));
+
+        self::assertEquals(new ParsedPage([], false), self::adapter()->parse($redirect, self::zagreb()));
+    }
+
     public function testTheFirstPageFollowsTheRedirectOnceAndTheNextPagesGoToThePathOfThePlace(): void
     {
         $requests = [];

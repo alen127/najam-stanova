@@ -226,9 +226,9 @@ final class FetchCommandTest extends KernelTestCase
         self::assertStringContainsString('baseline, pages 1 to 2', $tester->getDisplay());
         self::assertSame(['/pretraga.data', '/grad-zagreb/pretraga.data', '/grad-zagreb/pretraga.data'], array_map(static fn (string $url): string => substr((string) parse_url($url, \PHP_URL_PATH), 32), $this->requested));
         self::assertSame(
-            [[202, null, null], [200, '2026-12-14 02:00:00', null], [200, '2026-12-14 02:00:00', null]],
+            [[202, '2026-12-14 02:00:00', null], [200, '2026-12-14 02:00:00', null], [200, '2026-12-14 02:00:00', null]],
             $this->connection->fetchAllNumeric('SELECT status, parsed_at, parse_error FROM fetch_response ORDER BY id'),
-            'The redirect is archived and not parsed.',
+            'The redirect is archived and parsed as a page without listings.',
         );
         self::assertSame([['baseline', '2026-12-13 20:49:50']], $this->runs(), 'The watermark is the newest listing that is not promoted, all on page 2.');
         self::assertSame(48, $this->rows('listing'));
