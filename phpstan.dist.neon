@@ -123,3 +123,14 @@ parameters:
             message: 'Foundry resets the test database'
             errorTip: 'Extend KernelTestCase: the FoundryExtension of phpunit.dist.xml resets the database before each of its tests (enabled-auto-reset).'
             errorIdentifier: app.reset
+    disallowedAttributes:
+        -
+            attribute: 'Symfony\Component\DependencyInjection\Attribute\AutowireIterator'
+            message: 'the fetch finds the adapter of a site by its key'
+            errorTip: 'Take #[AutowireLocator(SourceAdapter::class)] ServiceProviderInterface $adapters and call $adapters->get($source->value), as src/Fetch/FetchList.php does.'
+            errorIdentifier: app.adapters
+            disallowParamsAnywhere:
+                -
+                    position: 1
+                    name: tag
+                    value: 'App\Source\SourceAdapter'
