@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Command;
 
+use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Monolog\Handler\TestHandler;
@@ -196,6 +197,29 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([[null, null]], $this->connection->fetchAllNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The page is archived and waits, unparsed.');
         self::assertSame(0, $this->rows('listing'));
         self::assertSame($places, $this->rows('source_place'), 'The places that the page named are not saved either.');
+    }
+
+    public function testAPageThatFindsTheDatabaseBusyEndsTheRunAsFailed(): void
+    {
+        $other = null;
+        $this->answers = [function () use (&$other): MockResponse {
+            $other = SecondConnection::lockedByAnotherProcess($this->connection, 500);
+            $this->connection->executeStatement('PRAGMA busy_timeout = 0');
+
+            return $this->page('zagreb.html')();
+        }];
+
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertIsResource($other);
+        self::assertSame(0, proc_close($other));
+        self::assertSame([['failed', null]], $this->runs(), 'The run is recorded after the other process commits.');
+        $error = $this->connection->fetchOne('SELECT error FROM fetch_run');
+        self::assertIsString($error);
+        self::assertStringContainsString('database is locked', $error);
+        self::assertSame(0, $this->rows('fetch_response'));
     }
 
     public function testASecondRunOfThePlaceIsRefusedWhileTheFirstIsGoing(): void

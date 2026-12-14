@@ -2,6 +2,7 @@
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
+        wrapper_class: App\Doctrine\Connection
         profiling_collect_backtrace: '%kernel.debug%'
     orm:
         validate_xml_mapping: true

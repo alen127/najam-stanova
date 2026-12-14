@@ -25,7 +25,7 @@ final class ConfigureSqlite implements Middleware
                 $connection->exec('PRAGMA foreign_keys = ON');
                 $connection->exec('PRAGMA journal_mode = WAL');
                 $connection->exec('PRAGMA synchronous = NORMAL');
-                $connection->exec('PRAGMA busy_timeout = 5000');
+                $connection->exec('PRAGMA busy_timeout = 15000');
                 // A transaction takes the write lock when it begins, not at its first write. A second writer then
                 // waits for the busy timeout. Without this it reads first and fails at once when it comes to write.
                 $native = $connection->getNativeConnection();

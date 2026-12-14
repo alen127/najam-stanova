@@ -12,9 +12,7 @@ final class SecondConnection
 {
     public static function open(Connection $connection): Connection
     {
-        $path = $connection->getParams()['path'] ?? null;
-        Assert::assertIsString($path, 'The test database is a file.');
-        $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => $path]);
+        $other = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'path' => self::path($connection)]);
         $other->executeStatement('PRAGMA busy_timeout = 0');
 
         return $other;
@@ -28,5 +26,28 @@ final class SecondConnection
         $connection->executeStatement('PRAGMA busy_timeout = 0');
 
         return $other;
+    }
+
+    /**
+     * Another process takes the write lock and commits after $milliseconds. It returns once the lock is taken.
+     *
+     * @return resource the process, for proc_close()
+     */
+    public static function lockedByAnotherProcess(Connection $connection, int $milliseconds): mixed
+    {
+        $code = \sprintf('$db = new PDO(%s); $db->exec("BEGIN IMMEDIATE"); echo "locked\n"; usleep(%d); $db->exec("COMMIT");', var_export('sqlite:'.self::path($connection), true), $milliseconds * 1000);
+        $process = proc_open([\PHP_BINARY, '-r', $code], [1 => ['pipe', 'w']], $pipes);
+        Assert::assertIsResource($process);
+        Assert::assertSame("locked\n", fgets($pipes[1]));
+
+        return $process;
+    }
+
+    private static function path(Connection $connection): string
+    {
+        $path = $connection->getParams()['path'] ?? null;
+        Assert::assertIsString($path, 'The test database is a file.');
+
+        return $path;
     }
 }

@@ -145,7 +145,7 @@ parameters:
                 - 'Doctrine\DBAL\Connection::transactional()'
                 - 'Doctrine\DBAL\Connection::beginTransaction()'
             message: 'Doctrine closes the entity manager when a transaction fails'
-            errorTip: 'Call App\Doctrine\Managers::write(): it gives a new manager after a failure and tries again when SQLite is busy, as src/Fetch/FetchList.php does.'
+            errorTip: 'Call App\Doctrine\Managers::write(): it gives a new manager after a failure, as src/Fetch/FetchList.php does.'
             errorIdentifier: app.transaction
             allowIn:
                 - src/Doctrine/Managers.php

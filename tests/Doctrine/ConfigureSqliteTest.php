@@ -16,7 +16,7 @@ final class ConfigureSqliteTest extends KernelTestCase
         self::assertSame(1, $connection->fetchOne('PRAGMA foreign_keys'));
         self::assertSame('wal', $connection->fetchOne('PRAGMA journal_mode'));
         self::assertSame(1, $connection->fetchOne('PRAGMA synchronous'), 'synchronous = NORMAL');
-        self::assertSame(5000, $connection->fetchOne('PRAGMA busy_timeout'));
+        self::assertSame(15000, $connection->fetchOne('PRAGMA busy_timeout'));
     }
 
     public function testATransactionTakesTheWriteLockWhenItBegins(): void
