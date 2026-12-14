@@ -159,6 +159,9 @@ final class NjuskaloAdapter implements SourceAdapter
         if ($item->isHit() && \is_string($token = $item->get())) {
             return $token;
         }
+        if ('' === $this->clientId || '' === $this->clientSecret) {
+            throw new \LogicException('NJUSKALO_CLIENT_ID and NJUSKALO_CLIENT_SECRET are not set.');
+        }
         $response = $this->send('POST', self::API.'/v2/token', [
             'Authorization' => 'Basic '.base64_encode($this->clientId.':'.$this->clientSecret),
             'Accept' => 'application/json',

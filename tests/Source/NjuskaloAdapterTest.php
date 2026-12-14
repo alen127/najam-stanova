@@ -194,6 +194,20 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(3, $client->getRequestsCount());
     }
 
+    public function testWithoutCredentialsNothingIsSent(): void
+    {
+        $client = new MockHttpClient();
+        $adapter = new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), new MockClock(), '', '', 'app secret');
+
+        try {
+            $adapter->fetchPage(self::zagreb(), 1);
+            self::fail('No error without credentials.');
+        } catch (\LogicException $e) {
+            self::assertSame('NJUSKALO_CLIENT_ID and NJUSKALO_CLIENT_SECRET are not set.', $e->getMessage());
+        }
+        self::assertSame(0, $client->getRequestsCount());
+    }
+
     private static function adapter(HttpClientInterface $client = new MockHttpClient(), MockClock $clock = new MockClock()): NjuskaloAdapter
     {
         return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $clock, 'id', 'secret', 'app secret');
