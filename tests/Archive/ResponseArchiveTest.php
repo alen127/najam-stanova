@@ -6,8 +6,8 @@ namespace App\Tests\Archive;
 
 use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
-use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
+use App\Entity\FetchRun;
 use App\Repository\FetchResponseRepository;
 use App\Source\RawResponse;
 use App\Tests\Factory\FetchRunFactory;
@@ -26,7 +26,7 @@ final class ResponseArchiveTest extends KernelTestCase
     private EntityManagerInterface $em;
     private ResponseArchive $archive;
     private string $dir;
-    private int $runId;
+    private FetchRun $run;
 
     protected function setUp(): void
     {
@@ -35,7 +35,7 @@ final class ResponseArchiveTest extends KernelTestCase
         $this->dir = self::getContainer()->getParameter('app.archive.dir');
         new Filesystem()->remove($this->dir);
 
-        $this->runId = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()])->id ?? throw new \LogicException();
+        $this->run = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()]);
     }
 
     public function testAStoredResponseReadsBackByteForByte(): void
@@ -79,7 +79,7 @@ final class ResponseArchiveTest extends KernelTestCase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        new ResponseArchive(self::getContainer()->get(Managers::class), self::getContainer()->get(FetchResponseRepository::class), new Filesystem(), \dirname(__DIR__, 2).'/public/responses', 30);
+        new ResponseArchive(self::getContainer()->get(EntityManagerInterface::class), self::getContainer()->get(FetchResponseRepository::class), new Filesystem(), \dirname(__DIR__, 2).'/public/responses', 30);
     }
 
     public function testADamagedFileIsReplacedWhenItsBodyComesAgain(): void
@@ -151,14 +151,12 @@ final class ResponseArchiveTest extends KernelTestCase
 
     private function store(RawResponse $raw, string $fetchedAt): FetchResponse
     {
-        return $this->find($this->archive->store($this->runId, $raw, new \DateTimeImmutable($fetchedAt)));
+        return $this->archive->store($this->run, $raw, new \DateTimeImmutable($fetchedAt));
     }
 
-    private function find(FetchResponse|int $response): FetchResponse
+    private function find(FetchResponse $response): FetchResponse
     {
-        $id = $response instanceof FetchResponse ? $response->id : $response;
-
-        return $this->em->find(FetchResponse::class, $id) ?? throw new \LogicException("No response $id.");
+        return $this->em->find(FetchResponse::class, $response->id) ?? throw new \LogicException("No response {$response->id}.");
     }
 
     private function path(string $day, string $body): string

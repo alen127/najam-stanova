@@ -16,19 +16,20 @@ use Doctrine\ORM\EntityManagerInterface;
 final readonly class ListingStore
 {
     public function __construct(
+        private EntityManagerInterface $em,
         private ListingRepository $listings,
         private SourcePlaceRepository $places,
     ) {
     }
 
     /**
-     * It works in the caller's transaction, which also records that the response was parsed.
+     * The caller flushes, so that the listings and the parsed response are written in one transaction.
      *
      * @param list<ListingData> $items
      *
      * @return list<Listing> the listings that did not exist before this call
      */
-    public function save(EntityManagerInterface $em, FetchResponse $response, array $items): array
+    public function save(FetchResponse $response, array $items): array
     {
         $searched = $response->run->place;
         $known = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData $item): string => $item->externalId, $items));
@@ -42,13 +43,13 @@ final readonly class ListingStore
                 $place = null === $ref->externalId
                     ? $byName[$parent][$ref->name] ??= SourcePlace::discovered($parent, $ref)
                     : $byId[$ref->externalId] ??= SourcePlace::discovered($parent, $ref);
-                $em->persist($place);
+                $this->em->persist($place);
             }
             if (isset($known[$item->externalId])) {
                 $known[$item->externalId]->observe($place, $item, $response);
             } else {
                 $new[] = $listing = new Listing($place, $item, $response);
-                $em->persist($listing);
+                $this->em->persist($listing);
             }
         }
 

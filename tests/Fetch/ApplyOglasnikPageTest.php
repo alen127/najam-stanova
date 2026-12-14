@@ -27,7 +27,7 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
         $run = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()]);
         $body = (string) file_get_contents(__DIR__.'/../fixtures/oglasnik/zagreb.html');
-        $response = $archive->store($run->id ?? throw new \LogicException(), new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
+        $response = $archive->store($run, new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
 
         $page = $apply($response, new \DateTimeImmutable('2026-12-13 15:00:01 UTC'));
         self::assertInstanceOf(ParsedPage::class, $page);

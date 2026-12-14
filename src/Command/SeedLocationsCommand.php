@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Doctrine\Managers;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
@@ -26,7 +25,7 @@ use Symfony\Component\TypeInfo\Type;
 final readonly class SeedLocationsCommand
 {
     public function __construct(
-        private Managers $managers,
+        private EntityManagerInterface $em,
         private LocationRepository $locations,
         private SourcePlaceRepository $places,
         /** @var StreamReaderInterface<covariant array<string, mixed>> */
@@ -38,13 +37,13 @@ final readonly class SeedLocationsCommand
 
     public function __invoke(SymfonyStyle $io): int
     {
-        $created = $this->managers->write(function (EntityManagerInterface $em): int {
+        $created = $this->em->wrapInTransaction(function (): int {
             $created = 0;
             foreach (glob($this->directory.'/*.json') ?: [] as $file) {
-                $this->seed($em, $file);
-                $created += \count($em->getUnitOfWork()->getScheduledEntityInsertions());
+                $this->seed($file);
+                $created += \count($this->em->getUnitOfWork()->getScheduledEntityInsertions());
                 // A later file can have the same county, and finds it by its ref.
-                $em->flush();
+                $this->em->flush();
             }
 
             return $created;
@@ -54,46 +53,46 @@ final readonly class SeedLocationsCommand
         return Command::SUCCESS;
     }
 
-    private function seed(EntityManagerInterface $em, string $file): void
+    private function seed(string $file): void
     {
         /** @var LocationFile $data */
         $data = $this->reader->read((string) file_get_contents($file), Type::object(LocationFile::class));
         $elements = $data->elements;
 
-        $county = $this->location($em, LocationKind::County, self::one($file, $elements, LocationKind::County, static fn (OsmElement $e): bool => '4' === self::level($e)), null);
+        $county = $this->location(LocationKind::County, self::one($file, $elements, LocationKind::County, static fn (OsmElement $e): bool => '4' === self::level($e)), null);
         // A city is a relation of admin_level 7, named "Grad Osijek". Zagreb has none: OpenStreetMap draws the City of
         // Zagreb once, as the county. So the city of Zagreb is its place=city node.
-        $city = $this->location($em, LocationKind::City, self::one($file, $elements, LocationKind::City, static fn (OsmElement $e): bool => '7' === self::level($e) || ('node' === $e->type && 'city' === ($e->tags['place'] ?? null))), $county);
+        $city = $this->location(LocationKind::City, self::one($file, $elements, LocationKind::City, static fn (OsmElement $e): bool => '7' === self::level($e) || ('node' === $e->type && 'city' === ($e->tags['place'] ?? null))), $county);
         foreach ($elements as $element) {
             if ('9' === self::level($element)) {
-                $this->location($em, LocationKind::District, $element, $city);
+                $this->location(LocationKind::District, $element, $city);
             }
         }
 
         foreach ($data->sites as $source => $site) {
-            $parent = null === $site->county ? null : $this->place($em, Source::from($source), $site->county, null, $county, false);
-            $this->place($em, Source::from($source), $site->city, $parent, $city, $site->watched);
+            $parent = null === $site->county ? null : $this->place(Source::from($source), $site->county, null, $county, false);
+            $this->place(Source::from($source), $site->city, $parent, $city, $site->watched);
         }
     }
 
-    private function place(EntityManagerInterface $em, Source $source, SitePlace $site, ?SourcePlace $parent, Location $location, bool $watched): SourcePlace
+    private function place(Source $source, SitePlace $site, ?SourcePlace $parent, Location $location, bool $watched): SourcePlace
     {
         $place = $this->places->findOneBy(['source' => $source, 'externalId' => $site->id]);
         if (null === $place) {
-            $em->persist($place = new SourcePlace($source, $site->id, $site->name, $parent, $location));
+            $this->em->persist($place = new SourcePlace($source, $site->id, $site->name, $parent, $location));
         }
         $place->watch($watched);
 
         return $place;
     }
 
-    private function location(EntityManagerInterface $em, LocationKind $kind, OsmElement $element, ?Location $parent): Location
+    private function location(LocationKind $kind, OsmElement $element, ?Location $parent): Location
     {
         $ref = 'osm:'.$element->type[0].$element->id;
         $location = $this->locations->findOneBy(['ref' => $ref]);
         if (null === $location) {
             $name = LocationKind::County === $kind ? $element->tags['name'] : self::shortName($element->tags['name']);
-            $em->persist($location = new Location($kind, $name, $ref, $parent));
+            $this->em->persist($location = new Location($kind, $name, $ref, $parent));
         }
 
         return $location;

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Fetch;
 
 use App\Archive\ResponseArchive;
-use App\Doctrine\Managers;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Repository\FetchRunRepository;
@@ -15,6 +14,7 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
@@ -25,7 +25,8 @@ use Symfony\Contracts\Service\ServiceProviderInterface;
 final readonly class FetchList
 {
     public function __construct(
-        private Managers $managers,
+        private EntityManagerInterface $em,
+        private ManagerRegistry $registry,
         private ResponseArchive $archive,
         private ApplyResponse $apply,
         private FetchRunRepository $runs,
@@ -45,14 +46,8 @@ final readonly class FetchList
     {
         $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
         $watermark = $this->runs->watermark($place);
-        $placeId = $place->id ?? throw new \LogicException('The place is not saved.');
-        $startedAt = $this->clock->now();
-        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $startedAt): int {
-            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), FetchMode::Newest, 1, $startedAt));
-            $em->flush();
-
-            return $run->id ?? throw new \LogicException();
-        });
+        $this->em->persist($run = new FetchRun($place, FetchMode::Newest, 1, $this->clock->now()));
+        $this->em->flush();
 
         $adapter = $this->adapters->get($place->source->value);
         $limiter = $this->sourcePageLimiter->create($place->source->value);
@@ -63,11 +58,11 @@ final readonly class FetchList
                 $limiter->reserve()->wait();
                 $raw = $adapter->fetchPage($place, $page);
                 if (null !== $raw->redirectedFrom) {
-                    ($this->apply)($this->archive->store($runId, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
+                    ($this->apply)($this->archive->store($run, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
                 }
-                $responseId = $this->archive->store($runId, $raw, $this->clock->now());
+                $response = $this->archive->store($run, $raw, $this->clock->now());
                 $to = $page;
-                $parsed = ($this->apply)($responseId, $this->clock->now());
+                $parsed = ($this->apply)($response, $this->clock->now());
                 if ($parsed instanceof ParserFailed) {
                     continue;
                 }
@@ -92,16 +87,16 @@ final readonly class FetchList
         } catch (\Throwable $e) {
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];
             // The run keeps only the message. The trace of a network or database failure cannot be reproduced later.
-            $this->logger->error('Run {run} of {source} {place} failed.', ['run' => $runId, 'source' => $place->source->value, 'place' => $place->name, 'exception' => $e]);
+            $this->logger->error('Run {run} of {source} {place} failed.', ['run' => $run->id, 'source' => $place->source->value, 'place' => $place->name, 'exception' => $e]);
+            // A failed flush closes the manager, or leaves in it the changes that it could not write when BEGIN failed.
+            // resetManager() resets the lazy manager in place, so $this->em and the repositories get the new one.
+            $this->registry->resetManager();
+            $run = $this->em->find(FetchRun::class, $run->id) ?? throw new \LogicException('The run is not saved.');
         }
 
-        $finishedAt = $this->clock->now();
+        $run->finish($outcome, $this->clock->now(), $to, $newest, $error);
+        $this->em->flush();
 
-        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $outcome, $finishedAt, $to, $newest, $error): FetchRun {
-            $run = $em->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId.");
-            $run->finish($outcome, $finishedAt, $to, $newest, $error);
-
-            return $run;
-        });
+        return $run;
     }
 }

@@ -6,7 +6,8 @@ namespace App\Tests\Fetch;
 
 use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
-use App\Doctrine\Managers;
+use App\Entity\FetchResponse;
+use App\Entity\FetchRun;
 use App\Entity\Listing;
 use App\Fetch\ApplyResponse;
 use App\Fetch\ListingStore;
@@ -31,7 +32,7 @@ final class ApplyResponseTest extends KernelTestCase
     private JsonAdapter $site;
     private ApplyResponse $apply;
     private string $dir;
-    private int $runId;
+    private FetchRun $run;
 
     protected function setUp(): void
     {
@@ -43,10 +44,10 @@ final class ApplyResponseTest extends KernelTestCase
         new Filesystem()->remove($this->dir);
 
         $place = SourcePlaceFactory::new(['source' => Source::Njuskalo, 'name' => 'Grad Zagreb']);
-        $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
+        $this->run = FetchRunFactory::createOne(['place' => $place]);
 
         $this->site = new JsonAdapter();
-        $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
+        $this->apply = new ApplyResponse($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
     }
 
     public function testANewListingIsSeenAtTheTimeOfItsResponseNotOfTheParsing(): void
@@ -199,7 +200,7 @@ final class ApplyResponseTest extends KernelTestCase
         $this->site->broken = new \UnexpectedValueException('Undefined array key "attributes"');
         $response = $this->respond('10:00', [['id' => 'X', 'price' => 700, 'bumped' => '2026-12-13 09:50 UTC'], ['id' => 'Y', 'price' => 850, 'bumped' => '2026-12-13 09:55 UTC']]);
 
-        self::assertInstanceOf(ParserFailed::class, ($this->apply)($response, new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
+        self::assertInstanceOf(ParserFailed::class, ($this->apply)($this->response($response), new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
         $error = $this->connection->fetchOne('SELECT parse_error FROM fetch_response WHERE id = ?', [$response]);
         self::assertIsString($error);
         self::assertStringContainsString('Undefined array key "attributes"', $error);
@@ -306,14 +307,20 @@ final class ApplyResponseTest extends KernelTestCase
     /** @param list<array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}> $ads */
     private function respond(string $time, array $ads): int
     {
-        return $this->archive->store($this->runId, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("2026-12-13 $time UTC"));
+        return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("2026-12-13 $time UTC"))->id ?? throw new \LogicException();
     }
 
     private function apply(int ...$responses): void
     {
         foreach ($responses as $response) {
-            ($this->apply)($response, new \DateTimeImmutable('2026-12-13 18:00 UTC'));
+            ($this->apply)($this->response($response), new \DateTimeImmutable('2026-12-13 18:00 UTC'));
         }
+    }
+
+    /** By its id, because a test may have cleared the manager. */
+    private function response(int $id): FetchResponse
+    {
+        return $this->em->find(FetchResponse::class, $id) ?? throw new \LogicException("No response $id.");
     }
 
     /** @return array<string, mixed> */

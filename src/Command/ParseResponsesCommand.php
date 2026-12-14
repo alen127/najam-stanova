@@ -54,7 +54,7 @@ final readonly class ParseResponsesCommand
                 continue;
             }
             try {
-                $result = ($this->apply)($response['id'], $this->clock->now());
+                $result = ($this->apply)($this->responses->find($response['id']) ?? throw new \LogicException(), $this->clock->now());
                 if (!$result instanceof ParsedPage) {
                     $errors[$response['id']] = $result->error;
                 } elseif ([] !== $result->skipped) {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Archive\ResponseArchive;
-use App\Doctrine\Managers;
+use App\Entity\FetchRun;
 use App\Fetch\ApplyResponse;
 use App\Fetch\ListingStore;
 use App\Source\RawResponse;
@@ -14,6 +14,7 @@ use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Fetch\JsonAdapter;
 use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
@@ -26,7 +27,7 @@ final class ParseResponsesCommandTest extends KernelTestCase
     private Connection $connection;
     private ResponseArchive $archive;
     private JsonAdapter $site;
-    private int $runId;
+    private FetchRun $run;
 
     protected function setUp(): void
     {
@@ -35,9 +36,9 @@ final class ParseResponsesCommandTest extends KernelTestCase
         $this->archive = $container->get(ResponseArchive::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
 
-        $this->runId = FetchRunFactory::createOne(['place' => SourcePlaceFactory::new(['source' => Source::Njuskalo])])->id ?? throw new \LogicException();
+        $this->run = FetchRunFactory::createOne(['place' => SourcePlaceFactory::new(['source' => Source::Njuskalo])]);
         $this->site = new JsonAdapter();
-        $container->set(ApplyResponse::class, new ApplyResponse($container->get(Managers::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site])));
+        $container->set(ApplyResponse::class, new ApplyResponse($container->get(EntityManagerInterface::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site])));
     }
 
     public function testAResponseThatTheParserFailedOnParsesAfterTheFix(): void
@@ -99,7 +100,7 @@ final class ParseResponsesCommandTest extends KernelTestCase
     /** @param list<array{id: string, price: ?int, bumped?: string, previous?: int}> $ads */
     private function respond(string $time, array $ads, string $day = '2026-12-13'): int
     {
-        return $this->archive->store($this->runId, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("$day $time UTC"));
+        return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("$day $time UTC"))->id ?? throw new \LogicException();
     }
 
     private function parse(string ...$options): CommandTester

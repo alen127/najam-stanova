@@ -140,15 +140,13 @@ parameters:
             errorIdentifier: app.reset
         -
             method:
-                - 'Doctrine\ORM\EntityManagerInterface::wrapInTransaction()'
                 - 'Doctrine\ORM\EntityManagerInterface::beginTransaction()'
                 - 'Doctrine\DBAL\Connection::transactional()'
                 - 'Doctrine\DBAL\Connection::beginTransaction()'
-            message: 'Doctrine closes the entity manager when a transaction fails'
-            errorTip: 'Call App\Doctrine\Managers::write(): it gives a new manager after a failure, as src/Fetch/FetchList.php does.'
+            message: 'a transaction begun by hand must roll back and close the entity manager itself when it fails'
+            errorTip: 'Call flush(): one flush is one transaction. Wrap the flushes that must be written together in EntityManagerInterface::wrapInTransaction(), as src/Command/SeedLocationsCommand.php does.'
             errorIdentifier: app.transaction
             allowIn:
-                - src/Doctrine/Managers.php
                 - tests/*
         -
             method:

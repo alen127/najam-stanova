@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Archive;
 
-use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Repository\FetchResponseRepository;
@@ -20,7 +19,7 @@ use Symfony\Component\Filesystem\Filesystem;
 final readonly class ResponseArchive
 {
     public function __construct(
-        private Managers $managers,
+        private EntityManagerInterface $em,
         private FetchResponseRepository $responses,
         private Filesystem $files,
         #[Autowire(param: 'app.archive.dir')]
@@ -33,18 +32,14 @@ final readonly class ResponseArchive
         }
     }
 
-    /**
-     * The file first, then the row, so a row always has its body. A file without a row is harmless.
-     *
-     * @return int the id of the response
-     */
-    public function store(int $runId, RawResponse $raw, \DateTimeImmutable $now): int
+    /** The file first, then the row, so a row always has its body. A file without a row is harmless. */
+    public function store(FetchRun $run, RawResponse $raw, \DateTimeImmutable $now): FetchResponse
     {
-        $run = $this->managers->current()->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId.");
         // Set-Cookie is a session with the site (Index's `indexoglasi`, Njuškalo's `__uzm*`), not a fact about the response.
         $headers = array_filter($raw->headers, static fn (string $name): bool => 'set-cookie' !== strtolower($name), \ARRAY_FILTER_USE_KEY);
         $sha = hash('sha256', $raw->body);
-        $path = $this->path(new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now));
+        $response = new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now);
+        $path = $this->path($response);
         if (null === $this->verifiedBody($path, $sha)) {
             $this->files->mkdir(\dirname($path), 0700);
             $this->files->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
@@ -52,12 +47,10 @@ final readonly class ResponseArchive
             $this->files->chmod($path, 0600);
         }
 
-        return $this->managers->write(static function (EntityManagerInterface $em) use ($runId, $raw, $headers, $sha, $now): int {
-            $em->persist($response = new FetchResponse($em->find(FetchRun::class, $runId) ?? throw new \LogicException("No run $runId."), $raw->url, $raw->status, $headers, $sha, $now));
-            $em->flush();
+        $this->em->persist($response);
+        $this->em->flush();
 
-            return $response->id ?? throw new \LogicException();
-        });
+        return $response;
     }
 
     /** @throws ArchiveUnreadable */
@@ -82,15 +75,14 @@ final readonly class ResponseArchive
     {
         $before = new \DateTimeImmutable('@'.$now->getTimestamp())->setTime(0, 0)->modify(\sprintf('-%d days', $this->keepDays));
 
-        return $this->managers->write(function () use ($before, $now): int {
-            $responses = $this->responses->findWithBodyFetchedBefore($before);
-            foreach ($responses as $response) {
-                $this->files->remove($this->path($response));
-                $response->purged($now);
-            }
+        $responses = $this->responses->findWithBodyFetchedBefore($before);
+        foreach ($responses as $response) {
+            $this->files->remove($this->path($response));
+            $response->purged($now);
+        }
+        $this->em->flush();
 
-            return \count($responses);
-        });
+        return \count($responses);
     }
 
     private function verifiedBody(string $path, string $sha): ?string
