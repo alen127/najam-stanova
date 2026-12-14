@@ -18,7 +18,6 @@ final class Deadline
      *
      * @throws DeadlineReached before the wait or after it, when the request and its timeout do not fit
      */
-    // @phpstan-ignore shipmonk.deadMethod (the detail adapters call it, units U5 and U6 of docs/plans/detail-plan.md)
     public static function wait(LimiterInterface $limiter, ClockInterface $clock, ?\DateTimeImmutable $deadline, int $timeout): array
     {
         if (null === $deadline) {

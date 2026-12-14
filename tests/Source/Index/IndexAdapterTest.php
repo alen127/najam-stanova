@@ -18,6 +18,7 @@ use App\Source\Source;
 use App\Source\SourceBlocked;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
@@ -219,7 +220,7 @@ final class IndexAdapterTest extends KernelTestCase
 
     private static function adapter(HttpClientInterface $client = new MockHttpClient(), ?RateLimiterFactoryInterface $limiter = null): IndexAdapter
     {
-        return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter());
+        return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), new MockClock());
     }
 
     private static function limiter(?int $tokens = null): RateLimiterFactoryInterface

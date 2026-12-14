@@ -6,6 +6,7 @@ namespace App\Source\Index;
 
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
+use App\Source\Deadline;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
@@ -13,6 +14,7 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -32,6 +34,7 @@ final class IndexAdapter implements SourceAdapter
     private const int NEWEST = 4;
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
+    private const int TIMEOUT = 30;
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -39,6 +42,7 @@ final class IndexAdapter implements SourceAdapter
         private readonly StreamReaderInterface $reader,
         private readonly CacheItemPoolInterface $redirectPaths,
         private readonly RateLimiterFactoryInterface $indexRequestLimiter,
+        private readonly ClockInterface $clock,
     ) {
     }
 
@@ -107,15 +111,15 @@ final class IndexAdapter implements SourceAdapter
         };
     }
 
-    private function get(string $path, ?RawResponse $redirectedFrom = null): RawResponse
+    private function get(string $path, ?RawResponse $redirectedFrom = null, ?\DateTimeImmutable $deadline = null): RawResponse
     {
-        $this->indexRequestLimiter->create()->reserve()->wait();
+        $bound = Deadline::wait($this->indexRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
         $url = self::BASE.$path;
         $response = $this->client->request('GET', $url, [
             'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
             'max_redirects' => 0,
-            'timeout' => 30,
-        ]);
+            'timeout' => self::TIMEOUT,
+        ] + $bound);
 
         return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false), $redirectedFrom);
     }
