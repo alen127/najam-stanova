@@ -138,6 +138,20 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
   except "Video poziv" (1, because `viewViaVideoCall` is `false` on 2). All 820 Index URLs in a copy of the live
   database start with `IndexAdapter::BASE` and end with the listing's id.
 - [x] **U5 Perf:** one `parseDetail()` takes 0.7 ms (median) and 2.4 ms (max) over the 55 responses.
+- [x] **U6 Result:** `NjuskaloAdapter` implements `DetailAdapter`. `fetchDetail()` asks for the classified-page
+  with the list's token, headers and cookies, and each request, a cold token's included, waits through
+  `Deadline::wait()`. `parseDetail()` gives a detail with rooms, point, photos, description and attributes; gone
+  with the same columns for `inactive`, `sold` and `deleted`; `SourceBlocked` for a captcha, a body that is not
+  JSON, a 401, a 403 or a 429; and throws on any other status, an unknown state or another listing's id.
+- [x] **U6 Unit:** 14 new tests (22 cases) in `NjuskaloAdapterTest`, on the fixtures `tests/fixtures/njuskalo/detail/`, with the
+  three deadline cases of design section 8, unit 4: 1 s gives 0 requests, 80 s the token only, 120 s both, each
+  with `max_duration` the time left (91 s, 61 s).
+- [x] **U6 Live:** `php prototype/detail-njuskalo.php parse` over the 18 saved responses: 17 give a detail, the
+  `inactive` one is gone, 0 throw. 46 of 48 counts equal `docs/sources/njuskalo.md`; floor and `published_at` are
+  0. The other 2 are wrong in the docs: the raw responses have "Funkcionalnosti i karakteristike stana:" in 11
+  and "Ostali objekti i površine:" in 9, the docs say 6 and 7. On a copy of the live database, the 3 fixtures
+  stored as detail responses and parsed by `app:responses:parse --pending` wrote 3 `listing_detail` rows.
+- [x] **U6 Perf:** one `parseDetail()` takes 0.7 ms (median) and 1.2 ms (max), 20 runs of each of the 18 responses.
 
 ### U7 Schedule
 
