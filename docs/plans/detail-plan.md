@@ -66,22 +66,28 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U3 The page (review gate)
 
-- [ ] **Depends on:** U1. **Files:** `src/Listing/Effective.php`, `src/Listing/ListingView.php`,
+- [x] **Depends on:** U1. **Files:** `src/Listing/Effective.php`, `src/Listing/ListingView.php`,
   `src/Repository/ListingRepository.php` (`findView()`), `src/Repository/PricePointRepository.php`
   (`findForListing()`), `src/Controller/ListingController.php`, `src/Twig/ListingFormat.php` (`source_label`),
   `templates/listing/show.html.twig`, `templates/components/ListingRow.html.twig`, their tests.
-- [ ] **Change:** design sections 5 and 6. A plain template: its look comes later.
-- [ ] **Result:** a click on a row opens `/oglas/<site>/<id>` with the title, price and its history, rooms,
+- [x] **Change:** design sections 5 and 6. A plain template: its look comes later.
+- [x] **Result:** a click on a row opens `/oglas/<site>/<id>` with the title, price and its history, rooms,
   floor, place, photos, attributes, description, the times and a link to the site. A listing with no detail
   shows the list's data and "Detalji ovog oglasa nisu dohvaćeni.".
-- [ ] **Unit:** design section 8, unit 3.
-- [ ] **Live:** the app of the worktree on its own port, on a copy of the live database after U2's re-parse:
+- [x] **Unit:** design section 8, unit 3.
+- [x] **Live:** the app of the worktree on its own port, on a copy of the live database after U2's re-parse:
   agent-browser opens `/`, clicks an Oglasnik row, a Njuškalo row and an Index row. Pass: each page answers 200
   and shows its title and the link to the site; the Oglasnik page shows a description and photos. Screenshots
-  go to Alen.
-- [ ] **Perf:** `/oglas/<site>/<id>` and `/`, median of 12 requests each, on that app. Pass: the page under
+  go to Alen. Measured: U2 was not on `main` yet, so the copy got 7 `listing_detail` rows built from the samples
+  in `prototype/out/details/` (1 Oglasnik, 3 Njuškalo, 3 Index). The three pages answer 200 with the title and
+  the link; the Oglasnik page shows its description and 16 photos. The browser aborted every request outside
+  the app, so the screenshots show placeholders for the photos.
+- [x] **Perf:** `/oglas/<site>/<id>` and `/`, median of 12 requests each, on that app. Pass: the page under
   50 ms, and `/` within 10 ms of its baseline on the same copy.
+  Measured, after 3 warm-up requests: the three pages 16.4 to 16.7 ms, `/` 28.7 ms against 27.8 ms on `main`.
+  A second round on a busier machine: the pages 16.7 to 27.3 ms, `/` 27.2 ms against 26.9 ms.
 - [ ] **Review:** Alen opens the page from the screenshots or on his laptop. U3 lands after his yes.
+  Alen waived the wait: U3 landed before his review.
 
 ### U4 Detail fetcher
 

@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Controller;
 
 use App\Entity\FetchResponse;
+use App\Entity\Listing;
+use App\Entity\ListingDetail;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
+use App\Source\DetailData;
 use App\Source\PlaceRef;
 use App\Tests\Factory\FetchResponseFactory;
 use App\Tests\Factory\ListingDataFactory;
@@ -16,12 +19,14 @@ use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 
 use function Zenstruck\Foundry\Persistence\save;
 
 final class ListingControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
+    private Listing $tresnjevka;
 
     protected function setUp(): void
     {
@@ -33,7 +38,7 @@ final class ListingControllerTest extends WebTestCase
         $earlier = FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-13 08:00 UTC')]);
         $later = FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-13 20:00 UTC')]);
         $this->listing($centar, $earlier, ['title' => 'Stan u centru', 'priceEur' => 900]);
-        $this->listing($tresnjevka, $later, [
+        $this->tresnjevka = $this->listing($tresnjevka, $later, [
             'title' => 'Garsonijera na Trešnjevci',
             'url' => 'https://oglasnik.hr/stanovi-najam/oglas-2',
             'priceEur' => 450,
@@ -60,7 +65,7 @@ final class ListingControllerTest extends WebTestCase
             ['Garsonijera na Trešnjevci', '450 €', '25 m²', '18,0', 'garsonijera', '1. kat', 'Trešnjevka', 'privatni', 'Oglasnik', '13. 12. 2026. 21:00'],
             $crawler->filter('tbody tr')->first()->filter('td')->slice(1)->each(static fn ($td): string => trim($td->text())),
         );
-        self::assertSame('https://oglasnik.hr/stanovi-najam/oglas-2', $crawler->filter('tbody tr a')->first()->attr('href'));
+        self::assertSame('/oglas/oglasnik/'.$this->tresnjevka->externalId, $crawler->filter('tbody tr a')->first()->attr('href'));
         self::assertSame('https://media.oglasnik.hr/2.jpg', $crawler->filter('tbody tr img')->first()->attr('src'));
         self::assertSame('penthouse', $crawler->filter('tbody tr')->eq(1)->filter('td')->eq(6)->text());
     }
@@ -81,6 +86,87 @@ final class ListingControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testARowOpensThePageOfTheListingWithItsDetail(): void
+    {
+        $this->tresnjevka->observe(
+            $this->tresnjevka->place,
+            ListingDataFactory::createOne(['externalId' => $this->tresnjevka->externalId, 'url' => $this->tresnjevka->url, 'title' => $this->tresnjevka->title, 'priceEur' => 400, 'areaM2' => 25.0, 'rooms' => 0.0]),
+            FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-14 09:00 UTC')]),
+        );
+        save(new ListingDetail($this->tresnjevka, new DetailData(
+            $this->tresnjevka->externalId,
+            description: "Garsonijera blizu tramvaja.\nNema kućnih ljubimaca.",
+            photos: ['https://media.oglasnik.hr/2.jpg', 'https://media.oglasnik.hr/3.jpg'],
+            attributes: [['label' => 'Namještenost', 'values' => ['namješten']], ['label' => 'Dodatno', 'values' => ['balkon', 'lift']]],
+            rooms: 1.0,
+        ), FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-14 09:05 UTC')])));
+
+        $this->client->request('GET', '/');
+        $crawler = $this->client->clickLink('Garsonijera na Trešnjevci');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Garsonijera na Trešnjevci');
+        self::assertSame('https://oglasnik.hr/stanovi-najam/oglas-2', $crawler->selectLink('Otvori izvorni oglas (Oglasnik)')->attr('href'));
+        self::assertSame(
+            ['Cijena' => '400 €', 'Prijašnja cijena' => '450 €', 'Površina' => '25 m²', '€/m²' => '16,0', 'Sobe' => '1', 'Kvart' => 'Trešnjevka', 'Izvor' => 'Oglasnik'],
+            array_intersect_key($this->terms($crawler->filter('dl.facts')), array_flip(['Cijena', 'Prijašnja cijena', 'Površina', '€/m²', 'Sobe', 'Kvart', 'Izvor'])),
+        );
+        self::assertSame(['Namještenost' => 'namješten', 'Dodatno' => 'balkon, lift'], $this->terms($crawler->filter('.attributes dl')));
+        self::assertSame("Garsonijera blizu tramvaja.<br>\nNema kućnih ljubimaca.", trim($crawler->filter('.description p')->html()));
+        self::assertSame(['https://media.oglasnik.hr/2.jpg', 'https://media.oglasnik.hr/3.jpg'], $crawler->filter('.photos img')->each(static fn ($img): ?string => $img->attr('src')));
+        self::assertSame(
+            ['13. 12. 2026. 21:00 450 €', '14. 12. 2026. 10:00 400 €'],
+            $crawler->filter('.prices tr')->each(static fn ($tr): string => $tr->text()),
+        );
+        self::assertSelectorTextContains('main', 'Detalji dohvaćeni 14. 12. 2026. 10:05.');
+        self::assertSelectorTextNotContains('main', 'nisu dohvaćeni');
+    }
+
+    public function testAListingWithoutADetailShowsTheListsData(): void
+    {
+        $crawler = $this->client->request('GET', '/oglas/oglasnik/'.$this->tresnjevka->externalId);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('main', 'Detalji ovog oglasa nisu dohvaćeni.');
+        self::assertSame('garsonijera', $this->terms($crawler->filter('dl.facts'))['Sobe']);
+        self::assertSame(['https://media.oglasnik.hr/2.jpg'], $crawler->filter('.photos img')->each(static fn ($img): ?string => $img->attr('src')));
+        self::assertCount(0, $crawler->filter('.prices'));
+    }
+
+    public function testAGoneListingSaysSo(): void
+    {
+        save(new ListingDetail(
+            $this->tresnjevka,
+            new DetailData($this->tresnjevka->externalId, gone: true),
+            FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-14 09:05 UTC')]),
+        ));
+
+        $this->client->request('GET', '/oglas/oglasnik/'.$this->tresnjevka->externalId);
+
+        self::assertSelectorTextContains('main', 'Oglas više nije objavljen na izvoru (stanje od 14. 12. 2026. 10:05).');
+    }
+
+    public function testAnUnknownListingOrSiteIsNotFound(): void
+    {
+        $this->client->request('GET', '/oglas/njuskalo/'.$this->tresnjevka->externalId);
+        self::assertResponseStatusCodeSame(404);
+
+        $this->client->request('GET', '/oglas/oglasnik/1');
+        self::assertResponseStatusCodeSame(404);
+
+        $this->client->request('GET', '/oglas/ebay/'.$this->tresnjevka->externalId);
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    /** @return array<string, string> */
+    private function terms(Crawler $dl): array
+    {
+        return array_combine(
+            $dl->filter('dt')->each(static fn ($dt): string => trim($dt->text())),
+            $dl->filter('dd')->each(static fn ($dd): string => trim($dd->text())),
+        );
+    }
+
     /** @return list<string> */
     private function titles(): array
     {
@@ -88,8 +174,8 @@ final class ListingControllerTest extends WebTestCase
     }
 
     /** @param array<string, mixed> $data */
-    private function listing(SourcePlace $place, FetchResponse $response, array $data): void
+    private function listing(SourcePlace $place, FetchResponse $response, array $data): Listing
     {
-        ListingFactory::createOne(['place' => $place, 'response' => $response, 'data' => ListingDataFactory::new($data)]);
+        return ListingFactory::createOne(['place' => $place, 'response' => $response, 'data' => ListingDataFactory::new($data)]);
     }
 }

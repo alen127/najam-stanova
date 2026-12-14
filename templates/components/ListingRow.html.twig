@@ -5,7 +5,7 @@
             <img src="{{ listing.photoUrl }}" alt="" width="120" height="90" loading="lazy" referrerpolicy="no-referrer">
         {% endif %}
     </td>
-    <td class="title"><a href="{{ listing.url }}" rel="noreferrer">{{ listing.title }}</a></td>
+    <td class="title"><a href="{{ path('listing', {source: listing.source.value, externalId: listing.externalId}) }}">{{ listing.title }}</a></td>
     <td class="num">{{ listing.priceEur is null ? '' : listing.priceEur|number_format ~ ' €' }}</td>
     <td class="num">{{ listing.areaM2 is null ? '' : listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) ~ ' m²' }}</td>
     <td class="num">{{ listing.priceEur is null or listing.areaM2 is null ? '' : (listing.priceEur / listing.areaM2)|number_format(1) }}</td>
@@ -13,6 +13,6 @@
     <td class="nowrap">{{ listing.floor is null or listing.floorTo is null ? '' : listing.floor|floor_label(listing.floorTo) }}</td>
     <td>{{ listing.place.parent ? listing.place.name }}</td>
     <td>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</td>
-    <td>{{ {oglasnik: 'Oglasnik', index: 'Index oglasi', njuskalo: 'Njuškalo'}[listing.source.value] }}</td>
+    <td>{{ listing.source|source_label }}</td>
     <td class="muted nowrap">{{ listing.firstSeenAt|date('j. n. Y. H:i') }}</td>
 </tr>

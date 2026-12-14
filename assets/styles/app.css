@@ -16,3 +16,10 @@ td.title a:visited { color: #6a3fb5; }
 .muted { color: #5b6573; }
 .nowrap { white-space: nowrap; }
 nav { display: flex; gap: 1.5rem; align-items: center; }
+main { padding: 0 1.25rem 1.25rem; max-width: 60rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+dt { color: #5b6573; }
+dd { margin: 0; }
+.photos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.photos h2 { flex-basis: 100%; }
+.photos img { display: block; height: auto; }

@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Listing;
+use App\Entity\ListingDetail;
+use App\Entity\LocationPrecision;
+use App\Listing\Effective;
 use App\Listing\ListingSort;
+use App\Listing\ListingView;
 use App\Listing\SortDirection;
 use App\Source\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -14,8 +18,12 @@ use Doctrine\Persistence\ManagerRegistry;
 /** @extends ServiceEntityRepository<Listing> */
 final class ListingRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry, private readonly LocationRepository $locations)
-    {
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly LocationRepository $locations,
+        private readonly ListingDetailRepository $details,
+        private readonly PricePointRepository $prices,
+    ) {
         parent::__construct($registry, Listing::class);
     }
 
@@ -69,5 +77,46 @@ final class ListingRepository extends ServiceEntityRepository
             ->getResult();
 
         return $listings;
+    }
+
+    public function findView(Source $source, string $externalId): ?ListingView
+    {
+        /** @var ?array{0: Listing, rooms: ?float, floor: ?float, floorTo: ?float, lat: ?float, lon: ?float, locationPrecision: ?string, publishedAt: ?string} $row */
+        $row = $this->createQueryBuilder('l')
+            ->join('l.place', 'p')
+            ->leftJoin(ListingDetail::class, 'd', 'WITH', 'd.listing = l')
+            ->addSelect(
+                'p',
+                Effective::ROOMS.' AS rooms',
+                Effective::FLOOR.' AS floor',
+                Effective::FLOOR_TO.' AS floorTo',
+                Effective::LAT.' AS lat',
+                Effective::LON.' AS lon',
+                Effective::LOCATION_PRECISION.' AS locationPrecision',
+                Effective::PUBLISHED_AT.' AS publishedAt',
+            )
+            ->where('l.source = :source')
+            ->andWhere('l.externalId = :externalId')
+            ->setParameter('source', $source)
+            ->setParameter('externalId', $externalId)
+            ->getQuery()
+            ->getOneOrNullResult();
+        if (null === $row) {
+            return null;
+        }
+        $listing = $row[0];
+
+        return new ListingView(
+            $listing,
+            $this->details->findOneBy(['listing' => $listing]),
+            $row['rooms'],
+            $row['floor'],
+            $row['floorTo'],
+            $row['lat'],
+            $row['lon'],
+            null === $row['locationPrecision'] ? null : LocationPrecision::from($row['locationPrecision']),
+            null === $row['publishedAt'] ? null : new \DateTimeImmutable($row['publishedAt'], new \DateTimeZone('UTC')),
+            $this->prices->findForListing($listing),
+        );
     }
 }

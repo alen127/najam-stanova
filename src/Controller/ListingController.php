@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Listing\ListingSort;
 use App\Listing\SortDirection;
 use App\Repository\ListingRepository;
+use App\Source\Source;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
@@ -35,5 +36,13 @@ final class ListingController extends AbstractController
             'page' => $page,
             'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
         ]);
+    }
+
+    #[Route('/oglas/{source}/{externalId}', name: 'listing')]
+    public function show(ListingRepository $repository, Source $source, string $externalId): Response
+    {
+        $view = $repository->findView($source, $externalId) ?? throw $this->createNotFoundException();
+
+        return $this->render('listing/show.html.twig', ['view' => $view]);
     }
 }

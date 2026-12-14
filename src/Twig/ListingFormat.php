@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use App\Source\Labels;
+use App\Source\Source;
 use Twig\Attribute\AsTwigFilter;
 
 final class ListingFormat
@@ -27,6 +28,16 @@ final class ListingFormat
             0.0 === $rooms => 'garsonijera',
             5.0 <= $rooms => '5+',
             default => str_replace('.', ',', (string) $rooms),
+        };
+    }
+
+    #[AsTwigFilter('source_label')]
+    public function source(Source $source): string
+    {
+        return match ($source) {
+            Source::Oglasnik => 'Oglasnik',
+            Source::Index => 'Index oglasi',
+            Source::Njuskalo => 'Njuškalo',
         };
     }
 }
