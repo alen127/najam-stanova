@@ -8,9 +8,8 @@ use App\Source\PlaceRef;
 use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
 
 /**
- * An ad of Index's list, as the decoded turbo-stream gives it: the fields the adapter reads, of some fifty.
- * JsonStreamer fills the properties without a constructor. A property whose key is missing stays uninitialized,
- * and reading it throws.
+ * The fields the adapter reads, of some fifty. A property whose key is missing stays uninitialized, and reading
+ * it throws.
  */
 #[JsonStreamable(asList: false)]
 final class Ad

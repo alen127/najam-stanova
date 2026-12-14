@@ -21,7 +21,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-/** Fetches pages of the list of one watched place. Every page is stored before it is parsed. */
+/** Every page is stored before it is parsed. */
 final readonly class FetchList
 {
     public function __construct(
@@ -41,10 +41,6 @@ final readonly class FetchList
     /** After capped runs, a run may read this many times its page limit to reach the watermark. */
     private const int MOST_PAGES_PER_LIMIT = 2;
 
-    /**
-     * From page 1 down to the watermark, $pages at most, or more after capped runs. The watermark moves only when the run reached it or the
-     * last page. The first run of a place has none to reach and sets it.
-     */
     public function newest(SourcePlace $place, int $pages): FetchRun
     {
         $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);

@@ -6,7 +6,7 @@ namespace App\Fetch;
 
 enum FetchMode: string
 {
-    /** From page 1 down to the watermark. Only this mode moves the watermark. */
+    /** From page 1 down to the watermark. */
     case Newest = 'newest';
     /**
      * A number of pages from where the last reconcile run stopped, whatever is known already. It is the only way an

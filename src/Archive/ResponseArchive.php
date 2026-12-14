@@ -35,8 +35,6 @@ final readonly class ResponseArchive
 
     /**
      * The file first, then the row, so a row always has its body. A file without a row is harmless.
-     * The name is the hash of the body: storing the same body twice on one day writes one file. A file that is
-     * there but does not hold that body is written again.
      *
      * @return int the id of the response
      */
@@ -75,8 +73,8 @@ final readonly class ResponseArchive
     }
 
     /**
-     * Retention: removes the bodies of the days that ended more than $keepDays ago. Whole days, because the
-     * responses of a day can share a file. The rows stay, marked: listings and prices refer to them for their order.
+     * Whole days, because the responses of a day can share a file. The rows stay: listings and prices refer to
+     * them for their order.
      *
      * @return int how many responses lost their body
      */

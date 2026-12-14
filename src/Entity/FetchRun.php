@@ -10,14 +10,14 @@ use App\Repository\FetchRunRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/** One attempt to fetch pages of one place from one site. Rows are never changed after finish(). */
+/** Rows are never changed after finish(). */
 #[ORM\Entity(repositoryClass: FetchRunRepository::class)]
 class FetchRun
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
-    /** The last page that was fetched. Null: none. The next reconcile run goes on from here. */
+    /** The last page that was fetched. Null: none. */
     #[ORM\Column(nullable: true)]
     public private(set) ?int $toPage = null;
 
@@ -45,7 +45,6 @@ class FetchRun
         public private(set) SourcePlace $place,
         #[ORM\Column(length: 16, enumType: FetchMode::class)]
         public private(set) FetchMode $mode,
-        /** The first page of the run: 1 in the Newest mode. */
         #[ORM\Column]
         public private(set) int $fromPage,
         #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]

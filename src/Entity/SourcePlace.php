@@ -22,7 +22,6 @@ class SourcePlace
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
-    /** The narrowest location of ours that contains this place. */
     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'source_place_location')]
     public private(set) Location $location;
 
@@ -63,7 +62,6 @@ class SourcePlace
         return $place;
     }
 
-    /** Every listing of this place, and of the unmapped places below it, is in $location from now on. */
     public function mapTo(Location $location): void
     {
         $this->mapped = true;
@@ -75,7 +73,7 @@ class SourcePlace
         $this->watched = $watched;
     }
 
-    /** How deep the place sits in the site's tree. 0 is the site's county level. */
+    /** 0 is the site's county level. */
     public function depth(): int
     {
         return null === $this->parent ? 0 : 1 + $this->parent->depth();

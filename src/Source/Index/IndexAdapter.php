@@ -143,7 +143,6 @@ final class IndexAdapter implements SourceAdapter
         if ($places[$searched->depth()]->externalId !== $searched->externalId) {
             throw new \UnexpectedValueException('The ad is not in the place that was searched.');
         }
-        // A point outside Croatia is a placeholder: (1, 1) was seen.
         $point = null !== $ad->latitude && null !== $ad->longitude && ListingData::isInCroatia($ad->latitude, $ad->longitude);
         $area = $ad->summary->area;
 
@@ -171,10 +170,6 @@ final class IndexAdapter implements SourceAdapter
         );
     }
 
-    /**
-     * priceEur is a rent for a month. Index also has rents for a day ("80 €/dan"), told apart by rentPriceType:
-     * 1 is a month. Anything else is not a monthly price, and neither is the placeholder 1.
-     */
     private static function monthly(float $price, int $rentPriceType): ?int
     {
         return 1 === $rentPriceType && $price > 1 ? (int) round($price) : null;

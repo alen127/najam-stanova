@@ -8,7 +8,6 @@ final class AdAttributes
 {
     public string $title;
     public string $webUrl;
-    /** "settlement - level above", such as "Vrbani - Trešnjevka - Jug": the level above can hold " - " itself. */
     public string $location;
     /** In euros. 1 when the seller left the price empty. Null is allowed for a price on request, never seen yet. */
     public int|float|null $price;

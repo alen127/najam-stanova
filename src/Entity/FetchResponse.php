@@ -26,7 +26,6 @@ class FetchResponse
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public private(set) ?string $parseError = null;
 
-    /** When retention removed the body. The response can then not be parsed again. */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $purgedAt = null;
 
@@ -53,8 +52,7 @@ class FetchResponse
     }
 
     /**
-     * The order in which the responses were fetched. Two responses of one second are told apart by their ids,
-     * which the database gives in the order of storing.
+     * Two responses of one second are told apart by their ids, which the database gives in the order of storing.
      *
      * @return array{int, ?int}
      */

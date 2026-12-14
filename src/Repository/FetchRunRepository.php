@@ -11,11 +11,7 @@ use App\Fetch\RunOutcome;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * The state of the fetch. All of it is read from fetch_run: no row is ever updated to hold state.
- *
- * @extends ServiceEntityRepository<FetchRun>
- */
+/** @extends ServiceEntityRepository<FetchRun> */
 final class FetchRunRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
@@ -23,7 +19,6 @@ final class FetchRunRepository extends ServiceEntityRepository
         parent::__construct($registry, FetchRun::class);
     }
 
-    /** The watermark of a place: where a run in the Newest mode may stop. Null before the first run that set one. */
     public function watermark(SourcePlace $place): ?\DateTimeImmutable
     {
         $newest = $this->createQueryBuilder('r')
@@ -37,9 +32,8 @@ final class FetchRunRepository extends ServiceEntityRepository
     }
 
     /**
-     * How many runs in the Newest mode have ended at the page limit since the watermark last moved. Each of them
-     * left the listings between the limit and the watermark unread. More than one in a row means that the limit
-     * is too low for what the site publishes between two runs.
+     * Each capped run left the listings between the page limit and the watermark unread. More than one in a row
+     * means that the limit is too low for what the site publishes between two runs.
      */
     public function cappedInARow(SourcePlace $place): int
     {
@@ -69,7 +63,6 @@ final class FetchRunRepository extends ServiceEntityRepository
         return $capped;
     }
 
-    /** The page limit for the next run in the Newest mode: one more $base for every capped run, so that it gets there. */
     public function pagesFor(SourcePlace $place, int $base, int $most): int
     {
         return min($most, $base * (1 + $this->cappedInARow($place)));

@@ -72,7 +72,6 @@ class Listing
     #[ORM\Column(nullable: true)]
     public private(set) ?float $floorTo;
 
-    /** The point of the flat as the list gives it, with $lon and $locationPrecision or not at all. */
     #[ORM\Column(nullable: true)]
     public private(set) ?float $lat;
 
@@ -108,7 +107,6 @@ class Listing
     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
     public private(set) FetchResponse $lastResponse;
 
-    /** The first response that has the listing. Its times are those of the response, not of the parsing. */
     public function __construct(SourcePlace $place, ListingData $data, FetchResponse $response)
     {
         $this->source = $place->source;

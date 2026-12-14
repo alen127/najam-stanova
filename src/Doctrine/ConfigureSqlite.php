@@ -10,10 +10,9 @@ use Doctrine\DBAL\Driver\Middleware;
 use Doctrine\DBAL\Driver\Middleware\AbstractDriverMiddleware;
 
 /**
- * What every connection to the SQLite file needs. The fetch writes while requests read:
- * WAL lets them, NORMAL is the durability that WAL is meant to run with, and a writer waits for a lock for
- * five seconds before it fails. SQLite checks foreign keys only when a connection asks for it.
- * The transaction mode is an attribute of PHP's SQLite driver. The PHP 8.6 of the image has it.
+ * The fetch writes while requests read: WAL lets them, and NORMAL is the durability that WAL is meant to run with.
+ * SQLite checks foreign keys only when a connection asks for it. The transaction mode is an attribute of PHP's
+ * SQLite driver, not a pragma.
  */
 final class ConfigureSqlite implements Middleware
 {

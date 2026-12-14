@@ -22,7 +22,6 @@ final readonly class ListingStore
     }
 
     /**
-     * Brings the listings up to date with one parsed response, for the place the response was fetched for.
      * It works in the caller's transaction, which also records that the response was parsed.
      *
      * @param list<ListingData> $items

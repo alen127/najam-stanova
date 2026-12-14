@@ -90,7 +90,6 @@ final class OglasnikAdapter implements SourceAdapter
                 $params[$param->slug] = $param->value;
             }
         }
-        // `location` is the whole path from the country down, with ids. What follows the searched place is ours to keep.
         $places = null;
         foreach ($ad->location as $location) {
             if (null !== $places) {
@@ -124,7 +123,6 @@ final class OglasnikAdapter implements SourceAdapter
             // `publish` is not the first publication: it equals `sort_date`, or is some hours before it, also on old ids.
             publishedAt: null,
             bumpedAt: new \DateTimeImmutable('@'.$ad->sortDate),
-            // "premium" ads lead the page, out of date order.
             promoted: 'osnovni' !== $ad->product,
         );
     }

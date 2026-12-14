@@ -8,9 +8,8 @@ use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
 use Symfony\Component\JsonStreamer\Attribute\StreamedName;
 
 /**
- * An ad of Oglasnik's list, as the React data of the page gives it: the fields the adapter reads, of some thirty.
- * JsonStreamer fills the properties without a constructor. A property whose key is missing stays uninitialized,
- * and reading it throws.
+ * The fields the adapter reads, of some thirty. A property whose key is missing stays uninitialized, and reading
+ * it throws.
  */
 #[JsonStreamable(asList: false)]
 final class Ad

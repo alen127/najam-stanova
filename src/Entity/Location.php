@@ -24,7 +24,6 @@ class Location
         public private(set) LocationKind $kind,
         #[ORM\Column]
         public private(set) string $name,
-        /** The key of the import: "osm:r3173895", "osm:w1070593462", "osm:n4749133276", "manual:zagreb-okolica". */
         #[ORM\Column(unique: true)]
         public private(set) string $ref,
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]
