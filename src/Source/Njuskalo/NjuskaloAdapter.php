@@ -44,7 +44,6 @@ final class NjuskaloAdapter implements SourceAdapter
         private readonly HttpClientInterface $client,
         private readonly StreamReaderInterface $reader,
         private readonly CacheItemPoolInterface $cache,
-        /** Spaces the requests, the token included: config/packages/rate_limiter.yaml */
         private readonly RateLimiterFactoryInterface $njuskaloRequestLimiter,
         #[Autowire('%env(NJUSKALO_CLIENT_ID)%')]
         private readonly string $clientId,
@@ -198,7 +197,7 @@ final class NjuskaloAdapter implements SourceAdapter
         $this->njuskaloRequestLimiter->create()->reserve()->wait();
         $jar = $this->cache->getItem('njuskalo.cookies');
         /** @var array<string, string> $cookies */
-        $cookies = $jar->isHit() && \is_array($jar->get()) ? $jar->get() : [];
+        $cookies = $jar->isHit() ? $jar->get() : [];
         // The app sends the Android ID. One made-up value per installation, the same in every run.
         $headers['X-Fingerprint'] = substr(hash('sha256', 'njuskalo-fingerprint '.$this->secret), 0, 16);
         $headers['User-Agent'] = self::USER_AGENT;

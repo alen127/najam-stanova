@@ -30,8 +30,7 @@ final class FetchScheduleTest extends KernelTestCase
         $clock = self::mockTime('2026-12-14 12:00 UTC');
         \assert($clock instanceof MockClock);
         $this->clock = $clock;
-        $container = self::getContainer();
-        $container->get('cache.scheduler')->clear();
+        self::getContainer()->get('cache.scheduler')->clear();
         ZagrebStory::load();
     }
 

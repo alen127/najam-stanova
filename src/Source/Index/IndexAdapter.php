@@ -39,7 +39,6 @@ final class IndexAdapter implements SourceAdapter
         private readonly StreamReaderInterface $reader,
         /** The path of each place, from the redirect of the search, so that the next pages and runs skip it. */
         private readonly CacheItemPoolInterface $paths,
-        /** Spaces the requests, the redirect included: config/packages/rate_limiter.yaml */
         private readonly RateLimiterFactoryInterface $indexRequestLimiter,
     ) {
     }

@@ -14,6 +14,7 @@ use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
 use App\Source\SourceBlocked;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -142,7 +143,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         yield 'a captcha in JSON' => [new RawResponse('https://iapi.njuskalo.hr/', 200, self::JSON, '{"captchaUrl":"https://validate.perfdrive.com/"}')];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('blocks')]
+    #[DataProvider('blocks')]
     public function testABlockThrowsSourceBlocked(RawResponse $block): void
     {
         $this->expectException(SourceBlocked::class);
@@ -196,7 +197,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(3, $client->getRequestsCount());
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('notATokenWith200')]
+    #[DataProvider('notATokenWith200')]
     public function testA200TokenResponseWithoutATokenIsABlock(string $body, string $type): void
     {
         $adapter = self::adapter(new MockHttpClient([new MockResponse($body, ['response_headers' => ['Content-Type: '.$type]])]));
