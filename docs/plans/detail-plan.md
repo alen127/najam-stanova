@@ -1,76 +1,141 @@
 # Plan: the detail of a listing
 
-The design is `docs/plans/detail-design.md` (design v2). This plan says in which units it is built, in which
-order, and how each unit is verified. Every unit lands on `main` on its own, with `composer check` green.
-Both files are deleted when the last unit has landed and the docs of section 9 of the design are updated.
+What changes: a click on a row of `/` opens our own page of the listing, with what its detail says. Index and
+Njuškalo get one detail request for each new listing. Oglasnik's details come from the list pages that are
+archived already, with no request. The design is `docs/plans/detail-design.md` (design v2). Both files are
+deleted when D is done and the docs of section 9 of the design are updated.
+
+Every unit lands on `main` on its own, with `composer check` green. A unit is done when its Unit, Live and Perf
+boxes are checked. The parallel units are built by one worker each, in its own worktree, following the pstack
+Feature playbook.
 
 ## Order and dependencies
 
 ```text
-R (refactor, running) ──> U1 contract ──┬──> U2 Oglasnik details ─────────┐
-                                        ├──> U3 page ─────────────────────┤
-                                        ├──> U4 detail fetcher ──> U7 schedule ──> I interrogate ──> D deploy
-                                        ├──> U5 Index detail ─────────────┤
-                                        └──> U6 Njuškalo detail ──────────┘
+U1 contract ──┬──> U2 Oglasnik details ─────────────────────┐
+              ├──> U3 page (review gate) ───────────────────┤
+              ├──> U4 detail fetcher ──> U7 schedule ───────┼──> I interrogate ──> D deploy (Alen's go)
+              ├──> U5 Index detail ─────────────────────────┤
+              └──> U6 Njuškalo detail ──────────────────────┘
 ```
 
-- U1 lands alone, because every other unit builds on its types, entities and migration.
-- U2 to U6 run in parallel, one worker each in its own worktree (a swarm). Their files are disjoint (below).
-- U7 needs U4. The interrogate pass covers U4 to U7, the code that sends requests.
-- D is the deploy and the live checks. It waits for Alen's go.
+- U1 lands alone: every other unit builds on its types, entities and migration.
+- U2 to U6 branch from `main` after U1 and run in parallel. Their files are disjoint (below).
+- U7 waits for U4. I covers the diff of U4 to U7, the code that sends requests.
+- U3 waits for Alen's review before it lands, because it changes what a click on a row does.
+
+## Baselines, measured on `main` at 2b7ca9a before the build
+
+- `/` on the running app (dev mode): median 28 ms over 12 requests (min 25, max 38).
+- An hourly batch of list runs, from the first start to the last finish, over the 23 batches in `fetch_run`:
+  median 2.6 min, p90 5.1 min, max 6.9 min.
 
 ## Units
 
 ### U1 Contract
 
-- [ ] Depends on: the refactor on `main` (the names `ResponseParser`, `ListFetcher`, no `Managers`).
-- [ ] Files: `src/Source/DetailData.php`, `src/Source/DetailAdapter.php`, `src/Source/ListingData.php`
+- [ ] **Depends on:** nothing.
+- [ ] **Files:** `src/Source/DetailData.php`, `src/Source/DetailAdapter.php`, `src/Source/ListingData.php`
   (`checkFlat()`), `src/Source/ParsedPage.php`, `src/Entity/ListingDetail.php`, `src/Entity/DetailClaim.php`,
   `src/Entity/FetchResponse.php` (`detailOf`), `src/Entity/Listing.php` (`firstResponse`),
   `src/Fetch/FetchMode.php` (`Detail`), `src/Fetch/ListingStore.php`, `src/Repository/ListingDetailRepository.php`,
   `src/Repository/DetailClaimRepository.php`, one migration, their tests.
-- [ ] Change: design sections 1, 2.1 (the interface only), 4 (the store path), 7.
-- [ ] Verified by: design section 8, unit 1, and the migration check on a copy of the live database.
+- [ ] **Change:** design sections 1, 2.1 (the interface only), 4 (the store path) and 7.
+- [ ] **Result:** the schema has `listing_detail` and `detail_claim`; a response that carries a detail writes one
+  `listing_detail` row; nothing visible changes.
+- [ ] **Unit:** design section 8, unit 1.
+- [ ] **Live:** on a copy of the live database, `doctrine:migrations:migrate` then `doctrine:schema:validate` and
+  `doctrine:migrations:diff`. Pass: validate is OK, the diff is empty, the row counts of every old table are
+  equal before and after, `PRAGMA foreign_key_check` is empty, and the SQL has no `__temp__` table.
+- [ ] **Perf:** `app:responses:parse --all` on that copy. Pass: within 20% of its time on `main` (measured first
+  on the same copy).
 
 ### U2 Oglasnik details
 
-- [ ] Depends on: U1. Files: `src/Source/Oglasnik/`, its tests and fixtures.
-- [ ] Verified by: design section 8, unit 2 (re-parse on a database copy, no request).
+- [ ] **Depends on:** U1. **Files:** `src/Source/Oglasnik/`, its tests and fixtures.
+- [ ] **Change:** design sections 1.4 (the Oglasnik column) and 2.2 (Oglasnik).
+- [ ] **Result:** every Oglasnik listing in a kept list page gets a detail with its description, photos and
+  attributes, with no request.
+- [ ] **Unit:** design section 8, unit 2.
+- [ ] **Live:** on a copy of the live database and archive, `app:responses:parse --all`. Pass: the number of
+  `listing_detail` rows of Oglasnik listings equals the Oglasnik listings that a kept page names, 0 rows are
+  added to `listing`, and 0 requests leave the machine.
+- [ ] **Perf:** the same run. Pass: within 30% of its time on `main` (Oglasnik pages are the slowest to parse).
 
-### U3 The page
+### U3 The page (review gate)
 
-- [ ] Depends on: U1. Files: `src/Listing/Effective.php`, `src/Listing/ListingView.php`,
+- [ ] **Depends on:** U1. **Files:** `src/Listing/Effective.php`, `src/Listing/ListingView.php`,
   `src/Repository/ListingRepository.php` (`findView()`), `src/Repository/PricePointRepository.php`
   (`findForListing()`), `src/Controller/ListingController.php`, `src/Twig/ListingFormat.php` (`source_label`),
   `templates/listing/show.html.twig`, `templates/components/ListingRow.html.twig`, their tests.
-- [ ] Verified by: design section 8, unit 3, and an agent-browser screenshot of an Oglasnik listing's page.
+- [ ] **Change:** design sections 5 and 6. A plain template: its look comes later.
+- [ ] **Result:** a click on a row opens `/oglas/<site>/<id>` with the title, price and its history, rooms,
+  floor, place, photos, attributes, description, the times and a link to the site. A listing with no detail
+  shows the list's data and "Detalji ovog oglasa nisu dohvaćeni.".
+- [ ] **Unit:** design section 8, unit 3.
+- [ ] **Live:** the app of the worktree on its own port, on a copy of the live database after U2's re-parse:
+  agent-browser opens `/`, clicks an Oglasnik row, a Njuškalo row and an Index row. Pass: each page answers 200
+  and shows its title and the link to the site; the Oglasnik page shows a description and photos. Screenshots
+  go to Alen.
+- [ ] **Perf:** `/oglas/<site>/<id>` and `/`, median of 12 requests each, on that app. Pass: the page under
+  50 ms, and `/` within 10 ms of its baseline on the same copy.
+- [ ] **Review:** Alen opens the page from the screenshots or on his laptop. U3 lands after his yes.
 
 ### U4 Detail fetcher
 
-- [ ] Depends on: U1. Files: `src/Fetch/DetailFetcher.php`, `src/Fetch/Deadline.php`,
+- [ ] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`, `src/Fetch/Deadline.php`,
   `src/Fetch/ResponseParser.php` (the detail branch), `src/Repository/FetchRunRepository.php`
   (`cappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
-  their tests (with a fake `DetailAdapter`).
-- [ ] Verified by: design section 8, unit 4. Every request counted with `MockHttpClient`.
+  their tests with a fake `DetailAdapter`.
+- [ ] **Change:** design sections 1.5, 3 and 4 (the detail branch).
+- [ ] **Result:** `app:fetch:details <site> <city> --limit=N --until=<time>` claims and fetches the details of
+  new listings, at most once each, and stops before the deadline.
+- [ ] **Unit:** design section 8, unit 4. Every request counted with `MockHttpClient`.
+- [ ] **Live:** on a copy of the live database, with the fake adapter wired through the test container: a list
+  response that brings 3 new listings, then `app:fetch:details` with `--limit=2`, then again. Pass: 2 requests,
+  then 1, then 0; 3 claims; the run outcomes `capped`, `caught_up`, `caught_up`. No request to a site: the
+  real adapters come with U5 and U6, and their first real requests are in D.
+- [ ] **Perf:** n/a in the build. The request rate is the limiters', measured in D.
 
-### U5 Index detail, U6 Njuškalo detail
+### U5 Index detail and U6 Njuškalo detail
 
-- [ ] Depend on: U1. Files: `src/Source/Index/` or `src/Source/Njuskalo/`, their tests and fixtures from
-  `prototype/out/details/`.
-- [ ] Verified by: design section 8, units 5 and 6, on saved responses. No request in the build.
+- [ ] **Depend on:** U1. **Files:** `src/Source/Index/` or `src/Source/Njuskalo/`, their tests, and fixtures
+  from `prototype/out/details/`.
+- [ ] **Change:** design sections 1.4 and 2.2 for the site.
+- [ ] **Result:** the adapter fetches and parses a detail; a gone ad and a block are told apart.
+- [ ] **Unit:** design section 8, units 5 and 6, on saved responses.
+- [ ] **Live:** `prototype/detail-index.php` or `detail-njuskalo.php` style run over every saved detail sample
+  through the new `parseDetail()`. Pass: every sample parses or is classed gone, unknown or blocked as its
+  status says; 0 throw unexpectedly; the counts per column match the fill rates in `docs/sources/`. No request.
+- [ ] **Perf:** n/a: parsing one detail is a few milliseconds and runs once per listing.
 
 ### U7 Schedule
 
-- [ ] Depends on: U4. Files: `src/Fetch/FetchSchedule.php`, its test, the docs of design section 9.
-- [ ] Verified by: design section 8, unit 7.
+- [ ] **Depends on:** U4. **Files:** `src/Fetch/FetchSchedule.php`, its test, and the docs of design section 9
+  (`docs/architecture.md`, `docs/pravno.md`, `docs/prije-objave.md`, the three `docs/sources/` files).
+- [ ] **Change:** design section 3.3.
+- [ ] **Result:** each hourly batch runs every list first, then the detail runs of Index and Njuškalo, each with
+  `--limit=30` and a deadline one minute before the next batch.
+- [ ] **Unit:** design section 8, unit 7.
+- [ ] **Live:** `debug:scheduler` in the worktree's app lists the batch; one batch run by the worker of the
+  worktree against a copy of the live database, with the detail adapters faked. Pass: the log line has
+  `triggeredAt` and `nextTriggerAt`; every list run starts before the first detail run.
+- [ ] **Perf:** the time from the batch's first list start to its last list finish, in that run. Pass: within
+  the baseline's p90 (5.1 min) plus the fake details' time, and no list run starts after a detail run.
 
 ### I Interrogate
 
-- [ ] `/interrogate` on the diff of U4 to U7, skeptical, no nitpicks. Fixes land before D.
+- [ ] `/interrogate` on the diff of U4 to U7, skeptical, no nitpicks. Each proven finding is fixed by a fresh
+  worker, test first, before D.
 
 ### D Deploy and live checks (Alen's go)
 
-- [ ] Migrate and re-parse in the container; the Oglasnik listings get their details with no request.
-- [ ] `app:fetch:details index zagreb --limit=2` and `app:fetch:details njuskalo zagreb --limit=2`, as design
-  section 8, units 5 and 6 say.
-- [ ] After a day: the four audit queries of design section 8 and the lateness of the list batches.
+- [ ] **Live:** deploy, migrate, `app:responses:parse --all` in the container. Pass: as U2's live box, on the
+  real database.
+- [ ] **Live:** `app:fetch:details index zagreb --limit=2` and `app:fetch:details njuskalo zagreb --limit=2`
+  after a list run that brought new listings. Pass: at most 2 requests each (plus one token or redirect), 6 s
+  and 30 s apart in `fetched_at`, both pages show the detail, and the next hourly Njuškalo list run is not
+  `blocked`.
+- [ ] **Perf:** after 24 hours, the batches' list time against the baseline (p90 5.1 min), how late each batch
+  started (the schedule's log), and the four audit queries of design section 8. Pass: the list time within the
+  baseline, no list run after a detail run of its batch, every audit query as the design says.
