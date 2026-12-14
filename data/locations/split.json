@@ -1,0 +1,276 @@
+{
+  "sites": {
+    "oglasnik": {
+      "county": {
+        "id": "5677",
+        "name": "Splitsko-dalmatinska"
+      },
+      "city": {
+        "id": "5975",
+        "name": "Split"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "county": {
+        "id": "1164",
+        "name": "Splitsko-dalmatinska"
+      },
+      "city": {
+        "id": "1578",
+        "name": "Split"
+      },
+      "watched": false
+    },
+    "index": {
+      "county": {
+        "id": "191f5ede-cf31-4c40-b353-257a9061462e",
+        "name": "Splitsko-dalmatinska"
+      },
+      "city": {
+        "id": "52eb9db8-6dc1-4ed5-acf7-e1669df05240",
+        "name": "Split"
+      },
+      "watched": true
+    }
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:08:50Z",
+    "timestamp_areas_base": "2026-12-13T16:46:33Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 226749,
+      "tags": {
+        "admin_level": "4",
+        "name": "Splitsko-dalmatinska županija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2826807,
+      "tags": {
+        "admin_level": "7",
+        "name": "Grad Split"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10534773,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Split 3"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755282,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Trstenik"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755317,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Visoka"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755318,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Sućidar"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755319,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Lokve"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755320,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Blatine-Škrape"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10959099,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Pujanke"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11164378,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Gripe"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11170076,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Mertojak"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11170102,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Plokite"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11175170,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Bačvice"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11176186,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Lučac-Manuš"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11179668,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Bol"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11208623,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Kocunar"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11208708,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Kman"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11232170,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Ravne njive"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11232230,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Brda"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11270729,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Žnjan"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11349343,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11349760,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Meje"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11384047,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Varoš"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11384236,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Spinut"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11384270,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Lovret"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11509442,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Neslanovac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11509512,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Mejaši"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12109207,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Sirobuja"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12109208,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradski kotar Šine"
+      }
+    }
+  ]
+}

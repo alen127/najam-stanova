@@ -1,0 +1,60 @@
+{
+  "sites": {
+    "oglasnik": {
+      "county": {
+        "id": "6416",
+        "name": "Varaždinska"
+      },
+      "city": {
+        "id": "6679",
+        "name": "Varaždin"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "county": {
+        "id": "1166",
+        "name": "Varaždinska"
+      },
+      "city": {
+        "id": "1638",
+        "name": "Varaždin"
+      },
+      "watched": true
+    },
+    "index": {
+      "county": {
+        "id": "c467424b-456c-4b52-ab98-91403c171311",
+        "name": "Varaždinska"
+      },
+      "city": {
+        "id": "807eafa8-1961-4a33-b76e-f546a88dd8be",
+        "name": "Varaždin"
+      },
+      "watched": true
+    }
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-14T00:33:36Z",
+    "timestamp_areas_base": "2026-12-13T22:12:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 226210,
+      "tags": {
+        "admin_level": "4",
+        "name": "Varaždinska županija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8427892,
+      "tags": {
+        "admin_level": "7",
+        "name": "Grad Varaždin"
+      }
+    }
+  ]
+}

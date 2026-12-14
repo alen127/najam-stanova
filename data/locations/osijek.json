@@ -1,0 +1,180 @@
+{
+  "sites": {
+    "oglasnik": {
+      "county": {
+        "id": "3920",
+        "name": "Osječko-baranjska"
+      },
+      "city": {
+        "id": "4122",
+        "name": "Osijek"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "county": {
+        "id": "1160",
+        "name": "Osječko-baranjska"
+      },
+      "city": {
+        "id": "1451",
+        "name": "Osijek"
+      },
+      "watched": false
+    },
+    "index": {
+      "county": {
+        "id": "3973c61f-599d-472e-b5fa-9a65b98c7932",
+        "name": "Osječko-baranjska"
+      },
+      "city": {
+        "id": "bd972dcf-a9f4-471b-89e5-c0e4c4117f43",
+        "name": "Osijek"
+      },
+      "watched": true
+    }
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:17:01Z",
+    "timestamp_areas_base": "2026-12-13T16:32:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 222646,
+      "tags": {
+        "admin_level": "4",
+        "name": "Osječko-baranjska županija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8309777,
+      "tags": {
+        "admin_level": "7",
+        "name": "Grad Osijek"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8446742,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Novi grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8490111,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Tvrđa"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8786680,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Jug II"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8786734,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Donji grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8786794,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Industrijska četvrt"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8786830,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Gornji grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8786946,
+      "tags": {
+        "admin_level": "9",
+        "name": "Gradska četvrt Retfala"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8787104,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Osijek – lijeva obala"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 8787122,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Cvjetno"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539112,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Josipovac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539113,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Višnjevac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539114,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Brijest"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539115,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Tenja"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539116,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Klisa"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15539117,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Sarvaš"
+      }
+    }
+  ]
+}

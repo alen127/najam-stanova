@@ -70,6 +70,11 @@ class SourcePlace
         $this->moveTo($location);
     }
 
+    public function watch(bool $watched): void
+    {
+        $this->watched = $watched;
+    }
+
     /** How deep the place sits in the site's tree. 0 is the site's county level. */
     public function depth(): int
     {

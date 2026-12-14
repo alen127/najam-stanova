@@ -1,4 +1,27 @@
 {
+  "sites": {
+    "oglasnik": {
+      "city": {
+        "id": "7442",
+        "name": "Grad Zagreb"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "city": {
+        "id": "1153",
+        "name": "Grad Zagreb"
+      },
+      "watched": true
+    },
+    "index": {
+      "city": {
+        "id": "056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb",
+        "name": "Grad Zagreb"
+      },
+      "watched": true
+    }
+  },
   "osm3s": {
     "timestamp_osm_base": "2026-12-13T21:06:50Z",
     "timestamp_areas_base": "2026-12-13T16:32:21Z",

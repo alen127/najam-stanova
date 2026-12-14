@@ -1,0 +1,332 @@
+{
+  "sites": {
+    "oglasnik": {
+      "county": {
+        "id": "4559",
+        "name": "Primorsko-goranska"
+      },
+      "city": {
+        "id": "5027",
+        "name": "Rijeka"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "county": {
+        "id": "1162",
+        "name": "Primorsko-goranska"
+      },
+      "city": {
+        "id": "1511",
+        "name": "Rijeka"
+      },
+      "watched": false
+    },
+    "index": {
+      "county": {
+        "id": "95c57539-6835-4b89-8ddd-a5de2100686e",
+        "name": "Primorsko-goranska"
+      },
+      "city": {
+        "id": "36bd1dbc-f301-4ae7-988e-171765d599f7",
+        "name": "Rijeka"
+      },
+      "watched": true
+    }
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:09:50Z",
+    "timestamp_areas_base": "2026-12-13T16:46:33Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 226452,
+      "tags": {
+        "admin_level": "4",
+        "name": "Primorsko-goranska županija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2260028,
+      "tags": {
+        "admin_level": "7",
+        "name": "Grad Rijeka"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 3398943,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Turnić"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10583684,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Banderovo"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10583893,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Belveder"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10583894,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Brajda-Dolac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10651378,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Brašćine-Pulac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10668159,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Bulevard"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10668160,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Centar-Sušak"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10702822,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Draga"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10713134,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Drenova"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10721979,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Gornja Vežica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10741958,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Gornji Zamet"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10754775,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Grad Trsat"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10755115,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Grbci"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10760682,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Kantrida"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10760724,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Kozala"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10842245,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Krimeja"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10842410,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Luka"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10926263,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Mlaka"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10926391,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Orehovica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10926478,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Pašac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10968373,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Pećine"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 10992575,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Pehlin"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11009806,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Podmurvice"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11010091,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Podvežica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11010093,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Potok"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11041620,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Srdoči"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11041621,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Sveti Kuzam"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11084500,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Sveti Nikola"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11090613,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Svilno"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11090614,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Školjić-Stari grad"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11118567,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Škurinje"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11118568,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Škurinjska Draga"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11118569,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Vojak"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 11118570,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Zamet"
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "sites": {
+    "oglasnik": {
+      "county": {
+        "id": "7149",
+        "name": "Zadarska"
+      },
+      "city": {
+        "id": "7383",
+        "name": "Zadar"
+      },
+      "watched": true
+    },
+    "njuskalo": {
+      "county": {
+        "id": "1169",
+        "name": "Zadarska"
+      },
+      "city": {
+        "id": "1725",
+        "name": "Zadar"
+      },
+      "watched": false
+    },
+    "index": {
+      "county": {
+        "id": "488cb05a-6ead-4858-896b-3aa5721fe41a",
+        "name": "Zadarska"
+      },
+      "city": {
+        "id": "244264d1-e2bf-42f4-8f4d-3a5a2c268133",
+        "name": "Zadar"
+      },
+      "watched": true
+    }
+  },
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T21:18:06Z",
+    "timestamp_areas_base": "2026-12-13T16:32:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "relation",
+      "id": 226726,
+      "tags": {
+        "admin_level": "4",
+        "name": "Zadarska županija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 5404230,
+      "tags": {
+        "admin_level": "7",
+        "name": "Grad Zadar"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12600508,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Arbanasi"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12607282,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Bili brig"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12607283,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Bokanjac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12616056,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Brodarica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12620937,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Crvene kuće"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12621401,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Diklo"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12621402,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Dračevac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12621403,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Jazine I"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12621406,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Jazine II"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12628552,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Maslina"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12628553,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Novi Bokanjac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632262,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Ploča"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632263,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Plovanija"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632264,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Poluotok"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632265,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Puntamika"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632318,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Ričina"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632477,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Sinjoretovo"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632478,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Smiljevac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632479,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Stanovi"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632480,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Vidikovac"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632481,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Višnjik"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 12632482,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mjesni odbor Voštarnica"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15704056,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mali Iž"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 15704057,
+      "tags": {
+        "admin_level": "9",
+        "name": "Mali Iž - Porovac"
+      }
+    }
+  ]
+}

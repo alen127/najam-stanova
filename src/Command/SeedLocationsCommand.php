@@ -19,15 +19,6 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 #[AsCommand('app:locations:seed', 'Create the locations of data/locations/ and the places that the fetch watches')]
 final readonly class SeedLocationsCommand
 {
-    /** Zagreb is at the county level of every site. */
-    private const array WATCHED_PLACES_BY_CITY_REF = [
-        'osm:n1551865419' => [
-            ['source' => Source::Oglasnik, 'externalId' => '7442', 'name' => 'Grad Zagreb'],
-            ['source' => Source::Njuskalo, 'externalId' => '1153', 'name' => 'Grad Zagreb'],
-            ['source' => Source::Index, 'externalId' => '056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb', 'name' => 'Grad Zagreb'],
-        ],
-    ];
-
     public function __construct(
         private EntityManagerInterface $em,
         private LocationRepository $locations,
@@ -57,9 +48,9 @@ final readonly class SeedLocationsCommand
 
     private function seed(string $file): void
     {
-        /** @var array{elements: list<array{type: string, id: int, tags: array<string, string>}>} $osm */
-        $osm = json_decode((string) file_get_contents($file), true, flags: \JSON_THROW_ON_ERROR);
-        $elements = $osm['elements'];
+        /** @var array{sites: array<string, array{county?: array{id: string, name: string}, city: array{id: string, name: string}, watched: bool}>, elements: list<array{type: string, id: int, tags: array<string, string>}>} $data */
+        $data = json_decode((string) file_get_contents($file), true, flags: \JSON_THROW_ON_ERROR);
+        $elements = $data['elements'];
 
         $county = $this->location(LocationKind::County, self::one($file, $elements, LocationKind::County, static fn (array $e): bool => '4' === self::level($e)), null);
         // A city is a relation of admin_level 7, named "Grad Osijek". Zagreb has none: OpenStreetMap draws the City of
@@ -71,11 +62,23 @@ final readonly class SeedLocationsCommand
             }
         }
 
-        foreach (self::WATCHED_PLACES_BY_CITY_REF[$city->ref] ?? [] as ['source' => $source, 'externalId' => $externalId, 'name' => $name]) {
-            if (null === $this->places->findOneBy(['source' => $source, 'externalId' => $externalId])) {
-                $this->em->persist(new SourcePlace($source, $externalId, $name, null, $city, watched: true));
-            }
+        // A site's tree starts at the counties. Where the site has the city below its county, the county is a place too.
+        foreach ($data['sites'] as $source => $site) {
+            $parent = isset($site['county']) ? $this->place(Source::from($source), $site['county'], null, $county, false) : null;
+            $this->place(Source::from($source), $site['city'], $parent, $city, $site['watched']);
         }
+    }
+
+    /** @param array{id: string, name: string} $site */
+    private function place(Source $source, array $site, ?SourcePlace $parent, Location $location, bool $watched): SourcePlace
+    {
+        $place = $this->places->findOneBy(['source' => $source, 'externalId' => $site['id']]);
+        if (null === $place) {
+            $this->em->persist($place = new SourcePlace($source, $site['id'], $site['name'], $parent, $location));
+        }
+        $place->watch($watched);
+
+        return $place;
     }
 
     /** @param array{type: string, id: int, tags: array<string, string>} $element */
