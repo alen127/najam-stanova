@@ -1,45 +1,59 @@
 # Njuškalo
 
-Dvije rute: API Android aplikacije (glavna) i web stranica (rezerva). Obje su iza Radware / ShieldSquare
-zaštite. Kod blokade, captche ili greške autorizacije adapter staje i ne zaobilazi zaštitu.
+`NjuskaloAdapter` reads the API of Njuškalo's Android app, not the website. The API answers typed JSON with
+server-side paging and filters, and its list has the first publication of an ad (`firstCreatedAt`), which the
+website does not show. The API and the website are both behind Radware ShieldSquare. On a block, a captcha or an
+authorization error the adapter stops: it does not work around the protection.
 
-## API Android aplikacije
+## The app API
 
-Aplikacija `com.undabot.android.njuskalo`, verzija 7.21.0g (version code `10005613`). API je JSON:API na
-`https://iapi.njuskalo.hr`, bez certificate pinninga.
+The app is `com.undabot.android.njuskalo`, version 7.21.0g (version code `10005613`), read from its XAPK with
+jadx. The API is JSON:API at `https://iapi.njuskalo.hr/ccapi/`. The app has no certificate pinning. It builds its
+relative routes on `/ccapi/v2/`, and a route written as `/ccapi/v4/...` is absolute.
 
 ### Token
 
-Anonimna sesija preko OAuth client credentials. `client_id` i `client_secret` su ugrađeni u APK; adapter ih
-čita iz konfiguracije, ne iz repozitorija.
+The app opens an anonymous session with OAuth client credentials. The `client_id` and the `client_secret` are
+compiled into the APK. In 7.21.0g they are in the class that defines the production host (`kv0.java` in jadx's
+output; the obfuscated name changes between versions). They go in `.env.local` as `NJUSKALO_CLIENT_ID` and
+`NJUSKALO_CLIENT_SECRET`, never in git.
 
 ```http
 POST /ccapi/v2/token
 Authorization: Basic base64(client_id:client_secret)
+Accept: application/json
 Content-Type: application/x-www-form-urlencoded;charset=UTF-8
 User-Agent: <Android user agent>
-X-Fingerprint: <16 hex znakova>
+X-Fingerprint: <16 hex characters>
 
 grant_type=client_credentials
 ```
 
-Token vrijedi 6 sati (`expires_in` 21600).
+The answer has `access_token`, `token_type: Bearer` and `expires_in: 21600` (six hours). The same route takes
+`grant_type=password` and `refresh_token` for a signed-in user, which browsing does not need.
 
-### Zahtjevi
+### Every request
 
 ```http
 Authorization: Bearer <token>
 Accept: application/vnd.api+json
+Content-Type: application/vnd.api+json
 User-Agent: <Android user agent>
 X-Client-Application-Version: 10005613
-X-Fingerprint: <isti kao za token>
-Cookie: <kolačići iz prethodnih odgovora>
+X-Fingerprint: <the same as for the token>
+Cookie: <the cookies of the earlier answers>
 ```
 
-`X-Fingerprint` je u aplikaciji Android ID. Izmišljena stalna vrijednost po instalaciji radi. Dinamička
-ShieldSquare zaglavlja (`zpst`, `zpsh1`...) nisu bila potrebna za 5 zahtjeva s razmakom od 30 s i više.
+- In the app, `X-Fingerprint` is the Android ID (`Settings.Secure.ANDROID_ID`). A made-up value that stays the
+  same for one installation works. A real device's id must not be copied.
+- The answers set the `__uzm*` cookies of ShieldSquare, and the app sends them back.
+- The app's ShieldSquare SDK also signs each request with dynamic headers (`zpst`, `zpsh1`, `zpsh2`, `zpset61`,
+  and `uzl`, `uzla`, `uzlb` after it starts), computed from the Android ID, the time, the path, the device and
+  the cookies. The adapter sends none of them. Requests without them got HTTP 200: the first 5 requests, 30 s or
+  more apart, and 10 detail requests 65 s apart. ShieldSquare can start to require them, and a block then stops
+  the adapter.
 
-### Pretraga
+### The list
 
 ```http
 GET /ccapi/v4/ad-browse
@@ -50,57 +64,29 @@ GET /ccapi/v4/ad-browse
     &include=adListItems.image.variations,badges,category,mainImage.browseVariation,user
 ```
 
-- `10920` je najam stanova, `1153` Grad Zagreb (isti ID-jevi kao na webu).
-- Paginacija po offsetu. Ukupan broj je u `meta.total`.
-- `sort`: `new`, `old`, `cheap`, `expensive`.
-- Rasponi: `filter[price][min]`, `filter[price][max]`, `filter[livingArea][min|max]`. Boolean filtri s `1`, npr.
-  `filter[petsAllowed]=1`.
-- Svi filtri kategorije (27) i njihove vrijednosti: `GET /ccapi/v4/ad-filter?filter[context]=browse&filter[mainCategoryId]=10920`.
+- `10920` is flats for rent, and `1153` is Grad Zagreb. The location ids are those of the website.
+  `data/locations/README.md` says how to find the ids of a city.
+- Paging is by offset. The total is in `meta.total`.
+- `sort` takes `new`, `old`, `cheap` or `expensive`.
+- A range filter is `filter[price][min]`, `filter[price][max]`, the same for `livingArea` and
+  `yearOfConstruction`. A boolean filter takes `1`, such as `filter[petsAllowed]=1`. The 27 filters of the
+  category, with their choices, come from
+  `GET /ccapi/v4/ad-filter?filter[context]=browse&filter[mainCategoryId]=10920`
+  (`prototype/out/njuskalo-app/04-filter.body`). The choices can change with the category and the app version.
+- An `ad` has `id`, `title`, `webUrl`, `description` (empty in the list), `abstract`, `highlights`, `price`,
+  `formattedPrice`, `hidePrice`, `isPriceOnRequest`, `createdAt`, `firstCreatedAt`, `expiresAt` and `location`
+  (text, "settlement - city"), and the relations `mainImage`, `category`, `badges` and `user` (`ad-user`). The
+  `ad-user`'s `displayName` is the name of a person or a shop.
+- A renewed ad keeps its id. `createdAt` moves to the renewal, and only `firstCreatedAt` keeps the first
+  publication.
 
-Polja oglasa (`type=ad`): `id`, `title`, `webUrl`, `description`, `abstract`, `highlights`, `price`,
-`formattedPrice`, `hidePrice`, `isPriceOnRequest`, `createdAt` (zadnja obnova), `firstCreatedAt` (izvorna
-objava), `expiresAt`, `location`, relacije `mainImage`, `category`, `badges`, `user` (`ad-user`).
+## The website
 
-### Detalj
-
-```http
-GET /ccapi/v2/classified-page/<id>?include=360View
-```
-
-Sadržaj je u polimorfnim `displayElements`: galerija (`media-gallery-display-element`, `mediaItem`,
-`imageVariation`), atributi (`key-value-display-element`), karta (`map-display-element`), kontakt
-(`contact-info-display-element`) i brojevi telefona (`dial-phone-number-action`). Atribut `userType` kaže je li
-prodavač privatan.
-
-## Web stranica
-
-```text
-GET https://www.njuskalo.hr/iznajmljivanje-stanova/zagreb?sort=new&page=<N>
-```
-
-- Firefox zaglavlja za otvaranje stranice (Accept, `Accept-Language: hr`, `Sec-Fetch-*`). Kolačići `__uzm*` iz
-  odgovora šalju se dalje.
-- Podaci su u `<script>window.__INITIAL_STATE__={...}`, čisti JSON. Lista je u
-  `browseListings.pageData.regularListings[]` (25) i `promotedListings[]` (6, stariji, dedupliciraju se po ID-u),
-  detalj u `listingDetail.pageData`.
-- Lokacija kao slug (`/zagreb`, `/novi-zagreb-zapad`) ili `geo[locationIds]`. Kvartovi Zagreba imaju ID-jeve
-  1247 do 1263 (`pageData.categories`).
-- Blokada je 302 na `validate.perfdrive.com` ili HTML bez `__INITIAL_STATE__`. Blokira se IP adresa, nakon 2 do
-  3 zahtjeva u minuti.
-
-Polja liste: `id`, `url`, `title`, `priceFormatted` (samo tekst), `isPriceOnRequest`, `hidePrice`,
-`location` (tekst "Gajišće - Sesvete"; ne dijeliti po " - ", jer ga imaju i nazivi kvartova; bolji je abstract
-s `caption: "Lokacija"`), `abstracts[]` (kat u tekstu), `highlights[]` (`livingArea`, `furnishing`...),
-`image` (jedna), `createdAt` (zadnja obnova), `isOwnerResidentialSeller` (privatnik). `owner.isStore` je
-`false` i za agencije.
-
-Samo u detalju: broj soba, koordinate, sve slike, opis, polog, režije, ljubimci. Broja telefona nema ni u
-detalju: otkriva se klikom.
-
-## Obnova oglasa
-
-Obnovljeni oglas zadržava ID, a `createdAt` se pomakne na vrijeme obnove. Izvorni datum daje samo API
-aplikacije (`firstCreatedAt`).
+The adapter does not read it. `GET https://www.njuskalo.hr/iznajmljivanje-stanova/zagreb?sort=new&page=<N>`
+answers HTML with the data as JSON in `<script>window.__INITIAL_STATE__={...}`: 25 listings in
+`browseListings.pageData.regularListings[]` and 6 older ones in `promotedListings[]`. The price is text only and
+there is no first publication. A block is a 302 to `validate.perfdrive.com`, or HTML without
+`__INITIAL_STATE__`.
 
 ## Detail
 
@@ -198,8 +184,8 @@ so a parser can map a label to the choice's `id`, such as `Lođa (Loggia)` to `l
 The detail has no date of the first publication. "Oglas objavljen:" and the map item's `dateCreated` are
 the last renewal: they equal the list's `createdAt` in all 18 samples, also for listings first published in
 2011. Only the list's `firstCreatedAt` has the first publication. A detail parser must not write "Oglas
-objavljen:" to `published_at`, or the rule "the earliest date of either side" in `docs/model.md` keeps the
-list's date only by luck.
+objavljen:" to `published_at`, or the rule "the earliest date of either side" (`docs/architecture.md`) keeps
+the list's date only by luck.
 
 An approximate point is not the flat's address, and it does not move between responses: 95 listings were on
 two maps or more, and each had the same point every time. The number of decimals does not tell exact from

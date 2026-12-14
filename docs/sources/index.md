@@ -1,62 +1,39 @@
 # Index Oglasi
 
-## Dohvat
+`IndexAdapter` reads the data of the website's search page. Index Oglasi has no app: the publisher's only
+Android app, `hr.index.indexme`, is a news app, and its API (`https://api3.index.hr/api/`) has no ads.
 
-Stari JSON API `/oglasi/api/aditem` vraća `404`. HTML stranice i dalje
-vraćaju `200`. Novi frontend je React Router v7 (zahtjev na `/oglasi/__manifest`), a podatke svake stranice
-daje "single fetch" URL: put stranice s nastavkom `.data`.
+## The list
+
+The old JSON API `/oglasi/api/aditem` answers 404. The site is React Router v7 (`/oglasi/__manifest` lists its
+routes), and the data of each page is at the page's path with `.data` ("single fetch").
 
 ```text
-GET https://www.index.hr/oglasi/nekretnine/najam-stanova/pretraga.data?searchQuery=<JSON, jednom URL-kodiran>
+GET https://www.index.hr/oglasi/nekretnine/najam-stanova/pretraga.data?searchQuery=<JSON, URL-encoded once>
 ```
 
-- Kolačići nisu potrebni: dovoljni su Firefox User-Agent i `Accept-Language`.
-- `searchQuery` je JSON s nazivima iz javnog URL-a (`"category":"najam-stanova","module":"nekretnine"`) i
-  parametrima filtara (`includeCityIds`, `priceTo`, `sortOption` ...). Kodira se jednom
-  (`URLSearchParams`).
-- Odgovor je `text/x-script`, React Router "turbo-stream" format: ravni JSON niz u kojem objekti pokazuju na
-  indekse u istom nizu. Dekodira ga `decode` iz npm paketa `turbo-stream` v2. U PHP-u treba vlastiti dekoder.
-- Oglasi su u `["routes/seo-page"].data`, u nizu `ads`, 24 po stranici. `page` ide u `searchQuery`; `listing`
-  ima `count`, `page`, `nextPage` i `pageCount`.
-- `sortOption`: 1 cijena uzlazno, 2 cijena silazno, 3 najstariji, 4 najnoviji, 7 relevantnost. Kod 4 promovirani
-  oglasi dolaze prvi (jednom njih 27, cijela prva stranica i dio druge).
-- Grad Zagreb je županija: `includeCountyIds` `056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb`; kvartovi su gradovi ispod nje.
-- Detalj oglasa: URL oglasa s nastavkom `.data`, podaci u `routes/ad-detail.data.ad` i `.seller`. Ima opis,
-  polog, režije, namještenost, kat (enum), ljubimce i izvorni datum objave.
-- Filtar s lokacijom vraća `202` i `[["SingleFetchRedirect",1],...]` s putem koji sadrži slug lokacije, npr.
-  `/nekretnine/najam-stanova/tresnjevka-jug/pretraga?searchQuery=...`. Podaci su na `.data` tog puta.
-- Primjer: Trešnjevka - Jug, `priceTo` 600, `sortOption` 4 dalo je 23 oglasa, svi do 600 EUR i
-  svi u Trešnjevci - Jug, najnoviji prvi.
-
-Polja oglasa u `ads[]`: `id`, `code`, `title`, `price`, `priceM2`, `previousPrice`, `priceReductionPercentage`,
-`settlementName`, `cityName`, `countyName`, `latitude`, `longitude`, `isPreciseLocation`, `postedTime`,
-`renewalTime`, `images`, `floorPlans`, `url`, `smartLink`, `legalEntity` (`true`: poslovna osoba, `false`: privatna),
-`rentPriceType`, `priceType`, `summary`, `summaryLine`, `isPromoted`.
-
-`postedTime` u listi je kod obnovljenih (nepromoviranih) oglasa vrijeme obnove; izvorni datum je u detalju.
-
-Broj telefona traži Cloudflare Turnstile captchu (`POST /akcije/oglas`, `intent=reveal-phone`) i ima dnevni limit.
-
-## Floor in the detail (`flatFloorPosition`)
-
-The values come from Index's own filter options: 31 basement, 1 ground floor, 2 raised ground floor, 3 to 26 floors
-1 to 24, 27 "25+", 28 attic, 29 high attic, 30 penthouse. So 9 is the 7th floor.
+- No cookie is needed. A Firefox `User-Agent` and `Accept-Language` are enough.
+- `searchQuery` is JSON with the names of the public URL (`"category":"najam-stanova","module":"nekretnine"`)
+  and the filters (`includeCountyIds`, `includeCityIds`, `priceTo`, `sortOption`, `page`...).
+- The answer is `text/x-script` in React Router's turbo-stream format: one flat JSON array, in which objects point
+  to indexes of the same array. `TurboStream` decodes it.
+- The ads are in `listing.ads` of `routes/seo-page`, 24 a page. `listing` also has `count`, `page`, `nextPage`
+  and `pageCount`.
+- `sortOption`: 1 price up, 2 price down, 3 oldest, 4 newest, 7 relevance.
+- Grad Zagreb is a county (`includeCountyIds` `056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb`), and its districts are
+  cities below it.
+- A filter by place answers 202 with `[["SingleFetchRedirect",1],...]` and the path of the place's slug, such as
+  `/nekretnine/najam-stanova/tresnjevka-jug/pretraga?searchQuery=...`. The data is at `.data` of that path.
+- `legalEntity` is a boolean in the list: `true` is a business.
+- `postedTime` of a renewed ad that is not promoted is the renewal. The first publication is in the detail.
+- The phone number needs a Cloudflare Turnstile captcha (`POST /akcije/oglas`, `intent=reveal-phone`) and has a
+  daily limit.
 
 ## Promoted listings and paging
 
 With `sortOption` 4 in Zagreb, 27 promoted listings fill all of page 1 and the first 3 places of page 2. The first
 regular listing is on page 2, and after it the order by renewal holds. Page 1 alone never shows a new regular
 listing in Zagreb.
-
-## How the app fetches
-
-`IndexAdapter` asks the search path without a place first. Index answers with the 202 redirect, and the adapter
-follows it once to the path of the place, such as `/nekretnine/najam-stanova/grad-zagreb/pretraga.data`. The run
-archives both responses and parses the second. The adapter keeps the path of each place in the app cache for a day,
-so the next pages and runs go to it directly. Requests are 6 seconds apart.
-
-A run of Zagreb needs 2 pages at least: page 1 has only promoted listings, which never end the paging.
-
 
 ## The detail of a listing
 
@@ -73,6 +50,11 @@ the 3 with the lowest codes, 4 with an exact point, 2 without a price and 10 at 
 `prototype/out/details/index/inventory.out`, and `php prototype/detail-fetch.php index` fetches the listings of
 `list.json` that are not saved yet. The 15 listings of "Listings that are gone" are in
 `prototype/out/details/index/gone/` and are not in the counts above.
+
+### Floor (`flatFloorPosition`)
+
+The values come from Index's own filter options: 31 basement, 1 ground floor, 2 raised ground floor, 3 to 26 floors
+1 to 24, 27 "25+", 28 attic, 29 high attic, 30 penthouse. So 9 is the 7th floor.
 
 ### Request
 
@@ -125,7 +107,7 @@ has the value.
 | pets | `petsAllowed` | 5 | only `true` | flag; missing is unknown | no |
 | rooms | `numberOfRooms` | 38 | integer 0 to 5. Options 0 and 1 both have the label "1", and 5 is "5+". | the list's scale: 0 a studio, 5 five or more | yes: equal on 38 of 38 |
 | bedrooms | `bedroom` | 4 | integer, imported ads only | count | no |
-| floor | `flatFloorPosition` | 32 | enum 1 to 31, "Floor in the detail" above. The label of 27 is "25". | `ListingData` floor scale | no: the list has no floor |
+| floor | `flatFloorPosition` | 32 | enum 1 to 31, see "Floor" above. The label of 27 is "25". | `ListingData` floor scale | no: the list has no floor |
 | total floors | none | 0 | `numberOfFloors` (10, imported ads) is 1 on 9 of them, one of which is on the 7th floor, so it is not the height of the building | none | no |
 | levels of the flat | `numberOfStories` | 38 | enum: 1 one level (35), 2 two (3), 3 more | enum | no |
 | flat type | `flatType` | 29 | enum: 1 in a house (5), 2 in a building (24) | enum | no |

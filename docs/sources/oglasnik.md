@@ -1,68 +1,30 @@
 # Oglasnik
 
-## Dohvat
+`OglasnikAdapter` reads the list pages of the website. They hold the whole object of every ad.
 
-Običan GET s Firefox User-Agentom vraća Next.js HTML (oko 1,7 MB). Zaštite od botova nema.
-
-```text
-GET https://oglasnik.hr/stanovi-najam?f[4][<lokacija>]=true&sort=newest&page=<N>
-```
-
-- Bez filtra lokacije pretraga pokriva cijelu Hrvatsku. Grad Zagreb je `f[4][7442]=true`.
-- 100 oglasa po stranici. Ukupan broj je u `"total":N`.
-- `sort=newest` slaže po zadnjoj obnovi (`sort_date`).
-
-## Format
-
-Podaci su u React Server Components "flight" nizovima `self.__next_f.push([1,"..."])`. Svaki je JS string
-literal: odrezati do `"])`, dekodirati kao JSON string (`json_decode('"'.$chunk.'"')`) i sve spojiti.
-Regex preko cijelog HTML-a puca na veličini; `explode` po `self.__next_f.push([1,"` radi.
-
-U spojenom tekstu svaki oglas je objekt iza `"ad":{"id":N,`, a izvlači se brojanjem zagrada uz preskakanje
-stringova.
-
-Dugi tekstovi su zasebni redovi, a oglas ih referencira kao `"$<id>"` (npr. opis `"$1a7"`):
+## The list
 
 ```text
-1a7:T<duljina u bajtovima, hex>,<tekst>
+GET https://oglasnik.hr/stanovi-najam?f[4][<place id>]=true&sort=newest&page=<N>
 ```
 
-Tekst slijedi odmah iza zareza, bez završnog znaka. Često je HTML iz uređivača. Na stranici od 100 oglasa
-63 opisa bila su referenca.
+- A plain GET with a Firefox `User-Agent` and `Accept-Language` answers Next.js HTML of about 1.7 MB, with no
+  token and no cookie. Cloudflare challenges a browser but not this request: see "The ad page".
+- Without a place filter the search covers all of Croatia. Grad Zagreb is `f[4][7442]=true`.
+- A page has 100 ads. The total is in `"total":N`.
+- `sort=newest` sorts by the last renewal (`sort_date`). A renewed ad keeps its `id`.
 
-URL oglasa nije u objektu. Uzima se iz HTML-a: `<a href="/stanovi-najam/<slug>-oglas-<id>">`.
-
-## Polja oglasa
-
-Lista nosi sve što prikazuje stranica oglasa, pa detalj nije potreban.
+The data is in React Server Components "flight" chunks, `self.__next_f.push([1,"..."])`. Each chunk is a
+JavaScript string literal, decoded as a JSON string, and the chunks are joined. A regular expression over the
+whole HTML fails on its size; splitting at `self.__next_f.push([1,"` works. In the joined text each ad is an
+object after `"ad":{"id":N,`. A long text is a row of its own, and the ad refers to it as `"$<id>"`:
 
 ```text
-id                    broj
-title
-price                 { value: 700, eur: "€ 700", hrk: "5.274,15 kn" }; 0 ili 1 su placeholderi
-location[]            hijerarhija { id, name, point{lat,lon} }: Hrvatska > Grad Zagreb > Trešnjevka - Jug > Prečko
-publish               "08.12.2026 14:31:51", lokalno vrijeme; jednak sort_date, pomakne se obnovom
-sort_date             unix timestamp zadnje obnove
-expire                lokalno vrijeme isteka
-description           tekst ili referenca "$<id>"
-details[].params[]    { name, value, formattedText, slug, typeId }
-media[]               { fullscreen, thumb, gallery, listing }, apsolutni URL-ovi na media.oglasnik.hr
-user                  { id, name, slug, type, shop_title }; type "privatni korisnik" ili "trgovina"
-phones[]              puni brojevi
+1a7:T<length in bytes, hex>,<text>
 ```
 
-Parametri (`slug`): `re_flat_type`, `re_flat_room_number` ("2-sobni", "garsonijera"), `re_total_area`
-("60 m²"), `re_floor_number` ("3. kat", "prizemlje"), `re_furnishings`, `re_flat_heating`,
-`re_available_from`, `re_condition`, `re_construction_year`, `re_bathroom_number`, `re_flat_extra` (lift,
-klima...), `re_vicinity` (tramvaj, vrtić...).
-
-Agencije prevladavaju: od 100 najnovijih oglasa u Hrvatskoj 93 su bila od trgovina, 7 od privatnih korisnika.
-
-## Obnova oglasa
-
-Obnovljeni oglas zadržava `id`. I `publish` i `sort_date` pomaknu se na vrijeme obnove: na 100 najnovijih oglasa u Zagrebu
-(ID-jevi od 4,4 do 7,4 milijuna) `publish` je jednak `sort_date`, a u Splitu se razlikuju na 15 od 100, za nekoliko
-sati istog dana. Izvorni datum objave lista ne daje.
+The text follows the comma directly, with no end mark. The URL of an ad is not in the object. It is in the HTML:
+`<a href="/stanovi-najam/<slug>-oglas-<id>">`.
 
 ## Detail
 
@@ -222,8 +184,9 @@ with the newest copy of the same ad in the list pages, 0.1 to 19.6 hours older. 
 `prototype/out/details/oglasnik/inventory.out`.
 
 - **No challenge.** Cloudflare challenged none of the 23 requests (21 pages, a second fetch of one page, one list
-  page): no `cf-mitigated` header, no challenge page, no `Set-Cookie`. The Turnstile of
-  docs/research/providers.md was met by a browser, not by this request.
+  page): no `cf-mitigated` header, no challenge page, no `Set-Cookie`. A browser is treated differently:
+  headless Chrome got Cloudflare's "Sorry, you have been blocked", and Chrome with its usual `User-Agent` got a
+  Turnstile challenge on the first ad page it opened.
 - **Request.** `GET https://oglasnik.hr/stanovi-najam/<slug>-oglas-<id>`, the URL that the app stores. A live ad
   answers 200 with HTML of 134 to 170 KB (median 144 KB), 21 to 28 KB gzipped on the wire (median 23 KB), in 0.17
   to 0.32 s. The headers are those of the list pages (`server: cloudflare`, `cf-ray`, `cache-control: private,
