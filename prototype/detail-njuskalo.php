@@ -168,7 +168,7 @@ function listAds(string $dir, array $ids): void
 const PRIVATE_PATHS = '/^(contact-info-display-element|dial-phone-number-action|internal-url-action|user-classifieds-action|public-profile-page-action|callback-action)\.'
     . '|^text-display-element\.label|^map-classified-list-item\.|^mediaItem\.|^imageVariation\.|\.title$|Url$|url$|^data\.attributes\.ownerId|seller_id|listing_title|listing_deep_link|listing_image_url|xtpage|keyvalue\.Ulica|keyvalue\.Šifra objekta/u';
 
-/** @return list<array{id: string, file: string, place: ?string}> the saved details: the cities of prototype/cities.php, the first app sample, the fetched ones */
+/** @return list<array{id: string, file: string, place: ?string}> the saved details: one per city in out/cities/, the first app sample, the fetched ones */
 function samples(): array
 {
     $samples = [];

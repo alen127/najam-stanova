@@ -50,9 +50,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         $second = self::parse('zagreb-page-2.json', self::zagreb());
 
         self::assertSame([[], [], false, false], [$first->skipped, $second->skipped, $first->last, $second->last]);
-        // The counts of `php prototype/inventory.php njuskalo-app` for the same responses: highlights.livingArea,
-        // abstract.floor, user.isAdOwnerResidentialSeller. Page 2 has one floor more, "Penthouse", which the
-        // inventory does not count as a floor. Rooms are a guess from the title, except one "Soba: 4+" on page 1.
+        // Rooms are a guess from the title, except one "Soba: 4+" on page 1.
         self::assertSame([
             ['all' => 30, 'two places' => 30, 'price' => 30, 'area' => 30, 'rooms' => 23, 'floor' => 30, 'photo' => 30, 'published' => 30, 'private' => 6, 'promoted' => 0],
             ['all' => 30, 'two places' => 30, 'price' => 30, 'area' => 30, 'rooms' => 15, 'floor' => 30, 'photo' => 30, 'published' => 30, 'private' => 16, 'promoted' => 0],

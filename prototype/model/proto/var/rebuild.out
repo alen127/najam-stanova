@@ -1,6 +1,0 @@
-foreign_keys OFF                            fetch_response.run_id ON DELETE CASCADE: migrated, fetch_run rows 1, fetch_response rows 1
-foreign_keys OFF                            fetch_response.run_id ON DELETE none   : migrated, fetch_run rows 1, fetch_response rows 1
-foreign_keys ON                             fetch_response.run_id ON DELETE CASCADE: migrated, fetch_run rows 1, fetch_response rows 0
-foreign_keys ON                             fetch_response.run_id ON DELETE none   : migration fails: An exception occurred while executing a query: SQLSTATE[23000]: Integr, fetch_run rows 1, fetch_response rows 1
-foreign_keys ON, deferred in the migration  fetch_response.run_id ON DELETE CASCADE: migrated, fetch_run rows 1, fetch_response rows 0
-foreign_keys ON, deferred in the migration  fetch_response.run_id ON DELETE none   : migrated, fetch_run rows 1, fetch_response rows 1

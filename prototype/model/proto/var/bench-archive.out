@@ -1,9 +1,0 @@
-gzip -6 sizes of the four pages of one run: 164926, 22962, 23078, 7879 bytes, 213 KB a run
-load average 3.44 2.63 2.27, 5 rounds, 8640 bodies a round
-
-                      write, ms per body      read, ms per body    MB stored       delete 30 days, ms   MB after                    reclaim, ms   MB after
-files                0.086 (0.085-0.087)    0.017 (0.017-0.018)          464   35.005 (33.937-36.204)        309            0.000 (0.000-0.000)        309
-blobs                0.113 (0.110-0.115)    0.018 (0.017-0.018)          456   42.637 (41.796-43.655)        456   1067.602 (1053.920-1086.691)        304
-blobsIncremental     0.114 (0.114-0.116)    0.018 (0.017-0.019)          456   10.426 (10.349-10.626)        456      357.771 (350.967-367.595)        304
-
-bytes read back in 1,000 reads, the same on both sides: 57045601

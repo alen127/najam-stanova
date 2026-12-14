@@ -32,7 +32,6 @@ final class OglasnikAdapterTest extends KernelTestCase
         $count = static fn (callable $has): int => \count(array_filter($page->items, $has));
         self::assertSame([], $page->skipped);
         self::assertFalse($page->last);
-        // The counts of the prototype's prove.php for the same response.
         self::assertSame([
             'all' => 100,
             'no place' => 1,

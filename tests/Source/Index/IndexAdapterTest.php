@@ -36,8 +36,7 @@ final class IndexAdapterTest extends KernelTestCase
     private const string QUERY = '%7B%22category%22%3A%22najam-stanova%22%2C%22module%22%3A%22nekretnine%22%2C%22includeCountyIds%22%3A%5B%22056b6c84-e6f1-433f-8bdc-9b8dbb86d6fb%22%5D%2C%22sortOption%22%3A4';
 
     /**
-     * Sorted by newest, Zagreb's page 1 is all promoted ads, and page 2 starts with the last three of them. The counts
-     * are those of the fields that prototype/inventory.php reads, counted in the same responses.
+     * Sorted by newest, Zagreb's page 1 is all promoted ads, and page 2 starts with the last three of them.
      */
     public function testZagrebsFirstTwoPagesGiveTheFieldsTheSiteFills(): void
     {
