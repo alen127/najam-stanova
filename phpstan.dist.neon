@@ -28,7 +28,7 @@ parameters:
                     - var/cache/test/App_KernelTestDebugContainer.xml
 
     # Each rule below forbids a way that an agent took before, and its message names the way to take instead.
-    # AGENTS.md lists them. Allow one call with `// @phpstan-ignore <identifier> (the reason)` on its line.
+    # Allow one call with `// @phpstan-ignore <identifier> (the reason)` on its line.
     filesRootDir: %rootDir%/../../..
     disallowedFunctionCalls:
         -
@@ -138,6 +138,31 @@ parameters:
             message: 'Foundry resets the test database'
             errorTip: 'Extend KernelTestCase: the FoundryExtension of phpunit.dist.xml resets the database before each of its tests (enabled-auto-reset).'
             errorIdentifier: app.reset
+        -
+            method:
+                - 'Doctrine\ORM\EntityManagerInterface::wrapInTransaction()'
+                - 'Doctrine\ORM\EntityManagerInterface::beginTransaction()'
+                - 'Doctrine\DBAL\Connection::transactional()'
+                - 'Doctrine\DBAL\Connection::beginTransaction()'
+            message: 'Doctrine closes the entity manager when a transaction fails'
+            errorTip: 'Call App\Doctrine\Managers::write(): it gives a new manager after a failure and tries again when SQLite is busy, as src/Fetch/FetchList.php does.'
+            errorIdentifier: app.transaction
+            allowIn:
+                - src/Doctrine/Managers.php
+                - tests/*
+        -
+            method:
+                - 'Symfony\Component\HttpFoundation\Request::get()'
+                - 'Symfony\Component\HttpFoundation\Request::getContent()'
+                - 'Symfony\Component\HttpFoundation\Request::getPayload()'
+                - 'Symfony\Component\HttpFoundation\Request::toArray()'
+                - 'Symfony\Component\HttpFoundation\ParameterBag::*()'
+                - 'Symfony\Component\HttpFoundation\InputBag::*()'
+            message: 'it reads request data without a type and without validation'
+            errorTip: 'Map the data on an argument of the action with #[MapQueryParameter], #[MapQueryString] or #[MapRequestPayload], as src/Controller/ListingController.php does.'
+            errorIdentifier: app.request
+            allowIn:
+                - tests/*
     disallowedAttributes:
         -
             attribute: 'Symfony\Component\DependencyInjection\Attribute\AutowireIterator'

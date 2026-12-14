@@ -99,6 +99,7 @@
             "@php bin/console lint:yaml config/",
             "@php bin/console lint:twig templates/",
             "@php vendor/bin/phpstan analyse --no-progress --memory-limit=512M",
+            "@php bin/check-writing",
             "@php bin/phpunit"
         ],
         "fix": "@php vendor/bin/php-cs-fixer fix"

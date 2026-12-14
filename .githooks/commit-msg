@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks the commit message against the rules of "Writing" in AGENTS.md that a pattern can find.
+exec php bin/check-writing "$1"

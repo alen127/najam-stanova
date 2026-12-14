@@ -1,0 +1,90 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Checks the rules of "Writing" in AGENTS.md that a pattern can find, in the docs, in the comments and, given a
+// file, in a commit message (.githooks/commit-msg). The UI's Croatian text is not checked.
+
+const RULES = [
+    '/\x{2014}/u' => 'an em-dash: use a comma, a colon or parentheses',
+    '/\b(robust(ly)?|seamless(ly)?|powerful|simply)\b/i' => 'a word that says how good something is: state the fact',
+    '/[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B50}\x{2B55}]/u' => 'an emoji: write the word',
+    '/(?<=[\p{L}\p{N})])!(?=\s|$)/u' => 'an exclamation mark: end the sentence with a full stop',
+];
+
+/** Code and quotations keep what they quote, such as the text of a site. */
+function prose(string $text): string
+{
+    $text = (string) preg_replace_callback('/^```.*?^```/ms', static fn (array $m): string => str_repeat("\n", substr_count($m[0], "\n")), $text);
+
+    return (string) preg_replace(['/`[^`\n]*`/', '/"[^"\n]*"/', '/„[^“\n]*“/u', '/\]\([^)\s]*\)/'], '', $text);
+}
+
+/** @return array<int, string> the text of the comments, by line */
+function comments(string $file, string $text): array
+{
+    $lines = [];
+    if (str_ends_with($file, '.php') || str_starts_with($text, '#!/usr/bin/env php')) {
+        foreach (token_get_all($text) as $token) {
+            if (\is_array($token) && \in_array($token[0], [\T_COMMENT, \T_DOC_COMMENT], true)) {
+                foreach (explode("\n", $token[1]) as $i => $line) {
+                    $lines[$token[2] + $i] = $line;
+                }
+            }
+        }
+    } elseif (str_ends_with($file, '.twig')) {
+        preg_match_all('/\{#.*?#\}/s', $text, $matches, \PREG_OFFSET_CAPTURE);
+        foreach ($matches[0] as [$comment, $offset]) {
+            $lines[substr_count($text, "\n", 0, $offset) + 1] = $comment;
+        }
+    } else {
+        foreach (explode("\n", $text) as $i => $line) {
+            if (preg_match('/(?:^|\s)#(?![!>]).*/', $line, $match)) {
+                $lines[$i + 1] = $match[0];
+            }
+        }
+    }
+
+    return $lines;
+}
+
+/** @param array<int, string> $lines */
+function check(string $file, array $lines): int
+{
+    $errors = 0;
+    foreach ($lines as $number => $line) {
+        foreach (RULES as $pattern => $message) {
+            if (preg_match($pattern, prose($line))) {
+                fwrite(\STDERR, "$file:$number: $message (AGENTS.md, Writing).\n");
+                ++$errors;
+            }
+        }
+    }
+
+    return $errors;
+}
+
+chdir(dirname(__DIR__));
+
+if (isset($argv[1])) {
+    $message = explode('# ------------------------ >8 ------------------------', (string) file_get_contents($argv[1]))[0];
+    $lines = array_filter(explode("\n", $message), static fn (string $line): bool => !str_starts_with($line, '#'));
+    exit(check('commit message', array_combine(array_map(static fn (int $i): int => $i + 1, array_keys($lines)), $lines)) > 0 ? 1 : 0);
+}
+
+$errors = 0;
+exec('git ls-files', $files);
+foreach ($files as $file) {
+    if (preg_match('#^(prototype/out|tests/fixtures|assets/vendor)/|^config/(reference\.php|schema\.json)$#', $file) || !is_file($file)) {
+        continue;
+    }
+    $text = (string) file_get_contents($file);
+    if (str_ends_with($file, '.md')) {
+        $prose = explode("\n", prose($text));
+        $errors += check($file, array_combine(range(1, \count($prose)), $prose));
+    } elseif (preg_match('#\.(php|twig|ya?ml|neon|sh)$|^\.githooks/|^bin/|Dockerfile$|^\.env#', $file)) {
+        $errors += check($file, comments($file, $text));
+    }
+}
+exit($errors > 0 ? 1 : 0);
