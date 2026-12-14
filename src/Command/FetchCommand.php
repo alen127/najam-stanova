@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Doctrine\Managers;
-use App\Entity\SourcePlace;
+use App\Repository\SourcePlaceRepository;
 use App\Source\FetchList;
 use App\Source\RunOutcome;
 use App\Source\Source;
@@ -20,7 +19,7 @@ use Symfony\Component\Lock\LockFactory;
 final readonly class FetchCommand
 {
     public function __construct(
-        private Managers $managers,
+        private SourcePlaceRepository $places,
         private FetchList $list,
         private LockFactory $locks,
     ) {
@@ -37,7 +36,7 @@ final readonly class FetchCommand
 
             return Command::INVALID;
         }
-        $place = $this->watchedPlace($source, $city);
+        $place = $this->places->findWatched($source, $city);
         if (null === $place) {
             $io->error(\sprintf('No watched %s place for the city "%s". app:locations:seed creates them.', $source->value, $city));
 
@@ -64,17 +63,5 @@ final readonly class FetchCommand
         $io->success($summary);
 
         return Command::SUCCESS;
-    }
-
-    private function watchedPlace(Source $source, string $city): ?SourcePlace
-    {
-        $places = $this->managers->current()->getRepository(SourcePlace::class)->findBy(['source' => $source, 'watched' => true]);
-        foreach ($places as $place) {
-            if (mb_strtolower($place->location->name) === mb_strtolower($city)) {
-                return $place;
-            }
-        }
-
-        return null;
     }
 }

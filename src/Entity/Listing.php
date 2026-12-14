@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\ListingRepository;
 use App\Source\ListingData;
 use App\Source\Source;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -12,7 +13,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /** One ad on one site. A renewed ad is the same Listing; the same flat on two sites is two Listings. */
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: ListingRepository::class)]
 #[ORM\UniqueConstraint(columns: ['source', 'external_id'])]
 class Listing
 {

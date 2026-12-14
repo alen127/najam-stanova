@@ -1635,7 +1635,7 @@ No.
 
 ### Fetch state
 
-All of it is read from `fetch_run` (`FetchHistory`). No row is ever updated to hold state.
+All of it is read from `fetch_run` (`FetchRunRepository`). No row is ever updated to hold state.
 
 - **The watermark** (where a run in the Newest mode may stop): `MAX(newest_bumped_at)` over the runs of the
   watched place. A run has a value only when nothing between the old watermark and its newest listing was left
@@ -1647,7 +1647,7 @@ All of it is read from `fetch_run` (`FetchHistory`). No row is ever updated to h
   listing becomes the watermark. What was on the site before that is not "missed": it comes in through
   reconcile runs, like every old listing.
 - **A capped run** ended at its page limit before the watermark. It moves nothing, so the next run pages from
-  the top again and past the point where this one stopped. `FetchHistory::cappedInARow()` counts such runs since
+  the top again and past the point where this one stopped. `FetchRunRepository::cappedInARow()` counts such runs since
   the watermark last moved, and `pagesFor()` gives the next run one more base limit for each of them. Before,
   a capped run moved the watermark, and the listings behind its last page were skipped for good: in the review's
   probe, 30 listings, 16 of them private (`prove.php`, review 1). More than a few capped runs in a row are a

@@ -13,6 +13,9 @@ use Doctrine\Persistence\ManagerRegistry;
  *
  * Doctrine closes an entity manager when a transaction fails. So nothing keeps an entity across write(): a
  * service takes ids and finds the entities again inside.
+ *
+ * The registry replaces a closed manager in place: the manager is a lazy object, and resetManager() resets that
+ * object. So a repository keeps the manager in use, and it reads inside write() with the manager that write() gives.
  */
 final readonly class Managers
 {

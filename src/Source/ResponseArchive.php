@@ -7,6 +7,7 @@ namespace App\Source;
 use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
+use App\Repository\FetchResponseRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
@@ -19,6 +20,7 @@ final readonly class ResponseArchive
 {
     public function __construct(
         private Managers $managers,
+        private FetchResponseRepository $responses,
         private Filesystem $files,
         #[Autowire(param: 'app.archive.dir')]
         private string $dir,
@@ -81,10 +83,8 @@ final readonly class ResponseArchive
     {
         $before = new \DateTimeImmutable('@'.$now->getTimestamp())->setTime(0, 0)->modify(\sprintf('-%d days', $this->keepDays));
 
-        return $this->managers->write(function (EntityManagerInterface $em) use ($before, $now): int {
-            $responses = $em->createQuery('SELECT r FROM '.FetchResponse::class.' r WHERE r.fetchedAt < :before AND r.purgedAt IS NULL')
-                ->setParameter('before', $before)
-                ->getResult();
+        return $this->managers->write(function () use ($before, $now): int {
+            $responses = $this->responses->findWithBodyFetchedBefore($before);
             foreach ($responses as $response) {
                 $this->files->remove($this->path($response));
                 $response->purged($now);

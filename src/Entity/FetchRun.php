@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\FetchRunRepository;
 use App\Source\FetchMode;
 use App\Source\RunOutcome;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /** One attempt to fetch pages of one place from one site. Rows are never changed after finish(). */
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: FetchRunRepository::class)]
 class FetchRun
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

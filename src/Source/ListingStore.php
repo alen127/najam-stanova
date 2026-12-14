@@ -7,10 +7,18 @@ namespace App\Source;
 use App\Entity\FetchResponse;
 use App\Entity\Listing;
 use App\Entity\SourcePlace;
+use App\Repository\ListingRepository;
+use App\Repository\SourcePlaceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
 final readonly class ListingStore
 {
+    public function __construct(
+        private ListingRepository $listings,
+        private SourcePlaceRepository $places,
+    ) {
+    }
+
     /**
      * Brings the listings up to date with one parsed response, for the place the response was fetched for.
      * It works in the caller's transaction, which also records that the response was parsed.
@@ -22,12 +30,8 @@ final readonly class ListingStore
     public function save(EntityManagerInterface $em, FetchResponse $response, array $items): array
     {
         $searched = $response->run->place;
-        /** @var array<string, Listing> $known */
-        $known = $em->createQuery('SELECT l FROM '.Listing::class.' l INDEX BY l.externalId WHERE l.source = :source AND l.externalId IN (:ids)')
-            ->setParameter('source', $searched->source)
-            ->setParameter('ids', array_map(static fn (ListingData $item): string => $item->externalId, $items))
-            ->getResult();
-        [$byId, $byName] = $this->placesOf($em, $searched->source);
+        $known = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData $item): string => $item->externalId, $items));
+        [$byId, $byName] = $this->placesOf($searched->source);
 
         $new = [];
         foreach ($items as $item) {
@@ -51,12 +55,12 @@ final readonly class ListingStore
     }
 
     /** @return array{array<string, SourcePlace>, \WeakMap<SourcePlace, array<string, SourcePlace>>} the places by id, and by parent and name */
-    private function placesOf(EntityManagerInterface $em, Source $source): array
+    private function placesOf(Source $source): array
     {
         $byId = [];
         /** @var \WeakMap<SourcePlace, array<string, SourcePlace>> $byName */
         $byName = new \WeakMap();
-        foreach ($em->getRepository(SourcePlace::class)->findBy(['source' => $source]) as $place) {
+        foreach ($this->places->findBy(['source' => $source]) as $place) {
             if (null !== $place->parent) {
                 $byName[$place->parent][$place->name] = $place;
             }

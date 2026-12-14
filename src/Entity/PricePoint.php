@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\PricePointRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -11,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
  * A price of a listing, at the first response in which we saw it after another price. A listing has one row
  * for every change, not for every sighting.
  */
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: PricePointRepository::class)]
 class PricePoint
 {
     private const array BEFORE_EVERY_RESPONSE = [\PHP_INT_MIN, null];

@@ -6,6 +6,7 @@ namespace App\Tests\Archive;
 
 use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
+use App\Repository\FetchResponseRepository;
 use App\Source\ArchiveUnreadable;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
@@ -80,7 +81,7 @@ final class ResponseArchiveTest extends KernelTestCase
     {
         $this->expectException(\InvalidArgumentException::class);
 
-        new ResponseArchive(self::getContainer()->get(Managers::class), new Filesystem(), \dirname(__DIR__, 2).'/public/responses', 30);
+        new ResponseArchive(self::getContainer()->get(Managers::class), self::getContainer()->get(FetchResponseRepository::class), new Filesystem(), \dirname(__DIR__, 2).'/public/responses', 30);
     }
 
     public function testADamagedFileIsReplacedWhenItsBodyComesAgain(): void

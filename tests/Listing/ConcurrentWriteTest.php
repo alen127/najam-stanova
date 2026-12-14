@@ -101,6 +101,6 @@ final class ConcurrentWriteTest extends KernelTestCase
 
     private function apply(ManagerRegistry $registry, int $response): void
     {
-        new ApplyResponse(new Managers($registry), $this->archive, new ListingStore(), new ServiceLocator([Source::Njuskalo->value => static fn (): JsonAdapter => new JsonAdapter()]))($response, new \DateTimeImmutable('2026-12-13 18:00:01 UTC'));
+        new ApplyResponse(new Managers($registry), $this->archive, self::getContainer()->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => static fn (): JsonAdapter => new JsonAdapter()]))($response, new \DateTimeImmutable('2026-12-13 18:00:01 UTC'));
     }
 }

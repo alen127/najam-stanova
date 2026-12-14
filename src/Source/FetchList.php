@@ -7,6 +7,7 @@ namespace App\Source;
 use App\Doctrine\Managers;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
+use App\Repository\FetchRunRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
@@ -20,7 +21,7 @@ final readonly class FetchList
         private Managers $managers,
         private ResponseArchive $archive,
         private ApplyResponse $apply,
-        private FetchHistory $history,
+        private FetchRunRepository $runs,
         private ClockInterface $clock,
         /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
         #[AutowireLocator(SourceAdapter::class)]
@@ -35,7 +36,7 @@ final readonly class FetchList
      */
     public function newest(SourcePlace $place, int $pages): FetchRun
     {
-        return $this->run($place, FetchMode::Newest, 1, $pages, $this->history->watermark($place));
+        return $this->run($place, FetchMode::Newest, 1, $pages, $this->runs->watermark($place));
     }
 
     private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark): FetchRun

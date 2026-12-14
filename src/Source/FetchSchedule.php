@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Source;
 
-use App\Doctrine\Managers;
 use App\Entity\SourcePlace;
+use App\Repository\SourcePlaceRepository;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
@@ -24,7 +24,7 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
     /** Enough pages for the newest run to reach the watermark after a few hours of downtime. */
     private const int PAGES = 5;
 
-    public function __construct(private Managers $managers)
+    public function __construct(private SourcePlaceRepository $places)
     {
     }
 
@@ -45,12 +45,10 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
      */
     private function newestOfEveryWatchedPlace(): array
     {
-        $places = $this->managers->current()->getRepository(SourcePlace::class)->findBy(['watched' => true], ['id' => 'ASC']);
-
         return array_map(static fn (SourcePlace $place): RunCommandMessage => new RunCommandMessage('app:fetch '.new ArrayInput([
             'source' => $place->source->value,
             'city' => $place->location->name,
             '--pages' => self::PAGES,
-        ])), $places);
+        ])), $this->places->findBy(['watched' => true], ['id' => 'ASC']));
     }
 }

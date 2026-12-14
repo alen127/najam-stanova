@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\LocationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
  * A place in our own tree: county > city > district > neighbourhood. Imported from OpenStreetMap, never from a site.
  * Zagreb is a city here, whatever the sites make of it.
  */
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: LocationRepository::class)]
 class Location
 {
     private const string REF = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';

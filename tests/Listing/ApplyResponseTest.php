@@ -48,7 +48,7 @@ final class ApplyResponseTest extends KernelTestCase
         $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
 
         $this->site = new JsonAdapter();
-        $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, new ListingStore(), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
+        $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, $container->get(ListingStore::class), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
     }
 
     public function testANewListingIsSeenAtTheTimeOfItsResponseNotOfTheParsing(): void

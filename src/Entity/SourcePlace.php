@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Repository\SourcePlaceRepository;
 use App\Source\PlaceRef;
 use App\Source\Source;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -14,7 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
  * A place as one site knows it, in that site's own tree, and the location of ours that it stands for.
  * A place that nobody has mapped yet has the location of its parent: the unmapped list is `mapped = false`.
  */
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: SourcePlaceRepository::class)]
 #[ORM\UniqueConstraint(columns: ['source', 'external_id'])]
 class SourcePlace
 {

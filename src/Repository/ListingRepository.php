@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Listing;
-use App\Entity\LocationKind;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Source\Source;
+use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Persistence\ManagerRegistry;
 
-final readonly class ListingRepository
+/** @extends ServiceEntityRepository<Listing> */
+final class ListingRepository extends ServiceEntityRepository
 {
-    public function __construct(private EntityManagerInterface $em)
+    public function __construct(ManagerRegistry $registry, private readonly LocationRepository $locations)
     {
+        parent::__construct($registry, Listing::class);
     }
 
     /**
@@ -25,39 +28,44 @@ final readonly class ListingRepository
      */
     public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): array
     {
-        $locations = $this->subtree($city);
+        $inCity = $this->createQueryBuilder('l')
+            ->join('l.place', 'p')
+            ->where('p.location IN (:locations)')
+            ->setParameter('locations', $this->locations->cityAndBelow($city));
         [$value, $missing] = $sort->dql();
         /** @var list<Listing> $listings */
-        $listings = $this->em->createQuery(<<<DQL
-            SELECT l, p, CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing, $value AS HIDDEN sortValue
-            FROM App\Entity\Listing l JOIN l.place p
-            WHERE p.location IN (:locations)
-            ORDER BY valueMissing, sortValue {$direction->value}, l.firstSeenAt DESC, l.bumpedAt DESC, l.id DESC
-            DQL)
-            ->setParameter('locations', $locations)
+        $listings = (clone $inCity)
+            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
+            ->orderBy('valueMissing')
+            ->addOrderBy('sortValue', $direction->value)
+            ->addOrderBy('l.firstSeenAt', 'DESC')
+            ->addOrderBy('l.bumpedAt', 'DESC')
+            ->addOrderBy('l.id', 'DESC')
             ->setFirstResult(($page - 1) * $perPage)
             ->setMaxResults($perPage)
+            ->getQuery()
             ->getResult();
-        $total = $this->em->createQuery('SELECT COUNT(l.id) FROM App\Entity\Listing l JOIN l.place p WHERE p.location IN (:locations)')
-            ->setParameter('locations', $locations)
-            ->getSingleScalarResult();
+        $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
 
         return [$listings, (int) $total];
     }
 
-    /** @return list<int> the ids of the city's location and of every location below it */
-    private function subtree(string $city): array
+    /**
+     * @param list<string> $externalIds
+     *
+     * @return array<string, Listing> the listings of the site that have these ids, by their id
+     */
+    public function findByExternalIds(Source $source, array $externalIds): array
     {
-        /** @var list<int> $ids */
-        $ids = $this->em->getConnection()->fetchFirstColumn(<<<'SQL'
-            WITH RECURSIVE subtree(id) AS (
-                SELECT id FROM location WHERE kind = ? AND name = ?
-                UNION ALL
-                SELECT location.id FROM location JOIN subtree ON location.parent_id = subtree.id
-            )
-            SELECT id FROM subtree
-            SQL, [LocationKind::City->value, $city]);
+        /** @var array<string, Listing> $listings */
+        $listings = $this->createQueryBuilder('l', 'l.externalId')
+            ->where('l.source = :source')
+            ->andWhere('l.externalId IN (:ids)')
+            ->setParameter('source', $source)
+            ->setParameter('ids', $externalIds)
+            ->getQuery()
+            ->getResult();
 
-        return $ids;
+        return $listings;
     }
 }

@@ -7,6 +7,8 @@ namespace App\Command;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
+use App\Repository\LocationRepository;
+use App\Repository\SourcePlaceRepository;
 use App\Source\Source;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -28,6 +30,8 @@ final readonly class SeedLocationsCommand
 
     public function __construct(
         private EntityManagerInterface $em,
+        private LocationRepository $locations,
+        private SourcePlaceRepository $places,
         #[Autowire('%kernel.project_dir%/data/locations')]
         private string $directory,
     ) {
@@ -68,7 +72,7 @@ final readonly class SeedLocationsCommand
         }
 
         foreach (self::WATCHED_PLACES_BY_CITY_REF[$city->ref] ?? [] as ['source' => $source, 'externalId' => $externalId, 'name' => $name]) {
-            if (null === $this->em->getRepository(SourcePlace::class)->findOneBy(['source' => $source, 'externalId' => $externalId])) {
+            if (null === $this->places->findOneBy(['source' => $source, 'externalId' => $externalId])) {
                 $this->em->persist(new SourcePlace($source, $externalId, $name, null, $city, watched: true));
             }
         }
@@ -78,7 +82,7 @@ final readonly class SeedLocationsCommand
     private function location(LocationKind $kind, array $element, ?Location $parent): Location
     {
         $ref = 'osm:'.$element['type'][0].$element['id'];
-        $location = $this->em->getRepository(Location::class)->findOneBy(['ref' => $ref]);
+        $location = $this->locations->findOneBy(['ref' => $ref]);
         if (null === $location) {
             $name = LocationKind::County === $kind ? $element['tags']['name'] : self::shortName($element['tags']['name']);
             $this->em->persist($location = new Location($kind, $name, $ref, $parent));
