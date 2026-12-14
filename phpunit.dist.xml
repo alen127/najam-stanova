@@ -40,6 +40,9 @@
     </source>
 
     <extensions>
-        <bootstrap class="Zenstruck\Foundry\PHPUnit\FoundryExtension" />
+        <bootstrap class="Zenstruck\Foundry\PHPUnit\FoundryExtension">
+            <!-- Resets the database before every test of a KernelTestCase, so no test resets it itself. -->
+            <parameter name="enabled-auto-reset" value="true" />
+        </bootstrap>
     </extensions>
 </phpunit>

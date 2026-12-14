@@ -8,13 +8,11 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /**
  * A mapping that SQLite cannot hold as written makes every later diff, and so every generated migration,
  * alter tables that did not change.
  */
-#[ResetDatabase]
 final class SchemaTest extends KernelTestCase
 {
     public function testTheDiffRightAfterCreatingTheSchemaIsEmpty(): void

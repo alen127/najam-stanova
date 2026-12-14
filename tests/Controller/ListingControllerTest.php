@@ -16,11 +16,9 @@ use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 use function Zenstruck\Foundry\Persistence\save;
 
-#[ResetDatabase]
 final class ListingControllerTest extends WebTestCase
 {
     private KernelBrowser $client;

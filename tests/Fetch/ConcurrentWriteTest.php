@@ -20,10 +20,8 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /** SQLite has one writer at a time. Another process that writes, such as a second fetch, holds the database. */
-#[ResetDatabase]
 final class ConcurrentWriteTest extends KernelTestCase
 {
     private EntityManagerInterface $em;

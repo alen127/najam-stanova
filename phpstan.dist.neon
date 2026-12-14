@@ -114,3 +114,12 @@ parameters:
                 - src/Repository/*
                 - src/Migrations/*
                 - tests/*
+        -
+            method:
+                - 'Doctrine\ORM\Tools\SchemaTool::createSchema()'
+                - 'Doctrine\ORM\Tools\SchemaTool::dropSchema()'
+                - 'Doctrine\ORM\Tools\SchemaTool::dropDatabase()'
+                - 'Doctrine\ORM\Tools\SchemaTool::updateSchema()'
+            message: 'Foundry resets the test database'
+            errorTip: 'Extend KernelTestCase: the FoundryExtension of phpunit.dist.xml resets the database before each of its tests (enabled-auto-reset).'
+            errorIdentifier: app.reset

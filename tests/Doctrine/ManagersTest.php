@@ -10,9 +10,7 @@ use App\Entity\LocationKind;
 use App\Repository\LocationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
-#[ResetDatabase]
 final class ManagersTest extends KernelTestCase
 {
     public function testAWriteThatFindsTheDatabaseBusyIsTriedAgainInATransactionOfItsOwn(): void

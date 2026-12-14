@@ -14,9 +14,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
-#[ResetDatabase]
 final class ApplyOglasnikPageTest extends KernelTestCase
 {
     public function testTheZagrebPageBecomesOneHundredListingsEachWithItsPlace(): void

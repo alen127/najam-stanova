@@ -13,10 +13,8 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Generator\MessageGenerator;
 use Symfony\Component\Scheduler\Schedule;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /** The schedule that the worker runs, as the worker gets it from the container: stateful, with its config. */
-#[ResetDatabase]
 final class FetchScheduleTest extends KernelTestCase
 {
     use ClockSensitiveTrait;

@@ -12,9 +12,7 @@ use App\Repository\FetchRunRepository;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Zenstruck\Foundry\Attribute\ResetDatabase;
 
-#[ResetDatabase]
 final class FetchRunRepositoryTest extends KernelTestCase
 {
     private FetchRunRepository $runs;
