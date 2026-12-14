@@ -109,6 +109,20 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
     }
 
+    public function testARunAfterACappedRunFetchesMorePagesToReachTheWatermark(): void
+    {
+        $this->answers = [$this->page('zagreb-page-2.html')];
+        $this->fetch();
+        $this->answers = [$this->page('zagreb.html')];
+        $this->fetch(['--pages' => 1]);
+
+        $this->answers = [$this->page('zagreb.html'), $this->page('zagreb-page-2.html')];
+        $display = $this->fetch(['--pages' => 1]);
+
+        self::assertStringContainsString('caught_up, pages 1 to 2', $display);
+        self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
+    }
+
     public function testAPageThatTheParserFailsOnIsArchivedAndTheRunGoesOn(): void
     {
         $this->answers = [static fn (): MockResponse => new MockResponse('<html>A new layout</html>'), $this->page('zagreb-page-2.html')];

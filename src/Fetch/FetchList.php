@@ -36,13 +36,18 @@ final readonly class FetchList
     ) {
     }
 
+    /** After capped runs, a run may read this many times its page limit to reach the watermark. */
+    private const int MOST_PAGES_PER_LIMIT = 4;
+
     /**
-     * From page 1 down to the watermark, $pages at most. The watermark moves only when the run reached it or the
+     * From page 1 down to the watermark, $pages at most, or more after capped runs. The watermark moves only when the run reached it or the
      * last page. The first run of a place has none to reach and sets it.
      */
     public function newest(SourcePlace $place, int $pages): FetchRun
     {
-        return $this->run($place, FetchMode::Newest, 1, $pages, $this->runs->watermark($place));
+        $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
+
+        return $this->run($place, FetchMode::Newest, 1, $limit, $this->runs->watermark($place));
     }
 
     private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark): FetchRun
