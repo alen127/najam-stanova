@@ -109,7 +109,10 @@ repeats its slug once for each ticked box. Fill counts are of the 898 ads.
 `param_43` is `re_flat_room_number`, `param_44` is `re_total_area` (an int, rounded) and `param_60` is
 `re_flat_heating`.
 
-### What the app would gain, and how each value would normalize
+### What the ad object gives, and how each value would normalize
+
+`OglasnikAdapter::parse()` stores the description, every photo and the parameters as the seller filled them in
+`listing_detail`. The typed values of the table are not built.
 
 | Attribute | Where | Filled | Typed value |
 |---|---|---|---|
@@ -254,6 +257,9 @@ The whole object is in the archive, so all of these are kept as long as the arch
 - The ad page adds `user.avatar` (19 of 19), `user.createdAt` (19) and `user.shopId` (16), and the description
   with its HTML. It has no phone number.
 - Photos can show people and watermarks with names. Not counted.
+
+`listing_detail` keeps the description as the seller wrote it, for as long as the listing row exists, and the
+photos. `OglasnikAdapter::parse()` reads none of the other fields above.
 
 ### Cost
 

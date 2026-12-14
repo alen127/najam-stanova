@@ -94,8 +94,10 @@ again. A run of one city that reads 1 Oglasnik page, 2 Index pages and 1 Njuška
 30 days of hourly runs of one city are about 160 MB.
 
 The bodies hold what the sites sent, so they hold names and phone numbers (Oglasnik: `phones[]` in 890 of 898
-ads, `docs/sources/oglasnik.md`). That is within `docs/pravno.md`: nothing is shown or published. So only the owner can read the
-archive, it is never under `public/`, and the retention is short.
+ads, `docs/sources/oglasnik.md`). So only the owner can read the archive, it is never under `public/`, and the
+retention is short. `listing_detail.description` holds each description as the seller wrote it, with the names and
+phone numbers in it: Alen decided to keep the text whole. The page of a listing shows it to the users of the
+instance, and the row stays after retention removes the body. `docs/pravno.md` gives the limits of this.
 
 ## List and detail
 
@@ -118,6 +120,38 @@ place, sightings). The detail wins where it is the site's structured value and t
 floor, point. A floor and a point come whole from one side. The first publication is the earliest that either
 side has. A detail run never moves the watermark.
 
+Index and Njuškalo give the detail on a request of its own (`DetailAdapter`). Oglasnik's list page already holds
+the whole ad, so `OglasnikAdapter::parse()` gives the detail of every ad of the page with no request.
+
+- **At most one request per listing.** Before the request, `DetailFetcher` commits a row of `detail_claim` with the
+  unique key `(source, external_id)`, and no code deletes a claim. A crash, a network failure, a failed store or
+  an answer that the parser does not know leaves the claim, so the listing is never asked again and stays without
+  a detail. At most once wins over a retry, because a retry is one more request to a site that blocks.
+- A detail response is a `fetch_response` of a run in the mode `detail`, with the listing's external id in
+  `detail_of`. A claim without such a response is a request that got no answer.
+- **Only new listings.** `listing.first_response_id` is the first response that had the listing. A listing of a
+  watched place is new when that id is above the place's boundary: the last response of the first list run of the
+  place that set its watermark. Ids, not times, because responses of the same second cannot be ordered by time.
+  Listings from before the column have no first response id and never get a detail.
+- The queue is not stored. It is a query: the new listings of a place without a claim, the newest first. When more
+  listings arrive than a run can ask for, the newest get their detail first and the rest wait.
+- **The schedule.** Each hourly batch of `FetchSchedule` runs `app:fetch` for every watched place first, then
+  `app:fetch:details --limit=30` for every place whose adapter is a `DetailAdapter`. The one worker handles the
+  messages of a batch one after another, so no list run waits for a detail request of its batch.
+- **The deadline.** Each detail run gets `--until`, one minute before the next batch is due. The deadline reaches
+  every limiter wait and every request in the adapters (`Deadline`), so no detail run reaches into the next batch.
+  A run takes no claim when less than 120 s are left, the time of two requests with their full limiter waits and
+  timeouts, and ends `capped`. The minute covers parsing the last response and writing the outcome.
+- The schedule logs when each batch was due (`triggeredAt`), when it started and when the next one is due. The
+  first two show how late a batch started. The worker prints the line because it runs with `-vv`
+  (`docker compose logs worker`): `var/data/log/` keeps warnings and errors only.
+- **The cooldown.** When a run of any place of a site, list or detail, ends `blocked`, the detail runs of that site
+  send nothing for an hour and write no run row: a row that ended `blocked` would extend the cooldown with every
+  call. The list runs keep their schedule. A `failed` run does not pause the details, because it means no answer
+  or an unknown answer, not a refusal by the site.
+- 30 details a place: Njuškalo's two places then send at most 60 detail requests an hour, under the 120 that its
+  30 s limiter allows. Detail runs that end `capped` hour after hour are the sign to raise it.
+
 A trap of expressions in SQLite: DBAL binds a float as text, and `COALESCE()` has no type affinity, so
 `rooms = :rooms` matched no row until the parameter was made numeric (`:rooms + 0`). A plain column converts the
 text by itself.
@@ -126,7 +160,18 @@ text by itself.
 
 - Reconcile runs: a number of pages from where the last one stopped, whatever the watermark. They are the only
   way an old listing is read again.
-- The detail fetch and `listing_detail`, as above.
+- A detail for the listings that are held: those from before `first_response_id` and those of the first list run
+  of a place. It would be a second selection in `DetailFetcher`, such as a lower boundary. The rule of one claim
+  per listing stays.
+- Fetching a detail again: after an edit of the ad, for a claim that got no answer, or to confirm that an ad is
+  gone. Each needs a claim that can be taken again, such as a claim per listing and reason. A detail that finds a
+  gone ad would also need `ListingDetail::observe()` to keep the content of the older response.
+- A full rebuild of `listing` (delete the rows, then `app:responses:parse --all`) fills `first_response_id` from
+  the oldest kept response. When retention removed the first responses of a listing, that id can be above the
+  boundary, so a listing without a claim gets one request. Before such a rebuild, keep a copy of
+  `first_response_id`, or accept one request for each such listing.
+- Detail fields in the table at `/`, and a mark of the side that gave each value on the page of a listing
+  (`ListingView`).
 - Mapping a place, the unmapped places as a list for a person, and a rule that maps a place by name: an
   unmapped place under a mapped parent gets the one location directly below the parent's with the same name,
   compared without case, diacritics, punctuation and OpenStreetMap's "Gradska četvrt", "Gradski kotar" and

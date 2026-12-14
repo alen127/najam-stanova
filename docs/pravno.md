@@ -23,3 +23,10 @@ Bilješke za odluke u README-u, ne pravni savjet.
 ## Osobni podaci
 
 Oglasi sadrže imena i telefone najmodavaca (GDPR). Zato: nema javnog prikaza, nema prodaje podataka, a javni repozitorij nosi samo izmišljene podatke.
+
+The database keeps the description of each listing as the seller wrote it, with the names and phone numbers in it,
+for as long as the listing row exists. Alen decided to keep the text whole instead of removing the personal data
+from it. The page of a listing shows the description to the users of the instance. The instance serves its owner
+and friends and is not reachable from the public internet. A public instance would need the descriptions stripped
+or dropped. No copy of the database is given to others. The structured personal fields of a detail (phone lists,
+seller names, user ids, street and house number) get no column, because nothing needs them.

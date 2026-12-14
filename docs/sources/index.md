@@ -39,7 +39,8 @@ listing in Zagreb.
 
 The detail adds the description, the floor, the first publication of renewed ads, and the 70 attributes of the
 site's form (deposit, utilities, furnishing, heating, parking...). It agrees with the list on every value that
-both have. Each listing needs one request of about 10 KB.
+both have. Each listing needs one request of about 10 KB. `IndexAdapter::fetchDetail()` asks for it once for each
+new listing (`docs/architecture.md`, "List and detail").
 
 The counts below are from 38 listings: one in each of 7 other cities (`prototype/out/cities/*/index-detail.data`)
 and 31 in Zagreb (`prototype/out/raw/d1.data`, `d2.data` and `prototype/out/details/index/`). 30 Zagreb listings
@@ -202,8 +203,8 @@ What a live response has:
 - `routes/ad-detail` has no error boundary of its own (`hasErrorBoundary: false` in `__manifest`), so a loader
   that does not find the ad probably answers with an error status through the root route (inferred).
 
-The detail fetch should keep the status, the redirect and the body of every answer, as the archive does, so that
-the next expired listing shows what it returns.
+`app:fetch:details` keeps the status, the redirect and the body of every answer in the archive, so the next
+expired listing shows what it returns.
 
 ### Personal data
 
@@ -219,3 +220,6 @@ The response holds no phone number: `hasPhones` is true on 38, and the number ne
 - `ad.description` and its copies `seo.description` and `seo.structuredData[0].description`: an email address in
   10 descriptions (2 private) and a phone number in 11.
 - `ad.title` and `ad.images[]` can name or show people.
+
+`IndexAdapter::parseDetail()` reads `ad.description` and `ad.images[]` of these paths, and none of the others. The
+app stores the description as the seller wrote it.

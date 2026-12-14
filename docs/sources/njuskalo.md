@@ -90,7 +90,8 @@ there is no first publication. A block is a 302 to `validate.perfdrive.com`, or 
 
 ## Detail
 
-The detail of a listing comes from the app API, with the same token and headers as `ad-browse`:
+The detail of a listing comes from the app API, with the same token and headers as `ad-browse`.
+`NjuskaloAdapter::fetchDetail()` asks for it once for each new listing (`docs/architecture.md`, "List and detail"):
 
 ```http
 GET https://iapi.njuskalo.hr/ccapi/v2/classified-page/<id>?include=360View
@@ -167,9 +168,9 @@ so a parser can map a label to the choice's `id`, such as `Lođa (Loggia)` to `l
 | Year renovated | "Godina zadnje renovacije:" | 8 | `NNNN.` | int | no |
 | Building type | "Tip stana:" | 18 | `U stambenoj zgradi` (16), `U kući` (2) | enum | no |
 | Orientation | "Orijentacija stana:" flags | 10 | `Jug`, `Sjever`, `Istok`, `Zapad` | set | no |
-| Other spaces | "Ostali objekti i površine:" flags | 7 | `Dvorište/vrt` (6), `Spremište/šupa` (4) | set | no |
+| Other spaces | "Ostali objekti i površine:" flags | 9 | `Dvorište/vrt` (6), `Spremište/šupa` (4) | set | no |
 | Building services | "Podaci o objektu:" flags | 10 | `Gradski vodovod`, `Gradska kanalizacija`, `Gradski plin`, `Pristup za osobe s invaliditetom` | set | no |
-| Features | "Funkcionalnosti i karakteristike stana:" flags | 6 | `Perilica posuđa`, `Tuš kabina`, `Kada`, `Protuprovalna vrata`, `Zasebni ulaz u objekt`, `Video Portafon`, `Električne rolete`, `Podno grijanje` | set | no |
+| Features | "Funkcionalnosti i karakteristike stana:" flags | 11 | `Perilica posuđa`, `Tuš kabina`, `Kada`, `Protuprovalna vrata`, `Zasebni ulaz u objekt`, `Video Portafon`, `Električne rolete`, `Podno grijanje` | set | no |
 | Documents | "Dozvole i potvrde:" flags | 6 | `Vlasnički list`, `Uporabna dozvola`, `Građevinska dozvola` | set | no |
 | Location | "Lokacija:" | 18 | three levels, broad to narrow: "Grad Zagreb, Maksimir, Remete" | place names | two levels in `location` |
 | Street | "Ulica:" | 5 | free text | do not store | no |
@@ -232,7 +233,8 @@ the floor line (18). The list has nothing that the detail lacks, except `firstCr
 
 ### Personal data
 
-The response has personal data at these paths. A parser should read none of them by default.
+The response has personal data at these paths. `NjuskaloAdapter::parseDetail()` reads none of them, except the
+description, which the app stores as the seller wrote it.
 
 - `dial-phone-number-action.phoneNumbers[].number` and `.label` (15 of 18): phone numbers. The label can
   hold a first name in parentheses.
