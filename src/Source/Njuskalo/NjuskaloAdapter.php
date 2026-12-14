@@ -14,11 +14,11 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Psr\Cache\CacheItemPoolInterface;
-use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\JsonStreamer\Exception\ExceptionInterface as JsonStreamerException;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -36,20 +36,16 @@ final class NjuskaloAdapter implements SourceAdapter
     /** The version of the app (7.21.0g) whose requests these are. */
     private const string APP_VERSION = '10005613';
     private const string USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)';
-    /** The API shares ShieldSquare with the website, which blocks at 2 to 3 requests a minute. */
-    private const int SECONDS_BETWEEN_REQUESTS = 30;
     /** The token lasts 6 hours. A new one is asked for this long before it ends. */
     private const int TOKEN_MARGIN = 300;
-
-    /** When the last response came, in seconds. */
-    private ?float $lastRequestAt = null;
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
         private readonly HttpClientInterface $client,
         private readonly StreamReaderInterface $reader,
         private readonly CacheItemPoolInterface $cache,
-        private readonly ClockInterface $clock,
+        /** Spaces the requests, the token included: config/packages/rate_limiter.yaml */
+        private readonly RateLimiterFactoryInterface $njuskaloRequestLimiter,
         #[Autowire('%env(NJUSKALO_CLIENT_ID)%')]
         private readonly string $clientId,
         #[Autowire('%env(NJUSKALO_CLIENT_SECRET)%')]
@@ -199,9 +195,7 @@ final class NjuskaloAdapter implements SourceAdapter
      */
     private function send(string $method, string $url, array $headers, ?string $body = null): ResponseInterface
     {
-        if (null !== $this->lastRequestAt) {
-            $this->clock->sleep(max(0.0, $this->lastRequestAt + self::SECONDS_BETWEEN_REQUESTS - self::seconds($this->clock->now())));
-        }
+        $this->njuskaloRequestLimiter->create()->reserve()->wait();
         $jar = $this->cache->getItem('njuskalo.cookies');
         /** @var array<string, string> $cookies */
         $cookies = $jar->isHit() && \is_array($jar->get()) ? $jar->get() : [];
@@ -217,14 +211,8 @@ final class NjuskaloAdapter implements SourceAdapter
                 $cookies[$m[1]] = $m[2];
             }
         }
-        $this->lastRequestAt = self::seconds($this->clock->now());
         $this->cache->save($jar->set($cookies)->expiresAfter(6 * 3600));
 
         return $response;
-    }
-
-    private static function seconds(\DateTimeImmutable $time): float
-    {
-        return (float) $time->format('U.u');
     }
 }

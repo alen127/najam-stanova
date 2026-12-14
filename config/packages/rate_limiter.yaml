@@ -7,9 +7,26 @@ rate_limiter:
             limit: 1
             rate:
                 interval: '5 seconds'
+        # Every request to Njuškalo's API, the token included. The API shares ShieldSquare with the website, which
+        # blocks at 2 to 3 requests a minute.
+        njuskalo_request:
+            policy: token_bucket
+            limit: 1
+            rate:
+                interval: '30 seconds'
+        # Every request to Index, the redirect of the search included.
+        index_request:
+            policy: token_bucket
+            limit: 1
+            rate:
+                interval: '6 seconds'
 
 when@test:
     rate_limiter:
         limiters:
             source_page:
+                policy: no_limit
+            njuskalo_request:
+                policy: no_limit
+            index_request:
                 policy: no_limit

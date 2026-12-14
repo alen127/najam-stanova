@@ -18,10 +18,12 @@ use App\Source\Source;
 use App\Source\SourceBlocked;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /** The fixtures are responses that Index sent on 13 December 2026, saved as they came. */
@@ -182,8 +184,8 @@ final class IndexAdapterTest extends KernelTestCase
 
             return array_shift($answers) ?? throw new \LogicException("No answer for $url.");
         });
-        $clock = new MockClock('2026-12-14 02:00:00 UTC');
-        $adapter = self::adapter($client, $clock);
+        $limiter = self::limiter(3);
+        $adapter = self::adapter($client, $limiter);
 
         $first = $adapter->fetchPage(self::zagreb(), 1);
         $second = $adapter->fetchPage(self::zagreb(), 2);
@@ -196,13 +198,19 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertSame([self::ZAGREB_PATH.self::QUERY.'%7D', 200], [$first->url, $first->status]);
         self::assertSame([self::SEARCH.self::QUERY.'%7D', 202], [$first->redirectedFrom?->url, $first->redirectedFrom?->status]);
         self::assertNull($second->redirectedFrom);
-        self::assertSame('2026-12-14 02:00:12', $clock->now()->format('Y-m-d H:i:s'), 'Six seconds between requests.');
+        self::assertFalse($limiter->create()->consume()->isAccepted(), 'Each of the three requests took a token of the limiter.');
         self::assertCount(24, $adapter->parse($first, self::zagreb())->items);
     }
 
-    private static function adapter(HttpClientInterface $client = new MockHttpClient(), MockClock $clock = new MockClock()): IndexAdapter
+    private static function adapter(HttpClientInterface $client = new MockHttpClient(), ?RateLimiterFactoryInterface $limiter = null): IndexAdapter
     {
-        return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $clock);
+        return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter());
+    }
+
+    /** No limit, or $tokens that come back after an hour, so that a test can count the tokens that the requests took. */
+    private static function limiter(?int $tokens = null): RateLimiterFactoryInterface
+    {
+        return new RateLimiterFactory(['id' => 'index_request'] + (null === $tokens ? ['policy' => 'no_limit'] : ['policy' => 'token_bucket', 'limit' => $tokens, 'rate' => ['interval' => '1 hour']]), new InMemoryStorage());
     }
 
     private static function parse(string $fixture, SourcePlace $place): ParsedPage

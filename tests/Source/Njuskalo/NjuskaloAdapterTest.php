@@ -16,11 +16,13 @@ use App\Source\Source;
 use App\Source\SourceBlocked;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
-use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\JsonStreamer\Exception\UnexpectedValueException;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /** The fixtures are ad-browse pages that Njuškalo's app API sent on 13 December 2026, saved as they came. */
@@ -147,13 +149,13 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::adapter()->parse($block, self::zagreb());
     }
 
-    public function testFetchPageAsksForATokenOnceThenForTheNewestListingsAsTheApp30SecondsApart(): void
+    public function testFetchPageAsksForATokenOnceThenForTheNewestListingsAsTheAppOneRequestAtATime(): void
     {
         $token = new MockResponse('{"access_token":"T0KEN","token_type":"Bearer","expires_in":21600,"scope":""}', ['response_headers' => ['Set-Cookie: __uzma=abc; path=/', 'Content-Type: application/json']]);
         $page1 = new MockResponse('{"data":[]}', ['response_headers' => ['Content-Type: application/vnd.api+json', 'Set-Cookie: __uzmb=def']]);
         $page2 = new MockResponse('{"data":[]}');
-        $clock = new MockClock('2026-12-14 03:00:00');
-        $adapter = self::adapter(new MockHttpClient([$token, $page1, $page2]), $clock);
+        $limiter = self::limiter(3);
+        $adapter = self::adapter(new MockHttpClient([$token, $page1, $page2]), $limiter);
 
         $first = $adapter->fetchPage(self::zagreb(), 1);
         $second = $adapter->fetchPage(self::zagreb(), 2);
@@ -171,7 +173,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame('10005613', self::sent($page1, 'x-client-application-version'));
         self::assertMatchesRegularExpression('/^[0-9a-f]{16}$/', (string) self::sent($page1, 'x-fingerprint'));
         self::assertSame([self::sent($token, 'x-fingerprint'), self::sent($page1, 'x-fingerprint')], [self::sent($page2, 'x-fingerprint'), self::sent($page2, 'x-fingerprint')]);
-        self::assertEquals(new \DateTimeImmutable('2026-12-14 03:01:00'), $clock->now());
+        self::assertFalse($limiter->create()->consume()->isAccepted(), 'Each of the three requests took a token of the limiter.');
     }
 
     public function testAFailedTokenRequestIsABlockAndKeepsNoToken(): void
@@ -237,7 +239,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     public function testWithoutCredentialsNothingIsSent(): void
     {
         $client = new MockHttpClient();
-        $adapter = new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), new MockClock(), '', '', 'app secret');
+        $adapter = new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), self::limiter(), '', '', 'app secret');
 
         try {
             $adapter->fetchPage(self::zagreb(), 1);
@@ -248,9 +250,15 @@ final class NjuskaloAdapterTest extends KernelTestCase
         self::assertSame(0, $client->getRequestsCount());
     }
 
-    private static function adapter(HttpClientInterface $client = new MockHttpClient(), MockClock $clock = new MockClock()): NjuskaloAdapter
+    private static function adapter(HttpClientInterface $client = new MockHttpClient(), ?RateLimiterFactoryInterface $limiter = null): NjuskaloAdapter
     {
-        return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $clock, 'id', 'secret', 'app secret');
+        return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), 'id', 'secret', 'app secret');
+    }
+
+    /** No limit, or $tokens that come back after an hour, so that a test can count the tokens that the requests took. */
+    private static function limiter(?int $tokens = null): RateLimiterFactoryInterface
+    {
+        return new RateLimiterFactory(['id' => 'njuskalo_request'] + (null === $tokens ? ['policy' => 'no_limit'] : ['policy' => 'token_bucket', 'limit' => $tokens, 'rate' => ['interval' => '1 hour']]), new InMemoryStorage());
     }
 
     private static function parse(string $fixture, SourcePlace $place): ParsedPage

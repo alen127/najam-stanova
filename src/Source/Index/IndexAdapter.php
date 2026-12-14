@@ -13,9 +13,9 @@ use App\Source\Source;
 use App\Source\SourceAdapter;
 use App\Source\SourceBlocked;
 use Psr\Cache\CacheItemPoolInterface;
-use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
@@ -30,11 +30,8 @@ final class IndexAdapter implements SourceAdapter
     /** The search without a place in its path. For a place it answers with a redirect to the path of the place. */
     private const string SEARCH = '/nekretnine/najam-stanova/pretraga';
     private const int NEWEST = 4;
-    private const int SECONDS_BETWEEN_REQUESTS = 6;
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
-
-    private ?\DateTimeImmutable $lastRequestAt = null;
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -42,7 +39,8 @@ final class IndexAdapter implements SourceAdapter
         private readonly StreamReaderInterface $reader,
         /** The path of each place, from the redirect of the search, so that the next pages and runs skip it. */
         private readonly CacheItemPoolInterface $paths,
-        private readonly ClockInterface $clock,
+        /** Spaces the requests, the redirect included: config/packages/rate_limiter.yaml */
+        private readonly RateLimiterFactoryInterface $indexRequestLimiter,
     ) {
     }
 
@@ -109,22 +107,15 @@ final class IndexAdapter implements SourceAdapter
 
     private function get(string $path, ?RawResponse $redirectedFrom = null): RawResponse
     {
-        $wait = null === $this->lastRequestAt ? 0 : self::SECONDS_BETWEEN_REQUESTS - ((float) $this->clock->now()->format('U.u') - (float) $this->lastRequestAt->format('U.u'));
-        if ($wait > 0) {
-            $this->clock->sleep($wait);
-        }
+        $this->indexRequestLimiter->create()->reserve()->wait();
         $url = self::BASE.$path;
-        try {
-            $response = $this->client->request('GET', $url, [
-                'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
-                'max_redirects' => 0,
-                'timeout' => 30,
-            ]);
+        $response = $this->client->request('GET', $url, [
+            'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
+            'max_redirects' => 0,
+            'timeout' => 30,
+        ]);
 
-            return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false), $redirectedFrom);
-        } finally {
-            $this->lastRequestAt = $this->clock->now();
-        }
+        return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false), $redirectedFrom);
     }
 
     /** The path that a 202 with React Router's SingleFetchRedirect points to. */
