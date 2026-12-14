@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Source;
 
 use App\Entity\LocationPrecision;
-use App\Source\ListingData;
+use App\Tests\Factory\ListingDataFactory;
 use PHPUnit\Framework\TestCase;
 
 final class ListingDataTest extends TestCase
@@ -13,17 +13,12 @@ final class ListingDataTest extends TestCase
     public function testAPointOutsideCroatiaIsAPlaceholderAndRefused(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        self::listing(price: 500, lat: 1.0, lon: 1.0);
+        ListingDataFactory::createOne(['priceEur' => 500, 'lat' => 1.0, 'lon' => 1.0, 'precision' => LocationPrecision::Approximate]);
     }
 
     public function testAPlaceholderPriceIsRefused(): void
     {
         $this->expectException(\InvalidArgumentException::class);
-        self::listing(price: 1, lat: 45.8, lon: 16.0);
-    }
-
-    private static function listing(int $price, float $lat, float $lon): ListingData
-    {
-        return new ListingData('1', 'https://oglasnik.hr/x', 't', [], $price, null, 50.0, 2.0, 1.0, 1.0, $lat, $lon, LocationPrecision::Approximate, true, null, null, new \DateTimeImmutable(), false);
+        ListingDataFactory::createOne(['priceEur' => 1, 'lat' => 45.8, 'lon' => 16.0, 'precision' => LocationPrecision::Approximate]);
     }
 }
