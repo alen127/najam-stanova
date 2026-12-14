@@ -16,7 +16,7 @@ GET https://www.index.hr/oglasi/nekretnine/najam-stanova/pretraga.data?searchQue
 - `searchQuery` is JSON with the names of the public URL (`"category":"najam-stanova","module":"nekretnine"`)
   and the filters (`includeCountyIds`, `includeCityIds`, `priceTo`, `sortOption`, `page`...).
 - The answer is `text/x-script` in React Router's turbo-stream format: one flat JSON array, in which objects point
-  to indexes of the same array. `TurboStream` decodes it.
+  to indexes of the same array.
 - The ads are in `listing.ads` of `routes/seo-page`, 24 a page. `listing` also has `count`, `page`, `nextPage`
   and `pageCount`.
 - `sortOption`: 1 price up, 2 price down, 3 oldest, 4 newest, 7 relevance.
@@ -66,7 +66,7 @@ GET https://www.index.hr/oglasi/nekretnine/najam-stanova/oglas/<slug>/<code>.dat
   are needed. 29 requests without cookies were answered with 200. The response sets the cookies `indexoglasi` and
   `_cfuvid`, which the next request does not need.
 - The body is 17 to 30 KB of turbo-stream (median 21 KB), and 8 to 16 KB with gzip on the wire (median 10 KB).
-  A request takes 0.05 to 0.2 s. `TurboStream::decode()` reads the body. The data is in
+  A request takes 0.05 to 0.2 s. The data is in
   `["routes/ad-detail"].data`.
 - The slug in the URL can go stale. The route is `:module/:category/oglas/:slug/:code` (`__manifest`). When the
   seller changes the title, the slug changes. Then the old URL answers with 202 and

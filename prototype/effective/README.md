@@ -95,11 +95,5 @@ in the table. DBAL's SQLite introspection does not list generated columns, so a 
 
 ## Run it again
 
-1. Copy the live database read-only: `docker compose cp app:/app/var/data/dev.db /tmp/najam-live.db`.
-2. Make the scratch checkout, one branch per variant: `setup.sh ~/najam-stanova /var/tmp/effproto-app`. The
-   patches in `variants/` apply to commit 0db09b7. `base.patch` adds `ListingDetail`, `DetailData` and the filters
-   that all variants share. `A`, `B` and `C` apply on top of it, `B-naive` on top of `B`, and `D` on 0db09b7 alone.
-3. Run `run.sh /var/tmp/effproto-app /tmp/najam-live.db` for the timings (`scale.php` builds the data,
-   `bench.php` times the query). It writes only to `/tmp/effective/`.
-4. Run `tooling.sh /var/tmp/effproto-app` for the migrations, the schema validation, the tests and
-   `ReplayTest.php`.
+Run `setup.sh`, then `run.sh` for the timings and `tooling.sh` for the migrations, the schema validation, the tests
+and `ReplayTest.php`. The header of each script says what it needs. `run.sh` writes only to `/tmp/effective/`.

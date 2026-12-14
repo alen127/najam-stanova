@@ -170,6 +170,7 @@ final class IndexAdapter implements SourceAdapter
         );
     }
 
+    /** Index also has rents for a day ("80 €/dan"), which would be the cheapest flats in the table. */
     private static function monthly(float $price, int $rentPriceType): ?int
     {
         return 1 === $rentPriceType && $price > 1 ? (int) round($price) : null;

@@ -43,33 +43,31 @@ its newest copy.
 
 ### The ad object
 
-"App" says what `OglasnikAdapter` reads today.
-
-| Path | Filled | Shape | Meaning | App |
-|---|---|---|---|---|
-| `id` | 898 | int, 455,547 to 7,401,323 | the ad, stable across renewals | yes |
-| `title` | 898 | free text, 6 to 102 characters | | yes |
-| `description` | 898 | free text, 35 to 4,862 characters (median 993); a `$<id>` reference to a T-row in 414 | see "Description" | no |
-| `price.value` | 898 | int, EUR a month; 0 or 1 is a placeholder (6) | the rent | yes |
-| `price.eur`, `price.hrk` | 898 | display text, `"€ 700"`, the kuna amount | `price.eur` names `price.value` in 898 of 898 | no |
-| `location[]` | 897 | 2 to 4 levels of `{id, name, point{lat, lon}}`, from Hrvatska down | the place the seller chose; the point is the centre of the place | ids and names |
-| `details[].params[]` | 898 | `{name, value, formattedText, slug, typeId}` in groups | see "Parameters" | 3 slugs |
-| `list[]` | 898 | the area and rooms parameters again | what the card shows; equal to `details[]` in 898 | no |
-| `searchable` | 898 | slug and `param_<n>` keys; dictionary ids as strings ("1990"), the area as an int | the values of the site's filters | no |
-| `media[]` | 879 | 1 to 33 (median 11) of `{fullscreen, gallery, listing, thumb}`, URLs | the photos, the cover first | `media[0].listing` |
-| `withMedia` | 898 | bool; false for 19 | false exactly when `media[]` is empty | no |
-| `publish` | 898 | `"d.m.Y H:i:s"`, Europe/Zagreb | an earlier renewal, see "Disagreements" | no |
-| `sort_date`, `sort` | 898 | Unix time; `sort` equals `sort_date` in 898 | the last renewal | `sort_date` |
-| `expire` | 898 | `"d.m.Y H:i:s"`, Europe/Zagreb | when the paid period ends; never in the past at fetch time | no |
-| `user.type` | 898 | `trgovina` 835, `privatni korisnik` 62, `tvrtka` 1 | the seller type | yes |
-| `user.id`, `user.slug`, `user.name`, `user.shop_title` | 898, 898, 887, 835 | int; `/trgovina/<x>` or `/korisnik/<x>`; text; text for businesses only | the seller, personal data | no |
-| `phones[]` | 890 | 1 or 2 strings of digits, most with `+` | the seller's phones, personal data | no |
-| `product`, `product_tier` | 898 | `osnovni` 890, `premium` 5, `istaknuti-online` 3; tier 2 or 1 | paid placement | `product` |
-| `active`, `activeCategory`, `moderation` | 898 | bool, true in 898 | see "Gone" | no |
-| `restricted`, `owner.manualDeactivation` | 898 | bool, false in 898 | see "Gone" | no |
-| `moderationReason` | 93 | `ok-oglas-prosao-moderaciju` 87, `ok-dodati-fotografije` 6; null 792, empty 13 | a moderator's note | no |
-| `category`, `breadcrumbs[]` | 898 | the same for all: Nekretnine > Stanovi > Najam (234) | | no |
-| `external`, `score` | 0 | null in 898 | | no |
+| Path | Filled | Shape | Meaning |
+|---|---|---|---|
+| `id` | 898 | int, 455,547 to 7,401,323 | the ad, stable across renewals |
+| `title` | 898 | free text, 6 to 102 characters | |
+| `description` | 898 | free text, 35 to 4,862 characters (median 993); a `$<id>` reference to a T-row in 414 | see "Description" |
+| `price.value` | 898 | int, EUR a month; 0 or 1 is a placeholder (6) | the rent |
+| `price.eur`, `price.hrk` | 898 | display text, `"€ 700"`, the kuna amount | `price.eur` names `price.value` in 898 of 898 |
+| `location[]` | 897 | 2 to 4 levels of `{id, name, point{lat, lon}}`, from Hrvatska down | the place the seller chose; the point is the centre of the place |
+| `details[].params[]` | 898 | `{name, value, formattedText, slug, typeId}` in groups | see "Parameters" |
+| `list[]` | 898 | the area and rooms parameters again | what the card shows; equal to `details[]` in 898 |
+| `searchable` | 898 | slug and `param_<n>` keys; dictionary ids as strings ("1990"), the area as an int | the values of the site's filters |
+| `media[]` | 879 | 1 to 33 (median 11) of `{fullscreen, gallery, listing, thumb}`, URLs | the photos, the cover first |
+| `withMedia` | 898 | bool; false for 19 | false exactly when `media[]` is empty |
+| `publish` | 898 | `"d.m.Y H:i:s"`, Europe/Zagreb | an earlier renewal, see "Disagreements" |
+| `sort_date`, `sort` | 898 | Unix time; `sort` equals `sort_date` in 898 | the last renewal |
+| `expire` | 898 | `"d.m.Y H:i:s"`, Europe/Zagreb | when the paid period ends; never in the past at fetch time |
+| `user.type` | 898 | `trgovina` 835, `privatni korisnik` 62, `tvrtka` 1 | the seller type |
+| `user.id`, `user.slug`, `user.name`, `user.shop_title` | 898, 898, 887, 835 | int; `/trgovina/<x>` or `/korisnik/<x>`; text; text for businesses only | the seller, personal data |
+| `phones[]` | 890 | 1 or 2 strings of digits, most with `+` | the seller's phones, personal data |
+| `product`, `product_tier` | 898 | `osnovni` 890, `premium` 5, `istaknuti-online` 3; tier 2 or 1 | paid placement |
+| `active`, `activeCategory`, `moderation` | 898 | bool, true in 898 | see "Gone" |
+| `restricted`, `owner.manualDeactivation` | 898 | bool, false in 898 | see "Gone" |
+| `moderationReason` | 93 | `ok-oglas-prosao-moderaciju` 87, `ok-dodati-fotografije` 6; null 792, empty 13 | a moderator's note |
+| `category`, `breadcrumbs[]` | 898 | the same for all: Nekretnine > Stanovi > Najam (234) | |
+| `external`, `score` | 0 | null in 898 | |
 
 ### Parameters
 
@@ -241,8 +239,7 @@ and did not. It found 2 of 765 ads in one day of fetches. Their ad pages:
 
 So for a fetch of the ad page (measured on 1 each): 200 with `status` `active` is live, 200 with `status` `expired`
 is expired, 404 is removed. Whether a removed and a rented ad differ, and which other `status` values exist, is
-not known. The list's `expire` gives the end of an ad without any request. The adapter follows no redirect
-(`max_redirects: 0`); a stale slug shows as 307 (see "The ad page").
+not known. The list's `expire` gives the end of an ad without any request. A stale slug answers 307 (see "The ad page").
 
 ### Personal data
 
