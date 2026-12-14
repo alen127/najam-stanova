@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace App\Tests\Source;
 
 use App\Source\Source;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Generator\MessageGenerator;
 use Symfony\Component\Scheduler\Schedule;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /** The schedule that the worker runs, as the worker gets it from the container: stateful, with its config. */
+#[ResetDatabase]
 final class FetchScheduleTest extends KernelTestCase
 {
     use ClockSensitiveTrait;
@@ -34,7 +34,6 @@ final class FetchScheduleTest extends KernelTestCase
         $this->clock = $clock;
         $container = self::getContainer();
         $container->get('cache.scheduler')->clear();
-        TestSchema::recreate($container->get(EntityManagerInterface::class));
         ZagrebStory::load();
     }
 

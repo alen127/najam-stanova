@@ -6,8 +6,10 @@ when@dev: &dev
             flush_once: true
         orm:
             reset:
-                # Unused: the tests reset the database with App\Tests\Doctrine\TestSchema, which says why.
-                mode: auto
+                # The migrations would empty the database file while the test's connection has it open in WAL mode,
+                # and SQLite then reports a malformed database. App\Tests\Doctrine\ForeignKeysOffDuringReset
+                # turns the foreign keys off around this reset.
+                mode: schema
 
     # If you use the `make:factory --test` command, you may need to uncomment the following.
     # See https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#generate

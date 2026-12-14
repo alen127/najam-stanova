@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Command;
 
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -21,7 +19,9 @@ use Symfony\Component\Lock\Store\FlockStore;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\ResponseInterface;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class FetchCommandTest extends KernelTestCase
 {
     use ClockSensitiveTrait;
@@ -43,7 +43,6 @@ final class FetchCommandTest extends KernelTestCase
     {
         $container = self::getContainer();
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
-        TestSchema::recreate($container->get(EntityManagerInterface::class));
         $this->connection = $container->get(Connection::class);
         $container->set('http_client', new MockHttpClient(function (string $method, string $url): ResponseInterface {
             $this->requested[] = $url;

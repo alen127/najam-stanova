@@ -9,12 +9,12 @@ use App\Entity\SourcePlace;
 use App\Repository\FetchRunRepository;
 use App\Source\FetchMode;
 use App\Source\RunOutcome;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class FetchRunRepositoryTest extends KernelTestCase
 {
     private FetchRunRepository $runs;
@@ -23,7 +23,6 @@ final class FetchRunRepositoryTest extends KernelTestCase
     protected function setUp(): void
     {
         $this->runs = self::getContainer()->get(FetchRunRepository::class);
-        TestSchema::recreate(self::getContainer()->get(EntityManagerInterface::class));
         $this->place = SourcePlaceFactory::createOne();
     }
 

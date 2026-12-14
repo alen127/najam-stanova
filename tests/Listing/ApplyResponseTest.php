@@ -14,7 +14,6 @@ use App\Source\RawResponse;
 use App\Source\ResponseArchive;
 use App\Source\Source;
 use App\Source\SourceBlocked;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\DBAL\Connection;
@@ -23,7 +22,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class ApplyResponseTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
@@ -43,7 +44,6 @@ final class ApplyResponseTest extends KernelTestCase
         $this->dir = $container->getParameter('app.archive.dir');
         new Filesystem()->remove($this->dir);
 
-        TestSchema::recreate($this->em);
         $place = SourcePlaceFactory::new(['source' => Source::Njuskalo, 'name' => 'Grad Zagreb']);
         $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
 

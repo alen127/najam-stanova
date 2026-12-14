@@ -28,3 +28,8 @@ services:
 when@test:
     parameters:
         app.archive.dir: '%kernel.project_dir%/var/data/responses_test'
+
+    services:
+        App\Tests\Doctrine\ForeignKeysOffDuringReset:
+            decorates: Zenstruck\Foundry\ORM\ResetDatabase\OrmResetter
+            autowire: true

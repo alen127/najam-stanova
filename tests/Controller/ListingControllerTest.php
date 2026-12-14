@@ -8,19 +8,19 @@ use App\Entity\FetchResponse;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
 use App\Source\PlaceRef;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchResponseFactory;
 use App\Tests\Factory\ListingDataFactory;
 use App\Tests\Factory\ListingFactory;
 use App\Tests\Factory\LocationFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 use function Zenstruck\Foundry\Persistence\save;
 
+#[ResetDatabase]
 final class ListingControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
@@ -28,9 +28,6 @@ final class ListingControllerTest extends WebTestCase
     protected function setUp(): void
     {
         $this->client = static::createClient();
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-        TestSchema::recreate($em);
-
         $zagreb = ZagrebStory::oglasnik();
         $centar = save(SourcePlace::discovered($zagreb, new PlaceRef('7510', 'Centar')));
         $tresnjevka = SourcePlaceFactory::createOne(['name' => 'Trešnjevka', 'parent' => $zagreb, 'location' => LocationFactory::new(['kind' => LocationKind::District, 'parent' => ZagrebStory::city()])]);

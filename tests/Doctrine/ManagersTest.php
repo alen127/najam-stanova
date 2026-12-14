@@ -10,13 +10,14 @@ use App\Entity\LocationKind;
 use App\Repository\LocationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class ManagersTest extends KernelTestCase
 {
     public function testAWriteThatFindsTheDatabaseBusyIsTriedAgainInATransactionOfItsOwn(): void
     {
         $em = self::getContainer()->get(EntityManagerInterface::class);
-        TestSchema::recreate($em);
         $connection = $em->getConnection();
         $other = SecondConnection::holdingTheWriteLock($connection);
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
@@ -34,7 +35,6 @@ final class ManagersTest extends KernelTestCase
     public function testARepositoryReadsWithTheManagerOfTheWriteAfterTheWriteWasTriedAgain(): void
     {
         $em = self::getContainer()->get(EntityManagerInterface::class);
-        TestSchema::recreate($em);
         $locations = self::getContainer()->get(LocationRepository::class);
         self::assertSame([], $locations->findAll(), 'The repository has its manager before the reset.');
         $other = SecondConnection::holdingTheWriteLock($em->getConnection());

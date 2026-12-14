@@ -10,7 +10,6 @@ use App\Repository\FetchResponseRepository;
 use App\Source\ArchiveUnreadable;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,7 +18,9 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class ResponseArchiveTest extends KernelTestCase
 {
     use ClockSensitiveTrait;
@@ -36,7 +37,6 @@ final class ResponseArchiveTest extends KernelTestCase
         $this->dir = self::getContainer()->getParameter('app.archive.dir');
         new Filesystem()->remove($this->dir);
 
-        TestSchema::recreate($this->em);
         $this->runId = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()])->id ?? throw new \LogicException();
     }
 

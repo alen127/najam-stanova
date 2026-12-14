@@ -4,20 +4,19 @@ declare(strict_types=1);
 
 namespace App\Tests\Location;
 
-use App\Tests\Doctrine\TestSchema;
 use Doctrine\DBAL\Connection;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class SeedLocationsCommandTest extends KernelTestCase
 {
     private Connection $connection;
 
     protected function setUp(): void
     {
-        TestSchema::recreate(self::getContainer()->get(EntityManagerInterface::class));
         $this->connection = self::getContainer()->get(Connection::class);
     }
 

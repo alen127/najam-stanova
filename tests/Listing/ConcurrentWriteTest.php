@@ -12,7 +12,6 @@ use App\Source\ResponseArchive;
 use App\Source\Source;
 use App\Tests\Doctrine\ResettingRegistry;
 use App\Tests\Doctrine\SecondConnection;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\DBAL\Exception\RetryableException;
@@ -21,8 +20,10 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
 /** SQLite has one writer at a time. Another process that writes, such as a second fetch, holds the database. */
+#[ResetDatabase]
 final class ConcurrentWriteTest extends KernelTestCase
 {
     private EntityManagerInterface $em;
@@ -36,7 +37,6 @@ final class ConcurrentWriteTest extends KernelTestCase
         $this->archive = $container->get(ResponseArchive::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
 
-        TestSchema::recreate($this->em);
         $place = SourcePlaceFactory::new(['source' => Source::Njuskalo]);
         $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
     }

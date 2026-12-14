@@ -8,14 +8,15 @@ use App\Source\ApplyResponse;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
-use App\Tests\Doctrine\TestSchema;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
+use Zenstruck\Foundry\Attribute\ResetDatabase;
 
+#[ResetDatabase]
 final class ApplyOglasnikPageTest extends KernelTestCase
 {
     public function testTheZagrebPageBecomesOneHundredListingsEachWithItsPlace(): void
@@ -26,7 +27,6 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         $archive = $container->get(ResponseArchive::class);
         $apply = $container->get(ApplyResponse::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
-        TestSchema::recreate($em);
         $run = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()]);
         $body = (string) file_get_contents(__DIR__.'/../fixtures/oglasnik/zagreb.html');
         $response = $archive->store($run->id ?? throw new \LogicException(), new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
