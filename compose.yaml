@@ -1,13 +1,27 @@
+# What the app and the worker share: one image, the data volume and the settings below.
+x-app: &app
+  build: .
+  image: ${COMPOSE_PROJECT_NAME}-app
+  # Secrets such as the Njuškalo client, kept out of the image (.dockerignore) and out of git.
+  env_file:
+    - path: .env.local
+      required: false
+  environment: &environment
+    # In the data volume, as APP_SHARE_DIR in .env: the locks outlive a container and are the same for the app and
+    # the worker.
+    LOCK_DSN: flock:///app/var/data/lock
+  volumes:
+    - data:/app/var/data
+
 services:
   app:
-    build: .
+    <<: *app
     environment:
+      <<: *environment
       # Plain HTTP; Caddy would otherwise try to get a certificate.
       SERVER_NAME: ":80"
     ports:
       - "8000:80"
-    volumes:
-      - data:/app/var/data
     # The image checks health every 30 s, so `docker compose up --wait` waited 30 s for the first check.
     healthcheck:
       start_period: 10s
@@ -20,6 +34,18 @@ services:
           ignore: [vendor/, var/, docs/, prototype/]
         - action: rebuild
           path: composer.lock
+
+  # Runs src/Source/FetchSchedule.php: the fetch every hour and the purge of the archive every day.
+  worker:
+    <<: *app
+    command: [bin/console, messenger:consume, scheduler_default, -vv]
+    restart: unless-stopped
+    # The image's check asks Caddy, which the worker does not run. This one passes while the consumer (PID 1) runs:
+    # `docker compose up --wait` refuses a service without a check.
+    healthcheck:
+      test: [CMD-SHELL, kill -0 1]
+      start_period: 5s
+      start_interval: 1s
 
 volumes:
   data:
