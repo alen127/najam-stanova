@@ -14,7 +14,6 @@ use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\Scheduler\Generator\MessageGenerator;
 use Symfony\Component\Scheduler\Schedule;
 
-/** The schedule that the worker runs, as the worker gets it from the container: stateful, with its config. */
 final class FetchScheduleTest extends KernelTestCase
 {
     use ClockSensitiveTrait;
@@ -68,8 +67,7 @@ final class FetchScheduleTest extends KernelTestCase
     {
         self::assertSame([self::FETCH_ZAGREB, self::FETCH_NJUSKALO_ZAGREB, self::FETCH_INDEX_ZAGREB], array_column($this->runFor(new MessageGenerator($this->schedule(), 'default', $this->clock), 75), 1));
 
-        // The worker stops at 13:15 and starts again at 18:20, with the state that the first one left. The kernel stays
-        // up: its shutdown would clear the state, which the test kernel does between tests.
+        // The kernel stays up: its shutdown would clear the state, which the test kernel does between tests.
         $this->clock->modify('2026-12-14 18:20 UTC');
         $restarted = new MessageGenerator($this->schedule(), 'default', $this->clock);
 
@@ -84,11 +82,7 @@ final class FetchScheduleTest extends KernelTestCase
         return self::getContainer()->get('scheduler.provider.default');
     }
 
-    /**
-     * Asks for the due messages every minute, as the worker does more often.
-     *
-     * @return list<array{\DateTimeImmutable, string}> the time of each run and the command that its message runs
-     */
+    /** @return list<array{\DateTimeImmutable, string}> the time of each run and the command that its message runs */
     private function runFor(MessageGenerator $generator, int $minutes): array
     {
         $runs = [];

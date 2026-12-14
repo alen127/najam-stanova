@@ -7,11 +7,7 @@ namespace App\Tests\Factory;
 use App\Entity\FetchResponse;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-/**
- * A row without a body in the archive: ResponseArchive::store() writes both.
- *
- * @extends PersistentObjectFactory<FetchResponse>
- */
+/** @extends PersistentObjectFactory<FetchResponse> */
 final class FetchResponseFactory extends PersistentObjectFactory
 {
     public static function class(): string

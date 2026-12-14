@@ -69,7 +69,6 @@ final readonly class SeedLocationsCommand
             }
         }
 
-        // A site's tree starts at the counties. Where the site has the city below its county, the county is a place too.
         foreach ($data->sites as $source => $site) {
             $parent = null === $site->county ? null : $this->place(Source::from($source), $site->county, null, $county, false);
             $this->place(Source::from($source), $site->city, $parent, $city, $site->watched);

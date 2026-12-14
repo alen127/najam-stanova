@@ -36,7 +36,6 @@ final class Ad
     public ?float $latitude;
     public ?float $longitude;
     public bool $isPreciseLocation;
-    /** True for a company, false for a private person. */
     public bool $legalEntity;
     /** @var list<string> the photos, the cover first, as paths below /oglasi/api/image/direct/ */
     public array $images;
@@ -46,7 +45,7 @@ final class Ad
     /** Promoted ads lead the page, out of date order. */
     public bool $isPromoted;
 
-    /** @return list<PlaceRef> the county, the city and the settlement */
+    /** @return list<PlaceRef> */
     public function places(): array
     {
         return [

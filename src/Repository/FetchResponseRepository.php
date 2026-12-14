@@ -16,7 +16,7 @@ final class FetchResponseRepository extends ServiceEntityRepository
         parent::__construct($registry, FetchResponse::class);
     }
 
-    /** @return list<FetchResponse> the responses fetched before $before whose body is still in the archive */
+    /** @return list<FetchResponse> */
     public function findWithBodyFetchedBefore(\DateTimeImmutable $before): array
     {
         /** @var list<FetchResponse> $responses */

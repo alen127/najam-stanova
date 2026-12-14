@@ -6,7 +6,6 @@ namespace App\Location;
 
 use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
 
-/** A file of data/locations/, which its README.md describes. */
 #[JsonStreamable]
 final class LocationFile
 {

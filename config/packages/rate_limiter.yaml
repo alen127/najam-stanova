@@ -1,20 +1,17 @@
 # yaml-language-server: $schema=../schema.json
 rate_limiter:
     limiters:
-        # A pause between two pages of one site, keyed by the site, for every run and place of that site.
         source_page:
             policy: token_bucket
             limit: 1
             rate:
                 interval: '5 seconds'
-        # Every request to Njuškalo's API, the token included. The API shares ShieldSquare with the website, which
-        # blocks at 2 to 3 requests a minute.
+        # Njuškalo's API shares ShieldSquare with the website, which blocks at 2 to 3 requests a minute.
         njuskalo_request:
             policy: token_bucket
             limit: 1
             rate:
                 interval: '30 seconds'
-        # Every request to Index, the redirect of the search included.
         index_request:
             policy: token_bucket
             limit: 1

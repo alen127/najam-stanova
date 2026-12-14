@@ -6,11 +6,7 @@ namespace App\Source;
 
 final readonly class RawResponse
 {
-    /**
-     * @param array<string, list<string>> $headers
-     * @param ?self                       $redirectedFrom the response that sent the adapter to this URL, such as Index's
-     *                                                    SingleFetchRedirect. The archive keeps it too, before this one.
-     */
+    /** @param array<string, list<string>> $headers */
     public function __construct(
         public string $url,
         public int $status,

@@ -14,10 +14,6 @@ use Symfony\Component\Scheduler\Schedule;
 use Symfony\Component\Scheduler\ScheduleProviderInterface;
 use Symfony\Component\Scheduler\Trigger\CallbackMessageProvider;
 
-/**
- * What the worker runs: `messenger:consume scheduler_default`. config/packages/scheduler.yaml makes the schedule
- * stateful, so a worker that was down runs the last missed run when it starts again.
- */
 #[AsSchedule]
 final readonly class FetchSchedule implements ScheduleProviderInterface
 {

@@ -61,7 +61,6 @@ final class SeedLocationsCommandTest extends KernelTestCase
         );
         self::assertContains('Gornji grad', $this->connection->fetchFirstColumn("SELECT l.name FROM location l JOIN location p ON p.id = l.parent_id WHERE p.ref = 'osm:r8309777'"));
 
-        // The city's place, its parent the county's place: each mapped to our location of the same level.
         self::assertSame(
             [
                 ['Osijek', 'oglasnik', '3920', 'Osječko-baranjska', '4122', 'Osijek', 1],

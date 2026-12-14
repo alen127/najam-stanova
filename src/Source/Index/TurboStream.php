@@ -48,7 +48,6 @@ final class TurboStream
         return $stream->hydrate($root);
     }
 
-    /** Adds the values of a line. Returns the index of its first value, or the special value that the line is. */
     private function append(mixed $line): int
     {
         if (\is_int($line) && $line < 0) {

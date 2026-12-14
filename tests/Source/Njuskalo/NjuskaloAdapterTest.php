@@ -256,7 +256,6 @@ final class NjuskaloAdapterTest extends KernelTestCase
         return new NjuskaloAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), 'id', 'secret', 'app secret');
     }
 
-    /** No limit, or $tokens that come back after an hour, so that a test can count the tokens that the requests took. */
     private static function limiter(?int $tokens = null): RateLimiterFactoryInterface
     {
         return new RateLimiterFactory(['id' => 'njuskalo_request'] + (null === $tokens ? ['policy' => 'no_limit'] : ['policy' => 'token_bucket', 'limit' => $tokens, 'rate' => ['interval' => '1 hour']]), new InMemoryStorage());
@@ -267,7 +266,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         return self::adapter()->parse(new RawResponse(self::url(0), 200, self::JSON, (string) file_get_contents(self::FIXTURES.$fixture)), $place);
     }
 
-    /** @param array<string, mixed> $edits the new values by their path, such as "links.next" */
+    /** @param array<string, mixed> $edits */
     private static function parseEdited(string $fixture, array $edits): ParsedPage
     {
         $document = json_decode((string) file_get_contents(self::FIXTURES.$fixture), true, flags: \JSON_THROW_ON_ERROR);

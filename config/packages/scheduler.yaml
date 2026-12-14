@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=../schema.json
 scheduler:
-    # A scheduled message whose class has no transport runs in the worker that consumes the schedule.
     use_messenger_routing: true
 
     schedules:

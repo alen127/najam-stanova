@@ -32,7 +32,7 @@ final class FetchCommandTest extends KernelTestCase
     private Connection $connection;
     /** @var list<string> the URLs that the site was asked for */
     private array $requested = [];
-    /** @var list<float> when the site was asked, by the system's clock, which the rate limiter uses */
+    /** @var list<float> */
     private array $requestedAt = [];
     /** @var list<\Closure(): ResponseInterface> what the site answers next, one per request */
     private array $answers = [];
@@ -124,7 +124,6 @@ final class FetchCommandTest extends KernelTestCase
 
     public function testThePagesOfOneSiteAreAPauseApart(): void
     {
-        // The test environment has no pause (config/packages/rate_limiter.yaml): this one is shorter than the real one.
         self::getContainer()->set('limiter.source_page', new RateLimiterFactory(['id' => 'source_page', 'policy' => 'token_bucket', 'limit' => 1, 'rate' => ['interval' => '1 second']], new InMemoryStorage()));
         $this->answers = [$this->page('zagreb.html'), $this->page('zagreb-page-2.html')];
 
@@ -169,7 +168,6 @@ final class FetchCommandTest extends KernelTestCase
 
     public function testTheRunOfAnotherCheckoutDoesNotHoldThisOne(): void
     {
-        // Every checkout kept its locks in the system's temporary folder, so the tests of two worktrees held each other.
         $other = new LockFactory(new FlockStore(sys_get_temp_dir()))->createLock('app:fetch:'.ZagrebStory::oglasnik()->id);
         self::assertTrue($other->acquire());
         $this->answers = [$this->page('zagreb.html')];

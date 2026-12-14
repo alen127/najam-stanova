@@ -8,11 +8,7 @@ use App\Entity\Location;
 use App\Entity\LocationKind;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-/**
- * A county by default: every other kind needs a broader parent.
- *
- * @extends PersistentObjectFactory<Location>
- */
+/** @extends PersistentObjectFactory<Location> */
 final class LocationFactory extends PersistentObjectFactory
 {
     public static function class(): string

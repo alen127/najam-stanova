@@ -13,9 +13,6 @@ use App\Tests\Factory\SourcePlaceFactory;
 use Zenstruck\Foundry\Story;
 
 /**
- * Zagreb as app:locations:seed leaves it, without the districts: the county, the city and the watched place of
- * each site, in the order of the seed.
- *
  * @method static Location    city()
  * @method static SourcePlace oglasnik()
  * @method static SourcePlace njuskalo()

@@ -207,7 +207,6 @@ final class IndexAdapterTest extends KernelTestCase
         return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter());
     }
 
-    /** No limit, or $tokens that come back after an hour, so that a test can count the tokens that the requests took. */
     private static function limiter(?int $tokens = null): RateLimiterFactoryInterface
     {
         return new RateLimiterFactory(['id' => 'index_request'] + (null === $tokens ? ['policy' => 'no_limit'] : ['policy' => 'token_bucket', 'limit' => $tokens, 'rate' => ['interval' => '1 hour']]), new InMemoryStorage());
@@ -218,11 +217,7 @@ final class IndexAdapterTest extends KernelTestCase
         return self::adapter()->parse(new RawResponse(self::ZAGREB_PATH.self::QUERY.'%7D', 200, [], (string) file_get_contents(self::FIXTURES.$fixture)), $place);
     }
 
-    /**
-     * Parses a saved page of Zagreb with some fields of one ad changed.
-     *
-     * @param array<string, mixed> $fields
-     */
+    /** @param array<string, mixed> $fields */
     private static function parseChanged(string $fixture, int $ad, array $fields): ParsedPage
     {
         /** @var array{'routes/seo-page': array{data: array{data: array{listing: array{ads: list<array<string, mixed>>}}}}} $data */
@@ -232,7 +227,6 @@ final class IndexAdapterTest extends KernelTestCase
         return self::adapter()->parse(new RawResponse(self::ZAGREB_PATH.self::QUERY.'%7D', 200, [], self::turboStream($data)), self::zagreb());
     }
 
-    /** The turbo-stream of plain data, without the sharing of equal values that turbo-stream does. */
     private static function turboStream(mixed $data): string
     {
         $values = [];

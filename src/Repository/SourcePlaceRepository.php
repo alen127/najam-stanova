@@ -17,7 +17,6 @@ final class SourcePlaceRepository extends ServiceEntityRepository
         parent::__construct($registry, SourcePlace::class);
     }
 
-    /** The watched place of a site for a city, by the city's name in any case. */
     public function findWatched(Source $source, string $city): ?SourcePlace
     {
         foreach ($this->findBy(['source' => $source, 'watched' => true]) as $place) {
