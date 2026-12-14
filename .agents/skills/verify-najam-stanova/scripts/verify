@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Starts, checks, drives and removes an isolated copy of the app for verification.
+# Each run is a Docker Compose project of its own, "najam-verify-<run id>", with its own image, data volume and
+# port, so it never touches the main instance on port 8000 or another worktree's instance.
+# State and evidence of a run are in var/verify/<run id>/ of the checkout, which git and Docker ignore.
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+usage() {
+    cat <<'EOF'
+Usage: verify <command> [run id] [arguments]
+
+  launch [--worker]          Build the checkout, start a new instance, migrate and seed the locations.
+                             Prints the run id and the URL. --worker also starts the scheduler worker.
+  seed <id> [pages]          Fetch Zagreb from Oglasnik (real network, 5 s between pages; default 2 pages).
+  doctor <id>                Read-only: is this instance ours, healthy, migrated and built from the checkout?
+  url <id>                   Print the base URL.
+  console <id> <args...>     Run bin/console in the instance's app container.
+  exec <id> <command...>     Run any command in the instance's app container, such as "find var/data/responses".
+  sql <id> "<query>"         Print the query, then run it on the instance's database (bin/console dbal:run-sql).
+  browser <id> <args...>     Run agent-browser in the run's own browser session.
+  evidence <id>              Print the evidence folder.
+  cleanup <id>               Save the logs to the evidence folder, then remove the containers, volume, image
+                             and browser session. The evidence folder stays.
+  list                       List the runs that still have an instance.
+EOF
+}
+
+run_dir() { echo "$root/var/verify/$1"; }
+
+load() {
+    [ -n "${1:-}" ] || { usage >&2; exit 2; }
+    id=$1
+    dir=$(run_dir "$id")
+    [ -f "$dir/instance.env" ] || { echo "No instance for run $id ($dir/instance.env is missing)." >&2; exit 1; }
+    # shellcheck source=/dev/null
+    . "$dir/instance.env"
+    export COMPOSE_PROJECT_NAME=$project
+}
+
+compose() { docker compose --project-name "$project" -f "$root/compose.yaml" -f "$dir/compose.verify.yaml" "$@"; }
+console() { compose exec -T app bin/console "$@"; }
+
+# A hash of the code that the image copies, without the files that a debug container rebuild rewrites.
+code_hash() {
+    find src templates config -type f ! -name reference.php ! -name schema.json -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1
+}
+
+cmd_launch() {
+    local services=(app)
+    [ "${1:-}" = --worker ] && services+=(worker)
+    id=$(date +%Y%m%d-%H%M%S)-$$
+    dir=$(run_dir "$id")
+    project=najam-verify-$id
+    export COMPOSE_PROJECT_NAME=$project
+    mkdir -p "$dir/evidence"
+    # 127.0.0.1 only, on a port that Docker picks.
+    printf 'services:\n  app:\n    ports: !override\n      - "127.0.0.1::80"\n' >"$dir/compose.verify.yaml"
+    printf 'project=%s\nservices="%s"\n' "$project" "${services[*]}" >"$dir/instance.env"
+
+    echo "Run $id: building and starting ${services[*]}..." >&2
+    compose up --detach --build --wait "${services[@]}" >&2
+    console doctrine:migrations:migrate --no-interaction >&2
+    console app:locations:seed >&2
+    url=http://$(compose port app 80)
+    printf 'url=%s\n' "$url" >>"$dir/instance.env"
+    curl -fsS "$url/" | grep '<h1>Najam stanova u Zagrebu</h1>' >/dev/null || { echo "Run $id: $url/ does not show the listing page." >&2; exit 1; }
+    echo "RUN_ID=$id"
+    echo "URL=$url"
+    echo "EVIDENCE=$dir/evidence"
+}
+
+cmd_seed() {
+    load "$1"
+    console app:fetch oglasnik zagreb --pages "${2:-2}"
+}
+
+healthy() {
+    local expected actual
+    expected=$(for s in $services; do echo "$s healthy"; done | sort)
+    actual=$(compose ps --format '{{.Service}} {{.Health}}' | sort)
+    [ "$actual" = "$expected" ]
+}
+ours() { [ "http://$(compose port app 80 2>/dev/null)" = "$url" ]; }
+same_code() { [ "$(compose exec -T app bash -c "$(declare -f code_hash); code_hash")" = "$(code_hash)" ]; }
+migrated() { console doctrine:migrations:up-to-date >/dev/null 2>&1; }
+answers() { curl -fsS "$url/" | grep '<h1>Najam stanova u Zagrebu</h1>' >/dev/null; }
+
+cmd_doctor() {
+    load "$1"
+    local ok=1
+    check() { if "$2"; then echo "ok    $1"; else echo "FAIL  $1"; ok=0; fi; }
+    check "the containers of $project ($services) run and are healthy" healthy
+    check "$url is the port of $project" ours
+    check "the code in the container is the checkout's (else clean up and launch again)" same_code
+    check "every migration ran" migrated
+    check "$url/ answers 200 with the listing page" answers
+    echo "info  $(console dbal:run-sql 'SELECT COUNT(*) AS listings FROM listing' 2>/dev/null | awk 'NR==4 {print $1}') listings, $(console dbal:run-sql 'SELECT COUNT(*) FROM source_place WHERE watched = 1' 2>/dev/null | awk 'NR==4 {print $1}') watched places"
+    [ $ok = 1 ]
+}
+
+cmd_cleanup() {
+    load "$1"
+    compose logs --no-color >"$dir/evidence/compose.log" 2>&1 || true
+    compose cp app:/app/var/data/log "$dir/evidence/app-log" >/dev/null 2>&1 || true
+    agent-browser --session "$project" close >/dev/null 2>&1 || true
+    compose down --volumes --rmi local --remove-orphans
+    rm -f "$dir/instance.env" "$dir/compose.verify.yaml"
+    echo "Removed $project. Evidence: $dir/evidence"
+}
+
+cmd_list() {
+    for f in "$root"/var/verify/*/instance.env; do
+        [ -f "$f" ] || continue
+        basename "$(dirname "$f")"
+    done
+}
+
+command=${1:-}
+shift || true
+case $command in
+    launch) cmd_launch "$@" ;;
+    seed) cmd_seed "$@" ;;
+    doctor) cmd_doctor "$@" ;;
+    url) load "${1:-}"; echo "$url" ;;
+    console) load "${1:-}"; shift; console "$@" ;;
+    exec) load "${1:-}"; shift; compose exec -T app "$@" ;;
+    sql) load "${1:-}"; echo "-- $2"; console dbal:run-sql "$2" ;;
+    browser) load "${1:-}"; shift; agent-browser --session "$project" "$@" ;;
+    evidence) echo "$(run_dir "${1:?run id}")/evidence" ;;
+    cleanup) cmd_cleanup "$@" ;;
+    list) cmd_list ;;
+    *) usage; [ -z "$command" ] || exit 2 ;;
+esac
