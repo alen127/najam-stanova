@@ -16,6 +16,8 @@ use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\FlockStore;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -166,6 +168,22 @@ final class FetchCommandTest extends KernelTestCase
         self::assertStringContainsString('Another run', $second->getDisplay());
         self::assertCount(1, $this->requested);
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
+    }
+
+    public function testTheRunOfAnotherCheckoutDoesNotHoldThisOne(): void
+    {
+        // Every checkout kept its locks in the system's temporary folder, so the tests of two worktrees held each other.
+        $other = new LockFactory(new FlockStore(sys_get_temp_dir()))->createLock('app:fetch:'.ZagrebStory::oglasnik()->id);
+        self::assertTrue($other->acquire());
+        $this->answers = [$this->page('zagreb.html')];
+
+        try {
+            $display = $this->fetch();
+        } finally {
+            $other->release();
+        }
+
+        self::assertStringContainsString('baseline, pages 1 to 1', $display);
     }
 
     public function testAnIndexRunFollowsTheRedirectArchivesBothResponsesAndReadsPastThePromotedPage(): void
