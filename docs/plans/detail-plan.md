@@ -97,19 +97,25 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U4 Detail fetcher
 
-- [ ] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`,
+- [x] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`,
   `src/Fetch/ResponseParser.php` (the detail branch), `src/Repository/FetchRunRepository.php`
   (`cappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
   their tests with a fake `DetailAdapter`.
-- [ ] **Change:** design sections 1.5, 3 and 4 (the detail branch).
-- [ ] **Result:** `app:fetch:details <site> <city> --limit=N --until=<time>` claims and fetches the details of
+- [x] **Change:** design sections 1.5, 3 and 4 (the detail branch).
+- [x] **Result:** `app:fetch:details <site> <city> --limit=N --until=<time>` claims and fetches the details of
   new listings, at most once each, and stops before the deadline.
-- [ ] **Unit:** design section 8, unit 4. Every request counted with `MockHttpClient`.
-- [ ] **Live:** on a copy of the live database, with the fake adapter wired through the test container: a list
+- [x] **Unit:** design section 8, unit 4. Every request counted with `MockHttpClient`. The cases that need a
+  site's own answers (Njuškalo's cold token and JSON 404, Index's 202 and turbo-stream 403, 429 and 500, the
+  limiter stub on a `MockClock`) are U5's and U6's: U4 tests them with `JsonAdapter`'s 202, 403, 404 and 500.
+- [x] **Live:** on a copy of the live database, with the fake adapter wired through the test container: a list
   response that brings 3 new listings, then `app:fetch:details` with `--limit=2`, then again. Pass: 2 requests,
   then 1, then 0; 3 claims; the run outcomes `capped`, `caught_up`, `caught_up`. No request to a site: the
-  real adapters come with U5 and U6, and their first real requests are in D.
-- [ ] **Perf:** n/a in the build. The request rate is the limiters', measured in D.
+  real adapters come with U5 and U6, and their first real requests are in D. Measured on the copy (2,596
+  listings, 444 responses) with `JsonAdapter` as Index Zagreb: 2, 1 and 0 requests, 3 claims, 3 detail responses
+  with `detail_of` and 3 `listing_detail` rows, outcomes `capped`, `caught_up`, `caught_up`. No listing of the
+  copy was queued: all have `first_response_id` null after the migration.
+- [x] **Perf:** n/a in the build. The request rate is the limiters', measured in D. For scale: the three runs of
+  the live box took 39, 11 and 5 ms in all, with the fake's instant answers.
 
 ### U5 Index detail and U6 Njuškalo detail
 
