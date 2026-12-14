@@ -27,6 +27,7 @@ check where one can catch it.
 | Put a query in the entity's repository in `src/Repository/`. | PHPStan `app.query` |
 | Find a site's adapter in the `#[AutowireLocator]` of `SourceAdapter`. | PHPStan `app.adapters`; `SourceAdapter` has no `source()` |
 | Let Foundry reset the test database. | `enabled-auto-reset` in `phpunit.dist.xml`; PHPStan `app.reset` |
+| Leave no code that only tests use: call it from `src/` or delete it. | PHPStan `shipmonk.dead*` (shipmonk/dead-code-detector, with its tests excluder) |
 | Write a comment only for what the code can't say (see Code). | Review only |
 
 ## Configuration

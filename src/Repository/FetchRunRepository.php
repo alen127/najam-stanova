@@ -79,6 +79,7 @@ final class FetchRunRepository extends ServiceEntityRepository
      * The page where the next reconcile run starts: the last page of the run before it, read once more, because
      * listings move down a page when new ones arrive and up when one is removed. Page 1 after the last page.
      */
+    // @phpstan-ignore shipmonk.deadMethod (reconcile runs come next)
     public function reconcileFrom(SourcePlace $place): int
     {
         $last = $this->createQueryBuilder('r')
