@@ -1,0 +1,311 @@
+diff --git a/src/Entity/Listing.php b/src/Entity/Listing.php
+index 457023c..5b7e8c5 100644
+--- a/src/Entity/Listing.php
++++ b/src/Entity/Listing.php
+@@ -5,6 +5,7 @@ declare(strict_types=1);
+ namespace App\Entity;
+ 
+ use App\Repository\ListingRepository;
++use App\Source\DetailData;
+ use App\Source\ListingData;
+ use App\Source\Source;
+ use Doctrine\Common\Collections\ArrayCollection;
+@@ -104,6 +105,35 @@ class Listing
+     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
+     public private(set) \DateTimeImmutable $lastSeenAt;
+ 
++    /** What the page of the listing says, written only by detail responses. Effective decides who wins. */
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $detailRooms = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $detailFloor = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $detailFloorTo = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $detailLat = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $detailLon = null;
++
++    #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
++    public private(set) ?LocationPrecision $detailLocationPrecision = null;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    public private(set) ?\DateTimeImmutable $detailPublishedAt = null;
++
++    /** The order of the detail responses: fetchedAt and id of the last one, without a foreign key that would rebuild the table. */
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    private ?\DateTimeImmutable $detailFetchedAt = null;
++
++    #[ORM\Column(nullable: true)]
++    private ?int $detailResponseId = null;
++
+     /** The last response with this listing: the columns above describe it. */
+     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
+     public private(set) FetchResponse $lastResponse;
+@@ -144,6 +174,23 @@ class Listing
+         $this->price($data->priceEur, $response);
+     }
+ 
++    /** The latest detail response wins; the same response parsed again refreshes the columns. */
++    public function observeDetail(DetailData $data, FetchResponse $response): void
++    {
++        if (null !== $this->detailFetchedAt && [$response->fetchedAt, $response->id] < [$this->detailFetchedAt, $this->detailResponseId]) {
++            return;
++        }
++        $this->detailFetchedAt = $response->fetchedAt;
++        $this->detailResponseId = $response->id;
++        $this->detailRooms = $data->rooms;
++        $this->detailFloor = $data->floor;
++        $this->detailFloorTo = $data->floorTo;
++        $this->detailLat = $data->lat;
++        $this->detailLon = $data->lon;
++        $this->detailLocationPrecision = $data->precision;
++        $this->detailPublishedAt = $data->publishedAt;
++    }
++
+     public function priceDropped(): bool
+     {
+         return null !== $this->priceEur && null !== $this->previousPriceEur && $this->priceEur < $this->previousPriceEur;
+diff --git a/src/Listing/Effective.php b/src/Listing/Effective.php
+new file mode 100644
+index 0000000..266cacd
+--- /dev/null
++++ b/src/Listing/Effective.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++/**
++ * The one place that says whether a reader gets the list's or the detail's value of a listing "l", as DQL. The detail wins for rooms and floor, and a floor is taken whole from one side.
++ */
++final class Effective
++{
++    public const string ROOMS = 'COALESCE(l.detailRooms, l.rooms)';
++    public const string FLOOR = 'CASE WHEN l.detailFloor IS NOT NULL THEN l.detailFloor ELSE l.floor END';
++    public const string FLOOR_TO = 'CASE WHEN l.detailFloor IS NOT NULL THEN l.detailFloorTo ELSE l.floorTo END';
++}
+diff --git a/src/Listing/ListingFilter.php b/src/Listing/ListingFilter.php
+new file mode 100644
+index 0000000..8875623
+--- /dev/null
++++ b/src/Listing/ListingFilter.php
+@@ -0,0 +1,12 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++final readonly class ListingFilter
++{
++    public function __construct(public ?float $rooms = null, public ?int $minPrice = null, public ?int $maxPrice = null)
++    {
++    }
++}
+diff --git a/src/Listing/ListingRow.php b/src/Listing/ListingRow.php
+new file mode 100644
+index 0000000..1a498b6
+--- /dev/null
++++ b/src/Listing/ListingRow.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++use App\Entity\Listing;
++
++/** A row of the table: the listing, with the values of Effective where list and detail can differ. */
++final readonly class ListingRow
++{
++    public function __construct(public Listing $listing, public ?float $rooms, public ?float $floor, public ?float $floorTo)
++    {
++    }
++}
+diff --git a/src/Listing/ListingSort.php b/src/Listing/ListingSort.php
+index d428ea3..6d35a0d 100644
+--- a/src/Listing/ListingSort.php
++++ b/src/Listing/ListingSort.php
+@@ -29,8 +29,8 @@ enum ListingSort: string
+             self::Price => ['l.priceEur', 'l.priceEur IS NULL'],
+             self::Area => ['l.areaM2', 'l.areaM2 IS NULL'],
+             self::PricePerM2 => ['l.priceEur / l.areaM2', 'l.priceEur IS NULL OR l.areaM2 IS NULL'],
+-            self::Rooms => ['l.rooms', 'l.rooms IS NULL'],
+-            self::Floor => ['l.floor', 'l.floor IS NULL'],
++            self::Rooms => [Effective::ROOMS, Effective::ROOMS.' IS NULL'],
++            self::Floor => [Effective::FLOOR, Effective::FLOOR.' IS NULL'],
+         };
+     }
+ }
+diff --git a/src/Migrations/Version20261214204113.php b/src/Migrations/Version20261214204113.php
+new file mode 100644
+index 0000000..0f7932a
+--- /dev/null
++++ b/src/Migrations/Version20261214204113.php
+@@ -0,0 +1,44 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Migrations;
++
++use Doctrine\DBAL\Schema\Schema;
++use Doctrine\Migrations\AbstractMigration;
++
++/**
++ * Auto-generated Migration: Please modify to your needs!
++ */
++final class Version20261214204113 extends AbstractMigration
++{
++    public function getDescription(): string
++    {
++        return 'What the page of a listing says, on listing';
++    }
++
++    public function up(Schema $schema): void
++    {
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_rooms DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_floor DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_floor_to DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_lat DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_lon DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_location_precision VARCHAR(16) DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_published_at DATETIME DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_fetched_at DATETIME DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN detail_response_id INTEGER DEFAULT NULL');
++    }
++
++    public function down(Schema $schema): void
++    {
++        $this->addSql('CREATE TEMPORARY TABLE __temp__listing AS SELECT id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id FROM listing');
++        $this->addSql('DROP TABLE listing');
++        $this->addSql('CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) NOT NULL, url CLOB NOT NULL, title VARCHAR(255) NOT NULL, price_eur INTEGER DEFAULT NULL, previous_price_eur INTEGER DEFAULT NULL, price_changed_at DATETIME DEFAULT NULL, area_m2 DOUBLE PRECISION DEFAULT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, lat DOUBLE PRECISION DEFAULT NULL, lon DOUBLE PRECISION DEFAULT NULL, location_precision VARCHAR(16) DEFAULT NULL, private_seller BOOLEAN NOT NULL, photo_url CLOB DEFAULT NULL, published_at DATETIME DEFAULT NULL, bumped_at DATETIME NOT NULL, first_seen_at DATETIME NOT NULL, last_seen_at DATETIME NOT NULL, place_id INTEGER NOT NULL, last_response_id INTEGER NOT NULL, CONSTRAINT listing_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT listing_last_response FOREIGN KEY (last_response_id) REFERENCES fetch_response (id) NOT DEFERRABLE INITIALLY IMMEDIATE)');
++        $this->addSql('INSERT INTO listing (id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id) SELECT id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id FROM __temp__listing');
++        $this->addSql('DROP TABLE __temp__listing');
++        $this->addSql('CREATE UNIQUE INDEX UNIQ_CB0048D45F8A7F739F75D7B0 ON listing (source, external_id)');
++        $this->addSql('CREATE INDEX IDX_CB0048D4DA6A219 ON listing (place_id)');
++        $this->addSql('CREATE INDEX IDX_CB0048D4BBC5574C ON listing (last_response_id)');
++    }
++}
+diff --git a/src/Repository/ListingRepository.php b/src/Repository/ListingRepository.php
+index 32a91a9..e95344c 100644
+--- a/src/Repository/ListingRepository.php
++++ b/src/Repository/ListingRepository.php
+@@ -5,6 +5,9 @@ declare(strict_types=1);
+ namespace App\Repository;
+ 
+ use App\Entity\Listing;
++use App\Listing\Effective;
++use App\Listing\ListingFilter;
++use App\Listing\ListingRow;
+ use App\Listing\ListingSort;
+ use App\Listing\SortDirection;
+ use App\Source\Source;
+@@ -26,18 +29,21 @@ final class ListingRepository extends ServiceEntityRepository
+      * @param int<1, max> $page
+      * @param int<1, max> $perPage
+      *
+-     * @return array{list<Listing>, int}
++     * @return array{list<ListingRow>, int}
+      */
+-    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): array
++    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ListingFilter $filter = new ListingFilter()): array
+     {
+         $inCity = $this->createQueryBuilder('l')
+             ->join('l.place', 'p')
+             ->where('p.location IN (:locations)')
+             ->setParameter('locations', $this->locations->cityAndBelow($city));
++        null === $filter->rooms || $inCity->andWhere(Effective::ROOMS.' = :rooms + 0')->setParameter('rooms', $filter->rooms);
++        null === $filter->minPrice || $inCity->andWhere('l.priceEur >= :minPrice')->setParameter('minPrice', $filter->minPrice);
++        null === $filter->maxPrice || $inCity->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $filter->maxPrice);
+         [$value, $missing] = $sort->dql();
+-        /** @var list<Listing> $listings */
+-        $listings = (clone $inCity)
+-            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
++        /** @var list<array{0: Listing, rooms: ?float, floor: ?float, floorTo: ?float}> $rows */
++        $rows = (clone $inCity)
++            ->addSelect('p', Effective::ROOMS.' AS rooms', Effective::FLOOR.' AS floor', Effective::FLOOR_TO.' AS floorTo', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
+             ->orderBy('valueMissing')
+             ->addOrderBy('sortValue', $direction->value)
+             ->addOrderBy('l.firstSeenAt', 'DESC')
+@@ -49,6 +55,8 @@ final class ListingRepository extends ServiceEntityRepository
+             ->getResult();
+         $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
+ 
++        $listings = array_map(static fn (array $row): ListingRow => new ListingRow($row[0], $row['rooms'], $row['floor'], $row['floorTo']), $rows);
++
+         return [$listings, (int) $total];
+     }
+ 
+diff --git a/src/Source/DetailData.php b/src/Source/DetailData.php
+new file mode 100644
+index 0000000..857f0d1
+--- /dev/null
++++ b/src/Source/DetailData.php
+@@ -0,0 +1,22 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Source;
++
++use App\Entity\LocationPrecision;
++
++/** What the page of one listing says, where it is a better source than the list. */
++final readonly class DetailData
++{
++    public function __construct(
++        public ?float $rooms = null,
++        public ?float $floor = null,
++        public ?float $floorTo = null,
++        public ?float $lat = null,
++        public ?float $lon = null,
++        public ?LocationPrecision $precision = null,
++        public ?\DateTimeImmutable $publishedAt = null,
++    ) {
++    }
++}
+diff --git a/templates/components/ListingRow.html.twig b/templates/components/ListingRow.html.twig
+index 11cc0a7..7968b29 100644
+--- a/templates/components/ListingRow.html.twig
++++ b/templates/components/ListingRow.html.twig
+@@ -1,4 +1,4 @@
+-{% props listing %}
++{% props listing, row %}
+ <tr>
+     <td class="photo">
+         {% if listing.photoUrl %}
+@@ -9,8 +9,8 @@
+     <td class="num">{{ listing.priceEur is null ? '' : listing.priceEur|number_format ~ ' €' }}</td>
+     <td class="num">{{ listing.areaM2 is null ? '' : listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) ~ ' m²' }}</td>
+     <td class="num">{{ listing.priceEur is null or listing.areaM2 is null ? '' : (listing.priceEur / listing.areaM2)|number_format(1) }}</td>
+-    <td class="num">{{ listing.rooms is null ? '' : listing.rooms|rooms_label }}</td>
+-    <td class="nowrap">{{ listing.floor is null or listing.floorTo is null ? '' : listing.floor|floor_label(listing.floorTo) }}</td>
++    <td class="num">{{ row.rooms is null ? '' : row.rooms|rooms_label }}</td>
++    <td class="nowrap">{{ row.floor is null or row.floorTo is null ? '' : row.floor|floor_label(row.floorTo) }}</td>
+     <td>{{ listing.place.parent ? listing.place.name }}</td>
+     <td>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</td>
+     <td>{{ {oglasnik: 'Oglasnik', index: 'Index oglasi', njuskalo: 'Njuškalo'}[listing.source.value] }}</td>
+diff --git a/templates/components/ListingTable.html.twig b/templates/components/ListingTable.html.twig
+index eaa76cc..fbf37c3 100644
+--- a/templates/components/ListingTable.html.twig
++++ b/templates/components/ListingTable.html.twig
+@@ -17,8 +17,8 @@
+         </tr>
+     </thead>
+     <tbody>
+-        {% for listing in listings %}
+-            <twig:ListingRow :listing="listing" />
++        {% for row in listings %}
++            <twig:ListingRow :listing="row.listing" :row="row" />
+         {% endfor %}
+     </tbody>
+ </table>

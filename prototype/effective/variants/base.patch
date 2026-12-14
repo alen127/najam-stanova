@@ -1,0 +1,186 @@
+diff --git a/src/Entity/ListingDetail.php b/src/Entity/ListingDetail.php
+new file mode 100644
+index 0000000..fda6406
+--- /dev/null
++++ b/src/Entity/ListingDetail.php
+@@ -0,0 +1,68 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Entity;
++
++use App\Source\DetailData;
++use Doctrine\DBAL\Types\Types;
++use Doctrine\ORM\Mapping as ORM;
++
++/** What the page of one listing says. Written only by detail responses. */
++#[ORM\Entity]
++class ListingDetail
++{
++    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
++    public private(set) ?int $id = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $rooms = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $floor = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $floorTo = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $lat = null;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $lon = null;
++
++    #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
++    public private(set) ?LocationPrecision $locationPrecision = null;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    public private(set) ?\DateTimeImmutable $publishedAt = null;
++
++    public function __construct(
++        #[ORM\OneToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_detail_listing')]
++        public private(set) Listing $listing,
++        DetailData $data,
++        #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_detail_response')]
++        public private(set) FetchResponse $response,
++    ) {
++        $this->describe($data);
++    }
++
++    /** The latest detail response wins; the same response parsed again refreshes the columns. */
++    public function observe(DetailData $data, FetchResponse $response): void
++    {
++        if (!$response->isBefore($this->response)) {
++            $this->response = $response;
++            $this->describe($data);
++        }
++    }
++
++    private function describe(DetailData $data): void
++    {
++        $this->rooms = $data->rooms;
++        $this->floor = $data->floor;
++        $this->floorTo = $data->floorTo;
++        $this->lat = $data->lat;
++        $this->lon = $data->lon;
++        $this->locationPrecision = $data->precision;
++        $this->publishedAt = $data->publishedAt;
++    }
++}
+diff --git a/src/Listing/ListingFilter.php b/src/Listing/ListingFilter.php
+new file mode 100644
+index 0000000..8875623
+--- /dev/null
++++ b/src/Listing/ListingFilter.php
+@@ -0,0 +1,12 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++final readonly class ListingFilter
++{
++    public function __construct(public ?float $rooms = null, public ?int $minPrice = null, public ?int $maxPrice = null)
++    {
++    }
++}
+diff --git a/src/Migrations/Version20261214202754.php b/src/Migrations/Version20261214202754.php
+new file mode 100644
+index 0000000..390dfc1
+--- /dev/null
++++ b/src/Migrations/Version20261214202754.php
+@@ -0,0 +1,31 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Migrations;
++
++use Doctrine\DBAL\Schema\Schema;
++use Doctrine\Migrations\AbstractMigration;
++
++/**
++ * Auto-generated Migration: Please modify to your needs!
++ */
++final class Version20261214202754 extends AbstractMigration
++{
++    public function getDescription(): string
++    {
++        return 'What the page of a listing says';
++    }
++
++    public function up(Schema $schema): void
++    {
++        $this->addSql('CREATE TABLE listing_detail (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, lat DOUBLE PRECISION DEFAULT NULL, lon DOUBLE PRECISION DEFAULT NULL, location_precision VARCHAR(16) DEFAULT NULL, published_at DATETIME DEFAULT NULL, listing_id INTEGER NOT NULL, response_id INTEGER NOT NULL, CONSTRAINT listing_detail_listing FOREIGN KEY (listing_id) REFERENCES listing (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT listing_detail_response FOREIGN KEY (response_id) REFERENCES fetch_response (id) NOT DEFERRABLE INITIALLY IMMEDIATE)');
++        $this->addSql('CREATE UNIQUE INDEX UNIQ_CAFE5E40D4619D1A ON listing_detail (listing_id)');
++        $this->addSql('CREATE INDEX IDX_CAFE5E40FBF32840 ON listing_detail (response_id)');
++    }
++
++    public function down(Schema $schema): void
++    {
++        $this->addSql('DROP TABLE listing_detail');
++    }
++}
+diff --git a/src/Repository/ListingRepository.php b/src/Repository/ListingRepository.php
+index 32a91a9..18bab03 100644
+--- a/src/Repository/ListingRepository.php
++++ b/src/Repository/ListingRepository.php
+@@ -5,6 +5,7 @@ declare(strict_types=1);
+ namespace App\Repository;
+ 
+ use App\Entity\Listing;
++use App\Listing\ListingFilter;
+ use App\Listing\ListingSort;
+ use App\Listing\SortDirection;
+ use App\Source\Source;
+@@ -28,12 +29,15 @@ final class ListingRepository extends ServiceEntityRepository
+      *
+      * @return array{list<Listing>, int}
+      */
+-    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): array
++    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ListingFilter $filter = new ListingFilter()): array
+     {
+         $inCity = $this->createQueryBuilder('l')
+             ->join('l.place', 'p')
+             ->where('p.location IN (:locations)')
+             ->setParameter('locations', $this->locations->cityAndBelow($city));
++        null === $filter->rooms || $inCity->andWhere('l.rooms = :rooms')->setParameter('rooms', $filter->rooms);
++        null === $filter->minPrice || $inCity->andWhere('l.priceEur >= :minPrice')->setParameter('minPrice', $filter->minPrice);
++        null === $filter->maxPrice || $inCity->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $filter->maxPrice);
+         [$value, $missing] = $sort->dql();
+         /** @var list<Listing> $listings */
+         $listings = (clone $inCity)
+diff --git a/src/Source/DetailData.php b/src/Source/DetailData.php
+new file mode 100644
+index 0000000..857f0d1
+--- /dev/null
++++ b/src/Source/DetailData.php
+@@ -0,0 +1,22 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Source;
++
++use App\Entity\LocationPrecision;
++
++/** What the page of one listing says, where it is a better source than the list. */
++final readonly class DetailData
++{
++    public function __construct(
++        public ?float $rooms = null,
++        public ?float $floor = null,
++        public ?float $floorTo = null,
++        public ?float $lat = null,
++        public ?float $lon = null,
++        public ?LocationPrecision $precision = null,
++        public ?\DateTimeImmutable $publishedAt = null,
++    ) {
++    }
++}

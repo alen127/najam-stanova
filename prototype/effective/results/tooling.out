@@ -1,0 +1,33 @@
+== A
+  migrations:diff after migrate: No changes detected
+  schema:validate:               database schema is in sync
+  phpunit, all tests:            OK (134 tests, 591 assertions)
+  ReplayTest:                    OK (6 tests, 12 assertions)
+== B
+  migrations:diff after migrate: No changes detected
+  schema:validate:               database schema is in sync
+  phpunit, all tests:            OK (134 tests, 591 assertions)
+  ReplayTest:                    OK (6 tests, 12 assertions)
+== B-naive
+  migrations:diff after migrate: No changes detected
+  schema:validate:               database schema is in sync
+  phpunit, all tests:            OK (134 tests, 591 assertions)
+  ReplayTest:                    Tests: 6, Assertions: 12, Failures: 6.
+== C
+  migrations:diff after migrate: No changes detected
+  schema:validate:               database schema is in sync
+  phpunit, all tests:            OK (134 tests, 591 assertions)
+  ReplayTest:                    OK (6 tests, 12 assertions)
+== D
+  migrations:diff after migrate: No changes detected
+  schema:validate:               database schema is in sync
+  phpunit, all tests:            OK (134 tests, 591 assertions)
+  ReplayTest:                    OK (6 tests, 12 assertions)
+== A without schema_ignore_classes
+  schema:validate: database schema is not in sync
+  schema:update wants: CREATE TABLE listing_effective
+== A without creating the view in the Foundry reset
+  tests/Controller: Tests: 3, Assertions: 3, Failures: 2.
+== A: a later migration drops listing.photo_url, which the view selects
+  migrate: [OK] Successfully migrated
+  read the view: Parse error in 2nd command line argument: no such column: l.photo_url

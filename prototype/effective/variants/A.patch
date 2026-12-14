@@ -1,0 +1,336 @@
+diff --git a/config/packages/doctrine.yaml b/config/packages/doctrine.yaml
+index eecbf63..a983e44 100644
+--- a/config/packages/doctrine.yaml
++++ b/config/packages/doctrine.yaml
+@@ -13,6 +13,8 @@ doctrine:
+         naming_strategy: doctrine.orm.naming_strategy.underscore
+         use_schema_editor_api: true
+         auto_mapping: true
++        schema_ignore_classes:
++            - App\Entity\ListingEffective
+         mappings:
+             App:
+                 dir: '%kernel.project_dir%/src/Entity'
+diff --git a/src/Controller/ListingController.php b/src/Controller/ListingController.php
+index ee5da5e..189e19d 100644
+--- a/src/Controller/ListingController.php
++++ b/src/Controller/ListingController.php
+@@ -6,7 +6,7 @@ namespace App\Controller;
+ 
+ use App\Listing\ListingSort;
+ use App\Listing\SortDirection;
+-use App\Repository\ListingRepository;
++use App\Repository\ListingEffectiveRepository;
+ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+ use Symfony\Component\HttpFoundation\Response;
+ use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+@@ -19,7 +19,7 @@ final class ListingController extends AbstractController
+     /** @param int<1, max> $page */
+     #[Route('/', name: 'listings')]
+     public function index(
+-        ListingRepository $repository,
++        ListingEffectiveRepository $repository,
+         #[MapQueryParameter] ListingSort $sort = ListingSort::FirstSeen,
+         #[MapQueryParameter] ?SortDirection $dir = null,
+         #[MapQueryParameter(options: ['min_range' => 1])] int $page = 1,
+diff --git a/src/Entity/ListingEffective.php b/src/Entity/ListingEffective.php
+new file mode 100644
+index 0000000..b958756
+--- /dev/null
++++ b/src/Entity/ListingEffective.php
+@@ -0,0 +1,114 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Entity;
++
++use App\Repository\ListingEffectiveRepository;
++use App\Source\Source;
++use Doctrine\DBAL\Types\Types;
++use Doctrine\ORM\Mapping as ORM;
++
++/**
++ * A row of the view listing_effective: a listing with the value a reader gets for each field. The view, created
++ * in a migration, decides whether the list or the detail wins. The schema tool ignores this class
++ * (doctrine.orm.schema_ignore_classes).
++ */
++#[ORM\Entity(repositoryClass: ListingEffectiveRepository::class, readOnly: true)]
++#[ORM\Table(name: 'listing_effective')]
++class ListingEffective
++{
++    public const string VIEW = <<<'SQL'
++        CREATE VIEW listing_effective AS
++        SELECT
++            l.id, l.source, l.place_id, l.url, l.title, l.photo_url,
++            l.price_eur, l.previous_price_eur, l.price_changed_at,
++            l.private_seller, l.bumped_at, l.first_seen_at, l.last_seen_at,
++            l.area_m2,
++            CAST(COALESCE(d.rooms, l.rooms) AS REAL) AS rooms,
++            CASE WHEN d.floor IS NOT NULL THEN d.floor ELSE l.floor END AS floor,
++            CASE WHEN d.floor IS NOT NULL THEN d.floor_to ELSE l.floor_to END AS floor_to,
++            CASE WHEN d.lat IS NOT NULL THEN d.lat ELSE l.lat END AS lat,
++            CASE WHEN d.lat IS NOT NULL THEN d.lon ELSE l.lon END AS lon,
++            CASE WHEN d.lat IS NOT NULL THEN d.location_precision ELSE l.location_precision END AS location_precision,
++            CASE
++                WHEN d.published_at IS NULL THEN l.published_at
++                WHEN l.published_at IS NULL THEN d.published_at
++                ELSE MIN(l.published_at, d.published_at)
++            END AS published_at,
++            d.id IS NOT NULL AS has_detail
++        FROM listing l
++        LEFT JOIN listing_detail d ON d.listing_id = l.id
++        SQL;
++
++    #[ORM\Id, ORM\Column]
++    public private(set) int $id;
++
++    #[ORM\Column(length: 16, enumType: Source::class)]
++    public private(set) Source $source;
++
++    #[ORM\ManyToOne, ORM\JoinColumn(nullable: false)]
++    public private(set) SourcePlace $place;
++
++    #[ORM\Column(type: Types::TEXT)]
++    public private(set) string $url;
++
++    #[ORM\Column]
++    public private(set) string $title;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?int $priceEur;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?int $previousPriceEur;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    public private(set) ?\DateTimeImmutable $priceChangedAt;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $areaM2;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $rooms;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $floor;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $floorTo;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $lat;
++
++    #[ORM\Column(nullable: true)]
++    public private(set) ?float $lon;
++
++    #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
++    public private(set) ?LocationPrecision $locationPrecision;
++
++    #[ORM\Column]
++    public private(set) bool $privateSeller;
++
++    #[ORM\Column(type: Types::TEXT, nullable: true)]
++    public private(set) ?string $photoUrl;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    public private(set) ?\DateTimeImmutable $publishedAt;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
++    public private(set) \DateTimeImmutable $bumpedAt;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
++    public private(set) \DateTimeImmutable $firstSeenAt;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
++    public private(set) \DateTimeImmutable $lastSeenAt;
++
++    #[ORM\Column]
++    public private(set) bool $hasDetail;
++
++    public function priceDropped(): bool
++    {
++        return null !== $this->priceEur && null !== $this->previousPriceEur && $this->priceEur < $this->previousPriceEur;
++    }
++}
+diff --git a/src/Migrations/Version20261214202800.php b/src/Migrations/Version20261214202800.php
+new file mode 100644
+index 0000000..5aef9a0
+--- /dev/null
++++ b/src/Migrations/Version20261214202800.php
+@@ -0,0 +1,26 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Migrations;
++
++use Doctrine\DBAL\Schema\Schema;
++use Doctrine\Migrations\AbstractMigration;
++
++final class Version20261214202800 extends AbstractMigration
++{
++    public function getDescription(): string
++    {
++        return 'The view listing_effective: which of list and detail a reader gets';
++    }
++
++    public function up(Schema $schema): void
++    {
++        $this->addSql(\App\Entity\ListingEffective::VIEW);
++    }
++
++    public function down(Schema $schema): void
++    {
++        $this->addSql('DROP VIEW listing_effective');
++    }
++}
+diff --git a/src/Repository/ListingEffectiveRepository.php b/src/Repository/ListingEffectiveRepository.php
+new file mode 100644
+index 0000000..560dd0d
+--- /dev/null
++++ b/src/Repository/ListingEffectiveRepository.php
+@@ -0,0 +1,57 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Repository;
++
++use App\Entity\ListingEffective;
++use App\Listing\ListingFilter;
++use App\Listing\ListingSort;
++use App\Listing\SortDirection;
++use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
++use Doctrine\Persistence\ManagerRegistry;
++
++/** @extends ServiceEntityRepository<ListingEffective> */
++final class ListingEffectiveRepository extends ServiceEntityRepository
++{
++    public function __construct(ManagerRegistry $registry, private readonly LocationRepository $locations)
++    {
++        parent::__construct($registry, ListingEffective::class);
++    }
++
++    /**
++     * One page of the listings in a city and its districts, and how many listings the city has.
++     * A listing without the value it is sorted by comes after the others, in both directions.
++     *
++     * @param int<1, max> $page
++     * @param int<1, max> $perPage
++     *
++     * @return array{list<ListingEffective>, int}
++     */
++    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ListingFilter $filter = new ListingFilter()): array
++    {
++        $inCity = $this->createQueryBuilder('l')
++            ->join('l.place', 'p')
++            ->where('p.location IN (:locations)')
++            ->setParameter('locations', $this->locations->cityAndBelow($city));
++        null === $filter->rooms || $inCity->andWhere('l.rooms = :rooms')->setParameter('rooms', $filter->rooms);
++        null === $filter->minPrice || $inCity->andWhere('l.priceEur >= :minPrice')->setParameter('minPrice', $filter->minPrice);
++        null === $filter->maxPrice || $inCity->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $filter->maxPrice);
++        [$value, $missing] = $sort->dql();
++        /** @var list<ListingEffective> $listings */
++        $listings = (clone $inCity)
++            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
++            ->orderBy('valueMissing')
++            ->addOrderBy('sortValue', $direction->value)
++            ->addOrderBy('l.firstSeenAt', 'DESC')
++            ->addOrderBy('l.bumpedAt', 'DESC')
++            ->addOrderBy('l.id', 'DESC')
++            ->setFirstResult(($page - 1) * $perPage)
++            ->setMaxResults($perPage)
++            ->getQuery()
++            ->getResult();
++        $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
++
++        return [$listings, (int) $total];
++    }
++}
+diff --git a/src/Repository/ListingRepository.php b/src/Repository/ListingRepository.php
+index 18bab03..891a0f7 100644
+--- a/src/Repository/ListingRepository.php
++++ b/src/Repository/ListingRepository.php
+@@ -5,9 +5,6 @@ declare(strict_types=1);
+ namespace App\Repository;
+ 
+ use App\Entity\Listing;
+-use App\Listing\ListingFilter;
+-use App\Listing\ListingSort;
+-use App\Listing\SortDirection;
+ use App\Source\Source;
+ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+ use Doctrine\Persistence\ManagerRegistry;
+@@ -15,47 +12,11 @@ use Doctrine\Persistence\ManagerRegistry;
+ /** @extends ServiceEntityRepository<Listing> */
+ final class ListingRepository extends ServiceEntityRepository
+ {
+-    public function __construct(ManagerRegistry $registry, private readonly LocationRepository $locations)
++    public function __construct(ManagerRegistry $registry)
+     {
+         parent::__construct($registry, Listing::class);
+     }
+ 
+-    /**
+-     * One page of the listings in a city and its districts, and how many listings the city has.
+-     * A listing without the value it is sorted by comes after the others, in both directions.
+-     *
+-     * @param int<1, max> $page
+-     * @param int<1, max> $perPage
+-     *
+-     * @return array{list<Listing>, int}
+-     */
+-    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ListingFilter $filter = new ListingFilter()): array
+-    {
+-        $inCity = $this->createQueryBuilder('l')
+-            ->join('l.place', 'p')
+-            ->where('p.location IN (:locations)')
+-            ->setParameter('locations', $this->locations->cityAndBelow($city));
+-        null === $filter->rooms || $inCity->andWhere('l.rooms = :rooms')->setParameter('rooms', $filter->rooms);
+-        null === $filter->minPrice || $inCity->andWhere('l.priceEur >= :minPrice')->setParameter('minPrice', $filter->minPrice);
+-        null === $filter->maxPrice || $inCity->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $filter->maxPrice);
+-        [$value, $missing] = $sort->dql();
+-        /** @var list<Listing> $listings */
+-        $listings = (clone $inCity)
+-            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
+-            ->orderBy('valueMissing')
+-            ->addOrderBy('sortValue', $direction->value)
+-            ->addOrderBy('l.firstSeenAt', 'DESC')
+-            ->addOrderBy('l.bumpedAt', 'DESC')
+-            ->addOrderBy('l.id', 'DESC')
+-            ->setFirstResult(($page - 1) * $perPage)
+-            ->setMaxResults($perPage)
+-            ->getQuery()
+-            ->getResult();
+-        $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
+-
+-        return [$listings, (int) $total];
+-    }
+-
+     /**
+      * @param list<string> $externalIds
+      *
+diff --git a/tests/Doctrine/ForeignKeysOffDuringReset.php b/tests/Doctrine/ForeignKeysOffDuringReset.php
+index 1c2677c..def2dbb 100644
+--- a/tests/Doctrine/ForeignKeysOffDuringReset.php
++++ b/tests/Doctrine/ForeignKeysOffDuringReset.php
+@@ -4,6 +4,7 @@ declare(strict_types=1);
+ 
+ namespace App\Tests\Doctrine;
+ 
++use App\Entity\ListingEffective;
+ use Doctrine\DBAL\Connection;
+ use Symfony\Component\HttpKernel\KernelInterface;
+ use Zenstruck\Foundry\ORM\ResetDatabase\OrmResetter;
+@@ -27,6 +28,10 @@ final readonly class ForeignKeysOffDuringReset implements OrmResetter
+     public function resetBeforeFirstTest(KernelInterface $kernel): void
+     {
+         $this->inner->resetBeforeFirstTest($kernel);
++        // The schema tool ignores the view, and a schema reset drops only tables, so the view is created once.
++        $connection = $kernel->getContainer()->get('doctrine')->getConnection();
++        \assert($connection instanceof Connection);
++        $connection->executeStatement(ListingEffective::VIEW);
+     }
+ 
+     public function resetBeforeEachTest(KernelInterface $kernel): void

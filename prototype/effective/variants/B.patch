@@ -1,0 +1,242 @@
+diff --git a/src/Command/MergeListingsCommand.php b/src/Command/MergeListingsCommand.php
+new file mode 100644
+index 0000000..60fa9e6
+--- /dev/null
++++ b/src/Command/MergeListingsCommand.php
+@@ -0,0 +1,36 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Command;
++
++use App\Entity\Listing;
++use Doctrine\ORM\EntityManagerInterface;
++use Symfony\Component\Console\Attribute\AsCommand;
++use Symfony\Component\Console\Style\SymfonyStyle;
++
++/** Rewrites the stored winners of list and detail after Listing::merge() changed. */
++#[AsCommand('app:listings:merge')]
++final readonly class MergeListingsCommand
++{
++    public function __construct(private EntityManagerInterface $em)
++    {
++    }
++
++    public function __invoke(SymfonyStyle $io): int
++    {
++        $count = 0;
++        foreach ($this->em->createQuery('SELECT l, d FROM '.Listing::class.' l LEFT JOIN l.detail d')->toIterable() as $listing) {
++            \assert($listing instanceof Listing);
++            $listing->merge();
++            if (0 === ++$count % 500) {
++                $this->em->flush();
++                $this->em->clear();
++            }
++        }
++        $this->em->flush();
++        $io->success(sprintf('%d listings merged.', $count));
++
++        return 0;
++    }
++}
+diff --git a/src/Entity/Listing.php b/src/Entity/Listing.php
+index 457023c..54f2982 100644
+--- a/src/Entity/Listing.php
++++ b/src/Entity/Listing.php
+@@ -104,6 +104,34 @@ class Listing
+     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
+     public private(set) \DateTimeImmutable $lastSeenAt;
+ 
++    /**
++     * What the list says for the fields that the detail can override. rooms, floor, floorTo, lat, lon,
++     * locationPrecision and publishedAt above are the winners of these and of $detail: see merge().
++     */
++    #[ORM\Column(nullable: true)]
++    private ?float $listRooms = null;
++
++    #[ORM\Column(nullable: true)]
++    private ?float $listFloor = null;
++
++    #[ORM\Column(nullable: true)]
++    private ?float $listFloorTo = null;
++
++    #[ORM\Column(nullable: true)]
++    private ?float $listLat = null;
++
++    #[ORM\Column(nullable: true)]
++    private ?float $listLon = null;
++
++    #[ORM\Column(length: 16, nullable: true, enumType: LocationPrecision::class)]
++    private ?LocationPrecision $listLocationPrecision = null;
++
++    #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
++    private ?\DateTimeImmutable $listPublishedAt = null;
++
++    #[ORM\OneToOne(mappedBy: 'listing')]
++    private ?ListingDetail $detail = null;
++
+     /** The last response with this listing: the columns above describe it. */
+     #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_last_response')]
+     public private(set) FetchResponse $lastResponse;
+@@ -113,7 +141,7 @@ class Listing
+     {
+         $this->source = $place->source;
+         $this->externalId = $data->externalId;
+-        $this->publishedAt = $data->publishedAt;
++        $this->listPublishedAt = $data->publishedAt;
+         $this->firstSeenAt = $response->fetchedAt;
+         $this->lastResponse = $response;
+         $this->prices = new ArrayCollection();
+@@ -132,8 +160,9 @@ class Listing
+     public function observe(SourcePlace $place, ListingData $data, FetchResponse $response): void
+     {
+         // Index gives the first publication only until the first renewal, so the earliest known date is kept.
+-        if (null !== $data->publishedAt && (null === $this->publishedAt || $data->publishedAt < $this->publishedAt)) {
+-            $this->publishedAt = $data->publishedAt;
++        if (null !== $data->publishedAt && (null === $this->listPublishedAt || $data->publishedAt < $this->listPublishedAt)) {
++            $this->listPublishedAt = $data->publishedAt;
++            $this->merge();
+         }
+         if ($response->fetchedAt < $this->firstSeenAt) {
+             $this->firstSeenAt = $response->fetchedAt;
+@@ -156,17 +185,41 @@ class Listing
+         $this->title = $data->title;
+         $this->priceEur = $data->priceEur;
+         $this->areaM2 = $data->areaM2;
+-        $this->rooms = $data->rooms;
+-        $this->floor = $data->floor;
+-        $this->floorTo = $data->floorTo;
+-        $this->lat = $data->lat;
+-        $this->lon = $data->lon;
+-        $this->locationPrecision = $data->precision;
++        $this->listRooms = $data->rooms;
++        $this->listFloor = $data->floor;
++        $this->listFloorTo = $data->floorTo;
++        $this->listLat = $data->lat;
++        $this->listLon = $data->lon;
++        $this->listLocationPrecision = $data->precision;
+         $this->privateSeller = $data->privateSeller;
+         $this->photoUrl = $data->photoUrl;
+         $this->bumpedAt = $data->bumpedAt;
+         $this->lastSeenAt = $response->fetchedAt;
+         $this->lastResponse = $response;
++        $this->merge();
++    }
++
++    public function attach(ListingDetail $detail): void
++    {
++        $this->detail = $detail;
++        $this->merge();
++    }
++
++    /**
++     * The one place that says who wins. The list owns price, renewal and seller type; the detail wins for rooms,
++     * floor and point, each taken whole from one side; the first publication is the earliest of the two.
++     * A change here needs app:listings:merge to rewrite the stored rows.
++     */
++    public function merge(): void
++    {
++        $detail = $this->detail;
++        $this->rooms = $detail?->rooms ?? $this->listRooms;
++        [$this->floor, $this->floorTo] = null !== $detail?->floor ? [$detail->floor, $detail->floorTo] : [$this->listFloor, $this->listFloorTo];
++        [$this->lat, $this->lon, $this->locationPrecision] = null !== $detail?->lat
++            ? [$detail->lat, $detail->lon, $detail->locationPrecision]
++            : [$this->listLat, $this->listLon, $this->listLocationPrecision];
++        $dates = array_filter([$this->listPublishedAt, $detail?->publishedAt]);
++        $this->publishedAt = [] === $dates ? null : min($dates);
+     }
+ 
+     private function price(?int $price, FetchResponse $response): void
+diff --git a/src/Entity/ListingDetail.php b/src/Entity/ListingDetail.php
+index fda6406..403b630 100644
+--- a/src/Entity/ListingDetail.php
++++ b/src/Entity/ListingDetail.php
+@@ -44,6 +44,7 @@ class ListingDetail
+         public private(set) FetchResponse $response,
+     ) {
+         $this->describe($data);
++        $listing->attach($this);
+     }
+ 
+     /** The latest detail response wins; the same response parsed again refreshes the columns. */
+@@ -52,6 +53,7 @@ class ListingDetail
+         if (!$response->isBefore($this->response)) {
+             $this->response = $response;
+             $this->describe($data);
++            $this->listing->merge();
+         }
+     }
+ 
+diff --git a/src/Migrations/Version20261214203126.php b/src/Migrations/Version20261214203126.php
+new file mode 100644
+index 0000000..06d1e14
+--- /dev/null
++++ b/src/Migrations/Version20261214203126.php
+@@ -0,0 +1,43 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Migrations;
++
++use Doctrine\DBAL\Schema\Schema;
++use Doctrine\Migrations\AbstractMigration;
++
++/**
++ * Auto-generated Migration: Please modify to your needs!
++ */
++final class Version20261214203126 extends AbstractMigration
++{
++    public function getDescription(): string
++    {
++        return 'What the list says, beside the winners of list and detail';
++    }
++
++    public function up(Schema $schema): void
++    {
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_rooms DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_floor DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_floor_to DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_lat DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_lon DOUBLE PRECISION DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_location_precision VARCHAR(16) DEFAULT NULL');
++        $this->addSql('ALTER TABLE listing ADD COLUMN list_published_at DATETIME DEFAULT NULL');
++        $this->addSql('UPDATE listing SET list_rooms = rooms, list_floor = floor, list_floor_to = floor_to, list_lat = lat, list_lon = lon, list_location_precision = location_precision, list_published_at = published_at');
++    }
++
++    public function down(Schema $schema): void
++    {
++        $this->addSql('CREATE TEMPORARY TABLE __temp__listing AS SELECT id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id FROM listing');
++        $this->addSql('DROP TABLE listing');
++        $this->addSql('CREATE TABLE listing (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, source VARCHAR(16) NOT NULL, external_id VARCHAR(255) NOT NULL, url CLOB NOT NULL, title VARCHAR(255) NOT NULL, price_eur INTEGER DEFAULT NULL, previous_price_eur INTEGER DEFAULT NULL, price_changed_at DATETIME DEFAULT NULL, area_m2 DOUBLE PRECISION DEFAULT NULL, rooms DOUBLE PRECISION DEFAULT NULL, floor DOUBLE PRECISION DEFAULT NULL, floor_to DOUBLE PRECISION DEFAULT NULL, lat DOUBLE PRECISION DEFAULT NULL, lon DOUBLE PRECISION DEFAULT NULL, location_precision VARCHAR(16) DEFAULT NULL, private_seller BOOLEAN NOT NULL, photo_url CLOB DEFAULT NULL, published_at DATETIME DEFAULT NULL, bumped_at DATETIME NOT NULL, first_seen_at DATETIME NOT NULL, last_seen_at DATETIME NOT NULL, place_id INTEGER NOT NULL, last_response_id INTEGER NOT NULL, CONSTRAINT listing_place FOREIGN KEY (place_id) REFERENCES source_place (id) NOT DEFERRABLE INITIALLY IMMEDIATE, CONSTRAINT listing_last_response FOREIGN KEY (last_response_id) REFERENCES fetch_response (id) NOT DEFERRABLE INITIALLY IMMEDIATE)');
++        $this->addSql('INSERT INTO listing (id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id) SELECT id, source, external_id, url, title, price_eur, previous_price_eur, price_changed_at, area_m2, rooms, floor, floor_to, lat, lon, location_precision, private_seller, photo_url, published_at, bumped_at, first_seen_at, last_seen_at, place_id, last_response_id FROM __temp__listing');
++        $this->addSql('DROP TABLE __temp__listing');
++        $this->addSql('CREATE UNIQUE INDEX UNIQ_CB0048D45F8A7F739F75D7B0 ON listing (source, external_id)');
++        $this->addSql('CREATE INDEX IDX_CB0048D4DA6A219 ON listing (place_id)');
++        $this->addSql('CREATE INDEX IDX_CB0048D4BBC5574C ON listing (last_response_id)');
++    }
++}
+diff --git a/src/Repository/ListingRepository.php b/src/Repository/ListingRepository.php
+index 18bab03..20480bf 100644
+--- a/src/Repository/ListingRepository.php
++++ b/src/Repository/ListingRepository.php
+@@ -41,7 +41,8 @@ final class ListingRepository extends ServiceEntityRepository
+         [$value, $missing] = $sort->dql();
+         /** @var list<Listing> $listings */
+         $listings = (clone $inCity)
+-            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
++            ->leftJoin('l.detail', 'd')
++            ->addSelect('p', 'd', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
+             ->orderBy('valueMissing')
+             ->addOrderBy('sortValue', $direction->value)
+             ->addOrderBy('l.firstSeenAt', 'DESC')
+@@ -65,6 +66,8 @@ final class ListingRepository extends ServiceEntityRepository
+     {
+         /** @var array<string, Listing> $listings */
+         $listings = $this->createQueryBuilder('l', 'l.externalId')
++            ->leftJoin('l.detail', 'd')
++            ->addSelect('d')
+             ->where('l.source = :source')
+             ->andWhere('l.externalId IN (:ids)')
+             ->setParameter('source', $source)

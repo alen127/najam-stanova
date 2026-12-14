@@ -1,0 +1,155 @@
+diff --git a/src/Listing/Effective.php b/src/Listing/Effective.php
+new file mode 100644
+index 0000000..782bfb7
+--- /dev/null
++++ b/src/Listing/Effective.php
+@@ -0,0 +1,16 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++/**
++ * The one place that says whether a reader gets the list's or the detail's value of a listing "l" with its
++ * detail "d", as DQL. The detail wins for rooms and floor, and a floor is taken whole from one side.
++ */
++final class Effective
++{
++    public const string ROOMS = 'COALESCE(d.rooms, l.rooms)';
++    public const string FLOOR = 'CASE WHEN d.floor IS NOT NULL THEN d.floor ELSE l.floor END';
++    public const string FLOOR_TO = 'CASE WHEN d.floor IS NOT NULL THEN d.floorTo ELSE l.floorTo END';
++}
+diff --git a/src/Listing/ListingRow.php b/src/Listing/ListingRow.php
+new file mode 100644
+index 0000000..1a498b6
+--- /dev/null
++++ b/src/Listing/ListingRow.php
+@@ -0,0 +1,15 @@
++<?php
++
++declare(strict_types=1);
++
++namespace App\Listing;
++
++use App\Entity\Listing;
++
++/** A row of the table: the listing, with the values of Effective where list and detail can differ. */
++final readonly class ListingRow
++{
++    public function __construct(public Listing $listing, public ?float $rooms, public ?float $floor, public ?float $floorTo)
++    {
++    }
++}
+diff --git a/src/Listing/ListingSort.php b/src/Listing/ListingSort.php
+index d428ea3..869b193 100644
+--- a/src/Listing/ListingSort.php
++++ b/src/Listing/ListingSort.php
+@@ -19,7 +19,7 @@ enum ListingSort: string
+     }
+ 
+     /**
+-     * @return array{string, string} the DQL value of listing "l" to sort by, and the DQL condition of a listing
++     * @return array{string, string} the DQL value of listing "l" with its detail "d" to sort by, and the DQL condition of a listing
+      *                               that has no such value
+      */
+     public function dql(): array
+@@ -29,8 +29,8 @@ enum ListingSort: string
+             self::Price => ['l.priceEur', 'l.priceEur IS NULL'],
+             self::Area => ['l.areaM2', 'l.areaM2 IS NULL'],
+             self::PricePerM2 => ['l.priceEur / l.areaM2', 'l.priceEur IS NULL OR l.areaM2 IS NULL'],
+-            self::Rooms => ['l.rooms', 'l.rooms IS NULL'],
+-            self::Floor => ['l.floor', 'l.floor IS NULL'],
++            self::Rooms => [Effective::ROOMS, Effective::ROOMS.' IS NULL'],
++            self::Floor => [Effective::FLOOR, Effective::FLOOR.' IS NULL'],
+         };
+     }
+ }
+diff --git a/src/Repository/ListingRepository.php b/src/Repository/ListingRepository.php
+index 18bab03..4b68303 100644
+--- a/src/Repository/ListingRepository.php
++++ b/src/Repository/ListingRepository.php
+@@ -5,7 +5,10 @@ declare(strict_types=1);
+ namespace App\Repository;
+ 
+ use App\Entity\Listing;
++use App\Entity\ListingDetail;
++use App\Listing\Effective;
+ use App\Listing\ListingFilter;
++use App\Listing\ListingRow;
+ use App\Listing\ListingSort;
+ use App\Listing\SortDirection;
+ use App\Source\Source;
+@@ -27,21 +30,22 @@ final class ListingRepository extends ServiceEntityRepository
+      * @param int<1, max> $page
+      * @param int<1, max> $perPage
+      *
+-     * @return array{list<Listing>, int}
++     * @return array{list<ListingRow>, int}
+      */
+     public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ListingFilter $filter = new ListingFilter()): array
+     {
+         $inCity = $this->createQueryBuilder('l')
+             ->join('l.place', 'p')
++            ->leftJoin(ListingDetail::class, 'd', 'WITH', 'd.listing = l')
+             ->where('p.location IN (:locations)')
+             ->setParameter('locations', $this->locations->cityAndBelow($city));
+-        null === $filter->rooms || $inCity->andWhere('l.rooms = :rooms')->setParameter('rooms', $filter->rooms);
++        null === $filter->rooms || $inCity->andWhere(Effective::ROOMS.' = :rooms + 0')->setParameter('rooms', $filter->rooms);
+         null === $filter->minPrice || $inCity->andWhere('l.priceEur >= :minPrice')->setParameter('minPrice', $filter->minPrice);
+         null === $filter->maxPrice || $inCity->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $filter->maxPrice);
+         [$value, $missing] = $sort->dql();
+-        /** @var list<Listing> $listings */
+-        $listings = (clone $inCity)
+-            ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
++        /** @var list<array{0: Listing, rooms: ?float, floor: ?float, floorTo: ?float}> $rows */
++        $rows = (clone $inCity)
++            ->addSelect('p', Effective::ROOMS.' AS rooms', Effective::FLOOR.' AS floor', Effective::FLOOR_TO.' AS floorTo', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
+             ->orderBy('valueMissing')
+             ->addOrderBy('sortValue', $direction->value)
+             ->addOrderBy('l.firstSeenAt', 'DESC')
+@@ -53,6 +57,8 @@ final class ListingRepository extends ServiceEntityRepository
+             ->getResult();
+         $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
+ 
++        $listings = array_map(static fn (array $row): ListingRow => new ListingRow($row[0], $row['rooms'], $row['floor'], $row['floorTo']), $rows);
++
+         return [$listings, (int) $total];
+     }
+ 
+diff --git a/templates/components/ListingRow.html.twig b/templates/components/ListingRow.html.twig
+index 11cc0a7..7968b29 100644
+--- a/templates/components/ListingRow.html.twig
++++ b/templates/components/ListingRow.html.twig
+@@ -1,4 +1,4 @@
+-{% props listing %}
++{% props listing, row %}
+ <tr>
+     <td class="photo">
+         {% if listing.photoUrl %}
+@@ -9,8 +9,8 @@
+     <td class="num">{{ listing.priceEur is null ? '' : listing.priceEur|number_format ~ ' €' }}</td>
+     <td class="num">{{ listing.areaM2 is null ? '' : listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) ~ ' m²' }}</td>
+     <td class="num">{{ listing.priceEur is null or listing.areaM2 is null ? '' : (listing.priceEur / listing.areaM2)|number_format(1) }}</td>
+-    <td class="num">{{ listing.rooms is null ? '' : listing.rooms|rooms_label }}</td>
+-    <td class="nowrap">{{ listing.floor is null or listing.floorTo is null ? '' : listing.floor|floor_label(listing.floorTo) }}</td>
++    <td class="num">{{ row.rooms is null ? '' : row.rooms|rooms_label }}</td>
++    <td class="nowrap">{{ row.floor is null or row.floorTo is null ? '' : row.floor|floor_label(row.floorTo) }}</td>
+     <td>{{ listing.place.parent ? listing.place.name }}</td>
+     <td>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</td>
+     <td>{{ {oglasnik: 'Oglasnik', index: 'Index oglasi', njuskalo: 'Njuškalo'}[listing.source.value] }}</td>
+diff --git a/templates/components/ListingTable.html.twig b/templates/components/ListingTable.html.twig
+index eaa76cc..fbf37c3 100644
+--- a/templates/components/ListingTable.html.twig
++++ b/templates/components/ListingTable.html.twig
+@@ -17,8 +17,8 @@
+         </tr>
+     </thead>
+     <tbody>
+-        {% for listing in listings %}
+-            <twig:ListingRow :listing="listing" />
++        {% for row in listings %}
++            <twig:ListingRow :listing="row.listing" :row="row" />
+         {% endfor %}
+     </tbody>
+ </table>

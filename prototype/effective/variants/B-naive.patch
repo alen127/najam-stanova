@@ -1,0 +1,28 @@
+diff --git a/src/Entity/Listing.php b/src/Entity/Listing.php
+index 54f2982..36b1217 100644
+--- a/src/Entity/Listing.php
++++ b/src/Entity/Listing.php
+@@ -185,9 +185,9 @@ class Listing
+         $this->title = $data->title;
+         $this->priceEur = $data->priceEur;
+         $this->areaM2 = $data->areaM2;
+-        $this->listRooms = $data->rooms;
+-        $this->listFloor = $data->floor;
+-        $this->listFloorTo = $data->floorTo;
++        $this->rooms = $data->rooms;
++        $this->floor = $data->floor;
++        $this->floorTo = $data->floorTo;
+         $this->listLat = $data->lat;
+         $this->listLon = $data->lon;
+         $this->listLocationPrecision = $data->precision;
+@@ -213,8 +213,8 @@ class Listing
+     public function merge(): void
+     {
+         $detail = $this->detail;
+-        $this->rooms = $detail?->rooms ?? $this->listRooms;
+-        [$this->floor, $this->floorTo] = null !== $detail?->floor ? [$detail->floor, $detail->floorTo] : [$this->listFloor, $this->listFloorTo];
++        $this->rooms = $detail?->rooms ?? $this->rooms;
++        [$this->floor, $this->floorTo] = null !== $detail?->floor ? [$detail->floor, $detail->floorTo] : [$this->floor, $this->floorTo];
+         [$this->lat, $this->lon, $this->locationPrecision] = null !== $detail?->lat
+             ? [$detail->lat, $detail->lon, $detail->locationPrecision]
+             : [$this->listLat, $this->listLon, $this->listLocationPrecision];

@@ -1,0 +1,140 @@
+20448 listings, 10224 with a detail
+
+ [OK] 20448 listings merged.                                                    
+
+B: app:listings:merge took 2241 ms
+== round 1, base
+newest, page 1                             median  12.50 ms  min  12.00  p90  14.27  page SQL alone  7.90 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  16.92 ms  min  16.27  p90  19.10  page SQL alone  7.16 ms  queries   3  rows 100 of  1137  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  19.18 ms  min  18.63  p90  22.11  page SQL alone  8.81 ms  queries   3  rows 100 of  1137  first rooms 2.0
+by rooms, page 1                           median  12.06 ms  min  11.36  p90  14.51  page SQL alone  7.63 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+== round 1, A
+newest, page 1                             median  16.42 ms  min  15.84  p90  17.67  page SQL alone 10.72 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  20.30 ms  min  19.98  p90  21.09  page SQL alone  8.98 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  22.67 ms  min  22.10  p90  23.63  page SQL alone 11.19 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  17.85 ms  min  17.12  p90  18.59  page SQL alone 12.19 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 1, B
+newest, page 1                             median  17.27 ms  min  16.72  p90  17.80  page SQL alone 11.74 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.91 ms  min  20.51  p90  26.01  page SQL alone  9.20 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  24.56 ms  min  23.36  p90  27.66  page SQL alone 11.92 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  17.67 ms  min  16.99  p90  20.23  page SQL alone 11.96 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 1, C
+newest, page 1                             median  17.44 ms  min  16.51  p90  21.07  page SQL alone 10.41 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.22 ms  min  20.30  p90  23.25  page SQL alone  8.85 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  23.06 ms  min  22.31  p90  25.68  page SQL alone 10.99 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  18.80 ms  min  17.91  p90  21.21  page SQL alone 12.01 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 1, D
+newest, page 1                             median  13.90 ms  min  13.34  p90  14.22  page SQL alone  9.01 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  19.33 ms  min  18.48  p90  22.21  page SQL alone  8.14 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  21.90 ms  min  21.01  p90  24.33  page SQL alone 10.24 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  13.92 ms  min  13.22  p90  16.05  page SQL alone  8.96 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+== round 2, base
+newest, page 1                             median  12.09 ms  min  11.63  p90  14.38  page SQL alone  7.76 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  16.65 ms  min  15.84  p90  19.00  page SQL alone  6.85 ms  queries   3  rows 100 of  1137  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  19.03 ms  min  18.49  p90  21.76  page SQL alone  8.60 ms  queries   3  rows 100 of  1137  first rooms 2.0
+by rooms, page 1                           median  11.84 ms  min  11.20  p90  13.81  page SQL alone  7.49 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+== round 2, A
+newest, page 1                             median  16.23 ms  min  15.77  p90  16.93  page SQL alone 10.48 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  20.57 ms  min  20.06  p90  21.85  page SQL alone  8.90 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  22.28 ms  min  21.30  p90  22.81  page SQL alone 11.04 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  18.03 ms  min  17.36  p90  18.63  page SQL alone 11.91 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 2, B
+newest, page 1                             median  16.88 ms  min  16.52  p90  17.74  page SQL alone 11.59 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.03 ms  min  19.81  p90  24.20  page SQL alone  9.16 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  23.80 ms  min  22.88  p90  26.40  page SQL alone 11.64 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  19.95 ms  min  18.78  p90  22.36  page SQL alone 13.09 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 2, C
+newest, page 1                             median  19.88 ms  min  19.16  p90  20.44  page SQL alone 12.43 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  24.03 ms  min  22.67  p90  26.35  page SQL alone 10.21 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  29.09 ms  min  24.65  p90  32.97  page SQL alone 11.65 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  20.59 ms  min  19.65  p90  22.66  page SQL alone 13.58 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 2, D
+newest, page 1                             median  15.72 ms  min  15.06  p90  16.31  page SQL alone  9.95 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.44 ms  min  20.06  p90  24.88  page SQL alone  8.91 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  24.39 ms  min  21.82  p90  26.41  page SQL alone 10.97 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  14.19 ms  min  13.55  p90  16.30  page SQL alone  9.05 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+== round 3, base
+newest, page 1                             median  12.38 ms  min  11.81  p90  14.89  page SQL alone  8.55 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  16.93 ms  min  16.13  p90  19.21  page SQL alone  7.05 ms  queries   3  rows 100 of  1137  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  19.74 ms  min  18.02  p90  21.24  page SQL alone  9.17 ms  queries   3  rows 100 of  1137  first rooms 2.0
+by rooms, page 1                           median  11.95 ms  min  11.42  p90  14.46  page SQL alone  8.05 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+== round 3, A
+newest, page 1                             median  16.31 ms  min  16.01  p90  16.69  page SQL alone 10.49 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.83 ms  min  20.30  p90  22.44  page SQL alone  9.79 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  23.06 ms  min  21.45  p90  24.11  page SQL alone 10.88 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  17.77 ms  min  17.05  p90  18.45  page SQL alone 11.94 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH d USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 3, B
+newest, page 1                             median  17.19 ms  min  16.58  p90  17.86  page SQL alone 11.54 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.01 ms  min  20.24  p90  23.06  page SQL alone  9.17 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  24.07 ms  min  23.01  p90  26.73  page SQL alone 11.35 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  17.51 ms  min  16.81  p90  20.34  page SQL alone 11.72 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l2_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 3, C
+newest, page 1                             median  17.34 ms  min  16.79  p90  18.17  page SQL alone 10.86 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  21.26 ms  min  20.48  p90  23.09  page SQL alone  9.13 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  23.68 ms  min  22.58  p90  26.50  page SQL alone 11.15 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  19.02 ms  min  18.00  p90  20.93  page SQL alone 11.99 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s2_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l1_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / SEARCH l0_ USING INDEX UNIQ_CAFE5E40D4619D1A (listing_id=?) LEFT-JOIN / USE TEMP B-TREE FOR ORDER BY
+== round 3, D
+newest, page 1                             median  13.95 ms  min  13.39  p90  14.48  page SQL alone  8.99 ms  queries   3  rows 100 of  9720  first rooms 3.0
+rooms=2, 500-900 EUR, by price, page 1     median  19.41 ms  min  18.79  p90  22.04  page SQL alone  8.19 ms  queries   3  rows 100 of  1237  first rooms 2.0
+rooms=2, 500-900 EUR, by price, page 10    median  21.98 ms  min  20.91  p90  24.48  page SQL alone 10.10 ms  queries   3  rows 100 of  1237  first rooms 2.0
+by rooms, page 1                           median  14.21 ms  min  13.46  p90  16.34  page SQL alone  8.95 ms  queries   3  rows 100 of  9720  first rooms 0.0
+  plan of 'newest, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'rooms=2, 500-900 EUR, by price, page 10': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
+  plan of 'by rooms, page 1': SEARCH s1_ USING INDEX IDX_ED1588F264D218E (location_id=?) / SEARCH l0_ USING INDEX IDX_CB0048D4DA6A219 (place_id=?) / USE TEMP B-TREE FOR ORDER BY
