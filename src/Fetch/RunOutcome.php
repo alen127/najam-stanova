@@ -13,7 +13,7 @@ enum RunOutcome: string
     case CaughtUp = 'caught_up';
     /** Reached the last page of the site's list. It says nothing about a listing that was not in the run. */
     case Exhausted = 'exhausted';
-    /** The page limit ended the run first. In the Newest mode the watermark was not reached, and it stays where it was. */
+    /** The page limit ended the run first. The watermark was not reached, and it stays where it was. */
     case Capped = 'capped';
     /** The site answered with a block or a captcha. */
     case Blocked = 'blocked';

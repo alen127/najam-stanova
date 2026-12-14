@@ -6,7 +6,6 @@ namespace App\Tests\Repository;
 
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
-use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
 use App\Repository\FetchRunRepository;
 use App\Tests\Factory\FetchRunFactory;
@@ -28,49 +27,38 @@ final class FetchRunRepositoryTest extends KernelTestCase
     {
         self::assertNull($this->runs->watermark($this->place));
 
-        $this->finished(FetchMode::Newest, RunOutcome::Baseline, '19:30');
-        $this->finished(FetchMode::Newest, RunOutcome::Capped, '21:00');
-        $this->finished(FetchMode::Reconcile, RunOutcome::Exhausted, '22:00');
+        $this->finished(RunOutcome::Baseline, '19:30');
+        $this->finished(RunOutcome::Capped, '21:00');
 
         self::assertEquals(new \DateTimeImmutable('2026-12-13 19:30 UTC'), $this->runs->watermark($this->place));
     }
 
     public function testTheWatermarkIsTheNewestOfTheRunsThatSetOne(): void
     {
-        $this->finished(FetchMode::Newest, RunOutcome::Baseline, '19:30');
-        $this->finished(FetchMode::Newest, RunOutcome::CaughtUp, '20:30');
+        $this->finished(RunOutcome::Baseline, '19:30');
+        $this->finished(RunOutcome::CaughtUp, '20:30');
 
         self::assertEquals(new \DateTimeImmutable('2026-12-13 20:30 UTC'), $this->runs->watermark($this->place));
     }
 
     public function testEveryCappedRunSinceTheWatermarkMovedAddsPagesToTheNext(): void
     {
-        $this->finished(FetchMode::Newest, RunOutcome::Capped, '18:00');
-        $this->finished(FetchMode::Newest, RunOutcome::CaughtUp, '19:00');
-        $this->finished(FetchMode::Newest, RunOutcome::Capped, '20:00');
-        $this->finished(FetchMode::Newest, RunOutcome::Blocked, '20:30');
-        $this->finished(FetchMode::Newest, RunOutcome::Capped, '21:00');
+        self::assertSame(2, $this->runs->pagesFor($this->place, 2, 10), 'No capped run: the base.');
 
-        self::assertSame(2, $this->runs->cappedInARow($this->place));
-        self::assertSame(3, $this->runs->pagesFor($this->place, 1, 10));
-        self::assertSame(2, $this->runs->pagesFor($this->place, 1, 2), 'Never above the most.');
+        $this->finished(RunOutcome::Capped, '18:00');
+        $this->finished(RunOutcome::CaughtUp, '19:00');
+        $this->finished(RunOutcome::Capped, '20:00');
+        $this->finished(RunOutcome::Blocked, '20:30');
+        $this->finished(RunOutcome::Capped, '21:00');
+
+        self::assertSame(6, $this->runs->pagesFor($this->place, 2, 10));
+        self::assertSame(4, $this->runs->pagesFor($this->place, 2, 4), 'Never above the most.');
     }
 
-    public function testAReconcileRunGoesOnFromTheLastPageOfTheOneBefore(): void
+    private function finished(RunOutcome $outcome, string $newest): void
     {
-        self::assertSame(1, $this->runs->reconcileFrom($this->place));
-
-        $this->finished(FetchMode::Reconcile, RunOutcome::Capped, '22:10', toPage: 2);
-        self::assertSame(2, $this->runs->reconcileFrom($this->place));
-
-        $this->finished(FetchMode::Reconcile, RunOutcome::Exhausted, '22:20', toPage: 3);
-        self::assertSame(1, $this->runs->reconcileFrom($this->place), 'After the last page it starts again at page 1.');
-    }
-
-    private function finished(FetchMode $mode, RunOutcome $outcome, string $newest, int $toPage = 1): void
-    {
-        FetchRunFactory::new(['place' => $this->place, 'mode' => $mode])
-            ->afterInstantiate(static fn (FetchRun $run) => $run->finish($outcome, new \DateTimeImmutable('2026-12-13 23:01 UTC'), $toPage, new \DateTimeImmutable("2026-12-13 $newest UTC")))
+        FetchRunFactory::new(['place' => $this->place])
+            ->afterInstantiate(static fn (FetchRun $run) => $run->finish($outcome, new \DateTimeImmutable('2026-12-13 23:01 UTC'), 1, new \DateTimeImmutable("2026-12-13 $newest UTC")))
             ->create();
     }
 }

@@ -182,8 +182,8 @@ text by itself.
 
 ## Not built yet
 
-- Reconcile runs (`FetchMode::Reconcile`, `FetchRunRepository::reconcileFrom()`): a number of pages from where the
-  last one stopped, whatever the watermark. They are the only way an old listing is read again.
+- Reconcile runs: a number of pages from where the last one stopped, whatever the watermark. They are the only
+  way an old listing is read again.
 - The detail fetch and `listing_detail`, as above.
 - Mapping a place, the unmapped places as a list for a person, and a rule that maps a place by name: an
   unmapped place under a mapped parent gets the one location directly below the parent's with the same name,

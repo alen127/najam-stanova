@@ -44,16 +44,11 @@ final readonly class FetchList
     public function newest(SourcePlace $place, int $pages): FetchRun
     {
         $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
-
-        return $this->run($place, FetchMode::Newest, 1, $limit, $this->runs->watermark($place));
-    }
-
-    private function run(SourcePlace $place, FetchMode $mode, int $from, int $pages, ?\DateTimeImmutable $watermark): FetchRun
-    {
+        $watermark = $this->runs->watermark($place);
         $placeId = $place->id ?? throw new \LogicException('The place is not saved.');
         $startedAt = $this->clock->now();
-        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $mode, $from, $startedAt): int {
-            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), $mode, $from, $startedAt));
+        $runId = $this->managers->write(static function (EntityManagerInterface $em) use ($placeId, $startedAt): int {
+            $em->persist($run = new FetchRun($em->find(SourcePlace::class, $placeId) ?? throw new \LogicException("No place $placeId."), FetchMode::Newest, 1, $startedAt));
             $em->flush();
 
             return $run->id ?? throw new \LogicException();
@@ -61,10 +56,10 @@ final readonly class FetchList
 
         $adapter = $this->adapters->get($place->source->value);
         $limiter = $this->sourcePageLimiter->create($place->source->value);
-        $outcome = FetchMode::Newest === $mode && null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
+        $outcome = null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
         $newest = $to = $error = null;
         try {
-            for ($page = $from; $page < $from + $pages; ++$page) {
+            for ($page = 1; $page <= $limit; ++$page) {
                 $limiter->reserve()->wait();
                 $raw = $adapter->fetchPage($place, $page);
                 if (null !== $raw->redirectedFrom) {
