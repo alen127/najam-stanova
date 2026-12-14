@@ -23,10 +23,7 @@ use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-/**
- * The API of Njuškalo's Android app, as docs/sources/njuskalo.md describes it: an anonymous token, then ad-browse.
- * The token response is a credential and is never returned, so it never reaches the archive.
- */
+/** The API of Njuškalo's Android app, as docs/sources/njuskalo.md describes it: an anonymous token, then ad-browse. */
 #[AsTaggedItem(Source::Njuskalo->value)]
 final class NjuskaloAdapter implements SourceAdapter
 {
@@ -36,8 +33,7 @@ final class NjuskaloAdapter implements SourceAdapter
     /** The version of the app (7.21.0g) whose requests these are. */
     private const string APP_VERSION = '10005613';
     private const string USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)';
-    /** The token lasts 6 hours. A new one is asked for this long before it ends. */
-    private const int TOKEN_MARGIN = 300;
+    private const int SECONDS_BEFORE_TOKEN_EXPIRY = 300;
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -69,7 +65,6 @@ final class NjuskaloAdapter implements SourceAdapter
             'Content-Type' => 'application/vnd.api+json',
             'X-Client-Application-Version' => self::APP_VERSION,
         ]);
-        // The site no longer takes the token. parse() reports the response as a block, and the next run asks for a new one.
         if (401 === $response->getStatusCode()) {
             $this->cache->deleteItem('njuskalo.token');
         }
@@ -110,7 +105,6 @@ final class NjuskaloAdapter implements SourceAdapter
         foreach ($attributes->highlights as $highlight) {
             match ($highlight->id) {
                 'livingArea' => $area = Labels::area($highlight->label),
-                // "Soba: 2-2.5" or "Soba: 4+", on the cards of a few agencies.
                 'roomCount' => $rooms = Labels::rooms($highlight->label),
                 default => null,
             };
@@ -119,8 +113,7 @@ final class NjuskaloAdapter implements SourceAdapter
             $floor ??= Labels::floor($line->value);
         }
         // `location` is the two lowest levels of the site's tree, by name. The second name can hold " - " itself
-        // ("Vrbani - Trešnjevka - Jug"), the first never did in 294 names. Below a county both names are ours to
-        // keep, below a city only the settlement.
+        // ("Vrbani - Trešnjevka - Jug"), the first never did in 294 names.
         $names = array_reverse(explode(' - ', $attributes->location, 2));
         if (2 === \count($names) && 1 === $searched->depth() && $names[0] !== $searched->name) {
             throw new \UnexpectedValueException('The ad is not in the place that was searched.');
@@ -156,7 +149,6 @@ final class NjuskaloAdapter implements SourceAdapter
         );
     }
 
-    /** The cached token, or a new one when it ends within TOKEN_MARGIN: at most one token request in 6 hours. */
     private function token(): string
     {
         $item = $this->cache->getItem('njuskalo.token');
@@ -182,7 +174,7 @@ final class NjuskaloAdapter implements SourceAdapter
         if (!isset($token->accessToken, $token->expiresIn)) {
             throw new SourceBlocked(\sprintf('The token request got HTTP %d, %s.', $response->getStatusCode(), $response->getHeaders(false)['content-type'][0] ?? 'no content type'));
         }
-        $this->cache->save($item->set($token->accessToken)->expiresAfter($token->expiresIn - self::TOKEN_MARGIN));
+        $this->cache->save($item->set($token->accessToken)->expiresAfter($token->expiresIn - self::SECONDS_BEFORE_TOKEN_EXPIRY));
 
         return $token->accessToken;
     }

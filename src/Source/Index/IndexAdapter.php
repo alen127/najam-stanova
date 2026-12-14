@@ -37,13 +37,11 @@ final class IndexAdapter implements SourceAdapter
     public function __construct(
         private readonly HttpClientInterface $client,
         private readonly StreamReaderInterface $reader,
-        /** The path of each place, from the redirect of the search, so that the next pages and runs skip it. */
-        private readonly CacheItemPoolInterface $paths,
+        private readonly CacheItemPoolInterface $redirectPaths,
         private readonly RateLimiterFactoryInterface $indexRequestLimiter,
     ) {
     }
 
-    /** The response of the place's path. When the site answered with a redirect first, that response is in redirectedFrom. */
     public function fetchPage(SourcePlace $place, int $page): RawResponse
     {
         $id = $place->externalId ?? throw new \InvalidArgumentException('An Index place has an id.');
@@ -54,7 +52,7 @@ final class IndexAdapter implements SourceAdapter
             'sortOption' => self::NEWEST,
         ] + ($page > 1 ? ['page' => $page] : []), \JSON_THROW_ON_ERROR)], '', '&', \PHP_QUERY_RFC3986);
 
-        $known = $this->paths->getItem('index.path.'.$id);
+        $known = $this->redirectPaths->getItem('index.path.'.$id);
         $response = $this->get(($known->isHit() && \is_string($path = $known->get()) ? $path : self::SEARCH).'.data?'.$query);
         $redirect = self::redirect($response);
         if (null === $redirect) {
@@ -62,7 +60,7 @@ final class IndexAdapter implements SourceAdapter
         }
         $followed = $this->get($redirect.'.data?'.$query, $response);
         if (200 === $followed->status) {
-            $this->paths->save($known->set($redirect)->expiresAfter(self::SECONDS_TO_KEEP_A_PATH));
+            $this->redirectPaths->save($known->set($redirect)->expiresAfter(self::SECONDS_TO_KEEP_A_PATH));
         }
 
         return $followed;
@@ -94,7 +92,6 @@ final class IndexAdapter implements SourceAdapter
         return new ParsedPage($items, null === $listing['nextPage'], $skipped);
     }
 
-    /** The query names the level of the place in Index's tree: the county or the city. */
     private static function filter(SourcePlace $place): string
     {
         return match ($place->depth()) {
@@ -136,7 +133,6 @@ final class IndexAdapter implements SourceAdapter
 
     private function item(Ad $ad, SourcePlace $searched): ListingData
     {
-        // Every ad has its county, city and settlement, with ids. What lies below the searched place is ours to keep.
         $places = $ad->places();
         if ($places[$searched->depth()]->externalId !== $searched->externalId) {
             throw new \UnexpectedValueException('The ad is not in the place that was searched.');

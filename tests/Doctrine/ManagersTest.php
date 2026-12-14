@@ -17,7 +17,7 @@ final class ManagersTest extends KernelTestCase
     {
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $connection = $em->getConnection();
-        $other = SecondConnection::holdingTheWriteLock($connection);
+        $other = SecondConnection::holdingTheWriteLockWhileThisOneStopsWaiting($connection);
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
             $other->isTransactionActive() && $other->commit();
         });
@@ -35,7 +35,7 @@ final class ManagersTest extends KernelTestCase
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $locations = self::getContainer()->get(LocationRepository::class);
         self::assertSame([], $locations->findAll(), 'The repository has its manager before the reset.');
-        $other = SecondConnection::holdingTheWriteLock($em->getConnection());
+        $other = SecondConnection::holdingTheWriteLockWhileThisOneStopsWaiting($em->getConnection());
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
             $other->isTransactionActive() && $other->commit();
         });

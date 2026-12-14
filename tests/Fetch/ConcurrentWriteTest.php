@@ -62,7 +62,7 @@ final class ConcurrentWriteTest extends KernelTestCase
     public function testAWriteThatFindsTheDatabaseBusyIsTriedAgainWithANewManager(): void
     {
         $response = $this->respond();
-        $other = SecondConnection::holdingTheWriteLock($this->em->getConnection());
+        $other = SecondConnection::holdingTheWriteLockWhileThisOneStopsWaiting($this->em->getConnection());
         $registry = new ResettingRegistry(self::getContainer()->get('doctrine'), static function () use ($other): void {
             $other->isTransactionActive() && $other->commit();
         });

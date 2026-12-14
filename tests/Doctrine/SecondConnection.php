@@ -8,7 +8,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use PHPUnit\Framework\Assert;
 
-/** Another connection to the test database, as another process that writes, such as a second fetch, has. */
 final class SecondConnection
 {
     public static function open(Connection $connection): Connection
@@ -21,8 +20,7 @@ final class SecondConnection
         return $other;
     }
 
-    /** The returned connection has begun a write and holds the database until it commits. $connection does not wait for it. */
-    public static function holdingTheWriteLock(Connection $connection): Connection
+    public static function holdingTheWriteLockWhileThisOneStopsWaiting(Connection $connection): Connection
     {
         $other = self::open($connection);
         $other->beginTransaction();
