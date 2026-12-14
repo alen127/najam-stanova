@@ -6,6 +6,12 @@ namespace App\Source;
 
 final class Labels
 {
+    private const array ROOM_WORDS = [
+        'garsonijer' => 0.0, 'garsonjer' => 0.0, 'studio' => 0.0,
+        'jednoiposob' => 1.5, 'jednosob' => 1.0, 'dvoiposob' => 2.5, 'dvosob' => 2.0,
+        'troiposob' => 3.5, 'trosob' => 3.0, 'četverosob' => 4.0, 'peterosob' => 5.0,
+    ];
+
     /**
      * A site's own label: "2-sobni", "1,5-sobni", "garsonijera", "5-sobni i više", "5+", and Njuškalo's
      * "Soba: 3-3.5" and "Soba: 4+". The number is a lower bound: of a range it is the lower end.
@@ -19,6 +25,22 @@ final class Labels
             1 === preg_match('/^(\d)(?:[.,](5))?(?:-sobni|\+|-\d(?:[.,]5)?$)/u', $label, $m) => min(5.0, (float) $m[1] + (isset($m[2]) ? 0.5 : 0.0)),
             default => null,
         };
+    }
+
+    /** Free text, for a list without a room count: "Dvosoban stan", "Najam, 3-soban stan", "moderan 3-sob. stan". */
+    public static function roomsInTitle(string $title): ?float
+    {
+        $title = mb_strtolower($title);
+        foreach (self::ROOM_WORDS as $word => $rooms) {
+            if (str_contains($title, $word)) {
+                return $rooms;
+            }
+        }
+        if (1 === preg_match('/(?<!\d)(\d)(?:[.,](5))?\s?-?\s?sob/u', $title, $m)) {
+            return min(5.0, (float) $m[1] + (isset($m[2]) ? 0.5 : 0.0));
+        }
+
+        return null;
     }
 
     /** "64.5", also with its unit: "64.5 m²". */
