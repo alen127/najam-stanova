@@ -11,3 +11,63 @@ parameters:
         consoleApplicationLoader: tests/console-application.php
     doctrine:
         objectManagerLoader: tests/object-manager.php
+
+    # Each rule below forbids a way that an agent took before, and its message names the way to take instead.
+    # AGENTS.md lists them. Allow one call with `// @phpstan-ignore <identifier> (the reason)` on its line.
+    filesRootDir: %rootDir%/../../..
+    disallowedFunctionCalls:
+        -
+            function:
+                - 'time()'
+                - 'microtime()'
+                - 'hrtime()'
+                - 'date_create()'
+                - 'date_create_immutable()'
+            message: 'it reads the system time'
+            errorTip: 'Take Symfony\Component\Clock\ClockInterface and call now(); a test fixes the time with ClockSensitiveTrait::mockTime().'
+            errorIdentifier: app.clock
+        -
+            function:
+                - 'date()'
+                - 'gmdate()'
+                - 'idate()'
+            message: 'without a timestamp it reads the system time'
+            errorTip: 'Format ClockInterface::now() instead.'
+            errorIdentifier: app.clock
+            allowParamsAnywhereAnyValue:
+                -
+                    position: 2
+                    name: timestamp
+        -
+            function: 'strtotime()'
+            message: 'without a base timestamp it reads the system time'
+            errorTip: 'Use ClockInterface::now()->modify() instead.'
+            errorIdentifier: app.clock
+            allowParamsAnywhereAnyValue:
+                -
+                    position: 2
+                    name: baseTimestamp
+    disallowedMethodCalls:
+        -
+            method:
+                - 'DateTimeImmutable::__construct()'
+                - 'DateTime::__construct()'
+            message: 'without a date it reads the system time'
+            errorTip: 'Take Symfony\Component\Clock\ClockInterface and call now(); a test fixes the time with ClockSensitiveTrait::mockTime().'
+            errorIdentifier: app.clock
+            allowParamsAnywhereAnyValue:
+                -
+                    position: 1
+                    name: datetime
+        -
+            method:
+                - 'DateTimeImmutable::__construct()'
+                - 'DateTime::__construct()'
+            message: 'with "now" it reads the system time'
+            errorTip: 'Take Symfony\Component\Clock\ClockInterface and call now(); a test fixes the time with ClockSensitiveTrait::mockTime().'
+            errorIdentifier: app.clock
+            disallowParamsAnywhere:
+                -
+                    position: 1
+                    name: datetime
+                    value: now

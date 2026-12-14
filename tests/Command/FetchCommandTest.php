@@ -46,7 +46,7 @@ final class FetchCommandTest extends KernelTestCase
         $this->connection = $container->get(Connection::class);
         $container->set('http_client', new MockHttpClient(function (string $method, string $url): ResponseInterface {
             $this->requested[] = $url;
-            $this->requestedAt[] = microtime(true);
+            $this->requestedAt[] = microtime(true); // @phpstan-ignore app.clock (the rate limiter waits by the system time, not by Symfony Clock)
 
             return (array_shift($this->answers) ?? throw new \LogicException("No answer for $url."))();
         }));
