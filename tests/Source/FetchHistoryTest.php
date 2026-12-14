@@ -6,32 +6,26 @@ namespace App\Tests\Source;
 
 use App\Doctrine\Managers;
 use App\Entity\FetchRun;
-use App\Entity\Location;
-use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
 use App\Source\FetchHistory;
 use App\Source\FetchMode;
 use App\Source\RunOutcome;
-use App\Source\Source;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class FetchHistoryTest extends KernelTestCase
 {
-    private EntityManagerInterface $em;
     private FetchHistory $history;
     private SourcePlace $place;
 
     protected function setUp(): void
     {
-        $this->em = self::getContainer()->get(EntityManagerInterface::class);
         $this->history = new FetchHistory(self::getContainer()->get(Managers::class));
-        TestSchema::recreate($this->em);
-        $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');
-        $this->place = new SourcePlace(Source::Oglasnik, '7442', 'Grad Zagreb', null, $zagreb, watched: true);
-        array_map($this->em->persist(...), [$zagreb, $this->place]);
-        $this->em->flush();
+        TestSchema::recreate(self::getContainer()->get(EntityManagerInterface::class));
+        $this->place = SourcePlaceFactory::createOne();
     }
 
     public function testTheWatermarkIsTheNewestListingOfARunThatLeftNothingOut(): void
@@ -71,9 +65,8 @@ final class FetchHistoryTest extends KernelTestCase
 
     private function finished(FetchMode $mode, RunOutcome $outcome, string $newest, int $toPage = 1): void
     {
-        $run = new FetchRun($this->place, $mode, 1, new \DateTimeImmutable('2026-12-13 23:00 UTC'));
-        $run->finish($outcome, new \DateTimeImmutable('2026-12-13 23:01 UTC'), $toPage, new \DateTimeImmutable("2026-12-13 $newest UTC"));
-        $this->em->persist($run);
-        $this->em->flush();
+        FetchRunFactory::new(['place' => $this->place, 'mode' => $mode])
+            ->afterInstantiate(static fn (FetchRun $run) => $run->finish($outcome, new \DateTimeImmutable('2026-12-13 23:01 UTC'), $toPage, new \DateTimeImmutable("2026-12-13 $newest UTC")))
+            ->create();
     }
 }

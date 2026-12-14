@@ -5,12 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Listing;
 
 use App\Doctrine\Managers;
-use App\Entity\FetchRun;
-use App\Entity\Location;
-use App\Entity\LocationKind;
-use App\Entity\SourcePlace;
 use App\Source\ApplyResponse;
-use App\Source\FetchMode;
 use App\Source\ListingStore;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
@@ -18,6 +13,8 @@ use App\Source\Source;
 use App\Tests\Doctrine\ResettingRegistry;
 use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -40,12 +37,8 @@ final class ConcurrentWriteTest extends KernelTestCase
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
 
         TestSchema::recreate($this->em);
-        $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');
-        $place = new SourcePlace(Source::Njuskalo, '1153', 'Grad Zagreb', null, $zagreb, watched: true);
-        $run = new FetchRun($place, FetchMode::Newest, 1, new \DateTimeImmutable('2026-12-13 17:59 UTC'));
-        array_map($this->em->persist(...), [$zagreb, $place, $run]);
-        $this->em->flush();
-        $this->runId = $run->id ?? throw new \LogicException();
+        $place = SourcePlaceFactory::new(['source' => Source::Njuskalo]);
+        $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
     }
 
     public function testASecondWriterIsHeldOffFromTheMomentAWriteBegins(): void

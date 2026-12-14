@@ -6,16 +6,12 @@ namespace App\Tests\Archive;
 
 use App\Doctrine\Managers;
 use App\Entity\FetchResponse;
-use App\Entity\FetchRun;
-use App\Entity\Location;
-use App\Entity\LocationKind;
-use App\Entity\SourcePlace;
 use App\Source\ArchiveUnreadable;
-use App\Source\FetchMode;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
-use App\Source\Source;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -40,12 +36,7 @@ final class ResponseArchiveTest extends KernelTestCase
         new Filesystem()->remove($this->dir);
 
         TestSchema::recreate($this->em);
-        $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');
-        $place = new SourcePlace(Source::Oglasnik, '7442', 'Grad Zagreb', null, $zagreb, watched: true);
-        $run = new FetchRun($place, FetchMode::Newest, 1, new \DateTimeImmutable('2026-12-13 14:59 UTC'));
-        array_map($this->em->persist(...), [$zagreb, $place, $run]);
-        $this->em->flush();
-        $this->runId = $run->id ?? throw new \LogicException();
+        $this->runId = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()])->id ?? throw new \LogicException();
     }
 
     public function testAStoredResponseReadsBackByteForByte(): void

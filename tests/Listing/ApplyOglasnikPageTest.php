@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Listing;
 
-use App\Entity\FetchRun;
-use App\Entity\Location;
-use App\Entity\LocationKind;
-use App\Entity\SourcePlace;
 use App\Source\ApplyResponse;
-use App\Source\FetchMode;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
 use App\Source\ResponseArchive;
-use App\Source\Source;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -31,11 +27,7 @@ final class ApplyOglasnikPageTest extends KernelTestCase
         $apply = $container->get(ApplyResponse::class);
         new Filesystem()->remove($container->getParameter('app.archive.dir'));
         TestSchema::recreate($em);
-        $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');
-        $place = new SourcePlace(Source::Oglasnik, '7442', 'Grad Zagreb', null, $zagreb, watched: true);
-        $run = new FetchRun($place, FetchMode::Newest, 1, new \DateTimeImmutable('2026-12-13 14:59 UTC'));
-        array_map($em->persist(...), [$zagreb, $place, $run]);
-        $em->flush();
+        $run = FetchRunFactory::createOne(['place' => ZagrebStory::oglasnik()]);
         $body = (string) file_get_contents(__DIR__.'/../fixtures/oglasnik/zagreb.html');
         $response = $archive->store($run->id ?? throw new \LogicException(), new RawResponse('https://oglasnik.hr/stanovi-najam?page=1', 200, [], $body), new \DateTimeImmutable('2026-12-13 15:00 UTC'));
 
@@ -52,7 +44,7 @@ final class ApplyOglasnikPageTest extends KernelTestCase
                 WHERE l.source = 'oglasnik' GROUP BY depth ORDER BY depth
                 SQL),
         );
-        self::assertSame(0, $connection->fetchOne('SELECT COUNT(*) FROM listing l JOIN source_place p ON p.id = l.place_id WHERE p.location_id <> ?', [$zagreb->id]), 'Every listing is in Zagreb until its place is mapped.');
+        self::assertSame(0, $connection->fetchOne('SELECT COUNT(*) FROM listing l JOIN source_place p ON p.id = l.place_id WHERE p.location_id <> ?', [ZagrebStory::city()->id]), 'Every listing is in Zagreb until its place is mapped.');
 
         $before = [$this->dump($connection, 'listing'), $this->dump($connection, 'price_point'), $this->dump($connection, 'source_place')];
         $apply($response, new \DateTimeImmutable('2026-12-13 16:00 UTC'));

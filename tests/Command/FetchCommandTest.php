@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -48,9 +49,7 @@ final class FetchCommandTest extends KernelTestCase
 
             return (array_shift($this->answers) ?? throw new \LogicException("No answer for $url."))();
         }));
-        $seed = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:locations:seed'));
-        $seed->execute([]);
-        $seed->assertCommandIsSuccessful();
+        ZagrebStory::load();
     }
 
     public function testTheFirstRunIsABaselineAndSetsTheWatermark(): void

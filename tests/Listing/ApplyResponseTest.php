@@ -5,14 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Listing;
 
 use App\Doctrine\Managers;
-use App\Entity\FetchRun;
 use App\Entity\Listing;
-use App\Entity\Location;
-use App\Entity\LocationKind;
-use App\Entity\SourcePlace;
 use App\Source\ApplyResponse;
 use App\Source\ArchiveUnreadable;
-use App\Source\FetchMode;
 use App\Source\ListingStore;
 use App\Source\ParserFailed;
 use App\Source\RawResponse;
@@ -20,6 +15,8 @@ use App\Source\ResponseArchive;
 use App\Source\Source;
 use App\Source\SourceBlocked;
 use App\Tests\Doctrine\TestSchema;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -47,12 +44,8 @@ final class ApplyResponseTest extends KernelTestCase
         new Filesystem()->remove($this->dir);
 
         TestSchema::recreate($this->em);
-        $zagreb = new Location(LocationKind::County, 'Grad Zagreb', 'osm:r226224');
-        $place = new SourcePlace(Source::Njuskalo, '1153', 'Grad Zagreb', null, $zagreb, watched: true);
-        $run = new FetchRun($place, FetchMode::Newest, 1, new \DateTimeImmutable('2026-12-13 07:59 UTC'));
-        array_map($this->em->persist(...), [$zagreb, $place, $run]);
-        $this->em->flush();
-        $this->runId = $run->id ?? throw new \LogicException();
+        $place = SourcePlaceFactory::new(['source' => Source::Njuskalo, 'name' => 'Grad Zagreb']);
+        $this->runId = FetchRunFactory::createOne(['place' => $place])->id ?? throw new \LogicException();
 
         $this->site = new JsonAdapter();
         $this->apply = new ApplyResponse($container->get(Managers::class), $this->archive, new ListingStore(), new ServiceLocator([Source::Njuskalo->value => fn (): JsonAdapter => $this->site]));
