@@ -1,14 +1,16 @@
-# Prije objave repozitorija
+# Before the repository goes public
 
-Repozitorij je privatan i dok traje razvoj nosi stvarne podatke s oglasnika. Prije nego postane javan:
+The repository is private, and while the app is built it holds real data from the sites. Before it goes public:
 
-- Ukloniti `prototype/out/`: stvarni odgovori oglasnika s imenima, brojevima telefona, opisima, kolačićima i
-  tokenima. Za testove i mockove ostaviti samo anonimizirane primjerke s istom strukturom.
-- Ukloniti `client_secret` Njuškalove aplikacije iz `prototype/Njuškalo-apk/NOTES.md`; adapter ga čita iz
-  konfiguracije.
-- Pregledati `prototype/mockups/` i `docs/` na stvarne podatke.
-- Ukloniti ili zamutiti `docs/research/screenshots/providers/`: snimke oglasnika sa stvarnim imenima i
-  korisničkim imenima oglašivača, brojevima telefona na fotografijama, fotografijama stanova i opisima oglasa.
-- Prepisati povijest (npr. `git filter-repo`), jer su ti podaci u starim commitima. Stari `docs/sources/oglasnik.md`
-  imao je broj telefona oglašivača, a `docs/research/apify-njuskalo-scraper.md` broj iz primjera.
-- Provjeriti cijelu povijest na uzorke telefona, e-mailova i tokena prije prvog javnog pusha.
+- Remove what is left of `prototype/out/`: real responses with names, phone numbers, descriptions and seller
+  ids. The detail scripts read `details/`, `cities/`, `raw/`, `njuskalo-app/0[234]-*.body`, `oglasnik-*.html`
+  and `series/oglasnik/`. Cookies and tokens that the deleted research scripts left on disk are ignored by git,
+  not deleted.
+- Replace the pages in `tests/fixtures/` with anonymized pages of the same structure: they are real responses,
+  with phone numbers and seller names.
+- Check `prototype/mockups/` and `docs/` for real data.
+- Rewrite the history (for example with `git filter-repo`), because older commits hold real data: all of
+  `prototype/out/`, the screenshots of `docs/research/` (names, user names, phone numbers in photos), the client
+  secret of Njuškalo's app in `prototype/Njuškalo-apk/NOTES.md`, a seller's phone number in an old
+  `docs/sources/oglasnik.md`, and an example number in `docs/research/apify-njuskalo-scraper.md`.
+- Search the whole history for phone numbers, e-mail addresses and tokens before the first public push.

@@ -1,6 +1,6 @@
 # Who wins, list or detail: four shapes compared
 
-`docs/model.md` ("The enrichment stage") keeps the detail page of a listing in `listing_detail` and lets a SQL
+The model's first design kept the detail page of a listing in `listing_detail` and let a SQL
 view, `listing_effective`, pick per field whether a reader gets the list's value or the detail's. This prototype
 builds that design and three others on the real app, and measures them on a copy of the live database scaled to
 20,448 listings, 10,224 of them with a detail row. The code here is throwaway. It decides the shape, and the real
@@ -68,7 +68,7 @@ column, as in B and D, converts the text by itself.
 
 **D, detail columns on `listing`.** The fastest of the four, because there is no join: 1.5 to 2.8 ms over today.
 It adds 9 columns to `listing`. The order of the detail responses is kept as a fetch time and a response id
-without a foreign key, because a foreign key column rebuilds `listing` on SQLite (`docs/model.md`, "Later").
+without a foreign key, because a foreign key column rebuilds `listing` on SQLite (`docs/architecture.md`, "SQLite").
 `ListingDetail` as its own table is the cleaner model.
 
 **Generated columns** (`GENERATED ALWAYS AS (COALESCE(detail_rooms, rooms)) VIRTUAL`) would put the precedence
