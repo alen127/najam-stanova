@@ -16,6 +16,11 @@ if [ ! -d "$path/vendor" ] && [ -d "$main/vendor" ]; then
     mv "$path/vendor.tmp" "$path/vendor"
 fi
 
+# AssetMapper's downloaded packages (importmap:install) are not in git either.
+if [ ! -d "$path/assets/vendor" ] && [ -d "$main/assets/vendor" ]; then
+    cp -a --reflink=auto "$main/assets/vendor" "$path/assets/vendor"
+fi
+
 # The main checkout keeps port 8000. Docker picks a free port for the worktree: docker compose port app 80.
 printf 'services:\n  app:\n    ports: !override\n      - "80"\n' >"$path/compose.override.yaml"
 
