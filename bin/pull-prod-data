@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Replaces var/data/dev.db and var/data/responses/ of this checkout with a copy of production's database and
+# response archive, through kubectl. Production is only read: its database is opened read-only.
+# The copy holds personal data (names and phone numbers of sellers). It stays in var/data/, which git and
+# .dockerignore exclude.
+set -euo pipefail
+
+data=$(cd "$(dirname "$0")/.." && pwd)/var/data
+mkdir -p "$data"
+# In var/data/, so that the copy is moved into place by a rename on the same filesystem.
+new=$(mktemp -d "$data/.pull.XXXXXX")
+trap 'rm -rf "$new"' EXIT
+
+prod() { kubectl --namespace najam-stanova exec --stdin deploy/najam-stanova --container web -- "$@"; }
+
+# VACUUM INTO writes a consistent copy from one read transaction, while the worker keeps writing. The image has no
+# sqlite3 binary, so PHP makes the copy in the pod's /tmp and streams it.
+prod php >"$new/dev.db" <<'PHP'
+<?php
+$db = new Pdo\Sqlite('sqlite:var/data/prod.db', null, null, [Pdo\Sqlite::ATTR_OPEN_FLAGS => Pdo\Sqlite::OPEN_READONLY]);
+$copy = tempnam(sys_get_temp_dir(), 'prod.db.');
+try {
+    $db->exec('VACUUM INTO '.$db->quote($copy));
+    $file = fopen($copy, 'r');
+} finally {
+    unlink($copy);
+}
+fpassthru($file);
+PHP
+
+php -r '
+$db = new Pdo\Sqlite("sqlite:$argv[1]", null, null, [Pdo\Sqlite::ATTR_OPEN_FLAGS => Pdo\Sqlite::OPEN_READONLY]);
+if ("ok" !== $result = $db->query("PRAGMA integrity_check")->fetchColumn()) {
+    fwrite(STDERR, "The copy of prod.db is damaged: $result\n");
+    exit(1);
+}
+foreach ($db->query("SELECT name FROM sqlite_schema WHERE type = '\''table'\'' AND name NOT LIKE '\''sqlite_%'\'' ORDER BY name") as [$table]) {
+    printf("%-30s %8d rows\n", $table, $db->query("SELECT count(*) FROM \"$table\"")->fetchColumn());
+}
+' "$new/dev.db"
+
+mkdir "$new/responses"
+prod tar --create --directory var/data/responses . | tar --extract --directory "$new/responses"
+echo "responses: $(find "$new/responses" -type f | wc -l) files, $(du -sh "$new/responses" | cut -f1)"
+
+# The WAL files of the old dev.db would be read as part of the new one.
+rm -f "$data/dev.db-wal" "$data/dev.db-shm"
+mv "$new/dev.db" "$data/dev.db"
+if [ -d "$data/responses" ]; then
+    mv "$data/responses" "$new/old-responses"
+fi
+mv "$new/responses" "$data/responses"
+echo "Replaced $data/dev.db and $data/responses/."
