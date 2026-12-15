@@ -7,7 +7,21 @@
         <header class="masthead">
             <h1>Najam stanova u Zagrebu</h1>
             <p>{{ total|number_format }} {{ total % 10 == 1 and total % 100 != 11 ? 'oglas' : 'oglasa' }}</p>
+            {% set statuses = fetch_statuses() %}
+            <ul class="freshness" aria-label="Zadnji uspješni dohvat oglasa">
+                {% for status in statuses %}
+                    <li{% if status.warnings %} class="problem"{% endif %}>
+                        <strong>{{ status.source|source_label }}</strong> <span>{{ status.age }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
         </header>
+        {% for status in statuses|filter(status => status.warnings) %}
+            <p class="fetch-warning {{ status.source.value }}">
+                <strong>{{ status.source|source_label }}</strong>
+                {{ status.warnings|join(' ') }}
+            </p>
+        {% endfor %}
         {% if listings is empty %}
             <p class="notice">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik zagreb</code>.</p>
         {% else %}

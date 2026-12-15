@@ -70,6 +70,37 @@ final class FetchRunRepository extends ServiceEntityRepository
         return min($most, $base * (1 + $this->countCappedInARow($place)));
     }
 
+    /** @return array<string, array{last_ok: ?string, latest: ?string, blocked_at: ?string, stalled: int}> */
+    public function statusBySource(\DateTimeImmutable $now): array
+    {
+        $sql = <<<'SQL'
+            WITH runs AS (
+                SELECT p.source, r.mode, r.outcome, r.started_at, r.finished_at,
+                       ROW_NUMBER() OVER (
+                           PARTITION BY p.source, r.mode ORDER BY r.finished_at DESC, r.id DESC
+                       ) AS position
+                FROM fetch_run r JOIN source_place p ON p.id = r.place_id
+            )
+            SELECT source,
+                   MAX(finished_at) FILTER (WHERE mode = 'newest' AND outcome IN ('caught_up', 'exhausted', 'capped', 'baseline')) AS last_ok,
+                   MAX(outcome) FILTER (WHERE mode = 'newest' AND position = 1) AS latest,
+                   MAX(finished_at) FILTER (WHERE outcome = 'blocked' AND finished_at >= :hourAgo) AS blocked_at,
+                   COUNT(*) FILTER (WHERE outcome IS NULL AND started_at < :twoHoursAgo) AS stalled
+            FROM runs GROUP BY source
+            SQL;
+
+        /** @var array<string, array{last_ok: ?string, latest: ?string, blocked_at: ?string, stalled: int}> $rows */
+        $rows = $this->getEntityManager()->getConnection()->executeQuery($sql, [
+            'hourAgo' => $now->sub(new \DateInterval('PT1H')),
+            'twoHoursAgo' => $now->sub(new \DateInterval('PT2H')),
+        ], [
+            'hourAgo' => Types::DATETIME_UTC_IMMUTABLE,
+            'twoHoursAgo' => Types::DATETIME_UTC_IMMUTABLE,
+        ])->fetchAllAssociativeIndexed();
+
+        return $rows;
+    }
+
     public function hasBlockedRunSince(Source $source, \DateTimeImmutable $since): bool
     {
         return [] !== $this->createQueryBuilder('r')

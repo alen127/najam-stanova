@@ -33,9 +33,49 @@ a { color: var(--blue); text-underline-offset: 3px; }
 /* Listings */
 .masthead {
     background: url('zagreb.svg') right center / min(42%, 510px) auto no-repeat;
-    padding-block: 36px;
+    padding-block: 26px 22px;
 }
 .masthead p { margin-top: 6px; color: var(--slate); font-weight: 650; }
+.freshness {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    color: var(--slate);
+    font-size: 13px;
+}
+.freshness strong { color: var(--ink); font-weight: 700; }
+.freshness strong::before, .fetch-warning strong::before {
+    content: '✓' / '';
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    background: #d7f4e9;
+    color: #006449;
+    border-radius: 50%;
+    font: bold 11px Arial, sans-serif;
+}
+.problem strong, .fetch-warning { color: #98290d; }
+.problem strong::before, .fetch-warning strong::before {
+    content: '!' / '';
+    background: #bc3819;
+    color: white;
+}
+.fetch-warning {
+    border-left: 4px solid #bc3819;
+    background: #fff0e6;
+    padding: 13px 16px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+.fetch-warning strong { margin-right: 8px; }
+.fetch-warning:not(:has(+ .fetch-warning)) { margin-bottom: 18px; }
+@media (max-width: 1160px) {
+    .freshness span { display: block; padding-left: 20px; }
+}
 .pages, .controls:not([hidden]), .back a, .original {
     display: flex;
     gap: 16px;
@@ -256,10 +296,15 @@ aside { grid-area: 1 / 2; }
     .more > div { grid-row: 1; }
     .description p { font-size: 15px; }
     .masthead h1 { max-width: 56%; }
+    .masthead { background-position: right top 18px; }
+    .freshness { gap: 8px; justify-content: space-between; max-width: 430px; font-size: 12px; }
+    .freshness span { padding: 0; }
+    .fetch-warning { font-size: 14px; }
+    .fetch-warning strong { display: block; }
 }
 
 @media (max-width: 620px) {
-    .masthead { background-position: right bottom 24px; background-size: 50% auto; }
+    .masthead { background-position: right top 36px; background-size: 50% auto; }
     .masthead h1 { font-size: 25px; max-width: 52%; }
     .masthead p { font-size: 13px; }
     .listings thead tr { padding-inline: 8px; }
