@@ -147,10 +147,12 @@ already holds the whole ad, so `OglasnikAdapter::parse()` gives the detail of ev
 - The schedule logs when each batch was due (`triggeredAt`), when it started and when the next one is due. The
   first two show how late a batch started. The worker prints the line because it runs with `-vv`
   (`kubectl --namespace najam-stanova logs deploy/najam-stanova --container worker`).
-- **The cooldown.** When a run of any place of a site, list or detail, ends `blocked`, the detail runs of that site
-  send nothing for an hour and write no run row: a row that ended `blocked` would extend the cooldown with every
-  call. The list runs keep their schedule. A `failed` run does not pause the details, because it means no answer
-  or an unknown answer, not a refusal by the site.
+- **The cooldown.** When a run of any place of a site, list or detail, ends `blocked`, the list and detail runs of
+  that site send nothing for an hour and write no run row: a row that ended `blocked` would extend the cooldown
+  with every call. When an answer of the blocked run has a `Retry-After` that ends later, the cooldown lasts until
+  then. RFC 6585 lets a site count a limit across all its pages, so a block of one place stops the other places of
+  the site too. A `failed` run does not pause the site, because it means no answer or an unknown answer, not a
+  refusal by the site.
 - 30 details a place: Njuškalo's two places then send at most 60 detail requests an hour, under the 120 that its
   30 s limiter allows. Detail runs that end `capped` hour after hour are the sign to raise it.
 

@@ -39,8 +39,6 @@ final readonly class DetailFetcher
     ) {
     }
 
-    private const string COOLDOWN = '-1 hour';
-
     /**
      * The longest one detail can take: two requests, each with up to 30 s of limiter wait and its 30 s timeout.
      * Njuškalo's cold token and the detail, or Index's 202 and the followed request.
@@ -54,7 +52,7 @@ final readonly class DetailFetcher
      * @param int<1, max> $limit
      *
      * @return ?FetchRun null when no request can be due: the adapter of the site does not implement
-     *                   DetailAdapterInterface, a run of the site ended Blocked within the cooldown, or no run of the
+     *                   DetailAdapterInterface, the site is paused after a blocked run, or no run of the
      *                   place has set a watermark yet. No run row is written then.
      */
     public function fetchForNewListings(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
@@ -63,8 +61,9 @@ final readonly class DetailFetcher
         if (!$adapter instanceof DetailAdapterInterface) {
             return null;
         }
-        if ($this->runs->hasBlockedRunSince($place->source, $this->clock->now()->modify(self::COOLDOWN))) {
-            $this->logger->info('No detail request for {source} {place}: a run of the site was blocked within the cooldown.', ['source' => $place->source->value, 'place' => $place->name]);
+        $pausedUntil = $this->runs->pausedUntil($place->source);
+        if (null !== $pausedUntil && $pausedUntil > $this->clock->now()) {
+            $this->logger->info('No detail request for {source} {place}: the site is paused until {until} after a block.', ['source' => $place->source->value, 'place' => $place->name, 'until' => $pausedUntil->format(\DATE_ATOM)]);
 
             return null;
         }

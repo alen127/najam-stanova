@@ -40,8 +40,18 @@ final readonly class ListFetcher
     /** After capped runs, a run may read this many times its page limit to reach the watermark. */
     private const int MOST_PAGES_PER_LIMIT = 2;
 
-    public function fetchNewest(SourcePlace $place, int $pages): FetchRun
+    /**
+     * @return ?FetchRun null when the site is paused after a blocked run of any of its places. No run row is written
+     *                   then, because a row of a blocked run would extend the pause.
+     */
+    public function fetchNewest(SourcePlace $place, int $pages): ?FetchRun
     {
+        $pausedUntil = $this->runs->pausedUntil($place->source);
+        if (null !== $pausedUntil && $pausedUntil > $this->clock->now()) {
+            $this->logger->info('No list request for {source} {place}: the site is paused until {until} after a block.', ['source' => $place->source->value, 'place' => $place->name, 'until' => $pausedUntil->format(\DATE_ATOM)]);
+
+            return null;
+        }
         $pageLimit = $this->runs->pageLimitFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
         $watermark = $this->runs->findWatermark($place);
         $this->em->persist($run = new FetchRun($place, FetchMode::Newest, 1, $this->clock->now()));

@@ -55,6 +55,11 @@ final readonly class FetchCommand
             $lock->release();
         }
 
+        if (null === $run) {
+            $io->success(\sprintf('No request to %s %s: the site is paused after a block.', $source->value, $place->name));
+
+            return Command::SUCCESS;
+        }
         $summary = \sprintf('Run %d of %s %s: %s, %s.', $run->id, $source->value, $place->name, $run->outcome?->value, null === $run->toPage ? 'no page fetched' : 'pages 1 to '.$run->toPage);
         if (\in_array($run->outcome, [RunOutcome::Blocked, RunOutcome::Failed], true)) {
             $io->error([$summary, (string) $run->error]);

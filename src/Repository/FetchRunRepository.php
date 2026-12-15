@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Fetch\FetchMode;
@@ -102,19 +103,39 @@ final class FetchRunRepository extends ServiceEntityRepository
         return $rows;
     }
 
-    public function hasBlockedRunSince(Source $source, \DateTimeImmutable $since): bool
+    /**
+     * The end of the pause of a site after its latest blocked run: an hour after the run, or later when an answer of
+     * that run asked for more with Retry-After, a number of seconds or an HTTP date (RFC 9110, section 10.2.3).
+     */
+    public function pausedUntil(Source $source): ?\DateTimeImmutable
     {
-        return [] !== $this->createQueryBuilder('r')
-            ->select('r.id')
+        /** @var ?FetchRun $run */
+        $run = $this->createQueryBuilder('r')
             ->join('r.place', 'p')
             ->where('p.source = :source')
             ->andWhere('r.outcome = :blocked')
-            ->andWhere('r.finishedAt >= :since')
+            ->orderBy('r.finishedAt', 'DESC')
             ->setParameter('source', $source)
             ->setParameter('blocked', RunOutcome::Blocked)
-            ->setParameter('since', $since, Types::DATETIME_UTC_IMMUTABLE)
             ->setMaxResults(1)
             ->getQuery()
-            ->getResult();
+            ->getOneOrNullResult();
+        if (null === $run?->finishedAt) {
+            return null;
+        }
+        $until = $run->finishedAt->modify('+1 hour');
+        foreach ($this->getEntityManager()->getRepository(FetchResponse::class)->findBy(['run' => $run]) as $response) {
+            $after = $response->headers['retry-after'][0] ?? null;
+            $asked = match (true) {
+                !\is_string($after) => null,
+                ctype_digit($after) => $response->fetchedAt->modify(\sprintf('+%d seconds', $after)),
+                default => \DateTimeImmutable::createFromFormat('D, d M Y H:i:s \G\M\T', $after, new \DateTimeZone('UTC')) ?: null,
+            };
+            if (null !== $asked && $asked > $until) {
+                $until = $asked;
+            }
+        }
+
+        return $until;
     }
 }

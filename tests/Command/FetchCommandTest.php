@@ -5,13 +5,20 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Command\FetchCommand;
+use App\Entity\FetchRun;
+use App\Fetch\RunOutcome;
+use App\Source\Source;
 use App\Tests\Doctrine\SecondConnection;
+use App\Tests\Factory\FetchRunFactory;
+use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Monolog\Handler\TestHandler;
 use Monolog\LogRecord;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -164,6 +171,55 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['blocked', null]], $this->runs());
         self::assertSame([[403, 'App\Source\SourceBlockedException: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
         self::assertSame(0, $this->rows('listing'));
+    }
+
+    public function testABlockOfAnyPlaceOfTheSitePausesTheListRunsForAnHour(): void
+    {
+        $clock = self::mockTime('2026-12-13 15:00 UTC');
+        \assert($clock instanceof MockClock);
+        FetchRunFactory::new(['place' => SourcePlaceFactory::new(['source' => Source::Oglasnik])])
+            ->afterInstantiate(static fn (FetchRun $run) => $run->finish(RunOutcome::Blocked, $clock->now(), 1))
+            ->create();
+        $clock->sleep(3599);
+
+        self::assertStringContainsString('the site is paused', $this->fetch());
+        self::assertSame([], $this->requested);
+        self::assertSame([['blocked', null]], $this->runs(), 'No run row: a row would be a block of its own to the next run.');
+
+        $clock->sleep(2);
+        $this->answers = [$this->page('zagreb.html')];
+        $this->fetch();
+
+        self::assertCount(1, $this->requested);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function retryAfters(): iterable
+    {
+        yield 'seconds' => ['7200'];
+        yield 'an HTTP date' => ['Sun, 13 Dec 2026 17:00:00 GMT'];
+    }
+
+    #[DataProvider('retryAfters')]
+    public function testARetryAfterOfTheBlockLongerThanAnHourLengthensThePause(string $retryAfter): void
+    {
+        $clock = self::mockTime('2026-12-13 15:00 UTC');
+        \assert($clock instanceof MockClock);
+        $this->answers = [static fn (): MockResponse => new MockResponse('Too many requests', ['http_code' => 429, 'response_headers' => ['Retry-After' => $retryAfter]])];
+        $tester = $this->tester();
+        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        self::assertSame([['blocked', null]], $this->runs());
+
+        $clock->sleep(7199);
+        $this->fetch();
+
+        self::assertCount(1, $this->requested);
+
+        $clock->sleep(2);
+        $this->answers = [$this->page('zagreb.html')];
+        $this->fetch();
+
+        self::assertCount(2, $this->requested);
     }
 
     public function testAFailedRunIsLoggedWithItsException(): void
