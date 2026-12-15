@@ -79,8 +79,6 @@ the team:
 
 ## Code
 
-- Write a comment only for what the code can't say, such as a reason, a
-  reference to a spec or a non-obvious constraint. Don't narrate the code.
 - Don't pass an argument its default value, in an attribute or in a call.
 - Fix a bug by writing a test that reproduces it first.
 - Keep the diff to what the task needs: no unrelated renames, reformatting or
