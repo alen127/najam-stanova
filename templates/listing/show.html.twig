@@ -14,7 +14,7 @@
         {% if detail is null %}
             <p class="notice">Detalji ovog oglasa nisu dohvaćeni.</p>
         {% elseif detail.gone %}
-            <p class="notice">Oglas više nije objavljen na izvoru (stanje od {{ detail.response.fetchedAt|date('j. n. Y. H:i') }}).</p>
+            <p class="notice">Oglas više nije objavljen na izvoru (stanje od {{ detail.response.fetchedAt|date }}).</p>
         {% endif %}
 
         <div class="overview">
@@ -70,7 +70,7 @@
                         <table>
                             {% for price in view.prices %}
                                 <tr>
-                                    <td>{{ price.seenAt is null ? 'prije, prema izvoru' : price.seenAt|date('j. n. Y. H:i') }}</td>
+                                    <td>{{ price.seenAt is null ? 'prije, prema izvoru' : price.seenAt|date }}</td>
                                     <td class="num">{{ price.priceEur|number_format }} €</td>
                                 </tr>
                             {% endfor %}
@@ -88,17 +88,17 @@
                     {% endif %}
                     {% if view.publishedAt is not null %}
                         <dt>Objavljen</dt>
-                        <dd>{{ view.publishedAt|date('j. n. Y. H:i') }}</dd>
+                        <dd>{{ view.publishedAt|date }}</dd>
                     {% endif %}
                     <dt>Obnovljen</dt>
-                    <dd>{{ listing.bumpedAt|date('j. n. Y. H:i') }}</dd>
+                    <dd>{{ listing.bumpedAt|date }}</dd>
                     <dt>Prvi put viđen</dt>
-                    <dd>{{ listing.firstSeenAt|date('j. n. Y. H:i') }}</dd>
+                    <dd>{{ listing.firstSeenAt|date }}</dd>
                     <dt>Zadnji put viđen</dt>
-                    <dd>{{ listing.lastSeenAt|date('j. n. Y. H:i') }}</dd>
+                    <dd>{{ listing.lastSeenAt|date }}</dd>
                 </dl>
                 {% if detail is not null %}
-                    <p class="muted">Detalji dohvaćeni {{ detail.response.fetchedAt|date('j. n. Y. H:i') }}.</p>
+                    <p class="muted">Detalji dohvaćeni {{ detail.response.fetchedAt|date }}.</p>
                 {% endif %}
             </aside>
             <div>

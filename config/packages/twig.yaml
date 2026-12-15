@@ -2,6 +2,7 @@
 twig:
     file_name_pattern: '*.twig'
     date:
+        format: 'j. n. Y. H:i'
         timezone: Europe/Zagreb
     number_format:
         decimal_point: ','
