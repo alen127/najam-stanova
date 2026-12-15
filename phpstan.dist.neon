@@ -175,6 +175,7 @@ parameters:
 
 rules:
     - App\Tests\PHPStan\InvokableServiceRule
+    - App\Tests\PHPStan\UtcParameterRule
 
 services:
     -
