@@ -7382,6 +7382,49 @@
                     "aliases": []
                 }
             },
+            "web_profiler": {
+                "$ref": "#/$defs/types/object_null_or_true",
+                "properties": {
+                    "toolbar": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    },
+                                    "ajax_replace": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false,
+                                        "description": "Replace toolbar on AJAX requests"
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false,
+                            "ajax_replace": false
+                        },
+                        "description": "Profiler toolbar configuration"
+                    },
+                    "intercept_redirects": {
+                        "$ref": "#/$defs/types/boolean",
+                        "default": false
+                    },
+                    "excluded_ajax_paths": {
+                        "$ref": "#/$defs/types/scalar",
+                        "default": "^/((index|app(_[\\w]+)?)\\.php/)?_wdt"
+                    }
+                },
+                "additionalProperties": false
+            },
             "zenstruck_foundry": {
                 "$ref": "#/$defs/types/object_null_or_true",
                 "properties": {
@@ -7867,6 +7910,9 @@
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
                 },
+                "web_profiler": {
+                    "$ref": "#/$defs/nodes/web_profiler"
+                },
                 "zenstruck_foundry": {
                     "$ref": "#/$defs/nodes/zenstruck_foundry"
                 }
@@ -7941,6 +7987,9 @@
                 },
                 "type_info": {
                     "$ref": "#/$defs/nodes/type_info"
+                },
+                "web_profiler": {
+                    "$ref": "#/$defs/nodes/web_profiler"
                 },
                 "zenstruck_foundry": {
                     "$ref": "#/$defs/nodes/zenstruck_foundry"
