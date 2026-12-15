@@ -36,13 +36,16 @@ Add a rule to this file only when no check can catch it.
 
 ## Running the app
 
-- The app and the worker run in Docker: `docker compose up -d --wait`. Their
-  database and logs are in the `data` volume, so `docker compose exec app
-  bin/console ...` reads their data, and `bin/console` on the host reads
-  `var/data/` of the checkout. PHPUnit and `composer check` run on the host.
+- Production runs on Kubernetes (`docs/architecture.md`, "Production"). On the
+  laptop, `symfony serve` or `docker compose up -d --wait` runs the dev
+  environment, and both use `var/data/` of the checkout: `bin/pull-prod-data`
+  fills it with a copy of production's data. README.md, "Development", says
+  how. PHPUnit and `composer check` run on the host.
+- Dev has no worker. Production's worker is the only one that fetches on its
+  own.
 - There's no need to clear the cache in dev: the kernel rebuilds what changed.
-- When something fails, read the warnings and errors in `var/data/log/` (in the
-  `data` volume of the containers) and the profiler (`/_profiler` lists the
+- When something fails, read the warnings and errors in `var/data/log/` and the
+  profiler (`/_profiler` lists the
   last requests) before changing code.
 - Makers (`bin/console make:*`) ask for missing arguments, and a
   non-interactive shell then waits forever. Pass all the arguments, with

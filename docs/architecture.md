@@ -146,7 +146,7 @@ already holds the whole ad, so `OglasnikAdapter::parse()` gives the detail of ev
   timeouts, and ends `capped`. The minute covers parsing the last response and writing the outcome.
 - The schedule logs when each batch was due (`triggeredAt`), when it started and when the next one is due. The
   first two show how late a batch started. The worker prints the line because it runs with `-vv`
-  (`docker compose logs worker`): `var/data/log/` keeps warnings and errors only.
+  (`kubectl --namespace najam-stanova logs deploy/najam-stanova --container worker`).
 - **The cooldown.** When a run of any place of a site, list or detail, ends `blocked`, the detail runs of that site
   send nothing for an hour and write no run row: a row that ended `blocked` would extend the cooldown with every
   call. The list runs keep their schedule. A `failed` run does not pause the details, because it means no answer
@@ -167,10 +167,12 @@ Production runs the `prod` stage of the `Dockerfile` on Alen's Kubernetes cluste
 
 - One pod runs the web server and the worker as two containers on one volume. SQLite and the flock locks work only
   within one filesystem, so the two cannot run on different machines, and the deployment has one replica.
-- Two workers must never run at the same time, on the cluster and in Docker Compose. Each has its own rate
-  limiters, so the sites would get twice the requests that one limiter allows, and Njuškalo blocks at 2 to 3 a
-  minute.
-- The database of `APP_ENV=prod` is `var/data/prod.db`. A copy of the dev database becomes `prod.db`.
+- Production's worker is the only worker. A second one, such as one on the laptop at the same home IP, would have
+  its own rate limiters, so the sites would get twice the requests that one limiter allows, and Njuškalo blocks at
+  2 to 3 a minute. So `FetchSchedule` is no service in dev (`#[WhenNot(env: 'dev')]`), and `compose.yaml` has no
+  worker. A second worker would also write half of the runs into another database.
+- The database of `APP_ENV=prod` is `var/data/prod.db`. `bin/pull-prod-data` copies it into a checkout as
+  `dev.db` (README.md, "Development"). No database is copied to production.
 - Logs go to stderr, and the cluster keeps them: errors with the records before them, and the worker's lines from
   `-vv`. The file of warnings and errors in `var/data/log/` exists in dev only.
 
