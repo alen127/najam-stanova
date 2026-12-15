@@ -180,12 +180,18 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### D Deploy and live checks (Alen's go)
 
-- [ ] **Live:** deploy, migrate, `app:responses:parse --all` in the container. Pass: as U2's live box, on the
+- [x] **Live:** deploy, migrate, `app:responses:parse --all` in the container. Pass: as U2's live box, on the
   real database.
-- [ ] **Live:** `app:fetch:details index zagreb --limit=2` and `app:fetch:details njuskalo zagreb --limit=2`
+- [x] **Live:** `app:fetch:details index zagreb --limit=2` and `app:fetch:details njuskalo zagreb --limit=2`
   after a list run that brought new listings. Pass: at most 2 requests each (plus one token or redirect), 6 s
   and 30 s apart in `fetched_at`, both pages show the detail, and the next hourly Njuškalo list run is not
   `blocked`.
 - [ ] **Perf:** after 24 hours, the batches' list time against the baseline (p90 5.1 min), how late each batch
   started (the schedule's log), and the four audit queries of design section 8. Pass: the list time within the
   baseline, no list run after a detail run of its batch, every audit query as the design says.
+  Measured at deploy (1c59c30): the migration ran, `app:responses:parse --all` parsed 493 of 493 responses in
+  13.6 s and wrote 765 details for the 765 Oglasnik listings (765 with a description), with no request.
+  `first_response_id` is set for 1 listing (Index 7525109, the known one). Index Zagreb: a list run brought one
+  new listing, its detail answered 200 (14 photos, 10 attributes, a description), run `caught_up`. Njuškalo
+  Zagreb: two details answered 200, 30 s apart in `fetched_at` (rooms, point, 13 and 16 photos), run `capped`.
+  Both pages answer 200. No warning in the worker's log.
