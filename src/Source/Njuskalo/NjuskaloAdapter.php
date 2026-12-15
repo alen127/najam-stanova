@@ -11,7 +11,12 @@ use App\Source\DetailAdapterInterface;
 use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
-use App\Source\Njuskalo\Detail\Document;
+use App\Source\Njuskalo\Json\Ad;
+use App\Source\Njuskalo\Json\DetailDocument;
+use App\Source\Njuskalo\Json\Included;
+use App\Source\Njuskalo\Json\ListDocument;
+use App\Source\Njuskalo\Json\ResourceId;
+use App\Source\Njuskalo\Json\Token;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
@@ -86,8 +91,8 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         if (200 !== $response->status || !str_contains($type, 'json') || 1 === preg_match('/captcha|perfdrive/i', $response->body)) {
             throw new SourceBlockedException(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
         }
-        /** @var Page $document */
-        $document = $this->reader->read($response->body, Type::object(Page::class));
+        /** @var ListDocument $document */
+        $document = $this->reader->read($response->body, Type::object(ListDocument::class));
         $included = [];
         foreach ($document->included as $resource) {
             $included[$resource->type.' '.$resource->id] = $resource;
@@ -117,8 +122,8 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         if (200 !== $response->status) {
             throw new \UnexpectedValueException(\sprintf('HTTP %d is not a known answer to a detail request.', $response->status));
         }
-        /** @var Document $document */
-        $document = $this->reader->read($response->body, Type::object(Document::class));
+        /** @var DetailDocument $document */
+        $document = $this->reader->read($response->body, Type::object(DetailDocument::class));
         if ($document->data->id !== $externalId) {
             throw new \UnexpectedValueException(\sprintf('The response is the detail of ad %s.', $document->data->id));
         }

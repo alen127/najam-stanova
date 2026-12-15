@@ -219,7 +219,7 @@ final class OglasnikAdapterTest extends KernelTestCase
         self::assertCount(99, $page->items);
         self::assertNotContains('4401265', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
         self::assertCount(1, $page->skipped);
-        self::assertStringContainsString('App\Source\Oglasnik\Location::$id', $page->skipped[0]);
+        self::assertStringContainsString('App\Source\Oglasnik\Json\Location::$id', $page->skipped[0]);
     }
 
     public function testAPageIsTheLastWhenItsNumberFromTheUrlReachesTheTotal(): void

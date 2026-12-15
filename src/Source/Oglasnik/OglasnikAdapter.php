@@ -8,6 +8,8 @@ use App\Entity\SourcePlace;
 use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
+use App\Source\Oglasnik\Json\Ad;
+use App\Source\Oglasnik\Json\Param;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;

@@ -369,7 +369,7 @@ reads it with `app:responses:parse --failed`.
   3. a body that does not start with `[` (Cloudflare's HTML) → `SourceBlockedException`;
   4. HTTP 404 whose `routes/ad-detail.error` holds `adNotFound` → gone;
   5. any other status than 200 → `UnexpectedValueException` (not a known answer);
-  6. else the DTO `Index\DetailAd` (`code`, `description`, `images`, `flatFloorPosition`, `postedTime`,
+  6. else the DTO `Index\Json\DetailAd` (`code`, `description`, `images`, `flatFloorPosition`, `postedTime`,
      `yearBuilt`) and the schema DTOs `Index\FormGroup`, `Index\FormAttribute`, `Index\FormOption`. The
      attribute values are looked up in the decoded `ad` by the schema's `field` names, as `parse()` walks the
      decoded data with `at()`. `ad.code` must equal `$externalId`.
@@ -381,11 +381,11 @@ reads it with `app:responses:parse --failed`.
   2. HTTP 401, 403 or 429 → `SourceBlockedException`;
   3. any other status than 200, 404 and 410 included → `UnexpectedValueException`. No sample has a 404
      (`docs/sources/njuskalo.md`), so no 404 body is known yet;
-  4. else the DTOs `Njuskalo\Detail\Document`, `Resource`, `ResourceAttributes` (`label`, `contentMode`, `href`,
+  4. else the DTOs `Njuskalo\Json\DetailDocument`, `DetailResource`, `DetailResourceAttributes` (`label`, `contentMode`, `href`,
      `coordinates`, `isApproximateLocationOnMap`, `state` and nothing of a person). `data.id` must equal
      `$externalId`. `state` `active` → the detail; `inactive`, `sold`, `deleted` → gone, with what the response
      still has; any other state → `UnexpectedValueException`.
-- **Oglasnik.** `Oglasnik\Ad` gains `description`, `Media` gains `fullscreen`, `Param` gains `name`,
+- **Oglasnik.** `Oglasnik\Json\Ad` gains `description`, `Media` gains `fullscreen`, `Param` gains `name`,
   `formattedText` and `typeId`. `parse()` returns one `DetailData` beside each `ListingData`. No request is
   added.
 

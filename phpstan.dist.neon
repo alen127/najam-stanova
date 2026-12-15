@@ -65,7 +65,7 @@ parameters:
         -
             function: 'json_decode()'
             message: 'it returns untyped arrays'
-            errorTip: 'Read JSON into typed classes with Symfony\Component\JsonStreamer\StreamReaderInterface, as src/Source/Njuskalo/Page.php shows.'
+            errorTip: 'Read JSON into typed classes with Symfony\Component\JsonStreamer\StreamReaderInterface, as src/Source/Njuskalo/Json/ListDocument.php shows.'
             errorIdentifier: app.json
             allowIn:
                 - tests/*

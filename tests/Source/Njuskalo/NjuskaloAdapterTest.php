@@ -139,7 +139,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     public function testAFieldOfAnotherTypeFailsThePageAndNamesTheField(): void
     {
         $this->expectException(UnexpectedValueException::class);
-        $this->expectExceptionMessage('App\Source\Njuskalo\AdAttributes::$title');
+        $this->expectExceptionMessage('App\Source\Njuskalo\Json\AdAttributes::$title');
         self::parseEdited('zagreb.json', ['data.3.attributes.title' => null]);
     }
 

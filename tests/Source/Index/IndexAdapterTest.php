@@ -138,7 +138,7 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertNotContains('7324870', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
         self::assertCount(1, $page->skipped);
         self::assertStringStartsWith('ad 6 of the page: ', $page->skipped[0]);
-        self::assertStringContainsString('App\Source\Index\Ad::$legalEntity', $page->skipped[0]);
+        self::assertStringContainsString('App\Source\Index\Json\Ad::$legalEntity', $page->skipped[0]);
     }
 
     public function testAnAdWithoutASettlementIsKeptInItsDistrict(): void
