@@ -65,10 +65,6 @@ class ListingDetail
         $this->updateColumns($data);
     }
 
-    /**
-     * A response that is not before $this->response replaces every column. An older one changes nothing, so
-     * applying a response twice is the same as applying it once, in any order.
-     */
     public function observe(DetailData $data, FetchResponse $response): void
     {
         if (!$response->isBefore($this->response)) {

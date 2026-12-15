@@ -99,7 +99,6 @@ class Listing
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $firstSeenAt;
 
-    /** Ours: when the last response with this listing was fetched. */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE)]
     public private(set) \DateTimeImmutable $lastSeenAt;
 

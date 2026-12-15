@@ -10,14 +10,12 @@ use App\Repository\FetchRunRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/** Rows are never changed after finish(). */
 #[ORM\Entity(repositoryClass: FetchRunRepository::class)]
 class FetchRun
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
 
-    /** The last page that was fetched. Null: none. */
     #[ORM\Column(nullable: true)]
     public private(set) ?int $toPage = null;
 
