@@ -12,6 +12,8 @@ use Symfony\Component\RateLimiter\Exception\MaxWaitDurationExceededException;
 use Symfony\Component\RateLimiter\LimiterInterface;
 use Symfony\Component\RateLimiter\Policy\NoLimiter;
 use Symfony\Component\RateLimiter\RateLimit;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 
 final class DeadlineTest extends TestCase
 {
@@ -67,5 +69,19 @@ final class DeadlineTest extends TestCase
 
         $this->expectException(DeadlineReachedException::class);
         Deadline::waitForLimiter($free, $clock, $clock->now()->modify('+10 seconds'), 30);
+    }
+
+    public function testTooLittleTimeLeftKeepsTheToken(): void
+    {
+        $clock = new MockClock('2026-12-13 12:00:00 UTC');
+        $limiter = new RateLimiterFactory(['id' => 'site', 'policy' => 'token_bucket', 'limit' => 1, 'rate' => ['interval' => '1 hour']], new InMemoryStorage())->create();
+
+        try {
+            Deadline::waitForLimiter($limiter, $clock, $clock->now()->modify('+10 seconds'), 30);
+            self::fail('The request does not fit.');
+        } catch (DeadlineReachedException) {
+        }
+
+        self::assertTrue($limiter->consume()->isAccepted(), 'The next request gets the token at once.');
     }
 }
