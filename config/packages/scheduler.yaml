@@ -4,6 +4,6 @@ scheduler:
 
     schedules:
         default:
-            # The state is in the "cache.app" pool, under APP_SHARE_DIR, which compose.yaml puts in the data volume.
+            # The state is in the "cache.app" pool, under APP_SHARE_DIR, in var/data/.
             stateful: true
             process_only_last_missed_run: true

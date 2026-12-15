@@ -5,7 +5,7 @@ monolog:
 when@dev:
     monolog:
         handlers:
-            # In the data volume, so the log outlives a redeploy of the containers.
+            # In var/data/, which compose.yaml mounts from the checkout, so the log outlives the container.
             main:
                 type: rotating_file
                 path: "%kernel.project_dir%/var/data/log/%kernel.environment%.log"
