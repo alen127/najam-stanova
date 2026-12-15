@@ -78,14 +78,15 @@ final class FetchRunRepository extends ServiceEntityRepository
                 SELECT p.source, r.mode, r.outcome, r.started_at, r.finished_at,
                        ROW_NUMBER() OVER (
                            PARTITION BY p.source, r.mode ORDER BY r.finished_at DESC, r.id DESC
-                       ) AS position
+                       ) AS position,
+                       ROW_NUMBER() OVER (PARTITION BY r.place_id, r.mode ORDER BY r.id DESC) AS place_position
                 FROM fetch_run r JOIN source_place p ON p.id = r.place_id
             )
             SELECT source,
                    MAX(finished_at) FILTER (WHERE mode = 'newest' AND outcome IN ('caught_up', 'exhausted', 'capped', 'baseline')) AS last_ok,
                    MAX(outcome) FILTER (WHERE mode = 'newest' AND position = 1) AS latest,
                    MAX(finished_at) FILTER (WHERE outcome = 'blocked' AND finished_at >= :hourAgo) AS blocked_at,
-                   COUNT(*) FILTER (WHERE outcome IS NULL AND started_at < :twoHoursAgo) AS stalled
+                   COUNT(*) FILTER (WHERE place_position = 1 AND outcome IS NULL AND started_at < :twoHoursAgo) AS stalled
             FROM runs GROUP BY source
             SQL;
 

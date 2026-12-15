@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Controller;
 
 use App\Entity\FetchRun;
+use App\Entity\SourcePlace;
 use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
 use App\Source\Source;
@@ -77,6 +78,16 @@ final class FetchStatusTest extends WebTestCase
         self::assertSelectorTextContains('.fetch-warning.oglasnik', 'Zadnji dohvat oglasa nije uspio.');
     }
 
+    public function testARunThatNeverFinishedIsNoProblemAfterALaterRunOfItsPlace(): void
+    {
+        $place = SourcePlaceFactory::createOne(['source' => Source::Index]);
+        $this->runAt($place, '09:30', null);
+        $this->runAt($place, '10:30', RunOutcome::CaughtUp);
+        $this->client->request('GET', '/');
+
+        self::assertSelectorNotExists('.fetch-warning');
+    }
+
     public function testOglasnikHasNoDetailPauseAndAnOldIndexBlockExpires(): void
     {
         $this->runAt(Source::Oglasnik, '11:56', RunOutcome::Blocked);
@@ -90,11 +101,11 @@ final class FetchStatusTest extends WebTestCase
         self::assertSelectorTextContains('.freshness', 'Njuškalo prije 5 min');
     }
 
-    private function runAt(Source $source, string $time, ?RunOutcome $outcome, FetchMode $mode = FetchMode::Newest): void
+    private function runAt(Source|SourcePlace $place, string $time, ?RunOutcome $outcome, FetchMode $mode = FetchMode::Newest): void
     {
         $at = new \DateTimeImmutable("2026-12-15 $time UTC");
         $factory = FetchRunFactory::new([
-            'place' => SourcePlaceFactory::new(['source' => $source]),
+            'place' => $place instanceof Source ? SourcePlaceFactory::new(['source' => $place]) : $place,
             'mode' => $mode,
             'startedAt' => $at,
         ]);
