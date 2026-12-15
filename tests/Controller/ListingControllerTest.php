@@ -28,6 +28,7 @@ final class ListingControllerTest extends WebTestCase
     private KernelBrowser $client;
     private Listing $tresnjevka;
     private SourcePlace $split;
+    private Listing $bacvice;
 
     protected function setUp(): void
     {
@@ -56,7 +57,7 @@ final class ListingControllerTest extends WebTestCase
         $splitCity = LocationFactory::createOne(['kind' => LocationKind::City, 'name' => 'Split', 'parent' => LocationFactory::new()]);
         $this->split = SourcePlaceFactory::createOne(['name' => 'Split', 'location' => $splitCity, 'watched' => true]);
         $bacvice = SourcePlaceFactory::createOne(['name' => 'Bačvice', 'parent' => $this->split, 'location' => LocationFactory::new(['kind' => LocationKind::District, 'parent' => $splitCity])]);
-        $this->listing($bacvice, $later, ['title' => 'Stan na Bačvicama', 'priceEur' => 800]);
+        $this->bacvice = $this->listing($bacvice, $later, ['title' => 'Stan na Bačvicama', 'priceEur' => 800]);
     }
 
     public function testShowsTheListingsOfZagrebNewestFirst(): void
@@ -124,6 +125,14 @@ final class ListingControllerTest extends WebTestCase
         self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
     }
 
+    public function testTheListingOfAnotherCityLinksBackToItsCity(): void
+    {
+        $crawler = $this->client->request('GET', '/oglas/oglasnik/'.$this->bacvice->externalId);
+
+        self::assertSame('/split', $crawler->selectLink('Svi oglasi')->attr('href'));
+        self::assertSame('Bačvice, Split', $this->terms($crawler->filter('dl.facts'))['Kvart']);
+    }
+
     public function testSortsByPriceBothWaysWithTheMissingPriceLast(): void
     {
         $this->client->request('GET', '/?sort=price');
@@ -162,7 +171,7 @@ final class ListingControllerTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Garsonijera na Trešnjevci');
         self::assertSame('https://oglasnik.hr/stanovi-najam/oglas-2', $crawler->selectLink('Otvori izvorni oglas (Oglasnik)')->attr('href'));
         self::assertSame(
-            ['Cijena' => '400 €', 'Prijašnja cijena' => '450 €', 'Površina' => '25 m²', '€/m²' => '16,0', 'Sobe' => '1', 'Kvart' => 'Trešnjevka', 'Izvor' => 'Oglasnik'],
+            ['Cijena' => '400 €', 'Prijašnja cijena' => '450 €', 'Površina' => '25 m²', '€/m²' => '16,0', 'Sobe' => '1', 'Kvart' => 'Trešnjevka, Zagreb', 'Izvor' => 'Oglasnik'],
             array_intersect_key($this->terms($crawler->filter('dl.facts')), array_flip(['Cijena', 'Prijašnja cijena', 'Površina', '€/m²', 'Sobe', 'Kvart', 'Izvor'])),
         );
         self::assertSame(['Namještenost' => 'namješten', 'Dodatno' => 'balkon, lift'], $this->terms($crawler->filter('.attributes dl')));

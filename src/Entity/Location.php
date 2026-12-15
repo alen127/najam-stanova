@@ -43,4 +43,10 @@ class Location
     {
         return new AsciiSlugger()->slug($this->name)->lower()->toString();
     }
+
+    /** The city that this location is or lies in. Null for a county. */
+    public function city(): ?self
+    {
+        return LocationKind::City === $this->kind ? $this : $this->parent?->city();
+    }
 }

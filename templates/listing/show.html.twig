@@ -8,7 +8,8 @@
     {% set photos = detail.photos|default(listing.photoUrl ? [listing.photoUrl] : []) %}
     <main class="detail">
         <header class="back">
-            <a href="{{ path('listings') }}"><span aria-hidden="true"></span>Svi oglasi</a>
+            {% set city = listing.place.location.city %}
+            <a href="{{ path('listings', city ? {city: city.slug} : {}) }}"><span aria-hidden="true"></span>Svi oglasi</a>
         </header>
         {% if detail is null %}
             <p class="notice">Detalji ovog oglasa nisu dohvaćeni.</p>
@@ -53,7 +54,7 @@
                     {% if view.floor is not null and view.floorTo is not null %}
                         <div class="metric"><dt>Kat</dt><dd>{{ view.floor|floor_label(view.floorTo) }}</dd></div>
                     {% endif %}
-                    <div class="district"><dt>Kvart</dt><dd>{{ listing.place.name }}</dd></div>
+                    <div class="district"><dt>Kvart</dt><dd>{{ listing.place.name }}{{ city and city.name not in listing.place.name ? ', ' ~ city.name }}</dd></div>
                     <div class="agent"><dt>Oglašivač</dt><dd>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</dd></div>
                     <div class="site"><dt>Izvor</dt><dd>{{ listing.source|source_label }}</dd></div>
                 </dl>
