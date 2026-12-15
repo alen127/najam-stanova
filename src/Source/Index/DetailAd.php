@@ -10,6 +10,8 @@ use Symfony\Component\JsonStreamer\Attribute\JsonStreamable;
 final class DetailAd
 {
     public int $code;
+    /** 1 on every sample, docs/sources/index.md. */
+    public int $status;
     public ?string $description = null;
     /** @var list<string> the photos, the cover first, as paths below /oglasi/api/image/direct/ */
     public array $images;

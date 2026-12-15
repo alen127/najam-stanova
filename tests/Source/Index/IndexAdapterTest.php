@@ -386,6 +386,13 @@ final class IndexAdapterTest extends KernelTestCase
         }
     }
 
+    public function testAnAdInAStatusThatNoSampleHasIsNotAKnownAnswer(): void
+    {
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('The ad has the unknown status 3.');
+        self::detail(self::changedDetail(['status' => 3]));
+    }
+
     public function testTheDetailOfAnotherListingThrows(): void
     {
         $this->expectException(\UnexpectedValueException::class);

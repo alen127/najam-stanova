@@ -192,7 +192,8 @@ measured, and the 404 does not say why the ad is gone.
 What a live response has:
 
 - `ad.status` and `ad.redirectData.status` are 1 on all 38. The admin routes include `routes/admin/data/oglas-statusi`
-  (`__manifest`), so the site keeps a table of ad statuses. Other values were not seen.
+  (`__manifest`), so the site keeps a table of ad statuses. Other values were not seen, so
+  `IndexAdapter::parseDetail()` fails on another status, and the run ends `failed`.
 - `hidden` is false on all 38. `seo.structuredData[0].offers.availability` is `https://schema.org/InStock` on all 38.
 - `expirationPeriod` with `renewalTime ?? postedTime` gives the day an ad runs out, if it is not renewed (inferred
   from the name). All 38 had at least 14 days left. 14 more listings were picked to test the rule

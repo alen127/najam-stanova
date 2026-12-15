@@ -146,6 +146,9 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         if ((string) $ad->code !== $externalId) {
             throw new \UnexpectedValueException(\sprintf('The detail is of listing %d, not of %s.', $ad->code, $externalId));
         }
+        if (1 !== $ad->status) {
+            throw new \UnexpectedValueException(\sprintf('The ad has the unknown status %d.', $ad->status));
+        }
         /** @var Form $form */
         $form = $this->reader->read(json_encode(self::at($data, 'category'), \JSON_THROW_ON_ERROR), Type::object(Form::class));
         $attributes = self::titled($form->section, $decoded);
