@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Source;
 
-/** A second interface of a SourceAdapterInterface whose site gives the detail of a listing on a request of its own. */
+/** The second interface of an adapter whose site gives the detail of a listing on a request of its own. */
 interface DetailAdapterInterface
 {
     /**

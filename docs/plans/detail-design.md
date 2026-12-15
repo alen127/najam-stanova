@@ -409,7 +409,7 @@ final readonly class DetailFetcher
      * Asks for the detail of the new listings of a watched place that have no claim, the newest first, $limit
      * requests at most, each ending before $until. Every response is stored before it is parsed.
      *
-     * @return ?FetchRun null when no request can be due: the site has no DetailAdapterInterface, a run of the site ended
+     * @return ?FetchRun null when no request can be due: the adapter of the site does not implement DetailAdapterInterface, a run of the site ended
      *                   Blocked within the cooldown, or the place has no boundary yet. No run row is written then.
      */
     public function fetchForNewListings(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun;
@@ -423,7 +423,7 @@ list pages only.
 
 What one call does:
 
-1. The adapter is no `DetailAdapterInterface`: return null.
+1. The adapter does not implement `DetailAdapterInterface`: return null.
 2. `FetchRunRepository::hasBlockedRunSince($place->source, $now->modify(self::COOLDOWN))` is true: log it and return
    null. No run row is written, because a row would be a new block and extend the cooldown forever.
 3. `$boundary = FetchResponseRepository::detailBoundary($place)` is null: return null.
@@ -531,7 +531,7 @@ summary line, or "no detail request due" for null, and fails when the run ended 
 
 1. `app:fetch <source> <city> --pages=5` for every place, as today;
 2. then `app:fetch:details <source> <city> --limit=30 --until=<$context->nextTriggerAt - 1 minute>` for every
-   place whose adapter is a `DetailAdapterInterface` (`FetchSchedule` takes the adapter locator).
+   place whose adapter implements `DetailAdapterInterface` (`FetchSchedule` takes the adapter locator).
 
 `MessageGenerator::getMessages()` computes `nextTriggerAt` with the trigger's own `getNextRunDate()` before it
 yields the batch, so it is the jittered time of the next hourly batch, 40 to 80 minutes later. The callback runs
@@ -583,7 +583,7 @@ $unknown = $this->store->save($response, $page);   // was: $page->listings
 ```
 
 The existing `try` covers both parse calls, so a blocked or unreadable detail response is recorded and
-reported as a list page is. A response with `detailOf` whose adapter is no `DetailAdapterInterface` is a `LogicException`.
+reported as a list page is. A response with `detailOf` whose adapter does not implement `DetailAdapterInterface` is a `LogicException`.
 The lines of `$unknown` join `$page->skipped` in `parse_error` and in the returned page, so
 `ParseResponsesCommand` counts them with no change.
 

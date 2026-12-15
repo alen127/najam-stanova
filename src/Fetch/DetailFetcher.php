@@ -53,9 +53,9 @@ final readonly class DetailFetcher
      *
      * @param int<1, max> $limit
      *
-     * @return ?FetchRun null when no request can be due: the site has no DetailAdapterInterface, a run of the site ended
-     *                   Blocked within the cooldown, or no run of the place has set a watermark yet. No run row is
-     *                   written then.
+     * @return ?FetchRun null when no request can be due: the adapter of the site does not implement
+     *                   DetailAdapterInterface, a run of the site ended Blocked within the cooldown, or no run of the
+     *                   place has set a watermark yet. No run row is written then.
      */
     public function fetchForNewListings(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
     {

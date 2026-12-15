@@ -138,8 +138,8 @@ already holds the whole ad, so `OglasnikAdapter::parse()` gives the detail of ev
 - The queue is not stored. It is a query: the new listings of a place without a claim, the newest first. When more
   listings arrive than a run can ask for, the newest get their detail first and the rest wait.
 - **The schedule.** Each hourly batch of `FetchSchedule` runs `app:fetch` for every watched place first, then
-  `app:fetch:details --limit=30` for every place whose adapter is a `DetailAdapterInterface`. The one worker handles
-  the messages of a batch one after another, so no list run waits for a detail request of its batch.
+  `app:fetch:details --limit=30` for every place whose adapter implements `DetailAdapterInterface`. The one worker
+  handles the messages of a batch one after another, so no list run waits for a detail request of its batch.
 - **The deadline.** Each detail run gets `--until`, one minute before the next batch is due. The deadline reaches
   every limiter wait and every request in the adapters (`Deadline`), so no detail run reaches into the next batch.
   A run takes no claim when less than 120 s are left, the time of two requests with their full limiter waits and
