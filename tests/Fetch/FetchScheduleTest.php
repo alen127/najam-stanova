@@ -107,6 +107,7 @@ final class FetchScheduleTest extends KernelTestCase
 
     private function schedule(): Schedule
     {
+        // @phpstan-ignore symfonyContainer.serviceNotFound, return.type (PHPStan reads the dev container, which has no schedule)
         return self::getContainer()->get('scheduler.provider.default');
     }
 

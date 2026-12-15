@@ -13,6 +13,7 @@ use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Messenger\RunCommandMessage;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
+use Symfony\Component\DependencyInjection\Attribute\WhenNot;
 use Symfony\Component\Scheduler\Attribute\AsSchedule;
 use Symfony\Component\Scheduler\Generator\MessageContext;
 use Symfony\Component\Scheduler\RecurringMessage;
@@ -21,7 +22,12 @@ use Symfony\Component\Scheduler\ScheduleProviderInterface;
 use Symfony\Component\Scheduler\Trigger\CallbackMessageProvider;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
+/**
+ * Production's worker is the only one that runs this schedule. In dev the class is no service, so the transport
+ * "scheduler_default" does not exist and a worker started by mistake cannot double the requests to the sites.
+ */
 #[AsSchedule]
+#[WhenNot(env: 'dev')]
 final readonly class FetchSchedule implements ScheduleProviderInterface
 {
     /** Enough pages for the newest run to reach the watermark after a few hours of downtime. */
