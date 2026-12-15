@@ -11,8 +11,6 @@ use Symfony\Component\RateLimiter\LimiterInterface;
 final class Deadline
 {
     /**
-     * Waits for the limiter, then gives the options that end the request by $deadline.
-     *
      * @return array{max_duration?: float}
      *
      * @throws DeadlineReachedException before the wait or after it, when the request and its timeout do not fit

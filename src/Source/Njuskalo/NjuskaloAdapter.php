@@ -222,7 +222,6 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
             priceEur: $attributes->isPriceOnRequest || $attributes->hidePrice || $price <= 1 ? null : $price,
             previousPriceEur: null,
             areaM2: $area > 1 ? $area : null,
-            // Without a room count on the card, the title is the only source, and a guess. The detail has "Broj soba".
             rooms: $rooms ?? LabelParser::parseRoomsInTitle($attributes->title),
             floor: $floor[0] ?? null,
             floorTo: $floor[1] ?? null,
