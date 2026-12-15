@@ -78,7 +78,7 @@ final readonly class ResponseArchive
         $responses = $this->responses->findWithBodyFetchedBefore($before);
         foreach ($responses as $response) {
             $this->files->remove($this->path($response));
-            $response->purged($now);
+            $response->markPurged($now);
         }
         $this->em->flush();
 

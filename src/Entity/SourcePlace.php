@@ -54,7 +54,7 @@ class SourcePlace
         return $place;
     }
 
-    public function watch(bool $watched): void
+    public function setWatched(bool $watched): void
     {
         $this->watched = $watched;
     }

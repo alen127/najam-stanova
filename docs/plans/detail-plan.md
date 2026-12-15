@@ -99,7 +99,7 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 - [x] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`,
   `src/Fetch/ResponseParser.php` (the detail branch), `src/Repository/FetchRunRepository.php`
-  (`cappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
+  (`countCappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
   their tests with a fake `DetailAdapterInterface`.
 - [x] **Change:** design sections 1.5, 3 and 4 (the detail branch).
 - [x] **Result:** `app:fetch:details <site> <city> --limit=N --until=<time>` claims and fetches the details of

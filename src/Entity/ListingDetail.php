@@ -62,7 +62,7 @@ class ListingDetail
         #[ORM\ManyToOne, ORM\JoinColumn(nullable: false, foreignKeyName: 'listing_detail_response')]
         public private(set) FetchResponse $response,
     ) {
-        $this->describe($data);
+        $this->updateColumns($data);
     }
 
     /**
@@ -73,11 +73,11 @@ class ListingDetail
     {
         if (!$response->isBefore($this->response)) {
             $this->response = $response;
-            $this->describe($data);
+            $this->updateColumns($data);
         }
     }
 
-    private function describe(DetailData $data): void
+    private function updateColumns(DetailData $data): void
     {
         $this->rooms = $data->rooms;
         $this->floor = $data->floor;

@@ -126,8 +126,8 @@ class Listing
         if (null !== $data->previousPriceEur && $data->previousPriceEur !== $data->priceEur) {
             $this->prices->add(new PricePoint($this, $data->previousPriceEur, null));
         }
-        $this->describe($place, $data, $response);
-        $this->price($data->priceEur, $response);
+        $this->updateColumns($place, $data, $response);
+        $this->recordPrice($data->priceEur, $response);
     }
 
     /**
@@ -149,9 +149,9 @@ class Listing
             $this->firstSeenAt = $response->fetchedAt;
         }
         if (!$response->isBefore($this->lastResponse)) {
-            $this->describe($place, $data, $response);
+            $this->updateColumns($place, $data, $response);
         }
-        $this->price($data->priceEur, $response);
+        $this->recordPrice($data->priceEur, $response);
     }
 
     public function priceDropped(): bool
@@ -159,7 +159,7 @@ class Listing
         return null !== $this->priceEur && null !== $this->previousPriceEur && $this->priceEur < $this->previousPriceEur;
     }
 
-    private function describe(SourcePlace $place, ListingData $data, FetchResponse $response): void
+    private function updateColumns(SourcePlace $place, ListingData $data, FetchResponse $response): void
     {
         $this->place = $place;
         $this->url = $data->url;
@@ -179,14 +179,14 @@ class Listing
         $this->lastResponse = $response;
     }
 
-    private function price(?int $price, FetchResponse $response): void
+    private function recordPrice(?int $price, FetchResponse $response): void
     {
         $own = $this->prices->findFirst(static fn (int $i, PricePoint $point): bool => $point->response === $response);
         if ($own?->priceEur !== $price) {
             $this->replaceOwnPoint($own, $price, $response);
             $this->mergeRepeatedPrices();
         }
-        $points = $this->ordered();
+        $points = $this->pricesInOrder();
         [$previous, $current] = [$points[\count($points) - 2] ?? null, $points[\count($points) - 1] ?? null];
         $this->previousPriceEur = $previous?->priceEur;
         $this->priceChangedAt = null === $previous?->seenAt ? null : $current?->seenAt;
@@ -201,7 +201,7 @@ class Listing
             return;
         }
         $before = $after = null;
-        foreach ($this->ordered() as $point) {
+        foreach ($this->pricesInOrder() as $point) {
             if ($point->isBefore($response)) {
                 $before = $point;
             } else {
@@ -227,7 +227,7 @@ class Listing
     private function mergeRepeatedPrices(): void
     {
         $last = null;
-        foreach ($this->ordered() as $point) {
+        foreach ($this->pricesInOrder() as $point) {
             if ($point->priceEur === $last?->priceEur) {
                 $this->prices->removeElement($point);
             } else {
@@ -237,7 +237,7 @@ class Listing
     }
 
     /** @return list<PricePoint> */
-    private function ordered(): array
+    private function pricesInOrder(): array
     {
         $points = $this->prices->toArray();
         usort($points, static fn (PricePoint $a, PricePoint $b): int => $a->sortKey() <=> $b->sortKey());

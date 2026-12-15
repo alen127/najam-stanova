@@ -63,12 +63,12 @@ final readonly class DetailFetcher
         if (!$adapter instanceof DetailAdapterInterface) {
             return null;
         }
-        if ($this->runs->blockedSince($place->source, $this->clock->now()->modify(self::COOLDOWN))) {
+        if ($this->runs->hasBlockedRunSince($place->source, $this->clock->now()->modify(self::COOLDOWN))) {
             $this->logger->info('No detail request for {source} {place}: a run of the site was blocked within the cooldown.', ['source' => $place->source->value, 'place' => $place->name]);
 
             return null;
         }
-        if (null === $this->runs->watermark($place)) {
+        if (null === $this->runs->findWatermark($place)) {
             return null;
         }
         $this->em->persist($run = new FetchRun($place, FetchMode::Detail, 0, $this->clock->now()));

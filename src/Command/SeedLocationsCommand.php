@@ -81,7 +81,7 @@ final readonly class SeedLocationsCommand
         if (null === $place) {
             $this->em->persist($place = new SourcePlace($source, $site->id, $site->name, $parent, $location));
         }
-        $place->watch($watched);
+        $place->setWatched($watched);
 
         return $place;
     }

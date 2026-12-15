@@ -63,13 +63,13 @@ class FetchResponse
         return [$this->fetchedAt->getTimestamp(), $this->id];
     }
 
-    public function parsed(\DateTimeImmutable $now, ?string $error): void
+    public function markParsed(\DateTimeImmutable $now, ?string $error): void
     {
         $this->parsedAt = $now;
         $this->parseError = $error;
     }
 
-    public function purged(\DateTimeImmutable $now): void
+    public function markPurged(\DateTimeImmutable $now): void
     {
         $this->purgedAt = $now;
     }

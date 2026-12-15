@@ -46,7 +46,7 @@ final class ListingRepository extends ServiceEntityRepository
         $inCity = $this->createQueryBuilder('l')
             ->join('l.place', 'p')
             ->where('p.location IN (:locations)')
-            ->setParameter('locations', $this->locations->cityAndBelow($city));
+            ->setParameter('locations', $this->locations->findIdsOfCityAndBelow($city));
         [$value, $missing] = $sort->dql();
         /** @var list<Listing> $listings */
         $listings = (clone $inCity)

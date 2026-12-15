@@ -18,7 +18,7 @@ final class LocationRepository extends ServiceEntityRepository
     }
 
     /** @return list<int> the ids of the city's location and of every location below it */
-    public function cityAndBelow(string $city): array
+    public function findIdsOfCityAndBelow(string $city): array
     {
         /** @var list<int> $ids */
         $ids = $this->getEntityManager()->getConnection()->fetchFirstColumn(<<<'SQL'

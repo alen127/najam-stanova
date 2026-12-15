@@ -51,7 +51,7 @@ final readonly class ResponseParser
             }
         } catch (\Throwable $e) {
             $failed = new ParseFailure($e::class.': '.$e->getMessage());
-            $response->parsed($now, $failed->error);
+            $response->markParsed($now, $failed->error);
             $this->em->flush();
 
             if ($e instanceof SourceBlockedException) {
@@ -62,7 +62,7 @@ final readonly class ResponseParser
         }
 
         $skipped = [...$page->skipped, ...$this->store->save($response, $page)];
-        $response->parsed($now, [] === $skipped ? null : implode("\n", $skipped));
+        $response->markParsed($now, [] === $skipped ? null : implode("\n", $skipped));
         $this->em->flush();
 
         return new ParsedPage($page->items, $page->last, $skipped, $page->details);

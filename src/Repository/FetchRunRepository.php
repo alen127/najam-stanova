@@ -21,7 +21,7 @@ final class FetchRunRepository extends ServiceEntityRepository
         parent::__construct($registry, FetchRun::class);
     }
 
-    public function watermark(SourcePlace $place): ?\DateTimeImmutable
+    public function findWatermark(SourcePlace $place): ?\DateTimeImmutable
     {
         $newest = $this->createQueryBuilder('r')
             ->select('MAX(r.newestBumpedAt)')
@@ -37,7 +37,7 @@ final class FetchRunRepository extends ServiceEntityRepository
      * Each capped run left the listings between the page limit and the watermark unread. More than one in a row
      * means that the limit is too low for what the site publishes between two runs.
      */
-    private function cappedInARow(SourcePlace $place): int
+    private function countCappedInARow(SourcePlace $place): int
     {
         /** @var list<string> $outcomes */
         $outcomes = $this->createQueryBuilder('r')
@@ -65,12 +65,12 @@ final class FetchRunRepository extends ServiceEntityRepository
         return $capped;
     }
 
-    public function pagesFor(SourcePlace $place, int $base, int $most): int
+    public function pageLimitFor(SourcePlace $place, int $base, int $most): int
     {
-        return min($most, $base * (1 + $this->cappedInARow($place)));
+        return min($most, $base * (1 + $this->countCappedInARow($place)));
     }
 
-    public function blockedSince(Source $source, \DateTimeImmutable $since): bool
+    public function hasBlockedRunSince(Source $source, \DateTimeImmutable $since): bool
     {
         return [] !== $this->createQueryBuilder('r')
             ->select('r.id')

@@ -43,8 +43,8 @@ final readonly class ListFetcher
 
     public function fetchNewest(SourcePlace $place, int $pages): FetchRun
     {
-        $limit = $this->runs->pagesFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
-        $watermark = $this->runs->watermark($place);
+        $limit = $this->runs->pageLimitFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
+        $watermark = $this->runs->findWatermark($place);
         $this->em->persist($run = new FetchRun($place, FetchMode::Newest, 1, $this->clock->now()));
         $this->em->flush();
 
