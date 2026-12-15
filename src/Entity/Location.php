@@ -6,6 +6,7 @@ namespace App\Entity;
 
 use App\Repository\LocationRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
  * A place in our own tree: county > city > district > neighbourhood. Imported from OpenStreetMap, never from a site.
@@ -35,5 +36,11 @@ class Location
         if (null === $parent ? LocationKind::County !== $kind : !$parent->kind->isBroaderThan($kind)) {
             throw new \InvalidArgumentException('A county has no parent, and every other location has a broader one.');
         }
+    }
+
+    /** The name in the URL of the city's listings: "varazdin" for Varaždin. */
+    public function slug(): string
+    {
+        return new AsciiSlugger()->slug($this->name)->lower()->toString();
     }
 }

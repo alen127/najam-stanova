@@ -27,6 +27,7 @@ final class ListingControllerTest extends WebTestCase
 {
     private KernelBrowser $client;
     private Listing $tresnjevka;
+    private SourcePlace $split;
 
     protected function setUp(): void
     {
@@ -52,6 +53,10 @@ final class ListingControllerTest extends WebTestCase
         ]);
         $this->listing($zagreb, $later, ['title' => 'Stan bez cijene', 'priceEur' => null, 'floor' => 101.0, 'floorTo' => 101.0, 'bumpedAt' => new \DateTimeImmutable('2026-12-13 07:00 UTC')]);
         $this->listing($osijek, $later, ['title' => 'Stan u Osijeku']);
+        $splitCity = LocationFactory::createOne(['kind' => LocationKind::City, 'name' => 'Split', 'parent' => LocationFactory::new()]);
+        $this->split = SourcePlaceFactory::createOne(['name' => 'Split', 'location' => $splitCity, 'watched' => true]);
+        $bacvice = SourcePlaceFactory::createOne(['name' => 'Bačvice', 'parent' => $this->split, 'location' => LocationFactory::new(['kind' => LocationKind::District, 'parent' => $splitCity])]);
+        $this->listing($bacvice, $later, ['title' => 'Stan na Bačvicama', 'priceEur' => 800]);
     }
 
     public function testShowsTheListingsOfZagrebNewestFirst(): void
@@ -68,6 +73,55 @@ final class ListingControllerTest extends WebTestCase
         self::assertSame('/oglas/oglasnik/'.$this->tresnjevka->externalId, $crawler->filter('tbody tr a')->first()->attr('href'));
         self::assertSame('https://media.oglasnik.hr/2.jpg', $crawler->filter('tbody tr img')->first()->attr('src'));
         self::assertSame('penthouse', $crawler->filter('tbody tr')->eq(1)->filter('td')->eq(6)->text());
+    }
+
+    public function testAnotherCityShowsItsOwnListingsAndName(): void
+    {
+        $this->client->request('GET', '/split');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
+        self::assertSelectorTextSame('title', 'Najam stanova u Splitu');
+        self::assertSame(['Stan na Bačvicama'], $this->titles());
+    }
+
+    public function testOffersTheCitiesThatHaveAWatchedPlace(): void
+    {
+        $crawler = $this->client->request('GET', '/split');
+
+        self::assertSame(
+            [['Split', '/split', 'page'], ['Zagreb', '/', null]],
+            $crawler->filter('nav[aria-label="Grad"] a')->each(static fn ($a): array => [$a->text(), $a->attr('href'), $a->attr('aria-current')]),
+        );
+    }
+
+    public function testAnUnknownCityOrACityWithoutAWatchedPlaceIsNotFound(): void
+    {
+        $this->client->request('GET', '/pula');
+        self::assertResponseStatusCodeSame(404);
+
+        $this->client->request('GET', '/osijek');
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testSortAndPageLinksKeepTheCity(): void
+    {
+        ListingFactory::createMany(100, ['place' => $this->split, 'data' => ListingDataFactory::new(['priceEur' => 500])]);
+
+        $crawler = $this->client->request('GET', '/split?sort=price');
+        self::assertSame('/split?sort=price&dir=desc', $crawler->selectLink('Cijena')->attr('href'));
+        self::assertSame('/?sort=price', $crawler->filter('nav[aria-label="Grad"]')->selectLink('Zagreb')->attr('href'));
+        self::assertSelectorTextContains('.pages', 'Stranica 1 od 2');
+
+        $this->client->click($crawler->filter('a[aria-label="Sljedeća stranica"]')->link());
+        self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
+        self::assertSelectorTextContains('.pages', 'Stranica 2 od 2');
+        self::assertSame(['Stan na Bačvicama'], $this->titles());
+        self::assertSame('/split?sort=price', $this->client->getCrawler()->filter('nav[aria-label="Grad"]')->selectLink('Split')->attr('href'));
+
+        $this->client->click($this->client->getCrawler()->filter('a[aria-label="Prethodna stranica"]')->link());
+        self::assertSelectorTextContains('.pages', 'Stranica 1 od 2');
+        self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
     }
 
     public function testSortsByPriceBothWaysWithTheMissingPriceLast(): void

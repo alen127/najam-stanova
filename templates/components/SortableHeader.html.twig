@@ -2,5 +2,5 @@
 {% set active = column == sort %}
 {% set next = active ? dir.reverse : column.defaultDirection %}
 <th{% if active %} aria-sort="{{ dir.value == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
-    <a href="{{ path('listings', {sort: column.value, dir: next.value}) }}">{{ label }}{% if active %} <span>{{ dir.value == 'asc' ? '▲' : '▼' }}</span>{% else %}<span aria-hidden="true">⇅</span>{% endif %}</a>
+    <a href="{{ path('listings', app.request.attributes.get('_route_params')|merge({sort: column.value, dir: next.value})) }}">{{ label }}{% if active %} <span>{{ dir.value == 'asc' ? '▲' : '▼' }}</span>{% else %}<span aria-hidden="true">⇅</span>{% endif %}</a>
 </th>

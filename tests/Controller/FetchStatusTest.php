@@ -11,6 +11,7 @@ use App\Fetch\RunOutcome;
 use App\Source\Source;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
+use App\Tests\Story\ZagrebStory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -25,6 +26,7 @@ final class FetchStatusTest extends WebTestCase
     {
         $this->client = self::createClient();
         self::mockTime('2026-12-15 13:00 Europe/Zagreb');
+        ZagrebStory::load();
         $this->runAt(Source::Njuskalo, '11:48', RunOutcome::Capped);
         $this->runAt(Source::Index, '11:50', RunOutcome::CaughtUp);
         $this->runAt(Source::Oglasnik, '11:45', RunOutcome::Exhausted);

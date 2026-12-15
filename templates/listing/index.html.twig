@@ -1,12 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Najam stanova u Zagrebu{% endblock %}
+{% block title %}Najam stanova u {{ city.name|locative }}{% endblock %}
 
 {% block body %}
     <main>
         <header class="masthead">
-            <h1>Najam stanova u Zagrebu</h1>
+            <h1>Najam stanova u {{ city.name|locative }}</h1>
             <p>{{ total|number_format }} {{ total % 10 == 1 and total % 100 != 11 ? 'oglas' : 'oglasa' }}</p>
+            <nav class="cities" aria-label="Grad">
+                {% for watched in cities %}
+                    <a href="{{ path('listings', app.request.query.all|filter((value, key) => key != 'page')|merge({city: watched.slug})) }}"{% if watched == city %} aria-current="page"{% endif %}>{{ watched.name }}</a>
+                {% endfor %}
+            </nav>
             {% set statuses = fetch_statuses() %}
             <ul class="freshness" aria-label="Zadnji uspješni dohvat oglasa">
                 {% for status in statuses %}
@@ -23,16 +28,16 @@
             </p>
         {% endfor %}
         {% if listings is empty %}
-            <p class="notice">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik zagreb</code>.</p>
+            <p class="notice">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik {{ city.name|lower }}</code>.</p>
         {% else %}
             <twig:ListingTable :listings="listings" :sort="sort" :dir="dir" />
         {% endif %}
 
         {% if pages > 1 %}
             <nav class="pages">
-                <a aria-label="Prethodna stranica"{% if page > 1 %} href="{{ path('listings', app.request.query.all|merge({page: page - 1})) }}"{% else %} aria-disabled="true"{% endif %}>‹</a>
+                <a aria-label="Prethodna stranica"{% if page > 1 %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page - 1})) }}"{% else %} aria-disabled="true"{% endif %}>‹</a>
                 <span>Stranica {{ page }} od {{ pages }}</span>
-                <a aria-label="Sljedeća stranica"{% if page < pages %} href="{{ path('listings', app.request.query.all|merge({page: page + 1})) }}"{% else %} aria-disabled="true"{% endif %}>›</a>
+                <a aria-label="Sljedeća stranica"{% if page < pages %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page + 1})) }}"{% else %} aria-disabled="true"{% endif %}>›</a>
             </nav>
         {% endif %}
     </main>

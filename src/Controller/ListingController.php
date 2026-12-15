@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Location;
 use App\Listing\ListingSort;
 use App\Listing\SortDirection;
 use App\Repository\ListingRepository;
+use App\Repository\LocationRepository;
 use App\Source\Source;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,17 +20,23 @@ final class ListingController extends AbstractController
     private const int PER_PAGE = 100;
 
     /** @param int<1, max> $page */
-    #[Route('/', name: 'listings')]
+    #[Route('/{city}', name: 'listings', requirements: ['city' => '[a-z]+(-[a-z]+)*'])]
     public function index(
         ListingRepository $repository,
+        LocationRepository $locations,
+        string $city = 'zagreb',
         #[MapQueryParameter] ListingSort $sort = ListingSort::FirstSeen,
         #[MapQueryParameter] ?SortDirection $dir = null,
         #[MapQueryParameter(options: ['min_range' => 1])] int $page = 1,
     ): Response {
         $dir ??= $sort->defaultDirection();
-        [$listings, $total] = $repository->findInCity('Zagreb', $sort, $dir, $page, self::PER_PAGE);
+        $cities = $locations->findWatchedCities();
+        $current = array_find($cities, static fn (Location $watched): bool => $watched->slug() === $city) ?? throw $this->createNotFoundException();
+        [$listings, $total] = $repository->findInCity($current->name, $sort, $dir, $page, self::PER_PAGE);
 
         return $this->render('listing/index.html.twig', [
+            'cities' => $cities,
+            'city' => $current,
             'listings' => $listings,
             'total' => $total,
             'sort' => $sort,

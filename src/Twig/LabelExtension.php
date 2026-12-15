@@ -10,6 +10,22 @@ use Twig\Attribute\AsTwigFilter;
 
 final class LabelExtension
 {
+    /** The name of each city of data/locations/ after "u": Croatian declension is too irregular for a rule. */
+    private const array LOCATIVES = [
+        'Osijek' => 'Osijeku',
+        'Rijeka' => 'Rijeci',
+        'Split' => 'Splitu',
+        'Varaždin' => 'Varaždinu',
+        'Zadar' => 'Zadru',
+        'Zagreb' => 'Zagrebu',
+    ];
+
+    #[AsTwigFilter('locative')]
+    public function locative(string $city): string
+    {
+        return self::LOCATIVES[$city] ?? $city;
+    }
+
     #[AsTwigFilter('floor_label')]
     public function floorLabel(float $floor, float $floorTo): string
     {

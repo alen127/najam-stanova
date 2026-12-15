@@ -6,6 +6,7 @@ namespace App\Repository;
 
 use App\Entity\Location;
 use App\Entity\LocationKind;
+use App\Entity\SourcePlace;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -15,6 +16,21 @@ final class LocationRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Location::class);
+    }
+
+    /** @return list<Location> the cities that a site is asked about every hour, by name */
+    public function findWatchedCities(): array
+    {
+        /** @var list<Location> $cities */
+        $cities = $this->createQueryBuilder('c')
+            ->where('c.kind = :city')
+            ->andWhere(\sprintf('EXISTS (SELECT p.id FROM %s p WHERE p.location = c AND p.watched = true)', SourcePlace::class))
+            ->orderBy('c.name')
+            ->setParameter('city', LocationKind::City)
+            ->getQuery()
+            ->getResult();
+
+        return $cities;
     }
 
     /** @return list<int> the ids of the city's location and of every location below it */
