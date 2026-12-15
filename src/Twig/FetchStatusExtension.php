@@ -19,7 +19,7 @@ final readonly class FetchStatusExtension
     public function __construct(
         private FetchRunRepository $runs,
         private ClockInterface $clock,
-        /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
+        /** @var ServiceProviderInterface<SourceAdapterInterface> */
         #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
     ) {
