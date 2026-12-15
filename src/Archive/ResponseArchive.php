@@ -21,7 +21,7 @@ final readonly class ResponseArchive
     public function __construct(
         private EntityManagerInterface $em,
         private FetchResponseRepository $responses,
-        private Filesystem $files,
+        private Filesystem $filesystem,
         #[Autowire(param: 'app.archive.dir')]
         private string $dir,
         #[Autowire(param: 'app.archive.keep_days')]
@@ -41,10 +41,10 @@ final readonly class ResponseArchive
         $response = new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now, $detailOf);
         $path = $this->path($response);
         if (null === $this->verifiedBody($path, $sha)) {
-            $this->files->mkdir(\dirname($path), 0700);
-            $this->files->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
-            $this->files->dumpFile($path, (string) gzencode($raw->body));
-            $this->files->chmod($path, 0600);
+            $this->filesystem->mkdir(\dirname($path), 0700);
+            $this->filesystem->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
+            $this->filesystem->dumpFile($path, (string) gzencode($raw->body));
+            $this->filesystem->chmod($path, 0600);
         }
 
         $this->em->persist($response);
@@ -77,7 +77,7 @@ final readonly class ResponseArchive
 
         $responses = $this->responses->findWithBodyFetchedBefore($before);
         foreach ($responses as $response) {
-            $this->files->remove($this->path($response));
+            $this->filesystem->remove($this->path($response));
             $response->markPurged($now);
         }
         $this->em->flush();

@@ -345,7 +345,7 @@ file) is the one place that bounds a request:
 - it returns `['max_duration' => <seconds left>]` for the request.
 
 The private `IndexAdapter::get()` and `NjuskaloAdapter::send()` take `?\DateTimeImmutable $deadline = null`, call
-`Deadline::waitForLimiter()` instead of `reserve()->wait()`, and add its options to the request's. `NjuskaloAdapter::token()`
+`Deadline::waitForLimiter()` instead of `reserve()->wait()`, and add its options to the request's. `NjuskaloAdapter::accessToken()`
 passes the deadline on to `send()`, so a cold token is bounded too. Both adapters take `ClockInterface`, which the
 `app.clock` rule requires for any read of the time. `$timeout` is each adapter's existing request timeout, 30 s.
 `DeadlineReachedException extends \RuntimeException` is new in `App\Source`.

@@ -14,7 +14,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: LocationRepository::class)]
 class Location
 {
-    private const string REF = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
+    private const string REF_PATTERN = '/^(osm:[rwn]\d+|manual:[a-z0-9]+(-[a-z0-9]+)*)$/';
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
     public private(set) ?int $id = null;
@@ -29,7 +29,7 @@ class Location
         #[ORM\ManyToOne, ORM\JoinColumn(foreignKeyName: 'location_parent')]
         public private(set) ?self $parent = null,
     ) {
-        if (1 !== preg_match(self::REF, $ref)) {
+        if (1 !== preg_match(self::REF_PATTERN, $ref)) {
             throw new \InvalidArgumentException(\sprintf('"%s" does not say where the location comes from.', $ref));
         }
         if (null === $parent ? LocationKind::County !== $kind : !$parent->kind->isBroaderThan($kind)) {

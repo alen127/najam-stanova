@@ -34,13 +34,13 @@ final readonly class ParseResponsesCommand
         #[Option('The responses that the parser failed on, wholly or for some listings')] bool $failed = false,
         #[Option('Every response')] bool $all = false,
     ): int {
-        $which = match ([$pending, $failed, $all]) {
+        $scope = match ([$pending, $failed, $all]) {
             [true, false, false] => ReparseScope::Pending,
             [false, true, false] => ReparseScope::Failed,
             [false, false, true] => ReparseScope::All,
             default => null,
         };
-        if (null === $which) {
+        if (null === $scope) {
             $io->error('Give one of --pending, --failed and --all.');
 
             return Command::INVALID;
@@ -48,7 +48,7 @@ final readonly class ParseResponsesCommand
 
         $parsed = $skipped = 0;
         $errors = [];
-        foreach ($io->progressIterate($this->responses->findToReparse($which)) as $response) {
+        foreach ($io->progressIterate($this->responses->findToReparse($scope)) as $response) {
             if (null !== $response['purgedAt']) {
                 ++$skipped;
                 continue;

@@ -71,8 +71,8 @@ final class OglasnikAdapter implements SourceAdapterInterface
             try {
                 /** @var Ad $ad */
                 $ad = $this->reader->read(substr($flight, $start + 5, $end - $start - 5), Type::object(Ad::class));
-                $listing = $this->item($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
-                $details[] = self::detail($ad, $flight);
+                $listing = $this->toListingData($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
+                $details[] = self::toDetailData($ad, $flight);
                 $listings[] = $listing;
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad at byte %d: %s', $start, $e->getMessage());
@@ -88,7 +88,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
         return new ParsedPage($listings, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped, $details);
     }
 
-    private static function detail(Ad $ad, string $flight): DetailData
+    private static function toDetailData(Ad $ad, string $flight): DetailData
     {
         $description = $ad->description;
         if (1 === preg_match('/^\$([0-9a-f]+)$/', $description, $id)) {
@@ -100,7 +100,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
         $attributes = [];
         foreach ($ad->details as $group) {
             foreach ($group->params as $param) {
-                $value = self::value($param);
+                $value = self::paramText($param);
                 if (null !== $value && str_starts_with($param->slug, 're_') && !\in_array($param->slug, self::SHOWN_FROM_COLUMNS, true)) {
                     $attributes[$param->slug]['label'] ??= $param->name;
                     $attributes[$param->slug]['values'][] = $value;
@@ -123,7 +123,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
         );
     }
 
-    private static function value(Param $param): ?string
+    private static function paramText(Param $param): ?string
     {
         $text = ltrim($param->formattedText ?? $param->value, ',');
 
@@ -136,7 +136,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
         };
     }
 
-    private function item(Ad $ad, string $path, SourcePlace $searched): ListingData
+    private function toListingData(Ad $ad, string $path, SourcePlace $searched): ListingData
     {
         $params = [];
         foreach ($ad->details as $group) {

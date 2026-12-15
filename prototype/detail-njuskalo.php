@@ -72,10 +72,10 @@ function runningFetches(): int
 function fetch(array $ids): void
 {
     $adapter = adapter(true);
-    // The private token() and send() make the request of fetchDetail(), and give the response with its info.
+    // The private accessToken() and send() make the request of fetchDetail(), and give the response with its info.
     $get = function (string $url): Symfony\Contracts\HttpClient\ResponseInterface {
         return $this->send('GET', $url, [
-            'Authorization' => 'Bearer ' . $this->token(null),
+            'Authorization' => 'Bearer ' . $this->accessToken(null),
             'Accept' => 'application/vnd.api+json',
             'Content-Type' => 'application/vnd.api+json',
             'X-Client-Application-Version' => self::APP_VERSION,

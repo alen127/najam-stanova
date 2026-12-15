@@ -33,13 +33,13 @@ final class FetchResponseRepository extends ServiceEntityRepository
     }
 
     /** @return list<array{id: int, purgedAt: ?\DateTimeImmutable}> in the order of fetching */
-    public function findToReparse(ReparseScope $which): array
+    public function findToReparse(ReparseScope $scope): array
     {
         $query = $this->createQueryBuilder('r')
             ->select('r.id', 'r.purgedAt')
             ->orderBy('r.fetchedAt')
             ->addOrderBy('r.id');
-        match ($which) {
+        match ($scope) {
             ReparseScope::Pending => $query->where('r.parsedAt IS NULL'),
             ReparseScope::Failed => $query->where('r.parseError IS NOT NULL'),
             ReparseScope::All => null,

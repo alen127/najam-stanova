@@ -43,7 +43,7 @@ final readonly class ListFetcher
 
     public function fetchNewest(SourcePlace $place, int $pages): FetchRun
     {
-        $limit = $this->runs->pageLimitFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
+        $pageLimit = $this->runs->pageLimitFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
         $watermark = $this->runs->findWatermark($place);
         $this->em->persist($run = new FetchRun($place, FetchMode::Newest, 1, $this->clock->now()));
         $this->em->flush();
@@ -51,16 +51,16 @@ final readonly class ListFetcher
         $adapter = $this->adapters->get($place->source->value);
         $limiter = $this->sourcePageLimiter->create($place->source->value);
         $outcome = null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
-        $newest = $to = $error = null;
+        $newestBumpedAt = $lastPage = $error = null;
         try {
-            for ($page = 1; $page <= $limit; ++$page) {
+            for ($page = 1; $page <= $pageLimit; ++$page) {
                 $limiter->reserve()->wait();
                 $raw = $adapter->fetchPage($place, $page);
                 if (null !== $raw->redirectedFrom) {
                     $this->parser->parse($this->archive->store($run, $raw->redirectedFrom, $this->clock->now()), $this->clock->now());
                 }
                 $response = $this->archive->store($run, $raw, $this->clock->now());
-                $to = $page;
+                $lastPage = $page;
                 $parsed = $this->parser->parse($response, $this->clock->now());
                 if ($parsed instanceof ParseFailure) {
                     continue;
@@ -69,8 +69,8 @@ final readonly class ListFetcher
                     static fn (ListingData $listing): \DateTimeImmutable => $listing->bumpedAt,
                     array_filter($parsed->listings, static fn (ListingData $listing): bool => !$listing->promoted),
                 );
-                if ([] !== $bumped && (null === $newest || max($bumped) > $newest)) {
-                    $newest = max($bumped);
+                if ([] !== $bumped && (null === $newestBumpedAt || max($bumped) > $newestBumpedAt)) {
+                    $newestBumpedAt = max($bumped);
                 }
                 if ($parsed->isLastPage) {
                     $outcome = RunOutcome::Exhausted;
@@ -93,7 +93,7 @@ final readonly class ListFetcher
             $run = $this->em->find(FetchRun::class, $run->id) ?? throw new \LogicException('The run is not saved.');
         }
 
-        $run->finish($outcome, $this->clock->now(), $to, $newest, $error);
+        $run->finish($outcome, $this->clock->now(), $lastPage, $newestBumpedAt, $error);
         $this->em->flush();
 
         return $run;

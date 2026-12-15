@@ -62,7 +62,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         #[Autowire('%env(NJUSKALO_CLIENT_SECRET)%')]
         private readonly string $clientSecret,
         #[Autowire('%kernel.secret%')]
-        private readonly string $secret,
+        private readonly string $kernelSecret,
         private readonly ClockInterface $clock,
     ) {
     }
@@ -100,7 +100,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         $listings = $skipped = [];
         foreach ($document->data as $ad) {
             try {
-                $listings[] = self::item($ad, $included, $place);
+                $listings[] = self::toListingData($ad, $included, $place);
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad %s: %s', $ad->id, $e->getMessage());
             }
@@ -186,7 +186,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
     }
 
     /** @param array<string, Included> $included by "type id" */
-    private static function item(Ad $ad, array $included, SourcePlace $searched): ListingData
+    private static function toListingData(Ad $ad, array $included, SourcePlace $searched): ListingData
     {
         $attributes = $ad->attributes;
         $related = static fn (?ResourceId $id): ?Included => null === $id ? null : $included[$id->type.' '.$id->id] ?? null;
@@ -241,7 +241,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
     private function get(string $url, ?\DateTimeImmutable $deadline = null): RawResponse
     {
         $response = $this->send('GET', $url, [
-            'Authorization' => 'Bearer '.$this->token($deadline),
+            'Authorization' => 'Bearer '.$this->accessToken($deadline),
             'Accept' => 'application/vnd.api+json',
             'Content-Type' => 'application/vnd.api+json',
             'X-Client-Application-Version' => self::APP_VERSION,
@@ -253,7 +253,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false));
     }
 
-    private function token(?\DateTimeImmutable $deadline): string
+    private function accessToken(?\DateTimeImmutable $deadline): string
     {
         $cached = $this->cache->getItem('njuskalo.token');
         if ($cached->isHit() && \is_string($token = $cached->get())) {
@@ -295,7 +295,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         /** @var array<string, string> $cookies */
         $cookies = $jar->isHit() ? $jar->get() : [];
         // The app sends the Android ID. One made-up value per installation, the same in every run.
-        $headers['X-Fingerprint'] = substr(hash('sha256', 'njuskalo-fingerprint '.$this->secret), 0, 16);
+        $headers['X-Fingerprint'] = substr(hash('sha256', 'njuskalo-fingerprint '.$this->kernelSecret), 0, 16);
         $headers['User-Agent'] = self::USER_AGENT;
         if ([] !== $cookies) {
             $headers['Cookie'] = implode('; ', array_map(static fn (string $name, string $value): string => $name.'='.$value, array_keys($cookies), $cookies));

@@ -36,9 +36,9 @@ final readonly class ListingStore
     public function save(FetchResponse $response, ParsedPage $page): array
     {
         $searched = $response->run->place;
-        $known = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData|DetailData $data): string => $data->externalId, [...$page->listings, ...$page->details]));
-        $details = [] === $page->details ? [] : $this->details->findByListings(array_values($known));
-        [$byId, $byName] = $this->placesOf($searched->source);
+        $listingsById = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData|DetailData $data): string => $data->externalId, [...$page->listings, ...$page->details]));
+        $detailsById = [] === $page->details ? [] : $this->details->findByListings(array_values($listingsById));
+        [$byId, $byName] = $this->placesByIdAndByName($searched->source);
 
         foreach ($page->listings as $data) {
             $place = $searched;
@@ -49,20 +49,20 @@ final readonly class ListingStore
                     : $byId[$ref->externalId] ??= SourcePlace::discovered($parent, $ref);
                 $this->em->persist($place);
             }
-            if (isset($known[$data->externalId])) {
-                $known[$data->externalId]->observe($place, $data, $response);
+            if (isset($listingsById[$data->externalId])) {
+                $listingsById[$data->externalId]->observe($place, $data, $response);
             } else {
-                $known[$data->externalId] = $listing = new Listing($place, $data, $response);
+                $listingsById[$data->externalId] = $listing = new Listing($place, $data, $response);
                 $this->em->persist($listing);
             }
         }
 
         $unknown = [];
         foreach ($page->details as $data) {
-            if (isset($details[$data->externalId])) {
-                $details[$data->externalId]->observe($data, $response);
-            } elseif (isset($known[$data->externalId])) {
-                $details[$data->externalId] = $detail = new ListingDetail($known[$data->externalId], $data, $response);
+            if (isset($detailsById[$data->externalId])) {
+                $detailsById[$data->externalId]->observe($data, $response);
+            } elseif (isset($listingsById[$data->externalId])) {
+                $detailsById[$data->externalId] = $detail = new ListingDetail($listingsById[$data->externalId], $data, $response);
                 $this->em->persist($detail);
             } else {
                 $unknown[] = \sprintf('detail %s: no listing has this id', $data->externalId);
@@ -73,7 +73,7 @@ final readonly class ListingStore
     }
 
     /** @return array{array<string, SourcePlace>, \WeakMap<SourcePlace, array<string, SourcePlace>>} the places by id, and by parent and name */
-    private function placesOf(Source $source): array
+    private function placesByIdAndByName(Source $source): array
     {
         $byId = [];
         /** @var \WeakMap<SourcePlace, array<string, SourcePlace>> $byName */

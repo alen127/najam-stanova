@@ -40,7 +40,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
     private const string BASE = 'https://www.index.hr/oglasi';
     /** The search without a place in its path. For a place it answers with a redirect to the path of the place. */
     private const string SEARCH = '/nekretnine/najam-stanova/pretraga';
-    private const int NEWEST = 4;
+    private const int SORT_NEWEST = 4;
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
     private const int TIMEOUT = 30;
@@ -62,22 +62,22 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         $query = http_build_query(['searchQuery' => json_encode([
             'category' => 'najam-stanova',
             'module' => 'nekretnine',
-            self::filter($place) => [$id],
-            'sortOption' => self::NEWEST,
+            self::placeFilterKey($place) => [$id],
+            'sortOption' => self::SORT_NEWEST,
         ] + ($page > 1 ? ['page' => $page] : []), \JSON_THROW_ON_ERROR)], '', '&', \PHP_QUERY_RFC3986);
 
-        $known = $this->redirectPaths->getItem('index.path.'.$id);
-        $response = $this->get(($known->isHit() && \is_string($path = $known->get()) ? $path : self::SEARCH).'.data?'.$query);
-        $redirect = self::redirect($response);
+        $cachedPath = $this->redirectPaths->getItem('index.path.'.$id);
+        $response = $this->get(($cachedPath->isHit() && \is_string($path = $cachedPath->get()) ? $path : self::SEARCH).'.data?'.$query);
+        $redirect = self::redirectPath($response);
         if (null === $redirect) {
             return $response;
         }
         $followed = $this->get($redirect.'.data?'.$query, $response);
-        if (null !== $again = self::redirect($followed)) {
+        if (null !== $again = self::redirectPath($followed)) {
             throw new \UnexpectedValueException(\sprintf('Index redirected the followed request to %s.', $again));
         }
         if (200 === $followed->status) {
-            $this->redirectPaths->save($known->set($redirect)->expiresAfter(self::SECONDS_TO_KEEP_A_PATH));
+            $this->redirectPaths->save($cachedPath->set($redirect)->expiresAfter(self::SECONDS_TO_KEEP_A_PATH));
         }
 
         return $followed;
@@ -85,7 +85,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
 
     public function parse(RawResponse $response, SourcePlace $place): ParsedPage
     {
-        if (null !== self::redirect($response)) {
+        if (null !== self::redirectPath($response)) {
             return new ParsedPage([], false);
         }
         // Cloudflare answers a block or a challenge with an HTML page, mostly with 403, 429 or 503.
@@ -103,7 +103,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             try {
                 /** @var Ad $read */
                 $read = $this->reader->read(json_encode($ad, \JSON_THROW_ON_ERROR), Type::object(Ad::class));
-                $listings[] = $this->item($read, $place);
+                $listings[] = $this->toListingData($read, $place);
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad %d of the page: %s', $i + 1, $e->getMessage());
             }
@@ -118,12 +118,12 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             throw new \InvalidArgumentException(\sprintf('%s is not an address of Index oglasi.', $url));
         }
         $response = $this->get(substr($url, \strlen(self::BASE)).'.data', deadline: $deadline);
-        $redirect = self::redirect($response);
+        $redirect = self::redirectPath($response);
         if (null === $redirect) {
             return $response;
         }
         $followed = $this->get($redirect.'.data', $response, $deadline);
-        if (null !== $again = self::redirect($followed)) {
+        if (null !== $again = self::redirectPath($followed)) {
             throw new \UnexpectedValueException(\sprintf('Index redirected the followed request to %s.', $again));
         }
 
@@ -132,7 +132,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
 
     public function parseDetail(RawResponse $response, string $externalId): ?DetailData
     {
-        if (null !== self::redirect($response)) {
+        if (null !== self::redirectPath($response)) {
             return null;
         }
         // The site's own app can refuse with a turbo-stream body, so a 403 or a 429 is a block whatever it says.
@@ -157,21 +157,21 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         }
         /** @var Form $form */
         $form = $this->reader->read(json_encode(self::at($data, 'category'), \JSON_THROW_ON_ERROR), Type::object(Form::class));
-        $attributes = self::titled($form->section, $decoded);
+        $attributes = self::titledAttributes($form->section, $decoded);
         foreach ($form->groups as $group) {
             array_push($attributes, ...match ($group->type) {
-                'ValueWithTitle' => self::titled($group->attributes, $decoded),
-                'ValueOnly' => self::flags($group->attributeGroups, $decoded),
+                'ValueWithTitle' => self::titledAttributes($group->attributes, $decoded),
+                'ValueOnly' => self::flagAttributes($group->attributeGroups, $decoded),
                 default => [],
             });
         }
-        $floor = self::floor($ad->flatFloorPosition);
+        $floor = self::floorOfPosition($ad->flatFloorPosition);
         $description = trim($ad->description ?? '');
 
         return new DetailData(
             externalId: $externalId,
             description: '' === $description ? null : $description,
-            photos: array_map(self::photo(...), $ad->images),
+            photos: array_map(self::photoUrl(...), $ad->images),
             attributes: $attributes,
             floor: $floor,
             floorTo: $floor,
@@ -179,7 +179,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         );
     }
 
-    private static function filter(SourcePlace $place): string
+    private static function placeFilterKey(SourcePlace $place): string
     {
         return match ($place->depth()) {
             0 => 'includeCountyIds',
@@ -202,7 +202,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
     }
 
     /** The path that a 202 with React Router's SingleFetchRedirect points to. */
-    private static function redirect(RawResponse $response): ?string
+    private static function redirectPath(RawResponse $response): ?string
     {
         if (202 !== $response->status) {
             return null;
@@ -218,7 +218,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         return \is_string($path) && str_starts_with($path, '/') ? $path : null;
     }
 
-    private function item(Ad $ad, SourcePlace $searched): ListingData
+    private function toListingData(Ad $ad, SourcePlace $searched): ListingData
     {
         $places = $ad->places();
         if ($places[$searched->depth()]->externalId !== $searched->externalId) {
@@ -232,8 +232,8 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             url: self::BASE.$ad->url,
             title: $ad->title,
             places: \array_slice($places, $searched->depth() + 1),
-            priceEur: self::monthly($ad->price, $ad->rentPriceType),
-            previousPriceEur: null === $ad->previousPrice ? null : self::monthly($ad->previousPrice, $ad->rentPriceType),
+            priceEur: self::monthlyPrice($ad->price, $ad->rentPriceType),
+            previousPriceEur: null === $ad->previousPrice ? null : self::monthlyPrice($ad->previousPrice, $ad->rentPriceType),
             areaM2: null !== $area && $area > 1 ? $area : null,
             rooms: null === $ad->summary->numberOfRooms ? null : min(5.0, $ad->summary->numberOfRooms),
             // The list has no floor. The detail has one: docs/sources/index.md.
@@ -243,7 +243,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             lon: $point ? $ad->longitude : null,
             precision: $point ? ($ad->isPreciseLocation ? LocationPrecision::Exact : LocationPrecision::Approximate) : null,
             privateSeller: !$ad->legalEntity,
-            photoUrl: isset($ad->images[0]) ? self::photo($ad->images[0]) : null,
+            photoUrl: isset($ad->images[0]) ? self::photoUrl($ad->images[0]) : null,
             // A renewed ad that is not promoted shows the renewal in postedTime too: its first publication is unknown.
             publishedAt: $ad->postedTime == $ad->renewalTime ? null : $ad->postedTime,
             bumpedAt: $ad->renewalTime ?? $ad->postedTime,
@@ -252,12 +252,12 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
     }
 
     /** Index also has rents for a day ("80 €/dan"), which would be the cheapest flats in the table. */
-    private static function monthly(float $price, int $rentPriceType): ?int
+    private static function monthlyPrice(float $price, int $rentPriceType): ?int
     {
         return 1 === $rentPriceType && $price > 1 ? (int) round($price) : null;
     }
 
-    private static function photo(string $path): string
+    private static function photoUrl(string $path): string
     {
         return self::BASE.'/api/image/direct/'.$path;
     }
@@ -269,7 +269,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
      *
      * @return list<array{label: string, values: non-empty-list<string>}>
      */
-    private static function titled(array $fields, mixed $ad): array
+    private static function titledAttributes(array $fields, mixed $ad): array
     {
         $attributes = [];
         foreach ($fields as $field) {
@@ -277,7 +277,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             if (\in_array($field->field, self::SHOWN_FROM_COLUMNS, true) || null === $value) {
                 continue;
             }
-            $values = [] === $field->options ? self::text($field, $value) : array_values(array_map(
+            $values = [] === $field->options ? self::valueTexts($field, $value) : array_values(array_map(
                 static fn (FormOption $option): string => $option->title,
                 array_filter($field->options, static fn (FormOption $option): bool => \in_array($option->value, \is_array($value) ? $value : [$value], true)),
             ));
@@ -290,7 +290,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
     }
 
     /** @return list<string> */
-    private static function text(FormAttribute $field, mixed $value): array
+    private static function valueTexts(FormAttribute $field, mixed $value): array
     {
         return match (true) {
             'Year' === $field->type && \is_string($value) => [new \DateTimeImmutable($value)->setTimezone(new \DateTimeZone('Europe/Zagreb'))->format('Y')],
@@ -305,7 +305,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
      *
      * @return list<array{label: string, values: non-empty-list<string>}>
      */
-    private static function flags(array $groups, mixed $ad): array
+    private static function flagAttributes(array $groups, mixed $ad): array
     {
         $attributes = [];
         foreach ($groups as $group) {
@@ -323,7 +323,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         return $attributes;
     }
 
-    private static function floor(?int $position): ?float
+    private static function floorOfPosition(?int $position): ?float
     {
         return match ($position) {
             31 => LabelParser::NAMED_FLOORS['suteren'],

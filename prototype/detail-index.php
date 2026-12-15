@@ -265,7 +265,7 @@ $rows = [];
 foreach (json_decode(file_get_contents(OUT . '/details/index/list.json'), true) as $row) {
     $rows[$row['external_id']] = $row + ['from' => 'app database'];
 }
-// The other samples: the same ad in the saved list pages, normalized as IndexAdapter::item() does.
+// The other samples: the same ad in the saved list pages, normalized as IndexAdapter::toListingData() does.
 foreach (array_merge(glob(OUT . '/cities/*/index-list*.data'), glob(OUT . '/raw/s[0-9].data')) as $file) {
     $raw = file_get_contents($file);
     if (!str_starts_with($raw, '[')) {

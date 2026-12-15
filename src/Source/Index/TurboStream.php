@@ -17,7 +17,7 @@ namespace App\Source\Index;
  */
 final class TurboStream
 {
-    private const array SPECIAL = [-1 => null, -2 => \NAN, -3 => -\INF, -4 => -0.0, -5 => null, -6 => \INF, -7 => null];
+    private const array SPECIAL_VALUES = [-1 => null, -2 => \NAN, -3 => -\INF, -4 => -0.0, -5 => null, -6 => \INF, -7 => null];
 
     /** @var list<mixed> the values of every line, in one list as the indexes count them */
     private array $values = [];
@@ -68,7 +68,7 @@ final class TurboStream
             throw new \UnexpectedValueException('A turbo-stream reference is not an integer.');
         }
         if ($index < 0) {
-            return \array_key_exists($index, self::SPECIAL) ? self::SPECIAL[$index] : throw new \UnexpectedValueException("No special value $index.");
+            return \array_key_exists($index, self::SPECIAL_VALUES) ? self::SPECIAL_VALUES[$index] : throw new \UnexpectedValueException("No special value $index.");
         }
         if (\array_key_exists($index, $this->hydrated)) {
             return $this->hydrated[$index];
