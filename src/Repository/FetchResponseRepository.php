@@ -9,6 +9,7 @@ use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Fetch\ReparseScope;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /** @extends ServiceEntityRepository<FetchResponse> */
@@ -26,7 +27,7 @@ final class FetchResponseRepository extends ServiceEntityRepository
         $responses = $this->createQueryBuilder('r')
             ->where('r.fetchedAt < :before')
             ->andWhere('r.purgedAt IS NULL')
-            ->setParameter('before', $before)
+            ->setParameter('before', $before, Types::DATETIME_UTC_IMMUTABLE)
             ->getQuery()
             ->getResult();
 

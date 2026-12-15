@@ -117,8 +117,19 @@ final class FetchDetailsCommandTest extends KernelTestCase
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM listing WHERE first_response_id IS NOT NULL'));
     }
 
-    public function testABlockOfAnyPlaceOfTheSitePausesTheDetailsForAnHour(): void
+    /** @return iterable<string, array{string}> */
+    public static function timezones(): iterable
     {
+        yield 'UTC' => ['UTC'];
+        yield 'Europe/Zagreb' => ['Europe/Zagreb'];
+    }
+
+    #[DataProvider('timezones')]
+    public function testABlockOfAnyPlaceOfTheSitePausesTheDetailsForAnHour(string $timezone): void
+    {
+        $clock = self::mockTime($this->clock->now()->setTimezone(new \DateTimeZone($timezone)));
+        \assert($clock instanceof MockClock);
+        $this->clock = $clock;
         $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
         FetchRunFactory::new(['place' => SourcePlaceFactory::new(['source' => Source::Index])])
             ->afterInstantiate(fn (FetchRun $run) => $run->finish(RunOutcome::Blocked, $this->clock->now(), 1))

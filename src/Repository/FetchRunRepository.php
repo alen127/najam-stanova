@@ -10,6 +10,7 @@ use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
 use App\Source\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;
 
 /** @extends ServiceEntityRepository<FetchRun> */
@@ -79,7 +80,7 @@ final class FetchRunRepository extends ServiceEntityRepository
             ->andWhere('r.finishedAt >= :since')
             ->setParameter('source', $source)
             ->setParameter('blocked', RunOutcome::Blocked)
-            ->setParameter('since', $since)
+            ->setParameter('since', $since, Types::DATETIME_UTC_IMMUTABLE)
             ->setMaxResults(1)
             ->getQuery()
             ->getResult();
