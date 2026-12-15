@@ -11,7 +11,7 @@ use Doctrine\DBAL\Exception;
  * the next beginTransaction() would only create a savepoint, and its writes would run without the write lock.
  * Closing the connection resets the count, and the next query connects again.
  *
- * Remove this class when https://github.com/doctrine/dbal/issues/7371 is fixed.
+ * Remove this class when https://github.com/doctrine/dbal/pull/7659 is released.
  */
 final class Connection extends \Doctrine\DBAL\Connection
 {
