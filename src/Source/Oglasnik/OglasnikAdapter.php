@@ -6,7 +6,7 @@ namespace App\Source\Oglasnik;
 
 use App\Entity\SourcePlace;
 use App\Source\DetailData;
-use App\Source\Labels;
+use App\Source\LabelParser;
 use App\Source\ListingData;
 use App\Source\Oglasnik\Json\Ad;
 use App\Source\Oglasnik\Json\Param;
@@ -155,8 +155,8 @@ final class OglasnikAdapter implements SourceAdapterInterface
         if (null === $places) {
             throw new \UnexpectedValueException('The ad is not in the place that was searched.');
         }
-        $area = isset($params['re_total_area']) ? Labels::area($params['re_total_area']) : null;
-        $floor = isset($params['re_floor_number']) ? Labels::floor($params['re_floor_number']) : null;
+        $area = isset($params['re_total_area']) ? LabelParser::parseArea($params['re_total_area']) : null;
+        $floor = isset($params['re_floor_number']) ? LabelParser::parseFloor($params['re_floor_number']) : null;
 
         return new ListingData(
             externalId: (string) $ad->id,
@@ -166,7 +166,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
             priceEur: $ad->price->value > 1 ? $ad->price->value : null,
             previousPriceEur: null,
             areaM2: $area > 1 ? $area : null,
-            rooms: isset($params['re_flat_room_number']) ? Labels::rooms($params['re_flat_room_number']) : null,
+            rooms: isset($params['re_flat_room_number']) ? LabelParser::parseRooms($params['re_flat_room_number']) : null,
             floor: $floor[0] ?? null,
             floorTo: $floor[1] ?? null,
             lat: null,

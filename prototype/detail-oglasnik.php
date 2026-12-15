@@ -19,7 +19,7 @@
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\Labels;
+use App\Source\LabelParser;
 use App\Source\ListingData;
 use App\Source\Oglasnik\OglasnikAdapter;
 use App\Source\RawResponse;
@@ -252,9 +252,9 @@ foreach ($latest as $id => $o) {
         }
     }
     $c['item'] += null !== $item ? 1 : 0;
-    $rooms = isset($params['re_flat_room_number']) ? Labels::rooms($params['re_flat_room_number']) : null;
+    $rooms = isset($params['re_flat_room_number']) ? LabelParser::parseRooms($params['re_flat_room_number']) : null;
     $c['rooms'] += null !== $rooms ? 1 : 0;
-    $roomsTitle = Labels::roomsInTitle($ad['title']);
+    $roomsTitle = LabelParser::parseRoomsInTitle($ad['title']);
     if (null !== $roomsTitle) {
         ++$c['roomsTitle'];
         if (null !== $rooms && $roomsTitle !== $rooms) {
@@ -272,7 +272,7 @@ foreach ($latest as $id => $o) {
     $searchable = $ad['searchable']['re_total_area'] ?? null;
     $c['areaSearchableDiffers'] += null !== $area && null !== $searchable && (float) $searchable !== $area ? 1 : 0;
     $c['areaRounded'] += null !== $area && floor($area) !== $area ? 1 : 0;
-    $floor = isset($params['re_floor_number']) ? Labels::floor($params['re_floor_number']) : null;
+    $floor = isset($params['re_floor_number']) ? LabelParser::parseFloor($params['re_floor_number']) : null;
     $c['floor'] += null !== $floor ? 1 : 0;
     if (null === $floor && isset($params['re_floor_number'])) {
         $unreadFloors[$params['re_floor_number']] = ($unreadFloors[$params['re_floor_number']] ?? 0) + 1;
@@ -358,7 +358,7 @@ printf("user.slug and user.type: %s\n", json_encode($slugShapes, JSON_UNESCAPED_
 printf("phones[]: shapes %s. A phone equals user.name for %d. user.name is a phone number for %d.\n", json_encode($phoneShapes), $c['phoneIsName'], $c['nameNumeric']);
 arsort($roomPairs);
 printf("rooms, re_flat_room_number / rooms in the title, where they differ: %s\n", json_encode($roomPairs, JSON_UNESCAPED_UNICODE));
-printf("re_floor_number values that Labels::floor() does not read: %s\n", json_encode($unreadFloors, JSON_UNESCAPED_UNICODE));
+printf("re_floor_number values that LabelParser::parseFloor() does not read: %s\n", json_encode($unreadFloors, JSON_UNESCAPED_UNICODE));
 printf("sort equals sort_date for %d. expire was already past when the response was fetched for %d.\n", $c['sortEq'], $c['expired']);
 printf("list[] (the card) equals the same slugs of details[] in %d.\n", $c['listEqParams']);
 

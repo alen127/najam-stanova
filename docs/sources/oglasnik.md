@@ -123,7 +123,7 @@ repeats its slug once for each ticked box. Fill counts are of the 898 ads.
 | furnished | `re_furnishings` | 140 | an enum of three: furnished, partly, unfurnished |
 | pets | `re_pets_allowed` | 40 | a bool |
 | rooms | `re_flat_room_number` | 898 | stored today |
-| floor | `re_floor_number` | 691 | stored today. `Labels::floor()` reads 688; it does not read `149` (2) or `podrum` (1) |
+| floor | `re_floor_number` | 691 | stored today. `LabelParser::parseFloor()` reads 688; it does not read `149` (2) or `podrum` (1) |
 | total floors | no parameter | 0 | none. 12 descriptions match a pattern such as "od 5 katova" |
 | area | `re_total_area` | 898 | stored today |
 | coordinates | `location[].point` | 897 | none for the flat. The point of the narrowest level is the centre of that place: all 116 places with two or more ads give one point to all of their ads. It has 5 to 12 decimals, which says nothing about precision |
@@ -150,7 +150,7 @@ ads.
 
 ### Disagreements
 
-- **Rooms.** 308 titles name a room count (`Labels::roomsInTitle()`). 48 of them differ from
+- **Rooms.** 308 titles name a room count (`LabelParser::parseRoomsInTitle()`). 48 of them differ from
   `re_flat_room_number`. In 42 the title has fewer: `3-sobni` against two rooms in the title 22 times, `2-sobni`
   against one 8 times. This is probably the habit of counting the living room or not. In 6 the title has more:
   one room more in 5, half a room more in 1.

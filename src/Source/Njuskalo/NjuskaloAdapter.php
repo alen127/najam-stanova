@@ -9,7 +9,7 @@ use App\Entity\SourcePlace;
 use App\Source\Deadline;
 use App\Source\DetailAdapterInterface;
 use App\Source\DetailData;
-use App\Source\Labels;
+use App\Source\LabelParser;
 use App\Source\ListingData;
 use App\Source\Njuskalo\Json\Ad;
 use App\Source\Njuskalo\Json\DetailDocument;
@@ -146,7 +146,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
             $label = rtrim($text($resource->relationships->key['data'] ?? null), ':');
             $value = $text($resource->relationships->value['data'] ?? null);
             if ('Broj soba' === $label) {
-                $rooms = Labels::rooms($value);
+                $rooms = LabelParser::parseRooms($value);
             }
             // A vertical group has "• Name" lines, its flags, and "• Name: value" lines. Such a line is an attribute
             // of its own, because two groups are labelled "Grijanje:" and the second holds the bathrooms.
@@ -193,13 +193,13 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         $area = $rooms = $floor = null;
         foreach ($attributes->highlights as $highlight) {
             match ($highlight->id) {
-                'livingArea' => $area = Labels::area($highlight->label),
-                'roomCount' => $rooms = Labels::rooms($highlight->label),
+                'livingArea' => $area = LabelParser::parseArea($highlight->label),
+                'roomCount' => $rooms = LabelParser::parseRooms($highlight->label),
                 default => null,
             };
         }
         foreach ($attributes->abstract as $line) {
-            $floor ??= Labels::floor($line->value);
+            $floor ??= LabelParser::parseFloor($line->value);
         }
         // `location` is the two lowest levels of the site's tree, by name. The second name can hold " - " itself
         // ("Vrbani - Trešnjevka - Jug"), the first never did in 294 names.
@@ -223,7 +223,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
             previousPriceEur: null,
             areaM2: $area > 1 ? $area : null,
             // Without a room count on the card, the title is the only source, and a guess. The detail has "Broj soba".
-            rooms: $rooms ?? Labels::roomsInTitle($attributes->title),
+            rooms: $rooms ?? LabelParser::parseRoomsInTitle($attributes->title),
             floor: $floor[0] ?? null,
             floorTo: $floor[1] ?? null,
             lat: null,

@@ -21,7 +21,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\Labels;
+use App\Source\LabelParser;
 use App\Source\ListingData;
 use App\Source\Njuskalo\NjuskaloAdapter;
 use App\Source\RawResponse;
@@ -381,8 +381,8 @@ function inventory(): void
     }
 
     // 3. The attributes a renter asks about, normalized.
-    $rooms = static fn (array $d) => null === ($v = $d['kv']['Broj soba'] ?? null) ? null : Labels::rooms($v);
-    $floor = static fn (array $d) => null === ($v = $d['kv']['Kat'] ?? null) ? null : Labels::floor($v);
+    $rooms = static fn (array $d) => null === ($v = $d['kv']['Broj soba'] ?? null) ? null : LabelParser::parseRooms($v);
+    $floor = static fn (array $d) => null === ($v = $d['kv']['Kat'] ?? null) ? null : LabelParser::parseFloor($v);
     $bullet = static function (array $d, string $pattern): mixed {
         foreach ($d['bullets'] as $k => $v) {
             if (1 === preg_match($pattern, $k)) {
@@ -417,8 +417,8 @@ function inventory(): void
         'rooms' => $rooms,
         'floor' => static fn ($d) => $floor($d)[0] ?? null,
         'total floors' => static fn ($d) => isset($d['kv']['Ukupni broj katova']) ? (int) $d['kv']['Ukupni broj katova'] : null,
-        'area (m²)' => static fn ($d) => isset($d['kv']['Stambena površina']) ? Labels::area($d['kv']['Stambena površina']) : null,
-        'net area (m²)' => static fn ($d) => isset($d['kv']['Netto površina']) ? Labels::area($d['kv']['Netto površina']) : null,
+        'area (m²)' => static fn ($d) => isset($d['kv']['Stambena površina']) ? LabelParser::parseArea($d['kv']['Stambena površina']) : null,
+        'net area (m²)' => static fn ($d) => isset($d['kv']['Netto površina']) ? LabelParser::parseArea($d['kv']['Netto površina']) : null,
         'point' => static fn ($d) => null === $d['point'] ? null : sprintf('%s, radius %s m', $d['approximate'] ? 'approximate' : 'exact', $d['radius']),
         'point decimals' => static fn ($d) => null === $d['point'] ? null : min(array_map(static fn ($c) => strlen(substr(strrchr((string) $c, '.') ?: '.', 1)), $d['point'])),
         'published' => static fn ($d) => siteDate($d['kv']['Oglas objavljen'] ?? null)?->format('Y-m-d H:i'),
@@ -466,7 +466,7 @@ function inventory(): void
         $pairs = [
             'rooms' => [$l->rooms, $rooms($d)],
             'floor' => [$l->floor, $floor($d)[0] ?? null],
-            'area' => [$l->areaM2, isset($d['kv']['Stambena površina']) ? Labels::area($d['kv']['Stambena površina']) : null],
+            'area' => [$l->areaM2, isset($d['kv']['Stambena površina']) ? LabelParser::parseArea($d['kv']['Stambena površina']) : null],
             'price' => [$l->priceEur, euros($d['kv']['Iznos mjesečnog najma'] ?? null)],
             'published' => [$l->publishedAt?->setTimezone(new DateTimeZone('Europe/Zagreb'))->format('Y-m-d H:i'), siteDate($d['kv']['Oglas objavljen'] ?? null)?->format('Y-m-d H:i')],
             'renewed' => [$l->bumpedAt->setTimezone(new DateTimeZone('Europe/Zagreb'))->format('Y-m-d H:i'), siteDate($d['kv']['Oglas objavljen'] ?? null)?->format('Y-m-d H:i')],
@@ -513,8 +513,8 @@ function inventory(): void
     // The list's own lines, which the app parses today, against the detail's attributes.
     // Each highlight against the detail's attribute of the same fact: "same" when the detail says the same.
     $sameAs = [
-        'livingArea' => static fn ($h, $d) => Labels::area($h) === (isset($d['kv']['Stambena površina']) ? Labels::area($d['kv']['Stambena površina']) : null),
-        'roomCount' => static fn ($h, $d) => Labels::rooms($h) === $rooms($d),
+        'livingArea' => static fn ($h, $d) => LabelParser::parseArea($h) === (isset($d['kv']['Stambena površina']) ? LabelParser::parseArea($d['kv']['Stambena površina']) : null),
+        'roomCount' => static fn ($h, $d) => LabelParser::parseRooms($h) === $rooms($d),
         'furnishing' => static fn ($h, $d) => $h === ($d['kv']['Namještenost i stanje'] ?? null),
         'elevator' => static fn ($h, $d) => array_key_exists('Podaci o objektu > Lift', $d['bullets']),
         'newBuilding' => static fn ($h, $d) => array_key_exists('Podaci o objektu > Novogradnja', $d['bullets']),
@@ -526,7 +526,7 @@ function inventory(): void
             $same = isset($sameAs[$h['id']]) ? ($sameAs[$h['id']]($h['label'], $r['detail']) ? 'same' : 'differ') : 'not compared';
             $highlights[$h['id']][$same] = ($highlights[$h['id']][$same] ?? 0) + 1;
         }
-        $floorLines = array_values(array_filter(array_map(static fn ($a) => Labels::floor($a['value']), $r['listRaw']['abstract'] ?? [])));
+        $floorLines = array_values(array_filter(array_map(static fn ($a) => LabelParser::parseFloor($a['value']), $r['listRaw']['abstract'] ?? [])));
         $same = ($floorLines[0] ?? null) === $floor($r['detail']) ? 'same' : 'differ';
         $highlights['abstract floor line'][$same] = ($highlights['abstract floor line'][$same] ?? 0) + 1;
         foreach ($r['listRaw']['abstract'] ?? [] as $a) {

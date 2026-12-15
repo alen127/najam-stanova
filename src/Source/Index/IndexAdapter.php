@@ -15,7 +15,7 @@ use App\Source\Index\Json\Form;
 use App\Source\Index\Json\FormAttribute;
 use App\Source\Index\Json\FormGroup;
 use App\Source\Index\Json\FormOption;
-use App\Source\Labels;
+use App\Source\LabelParser;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
@@ -326,12 +326,12 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
     private static function floor(?int $position): ?float
     {
         return match ($position) {
-            31 => Labels::FLOORS['suteren'],
-            1 => Labels::FLOORS['prizemlje'],
-            2 => Labels::FLOORS['visoko prizemlje'],
-            28 => Labels::FLOORS['potkrovlje'],
-            29 => Labels::FLOORS['visoko potkrovlje'],
-            30 => Labels::FLOORS['penthouse'],
+            31 => LabelParser::NAMED_FLOORS['suteren'],
+            1 => LabelParser::NAMED_FLOORS['prizemlje'],
+            2 => LabelParser::NAMED_FLOORS['visoko prizemlje'],
+            28 => LabelParser::NAMED_FLOORS['potkrovlje'],
+            29 => LabelParser::NAMED_FLOORS['visoko potkrovlje'],
+            30 => LabelParser::NAMED_FLOORS['penthouse'],
             default => null !== $position && $position >= 3 && $position <= 27 ? $position - 2.0 : null,
         };
     }

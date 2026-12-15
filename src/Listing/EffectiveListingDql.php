@@ -11,7 +11,7 @@ namespace App\Listing;
  * ":param + 0", never with ":param": "rooms = 2" matches nothing otherwise (prototype/effective/README.md).
  * An expression has no Doctrine type either: a date comes back as text and an enum as its value.
  */
-final class Effective
+final class EffectiveListingDql
 {
     public const string ROOMS = 'COALESCE(d.rooms, l.rooms)';
     public const string FLOOR = 'CASE WHEN d.floor IS NOT NULL THEN d.floor ELSE l.floor END';

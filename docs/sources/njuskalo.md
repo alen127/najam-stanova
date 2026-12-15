@@ -139,11 +139,11 @@ so a parser can map a label to the choice's `id`, such as `Lođa (Loggia)` to `l
 | --- | --- | ---: | --- | --- | --- |
 | Description | `expandable-text-1` | 18 | plain text, 143 to 1967 characters | text | no: `description` is empty in all 993 listings of the app's database |
 | Photos | gallery `mediaItem`s | 18 | 5 to 23 URLs | list of URLs, in order | no: one `mainImage` |
-| Rooms | "Broj soba:" | 18 | `Garsonijera`, `N-sobni`, `5+` | `Labels::rooms()`, 0 to 5 | rarely: a `roomCount` highlight in 56 of 993 listings of the app's database |
-| Floor | "Kat:" | 16 | `Suteren`, `Prizemlje`, `Visoko prizemlje`, `N.`, `Potkrovlje`, `Penthouse` | `Labels::floor()` | yes: `abstract` line |
+| Rooms | "Broj soba:" | 18 | `Garsonijera`, `N-sobni`, `5+` | `LabelParser::parseRooms()`, 0 to 5 | rarely: a `roomCount` highlight in 56 of 993 listings of the app's database |
+| Floor | "Kat:" | 16 | `Suteren`, `Prizemlje`, `Visoko prizemlje`, `N.`, `Potkrovlje`, `Penthouse` | `LabelParser::parseFloor()` | yes: `abstract` line |
 | Total floors | "Ukupni broj katova:" | 10 | integer text | int | no |
 | Levels of the flat | "Broj etaža:" | 18 | `Jednoetažni` (16), `Dvoetažni` (1), `Višeetažni` (1) | enum: one, two, more | no |
-| Area | "Stambena površina:" | 18 | `65 m²`, `61.23 m²` | float m² (`Labels::area()`) | yes: `livingArea` highlight |
+| Area | "Stambena površina:" | 18 | `65 m²`, `61.23 m²` | float m² (`LabelParser::parseArea()`) | yes: `livingArea` highlight |
 | Net area | "Netto površina:" | 5 | same | float m² | no |
 | Rent | "Iznos mjesečnog najma:" | 18 | `2200 EUR`; `price-display-element.primary` has `2.200 €` | int EUR | yes: `price` |
 | Deposit | "Troškovi:" "Iznos pologa:" | 8 | `N EUR` | int EUR. No sample says it in months, so a "months of rent" value is derived: deposit / rent | no |
@@ -208,7 +208,7 @@ value was normalized as in the table above:
 | Seller type (`userType` and the contact's `isAdOwnerResidentialSeller` against the list's) | 18 | 0 | 0 |
 | First publication | 0 | 0 | 18: the detail has the renewal |
 
-The one different room count came from the title: the app's `Labels::roomsInTitle()` read 2, and the detail
+The one different room count came from the title: the app's `LabelParser::parseRoomsInTitle()` read 2, and the detail
 says `1-sobni`. In the app's database, 513 of 993 Njuškalo listings have no rooms, because the list rarely has
 `roomCount` and the title has no room word. The detail has "Broj soba:" in all 18 samples.
 

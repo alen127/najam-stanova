@@ -42,7 +42,7 @@ signatures win, and only the additions here are new.
 - Descriptions are stored as the site has them. The instance is private (the README: "Služi meni i
   prijateljima"), and `docs/pravno.md` rules out a public display only. Structured personal fields (phone
   lists, seller names, user ids, street and house number) get no column, because nothing needs them.
-- Precedence is `App\Listing\Effective`, DQL constants, read by `ListingRepository::findView()` now and by the
+- Precedence is `App\Listing\EffectiveListingDql`, DQL constants, read by `ListingRepository::findView()` now and by the
   table later.
 
 ## 1. Data shapes
@@ -112,7 +112,7 @@ One row per listing at most. No inverse side on `Listing`: an inverse one-to-one
 | `listing_id` | FK `listing_detail_listing` → `listing`, NOT NULL, UNIQUE | owning side of the one-to-one |
 | `response_id` | FK `listing_detail_response` → `fetch_response`, NOT NULL | the response that the columns describe. Its `fetched_at` is the time of the detail |
 | `rooms` | DOUBLE NULL | `ListingData` scale |
-| `floor`, `floor_to` | DOUBLE NULL | `Labels::FLOORS` scale, both or none |
+| `floor`, `floor_to` | DOUBLE NULL | `LabelParser::NAMED_FLOORS` scale, both or none |
 | `lat`, `lon` | DOUBLE NULL | both or none |
 | `location_precision` | VARCHAR(16) NULL | `LocationPrecision` |
 | `published_at` | DATETIME NULL | first publication |
@@ -138,7 +138,7 @@ Both foreign keys have a name: `SchemaTest::testEveryForeignKeyHasAName()` fails
 `observe()` uses `FetchResponse::isBefore()`, as `Listing::observe()` does. Applying a response twice is the same
 as applying it once, and the order of parsing does not matter (`prototype/effective/ReplayTest.php`, variant C).
 
-The typed columns are the seven that `Effective` reads. Every other fact of the flat is in `attributes`, as the
+The typed columns are the seven that `EffectiveListingDql` reads. Every other fact of the flat is in `attributes`, as the
 site's own Croatian label and text. They are shown, never filtered or sorted. A fact gets a typed column when a
 filter or a sort needs it ("Rationale").
 
@@ -146,13 +146,13 @@ filter or a sort needs it ("Rationale").
 
 A detail fills a typed column only where it is the better source than the list. The detail is read once, and the
 list is read again every hour while the ad stays on the newest pages. So where the two agree, the column stays
-null and `Effective` keeps the fresher list value.
+null and `EffectiveListingDql` keeps the fresher list value.
 
 | Column | Index (detail request) | Njuškalo (detail request) | Oglasnik (list response) |
 |---|---|---|---|
 | `description` | `ad.description` | `text-display-element` `expandable-text-1`, its `label` | `ad.description`, with a `$<id>` reference resolved to its T-row |
 | `photos` | `ad.images[]` below `/oglasi/api/image/direct/` | the gallery's `mediaItem.href`, in the order of `mediaItems` | `ad.media[].fullscreen` |
-| `rooms` | null: `numberOfRooms` equals the list on 38 of 38 | "Broj soba:" through `Labels::rooms()`: the list is empty on 13 of 18 and a title guess on the rest | null: the list column is this same parameter |
+| `rooms` | null: `numberOfRooms` equals the list on 38 of 38 | "Broj soba:" through `LabelParser::parseRooms()`: the list is empty on 13 of 18 and a title guess on the rest | null: the list column is this same parameter |
 | `floor`, `floor_to` | `flatFloorPosition`: 31 → -1, 1 → 0, 2 → 0.5, 3..27 → n - 2, 28 → 100, 29 → 100.5, 30 → 101 (the list has no floor) | null: "Kat:" equals the list's `abstract` floor on 16 of 18, and both are empty on the other 2 (`docs/sources/njuskalo.md`) | null: as rooms |
 | `lat`, `lon`, `location_precision` | null: the list has the same point on 31 of 31 | `map-action.currentClassified`: `coordinates`, and `isApproximateLocationOnMap` for the precision; outside Croatia → none | null: the site has no point of the flat |
 | `published_at` | `ad.postedTime` | null. "Oglas objavljen:" is the renewal and must not be written | null: no field has it |
@@ -615,7 +615,7 @@ on deploy fills `listing_detail` for every Oglasnik listing in the kept list pag
 gets a fourth argument, `?string $detailOf = null`, passed to the `FetchResponse` it creates.
 `ResponseArchive::purge()` does not change: a detail body is a response body, so it goes after 30 days.
 
-## 5. Precedence: `App\Listing\Effective` (new)
+## 5. Precedence: `App\Listing\EffectiveListingDql` (new)
 
 ```php
 /**
@@ -627,7 +627,7 @@ gets a fourth argument, `?string $detailOf = null`, passed to the `FetchResponse
  * ":param + 0", never with ":param": "rooms = 2" matches nothing otherwise (prototype/effective/README.md).
  * An expression has no Doctrine type either: a date comes back as text and an enum as its value.
  */
-final class Effective
+final class EffectiveListingDql
 {
     public const string ROOMS = 'COALESCE(d.rooms, l.rooms)';
     public const string FLOOR = 'CASE WHEN d.floor IS NOT NULL THEN d.floor ELSE l.floor END';
@@ -644,7 +644,7 @@ and an Index point too.
 
 ```php
 // App\Listing\ListingView (new)
-/** What the page of one listing gets: the list's row, the detail's row when there is one, the values of Effective, and the price history. */
+/** What the page of one listing gets: the list's row, the detail's row when there is one, the values of EffectiveListingDql, and the price history. */
 final readonly class ListingView
 {
     /** @param list<PricePoint> $prices oldest first, as PricePoint::sortKey() orders them */
@@ -697,7 +697,7 @@ public function show(ListingRepository $repository, Source $source, string $exte
 The address uses the site and the site's id, the unique key of `listing`. It stays the same after the
 projections are rebuilt, and `listing.id` does not.
 
-`App\Twig\ListingFormat` gets `#[AsTwigFilter('source_label')] public function source(Source $source): string`:
+`App\Twig\LabelExtension` gets `#[AsTwigFilter('source_label')] public function sourceLabel(Source $source): string`:
 Oglasnik, Index oglasi, Njuškalo. The row's inline map moves into it, so the row and the page share one map.
 
 `templates/components/ListingRow.html.twig`: the title links to
@@ -752,7 +752,7 @@ structured personal fields are replaced by made-up values that the tests look fo
 |---|---|---|
 | 1. `DetailData`, `ListingData::checkFlat()`, `ParsedPage::$details`, `ListingDetail`, `ListingStore`, the migration's `listing_detail` | `DetailDataTest`: a half floor range or a point outside Croatia throws. `ResponseParserTest` with `JsonAdapter` giving details: one page creates a listing and its detail (the lookup of items and details together); a detail response with no item finds a listing created by an earlier response; twice is once; two responses in both orders leave the later one's values; a detail of an unknown listing is a line in `parse_error` and no row. `SchemaTest` stays green, with every foreign key named | On a copy of the live database: migrate, `doctrine:schema:validate`, `doctrine:migrations:diff` reports no change, row counts kept, `PRAGMA foreign_key_check` empty |
 | 2. Oglasnik fills details | `OglasnikAdapterTest` on the saved page: a description behind a `$<id>` reference, all photos, `re_flat_extra` as one attribute with several values; no attribute labelled "Broj soba", "Površina" or "Kat"; no value `[object Object]`, `1` (a CHECKBOX) or `,none`; no `parameter_4` or `parameter_5`; the made-up `phones[]` numbers, user name and street of the fixture are in no attribute label or value | `docker compose exec app bin/console app:responses:parse --all`, then `SELECT COUNT(*) FROM listing_detail d JOIN listing l ...` equals the Oglasnik listings in kept pages, and `SELECT COUNT(*) FROM listing WHERE first_response_id IS NOT NULL` is 0. No request is sent |
-| 3. `Effective`, `findView()`, `findForListing()`, route, template, `source_label`, row link | `ListingRepositoryTest`: detail rooms win; a floor comes whole from one side; the list's point when the detail has none; the earlier publication; the scalars are `float`, `LocationPrecision`, `DateTimeImmutable`; the prices come oldest first with the site's own earlier price before ours. `ListingControllerTest`: the row links to `/oglas/<source>/<id>` and shows the site's label; the page shows description, attributes, photos, the effective rooms and the price history; a listing without a detail shows the notice; an unknown id or site is 404 | Open an Oglasnik listing from `/` in the browser |
+| 3. `EffectiveListingDql`, `findView()`, `findForListing()`, route, template, `source_label`, row link | `ListingRepositoryTest`: detail rooms win; a floor comes whole from one side; the list's point when the detail has none; the earlier publication; the scalars are `float`, `LocationPrecision`, `DateTimeImmutable`; the prices come oldest first with the site's own earlier price before ours. `ListingControllerTest`: the row links to `/oglas/<source>/<id>` and shows the site's label; the page shows description, attributes, photos, the effective rooms and the price history; a listing without a detail shows the notice; an unknown id or site is 404 | Open an Oglasnik listing from `/` in the browser |
 | 4. `detail_of`, `first_response_id`, `detail_claim`, `FetchMode::Detail`, `cappedInARow()` by mode, `DetailAdapterInterface`, `Deadline`, the `ResponseParser` branch, `DetailFetcher`, the queue, `app:fetch:details` | **Boundary** (`v2-QueueTest.php` holds the first three): a listing first seen in the boundary response and one first seen in a later response of the same second: only the later one is queued; a listing with `first_response_id` null is never queued, also after `app:responses:parse --all`; a place whose first run is Blocked has no boundary and sends 0 requests, its next run sets the watermark and its listings are held, and the listings of the run after are queued; all of this with no detail run in between; a Blocked run of the site within the hour makes the detail run send 0 requests and write no run row, and after the hour the listings first seen during it are queued. **Claims and requests**, with `MockHttpClient` counting every request, token and redirect included, as `FetchCommandTest` does: a listing first seen after the boundary gets 1 request, a claim, a response with `detail_of` and a detail row; the next run sends 0, also after a parser failure, a block, a network error from `MockResponse`, an archive that fails to store (a trigger on `fetch_response`, as in the review's test) and a second redirect; a cold Njuškalo token adds exactly 1 request for the run; an Index 202 adds exactly 1; a listing claimed by another place of the site is not asked again; `claim()` twice gives true, then false. **Unknown answers**: a Njuškalo JSON 404, a Njuškalo 200 with an unknown `state` and an Index 500 turbo-stream are archived with `parse_error`, end the run `Failed`, and the next queued listing gets no request in that run; an Index 403 or 429 with a turbo-stream body is `Blocked`. **Deadline**: an `--until` under 120 s away sends 0 requests, takes no claim and ends `capped`; with a stub limiter that waits 29 s on a `MockClock` (`v2-DeadlineTest.php`), a deadline 1 s away sends nothing, a deadline 80 s away sends the cold token and not the detail, a deadline 120 s away sends both, and the clock never passes the deadline; `max_duration` of each request is the time left. **Mode**: a capped detail run does not raise `pagesFor()`, and a detail run that caught up does not end a chain of capped list runs. Oglasnik writes no detail run | The migration on a copy of the live database, as in unit 1 |
 | 5. `IndexAdapter` detail | `IndexAdapterTest` on fixtures from `prototype/out/details/index/`: `fetchDetail()` requests `https://www.index.hr/oglasi/nekretnine/najam-stanova/oglas/<slug>/<code>.data` (one `/oglasi`); 200 (floor from `flatFloorPosition`, `postedTime`, attributes with matched option titles: "Fiksna cijena: Ne", "Agencijska provizija: Ne naplaćuje se", a `ValueOnly` group with only its `true` fields, "Godina izgradnje" from `yearBuilt`; no rooms, area, floor or `numberOfFloors` attribute); 404 `adNotFound` (`gone/7727451.data`) → gone, not `SourceBlockedException`; 202 → null; an HTML page → `SourceBlockedException`; another listing's code → throws; the made-up `seller.username` is in no attribute | Alen runs `app:fetch:details index zagreb --limit=2` after a list run that brought a new listing: at most 2 requests, 6 s apart in `fetched_at`, `caught_up`, the page shows the detail |
 | 6. `NjuskaloAdapter` detail | `NjuskaloAdapterTest` on fixtures from `prototype/out/details/njuskalo/`: rooms, point and precision; floor and `published_at` null; the second "Grijanje:" gives (Broj kupaonica s WC-om, 1) and no "Grijanje" attribute holds a bathroom line; "Troškovi:" gives (Iznos pologa, 850 EUR); no "Ulica", "Šifra oglasa", "Kat" or "Broj soba" attribute; "Dostupno od: 01.12.2026." stays; `inactive` → gone with its data; a captcha body → `SourceBlockedException`; the made-up street and contact name of the fixture are in no attribute | In the app's container (the home IP of the worker): `app:fetch:details njuskalo zagreb --limit=2` twice as above: HTTP 200, 30 s apart, then the next hourly list run is not blocked |
@@ -814,7 +814,7 @@ before it in the batch, and no batch waits for a detail run of the batch before.
 **Chosen shape:** a claim before every request, a queue derived from tables, a response-id boundary, the detail
 response marked by one column, and all details through one store path. Each fact has one owner: `detail_claim`
 says that a listing was asked for, `detail_of` says what a response is, `first_response_id` and the first
-watermark run say what is new, `Effective` says who wins, and the schedule's message order says that lists come
+watermark run say what is new, `EffectiveListingDql` says who wins, and the schedule's message order says that lists come
 first.
 
 **The response row as the record of the request (design v1).** The row exists only after the answer is stored,

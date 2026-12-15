@@ -17,7 +17,7 @@ final readonly class ListingData
      *                                              from broad to narrow. Empty: the site names nothing narrower.
      * @param ?int                $previousPriceEur a price before the current one, when the site itself reports it
      * @param ?float              $rooms            0 is a studio, 5 means five or more
-     * @param ?float              $floor            the lowest floor it can be, on the scale of Labels::FLOORS
+     * @param ?float              $floor            the lowest floor it can be, on the scale of LabelParser::NAMED_FLOORS
      * @param ?\DateTimeImmutable $publishedAt      first publication on the site, when the list gives it
      * @param \DateTimeImmutable  $bumpedAt         the time the site sorts "newest" by: the last renewal, or the publication
      * @param bool                $promoted         shown out of order because the seller paid; never ends the paging

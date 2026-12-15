@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Source;
 
-final class Labels
+final class LabelParser
 {
     private const array ROOM_WORDS = [
         'garsonijer' => 0.0, 'garsonjer' => 0.0, 'studio' => 0.0,
@@ -16,7 +16,7 @@ final class Labels
      * A site's own label: "2-sobni", "1,5-sobni", "garsonijera", "5-sobni i više", "5+", and Njuškalo's
      * "Soba: 3-3.5" and "Soba: 4+". The number is a lower bound: of a range it is the lower end.
      */
-    public static function rooms(string $label): ?float
+    public static function parseRooms(string $label): ?float
     {
         $label = (string) preg_replace('/^soba:\s*/u', '', mb_strtolower(trim($label)));
 
@@ -28,7 +28,7 @@ final class Labels
     }
 
     /** Free text, for a list without a room count: "Dvosoban stan", "Najam, 3-soban stan", "moderan 3-sob. stan". */
-    public static function roomsInTitle(string $title): ?float
+    public static function parseRoomsInTitle(string $title): ?float
     {
         $title = mb_strtolower($title);
         foreach (self::ROOM_WORDS as $word => $rooms) {
@@ -44,7 +44,7 @@ final class Labels
     }
 
     /** "64.5", also with its unit: "64.5 m²". */
-    public static function area(string $text): ?float
+    public static function parseArea(string $text): ?float
     {
         $number = strtok($text, ' ');
 
@@ -55,7 +55,7 @@ final class Labels
      * The floors that have a name, on the scale of Listing::$floor. Numbered floors are 1 to 99.
      * The attics sit above every number, in the order of Njuškalo's own filter, so no label is left without a number.
      */
-    public const array FLOORS = [
+    public const array NAMED_FLOORS = [
         'suteren' => -1.0,
         'prizemlje' => 0.0,
         'visoko prizemlje' => 0.5,
@@ -70,7 +70,7 @@ final class Labels
      *
      * @return ?array{float, float} the lowest and the highest floor it can be
      */
-    public static function floor(string $text): ?array
+    public static function parseFloor(string $text): ?array
     {
         $text = mb_strtolower(trim($text));
         if (false !== $comma = strrpos($text, ', ')) {
@@ -78,7 +78,7 @@ final class Labels
         }
 
         return match (true) {
-            isset(self::FLOORS[$text]) => [self::FLOORS[$text], self::FLOORS[$text]],
+            isset(self::NAMED_FLOORS[$text]) => [self::NAMED_FLOORS[$text], self::NAMED_FLOORS[$text]],
             1 === preg_match('/^(\d{1,2})\. - (\d{1,2})\. kat$/u', $text, $m) => [(float) $m[1], (float) $m[2]],
             1 === preg_match('/^(\d{1,2})\.(?: kat)?$/u', $text, $m) => [(float) $m[1], (float) $m[1]],
             default => null,

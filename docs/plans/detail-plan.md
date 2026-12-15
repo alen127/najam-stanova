@@ -72,9 +72,9 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### U3 The page (review gate)
 
-- [x] **Depends on:** U1. **Files:** `src/Listing/Effective.php`, `src/Listing/ListingView.php`,
+- [x] **Depends on:** U1. **Files:** `src/Listing/EffectiveListingDql.php`, `src/Listing/ListingView.php`,
   `src/Repository/ListingRepository.php` (`findView()`), `src/Repository/PricePointRepository.php`
-  (`findForListing()`), `src/Controller/ListingController.php`, `src/Twig/ListingFormat.php` (`source_label`),
+  (`findForListing()`), `src/Controller/ListingController.php`, `src/Twig/LabelExtension.php` (`source_label`),
   `templates/listing/show.html.twig`, `templates/components/ListingRow.html.twig`, their tests.
 - [x] **Change:** design sections 5 and 6. A plain template: its look comes later.
 - [x] **Result:** a click on a row opens `/oglas/<site>/<id>` with the title, price and its history, rooms,

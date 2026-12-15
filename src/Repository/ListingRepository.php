@@ -11,7 +11,7 @@ use App\Entity\Listing;
 use App\Entity\ListingDetail;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
-use App\Listing\Effective;
+use App\Listing\EffectiveListingDql;
 use App\Listing\ListingSort;
 use App\Listing\ListingView;
 use App\Listing\SortDirection;
@@ -122,13 +122,13 @@ final class ListingRepository extends ServiceEntityRepository
             ->leftJoin(ListingDetail::class, 'd', 'WITH', 'd.listing = l')
             ->addSelect(
                 'p',
-                Effective::ROOMS.' AS rooms',
-                Effective::FLOOR.' AS floor',
-                Effective::FLOOR_TO.' AS floorTo',
-                Effective::LAT.' AS lat',
-                Effective::LON.' AS lon',
-                Effective::LOCATION_PRECISION.' AS locationPrecision',
-                Effective::PUBLISHED_AT.' AS publishedAt',
+                EffectiveListingDql::ROOMS.' AS rooms',
+                EffectiveListingDql::FLOOR.' AS floor',
+                EffectiveListingDql::FLOOR_TO.' AS floorTo',
+                EffectiveListingDql::LAT.' AS lat',
+                EffectiveListingDql::LON.' AS lon',
+                EffectiveListingDql::LOCATION_PRECISION.' AS locationPrecision',
+                EffectiveListingDql::PUBLISHED_AT.' AS publishedAt',
             )
             ->where('l.source = :source')
             ->andWhere('l.externalId = :externalId')

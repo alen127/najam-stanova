@@ -64,7 +64,7 @@ class Listing
     #[ORM\Column(nullable: true)]
     public private(set) ?float $rooms;
 
-    /** The lowest floor it can be, on the scale of Labels::FLOORS. */
+    /** The lowest floor it can be, on the scale of LabelParser::NAMED_FLOORS. */
     #[ORM\Column(nullable: true)]
     public private(set) ?float $floor;
 
