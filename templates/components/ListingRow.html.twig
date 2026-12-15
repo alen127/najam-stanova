@@ -1,18 +1,18 @@
 {% props listing %}
-<tr>
+<tr class="listing">
     <td class="photo">
         {% if listing.photoUrl %}
-            <img src="{{ listing.photoUrl }}" alt="" width="120" height="90" loading="lazy" referrerpolicy="no-referrer">
+            <img data-controller="photo" data-action="error->photo#hide" src="{{ listing.photoUrl }}" alt="" width="120" height="90" loading="lazy" referrerpolicy="no-referrer">
         {% endif %}
     </td>
     <td class="title"><a href="{{ path('listing', {source: listing.source.value, externalId: listing.externalId}) }}">{{ listing.title }}</a></td>
-    <td class="num">{{ listing.priceEur is null ? '' : listing.priceEur|number_format ~ ' €' }}</td>
-    <td class="num">{{ listing.areaM2 is null ? '' : listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) ~ ' m²' }}</td>
-    <td class="num">{{ listing.priceEur is null or listing.areaM2 is null ? '' : (listing.priceEur / listing.areaM2)|number_format(1) }}</td>
-    <td class="num">{{ listing.rooms is null ? '' : listing.rooms|rooms_label }}</td>
-    <td class="nowrap">{{ listing.floor is null or listing.floorTo is null ? '' : listing.floor|floor_label(listing.floorTo) }}</td>
-    <td>{{ listing.place.parent ? listing.place.name }}</td>
-    <td>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</td>
-    <td>{{ listing.source|source_label }}</td>
-    <td class="muted nowrap">{{ listing.firstSeenAt|date('j. n. Y. H:i') }}</td>
+    <td class="price"{% if listing.priceDropped %} title="Prijašnja cijena: {{ listing.previousPriceEur|number_format }} €"{% endif %}>{{ listing.priceEur is null ? '' : listing.priceEur|number_format ~ ' €' }}</td>
+    <td class="area">{{ listing.areaM2 is null ? '' : listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) ~ ' m²' }}</td>
+    <td class="rate">{{ listing.priceEur is null or not listing.areaM2 ? '' : (listing.priceEur / listing.areaM2)|number_format(1) }}</td>
+    <td class="rooms{{ listing.rooms is same as(0.0) ? ' studio' }}">{{ listing.rooms is null ? '' : listing.rooms|rooms_label }}</td>
+    <td class="floor">{{ listing.floor is null or listing.floorTo is null ? '' : listing.floor|floor_label(listing.floorTo) }}</td>
+    <td class="place">{{ listing.place.name }}</td>
+    <td class="seller">{{ listing.privateSeller ? 'privatni' : 'agencija' }}</td>
+    <td class="source {{ listing.source.value }}">{{ listing.source|source_label }}</td>
+    <td class="seen">{{ listing.firstSeenAt|date('j. n. Y.') }} <span>{{ listing.firstSeenAt|date('H:i') }}</span></td>
 </tr>

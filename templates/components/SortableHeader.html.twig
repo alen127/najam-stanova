@@ -1,7 +1,6 @@
-{% props label, column, sort, dir, numeric = true %}
+{% props label, column, sort, dir %}
 {% set active = column == sort %}
 {% set next = active ? dir.reverse : column.defaultDirection %}
-<th{% if numeric %} class="num"{% endif %}{% if active %} aria-sort="{{ dir.value == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
-    <a href="{{ path('listings', {sort: column.value, dir: next.value}) }}">{{ label }}</a>
-    {%- if active %} {{ dir.value == 'asc' ? '▲' : '▼' }}{% endif %}
+<th{% if active %} aria-sort="{{ dir.value == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
+    <a href="{{ path('listings', {sort: column.value, dir: next.value}) }}">{{ label }}{% if active %} <span>{{ dir.value == 'asc' ? '▲' : '▼' }}</span>{% else %}<span aria-hidden="true">⇅</span>{% endif %}</a>
 </th>

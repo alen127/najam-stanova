@@ -5,114 +5,120 @@
 {% block body %}
     {% set listing = view.listing %}
     {% set detail = view.detail %}
-    <header>
-        <p><a href="{{ path('listings') }}">Svi oglasi</a></p>
-        <h1>{{ listing.title }}</h1>
-        <p><a href="{{ listing.url }}" rel="noreferrer">Otvori izvorni oglas ({{ listing.source|source_label }})</a></p>
-    </header>
-
-    <main>
+    {% set photos = detail.photos|default(listing.photoUrl ? [listing.photoUrl] : []) %}
+    <main class="detail">
+        <header class="back">
+            <a href="{{ path('listings') }}"><span aria-hidden="true"></span>Svi oglasi</a>
+        </header>
         {% if detail is null %}
             <p class="notice">Detalji ovog oglasa nisu dohvaćeni.</p>
         {% elseif detail.gone %}
             <p class="notice">Oglas više nije objavljen na izvoru (stanje od {{ detail.response.fetchedAt|date('j. n. Y. H:i') }}).</p>
         {% endif %}
 
-        <dl class="facts">
-            <dt>Cijena</dt>
-            <dd>{{ listing.priceEur is null ? 'nije navedena' : listing.priceEur|number_format ~ ' €' }}</dd>
-            {% if listing.priceDropped %}
-                <dt>Prijašnja cijena</dt>
-                <dd>{{ listing.previousPriceEur|number_format }} €</dd>
-            {% endif %}
-            {% if listing.areaM2 is not null %}
-                <dt>Površina</dt>
-                <dd>{{ listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) }} m²</dd>
-                {% if listing.priceEur is not null %}
-                    <dt>€/m²</dt>
-                    <dd>{{ (listing.priceEur / listing.areaM2)|number_format(1) }}</dd>
+        <div class="overview">
+            <section class="photos" aria-label="Slike"{% if photos|length > 1 %} data-controller="gallery"{% endif %}>
+                <div class="strip" data-gallery-target="strip" data-action="scroll->gallery#update">
+                    {% for photo in photos %}
+                        <a href="{{ photo }}" rel="noreferrer" aria-label="Otvori sliku {{ loop.index }}">
+                            <img src="{{ photo }}" alt="" loading="lazy" referrerpolicy="no-referrer" data-controller="photo" data-action="error->photo#hide">
+                        </a>
+                    {% endfor %}
+                </div>
+                <span class="unavailable" aria-hidden="true">Slika nije dostupna</span>
+                {% if photos|length > 1 %}
+                    <div class="controls" data-gallery-target="controls" hidden>
+                        <button aria-label="Prethodna slika" data-action="gallery#move" data-gallery-step-param="-1">‹</button>
+                        <span aria-live="polite"><span data-gallery-target="count">1</span> / {{ photos|length }}</span>
+                        <button aria-label="Sljedeća slika" data-action="gallery#move" data-gallery-step-param="1">›</button>
+                    </div>
                 {% endif %}
-            {% endif %}
-            {% if view.rooms is not null %}
-                <dt>Sobe</dt>
-                <dd>{{ view.rooms|rooms_label }}</dd>
-            {% endif %}
-            {% if view.floor is not null and view.floorTo is not null %}
-                <dt>Kat</dt>
-                <dd>{{ view.floor|floor_label(view.floorTo) }}</dd>
-            {% endif %}
-            {% if listing.place.parent %}
-                <dt>Kvart</dt>
-                <dd>{{ listing.place.name }}</dd>
-            {% endif %}
-            <dt>Oglašivač</dt>
-            <dd>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</dd>
-            <dt>Izvor</dt>
-            <dd>{{ listing.source|source_label }}</dd>
-            {% if view.lat is not null and view.lon is not null %}
-                <dt>Lokacija</dt>
-                <dd>
-                    {{ view.locationPrecision.value == 'exact' ? 'točna' : 'približna' }},
-                    <a href="https://www.openstreetmap.org/?mlat={{ view.lat }}&amp;mlon={{ view.lon }}#map=17/{{ view.lat }}/{{ view.lon }}" rel="noreferrer">{{ view.lat }}, {{ view.lon }}</a>
-                </dd>
-            {% endif %}
-            {% if view.publishedAt is not null %}
-                <dt>Objavljen</dt>
-                <dd>{{ view.publishedAt|date('j. n. Y. H:i') }}</dd>
-            {% endif %}
-            <dt>Obnovljen</dt>
-            <dd>{{ listing.bumpedAt|date('j. n. Y. H:i') }}</dd>
-            <dt>Prvi put viđen</dt>
-            <dd>{{ listing.firstSeenAt|date('j. n. Y. H:i') }}</dd>
-            <dt>Zadnji put viđen</dt>
-            <dd>{{ listing.lastSeenAt|date('j. n. Y. H:i') }}</dd>
-        </dl>
-
-        {% if view.prices|length > 1 %}
-            <section class="prices">
-                <h2>Povijest cijene</h2>
-                <table>
-                    {% for price in view.prices %}
-                        <tr>
-                            <td>{{ price.seenAt is null ? 'prije, prema izvoru' : price.seenAt|date('j. n. Y. H:i') }}</td>
-                            <td class="num">{{ price.priceEur|number_format }} €</td>
-                        </tr>
-                    {% endfor %}
-                </table>
             </section>
-        {% endif %}
-
-        {% if detail is not null and detail.attributes is not empty %}
-            <section class="attributes">
-                <h2>Podaci s oglasa</h2>
-                <dl>
-                    {% for attribute in detail.attributes %}
-                        <dt>{{ attribute.label }}</dt>
-                        <dd>{{ attribute.values|join(', ') }}</dd>
-                    {% endfor %}
+            <div class="summary">
+                <h1>{{ listing.title }}</h1>
+                <dl class="facts">
+                    <div class="rent"><dt>Cijena</dt><dd>{{ listing.priceEur is null ? 'nije navedena' : listing.priceEur|number_format ~ ' €' }}</dd></div>
+                    {% if listing.priceDropped %}
+                        <div class="old"><dt>Prijašnja cijena</dt><dd>{{ listing.previousPriceEur|number_format }} €</dd></div>
+                    {% endif %}
+                    {% if listing.areaM2 %}
+                        <div class="metric"><dt>Površina</dt><dd>{{ listing.areaM2|number_format(listing.areaM2 == listing.areaM2|round ? 0 : 1) }} m²</dd></div>
+                        {% if listing.priceEur is not null %}
+                            <div class="unit"><dt>€/m²</dt><dd>{{ (listing.priceEur / listing.areaM2)|number_format(1) }}</dd></div>
+                        {% endif %}
+                    {% endif %}
+                    {% if view.rooms is not null %}
+                        <div class="metric"><dt>Sobe</dt><dd>{{ view.rooms|rooms_label }}</dd></div>
+                    {% endif %}
+                    {% if view.floor is not null and view.floorTo is not null %}
+                        <div class="metric"><dt>Kat</dt><dd>{{ view.floor|floor_label(view.floorTo) }}</dd></div>
+                    {% endif %}
+                    <div class="district"><dt>Kvart</dt><dd>{{ listing.place.name }}</dd></div>
+                    <div class="agent"><dt>Oglašivač</dt><dd>{{ listing.privateSeller ? 'privatni' : 'agencija' }}</dd></div>
+                    <div class="site"><dt>Izvor</dt><dd>{{ listing.source|source_label }}</dd></div>
                 </dl>
-            </section>
-        {% endif %}
+                <a class="original" href="{{ listing.url }}" rel="noreferrer">Otvori izvorni oglas ({{ listing.source|source_label }})<span aria-hidden="true"></span></a>
+            </div>
+        </div>
 
-        {% if detail is not null and detail.description is not null %}
-            <section class="description">
-                <h2>Opis</h2>
-                <p>{{ detail.description|nl2br }}</p>
-            </section>
-        {% endif %}
-
-        {% set photos = detail is null ? (listing.photoUrl ? [listing.photoUrl] : []) : detail.photos %}
-        {% if photos is not empty %}
-            <section class="photos">
-                <h2>Slike</h2>
-                {% for photo in photos %}
-                    <a href="{{ photo }}" rel="noreferrer"><img src="{{ photo }}" alt="" width="320" loading="lazy" referrerpolicy="no-referrer"></a>
-                {% endfor %}
-            </section>
-        {% endif %}
-
-        {% if detail is not null %}
-            <p class="muted">Detalji dohvaćeni {{ detail.response.fetchedAt|date('j. n. Y. H:i') }}.</p>
-        {% endif %}
+        <div class="more">
+            <aside>
+                {% if view.prices|length > 1 %}
+                    <section class="prices">
+                        <h2>Povijest cijene</h2>
+                        <table>
+                            {% for price in view.prices %}
+                                <tr>
+                                    <td>{{ price.seenAt is null ? 'prije, prema izvoru' : price.seenAt|date('j. n. Y. H:i') }}</td>
+                                    <td class="num">{{ price.priceEur|number_format }} €</td>
+                                </tr>
+                            {% endfor %}
+                        </table>
+                    </section>
+                {% endif %}
+                <h2>O oglasu</h2>
+                <dl>
+                    {% if view.lat is not null and view.lon is not null %}
+                        <dt>Lokacija</dt>
+                        <dd>
+                            {{ view.locationPrecision.value == 'exact' ? 'točna' : 'približna' }},
+                            <a href="https://www.openstreetmap.org/?mlat={{ view.lat }}&amp;mlon={{ view.lon }}#map=17/{{ view.lat }}/{{ view.lon }}" rel="noreferrer">{{ view.lat }}, {{ view.lon }}</a>
+                        </dd>
+                    {% endif %}
+                    {% if view.publishedAt is not null %}
+                        <dt>Objavljen</dt>
+                        <dd>{{ view.publishedAt|date('j. n. Y. H:i') }}</dd>
+                    {% endif %}
+                    <dt>Obnovljen</dt>
+                    <dd>{{ listing.bumpedAt|date('j. n. Y. H:i') }}</dd>
+                    <dt>Prvi put viđen</dt>
+                    <dd>{{ listing.firstSeenAt|date('j. n. Y. H:i') }}</dd>
+                    <dt>Zadnji put viđen</dt>
+                    <dd>{{ listing.lastSeenAt|date('j. n. Y. H:i') }}</dd>
+                </dl>
+                {% if detail is not null %}
+                    <p class="muted">Detalji dohvaćeni {{ detail.response.fetchedAt|date('j. n. Y. H:i') }}.</p>
+                {% endif %}
+            </aside>
+            <div>
+                {% if detail is not null and detail.description is not null %}
+                    <section class="description">
+                        <h2>Opis</h2>
+                        <p>{{ detail.description|nl2br }}</p>
+                    </section>
+                {% endif %}
+                {% if detail is not null and detail.attributes is not empty %}
+                    <section class="attributes">
+                        <h2>Podaci s oglasa</h2>
+                        <dl>
+                            {% for attribute in detail.attributes %}
+                                <dt>{{ attribute.label }}</dt>
+                                <dd>{{ attribute.values|join(', ') }}</dd>
+                            {% endfor %}
+                        </dl>
+                    </section>
+                {% endif %}
+            </div>
+        </div>
     </main>
 {% endblock %}

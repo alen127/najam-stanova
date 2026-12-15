@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <path fill="#d5e6ff" d="M0 0h120v90H0z"/>
+  <path stroke="#b3cef3" stroke-width="2" d="M0 5h120M0 18h120M0 31h120M0 44h120M0 57h120M0 70h120M0 83h120"/>
+  <path fill="#6188c6" d="M28 17h69v58H28z"/>
+  <path fill="#93b9ec" stroke="white" stroke-width="5" d="M27 16h66v54H27z"/>
+  <path fill="#45619a" d="M30 19h60v25L30 65z"/>
+  <path fill="white" d="M58 16h4v53h-4zM30 25q7 25 14 29l-4 14H30zm60 0Q82 50 76 54l3 14h11z"/>
+  <path fill="#ffc15a" d="M26 9h68l10 16H16z"/>
+  <path fill="#fff6e3" d="M34 9h9l-3 16H28zm22 0h8l2 16H54zm21 0h9l6 16H80z"/>
+  <path fill="#da834e" d="M16 25h88v5H16z"/>
+  <path fill="#fff" d="M17 67h86v6H17z"/>
+  <path fill="#186e6f" d="M72 60q-18-19 1-7-2-22 5-1 16-14 3 8zm-37 0q-14-20 1-7 5-17 5 1 11-11 6 6z"/>
+  <path fill="#f58964" d="M28 57h23l-2 10H30zm39 0h20l-2 10H69z"/>
+  <path fill="none" stroke="#39588a" stroke-width="2" d="M12 61h96M14 78h92M17 61v17m10-17v17m11-17v17m11-17v17m11-17v17m11-17v17m11-17v17m11-17v17m10-17v17"/>
+</svg>

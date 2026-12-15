@@ -1,19 +1,19 @@
 {% props listings, sort, dir %}
 {% set columns = enum('App\\Listing\\ListingSort') %}
-<table {{ attributes }}>
+<table {{ attributes.defaults({class: 'listings'}) }}>
     <thead>
         <tr>
-            <th>Slika</th>
-            <th>Oglas</th>
+            <th class="concealed">Slika</th>
+            <th class="property">Kvart i oglas</th>
             <twig:SortableHeader label="Cijena" :column="columns.Price" :sort="sort" :dir="dir" />
             <twig:SortableHeader label="Površina" :column="columns.Area" :sort="sort" :dir="dir" />
             <twig:SortableHeader label="€/m²" :column="columns.PricePerM2" :sort="sort" :dir="dir" />
             <twig:SortableHeader label="Sobe" :column="columns.Rooms" :sort="sort" :dir="dir" />
-            <twig:SortableHeader label="Kat" :column="columns.Floor" :sort="sort" :dir="dir" :numeric="false" />
-            <th>Kvart</th>
-            <th>Oglašivač</th>
-            <th>Izvor</th>
-            <twig:SortableHeader label="Prvi put viđen" :column="columns.FirstSeen" :sort="sort" :dir="dir" :numeric="false" />
+            <twig:SortableHeader label="Kat" :column="columns.Floor" :sort="sort" :dir="dir" />
+            <th class="concealed">Kvart</th>
+            <th class="concealed">Oglašivač</th>
+            <th class="origin">Izvor</th>
+            <twig:SortableHeader label="Prvi put viđen" :column="columns.FirstSeen" :sort="sort" :dir="dir" />
         </tr>
     </thead>
     <tbody>

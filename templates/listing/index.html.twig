@@ -3,22 +3,23 @@
 {% block title %}Najam stanova u Zagrebu{% endblock %}
 
 {% block body %}
-    <header>
-        <h1>Najam stanova u Zagrebu</h1>
-        <p>{{ total|number_format }} {{ total % 10 == 1 and total % 100 != 11 ? 'oglas' : 'oglasa' }}</p>
-    </header>
+    <main>
+        <header class="masthead">
+            <h1>Najam stanova u Zagrebu</h1>
+            <p>{{ total|number_format }} {{ total % 10 == 1 and total % 100 != 11 ? 'oglas' : 'oglasa' }}</p>
+        </header>
+        {% if listings is empty %}
+            <p class="notice">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik zagreb</code>.</p>
+        {% else %}
+            <twig:ListingTable :listings="listings" :sort="sort" :dir="dir" />
+        {% endif %}
 
-    {% if listings is empty %}
-        <p class="empty">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik zagreb</code>.</p>
-    {% else %}
-        <twig:ListingTable :listings="listings" :sort="sort" :dir="dir" />
-    {% endif %}
-
-    {% if pages > 1 %}
-        <nav>
-            {% if page > 1 %}<a href="{{ path('listings', app.request.query.all|merge({page: page - 1})) }}">Prethodna stranica</a>{% endif %}
-            <span class="muted">Stranica {{ page }} od {{ pages }}</span>
-            {% if page < pages %}<a href="{{ path('listings', app.request.query.all|merge({page: page + 1})) }}">Sljedeća stranica</a>{% endif %}
-        </nav>
-    {% endif %}
+        {% if pages > 1 %}
+            <nav class="pages">
+                <a aria-label="Prethodna stranica"{% if page > 1 %} href="{{ path('listings', app.request.query.all|merge({page: page - 1})) }}"{% else %} aria-disabled="true"{% endif %}>‹</a>
+                <span>Stranica {{ page }} od {{ pages }}</span>
+                <a aria-label="Sljedeća stranica"{% if page < pages %} href="{{ path('listings', app.request.query.all|merge({page: page + 1})) }}"{% else %} aria-disabled="true"{% endif %}>›</a>
+            </nav>
+        {% endif %}
+    </main>
 {% endblock %}

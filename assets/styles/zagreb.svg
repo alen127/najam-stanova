@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 126" fill="none">
+  <defs>
+    <path id="spire" d="M0 105V60l3-9 2 3 6-49 6 49 2-3 3 9v45z" fill="#b1cdff"/>
+    <g id="tower"><use href="#spire"/><path d="M11 5v-5m-8 63h16M8 80V70l3-4 3 4v10M11 36v20"/></g>
+    <g id="house" fill="white"><path d="M0 108V73h54v35M-2 73l11-15h36l11 15z"/><path d="M8 80v8m10-8v8m18-8v8m10-8v8m-38 6v8m10-8v8m18-8v8m10-8v8" stroke-width="4"/><path d="M24 108V90q3-6 6 0v18"/></g>
+    <g id="tree"><path d="M0 99c-17 0-13-31 0-39 13 8 17 39 0 39z" fill="#8ab5ff"/><path d="M0 108V79m0 12 5-6"/></g>
+    <g id="tram"><rect width="66" height="25" rx="5" fill="#174bce"/><path d="M4 5h58v10H4z" fill="white"/><path d="M12 5v11m10-11v11M33 5v11M44 5v11M54 5v11"/><path d="M1 19h64" stroke="#ffcb52"/><circle cx="11" cy="26" r="3" fill="#174bce"/><circle cx="55" cy="26" r="3" fill="#174bce"/></g>
+  </defs>
+  <circle cx="330" cy="56" r="40" fill="#ffcb52"/>
+  <path d="M5 108Q65 78 122 67T236 46Q263 36 306 52T402 62T531 108" fill="#d5e6ff"/>
+  <g stroke="#174bce" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M64 52h60m-54 0q1-9 11-7c5-14 25-11 26 1q8-2 10 6M383 32h42m-35 0c2-9 12-10 16-4q7-3 11 4" fill="white" stroke="#86aff7"/>
+    <path d="M143 29q5-1 8 4 2-5 8-5m15-11q4-1 7 3 3-5 8-5m178 39q6-1 8 4 2-6 9-6"/>
+    <path d="M206 106V67l28-28 32 28v39" fill="white"/><use href="#tower" x="197"/><use href="#tower" x="249"/>
+    <circle cx="234" cy="65" r="7" fill="#ffcb52"/><path d="M227 104V85l7-9 7 9v19"/>
+    <use href="#house" x="143"/><use href="#house" x="264"/>
+    <path d="M83 108V70L104 50l22 20v38M80 70h48l-23-23z" fill="white"/><circle cx="104" cy="61" r="3"/>
+    <path d="M90 78h28m-26 7v14m8-14v14m8-14v14m8-14v14" stroke-width="3"/>
+    <path d="M367 108V68h78v40m-81-40 12-15h55l17 15z" fill="#b1cdff"/><path d="M377 76v7m10-7v7m10-7v7m10-7v7m10-7v7m10-7v7" stroke-width="4"/>
+    <path d="M330 108V61h28v47M328 61l16-25 16 25z" fill="white"/><path d="M344 36V23m-4 5h8"/><circle cx="344" cy="71" r="6" fill="white"/><path d="M344 68v4h3"/>
+    <use href="#tree" x="59"/><use href="#tree" x="134"/><use href="#tree" x="320"/><use href="#house" x="437"/><use href="#tree" x="496"/>
+    <path d="M11 108h516M52 114h421M147 120h74m42 0h117M157 66v42m258-42v42M144 69h283m-144 0-9 6 13 5 9-5z"/>
+    <use href="#tram" x="183" y="79"/><use href="#tram" x="252" y="79"/><use href="#tram" x="321" y="79"/>
+  </g>
+</svg>
