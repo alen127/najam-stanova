@@ -125,6 +125,40 @@ final class ListingControllerTest extends WebTestCase
         self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
     }
 
+    public function testPagesOfAHundredKeepTheOrderAcrossThePageAndCountEveryListingOfTheCity(): void
+    {
+        $this->client->request('GET', '/split');
+        self::assertSelectorTextSame('.masthead > p', '1 oglas');
+        self::assertSelectorNotExists('.pages');
+        $this->client->request('GET', '/');
+        self::assertSelectorTextSame('.masthead > p', '3 oglasa');
+
+        ListingFactory::createMany(99, fn (int $i): array => ['place' => $this->split, 'data' => ListingDataFactory::new(['title' => "Stan $i", 'priceEur' => 300 + $i])]);
+        $this->listing($this->split, FetchResponseFactory::createOne(), ['title' => 'Stan bez cijene', 'priceEur' => null]);
+
+        $crawler = $this->client->request('GET', '/split?sort=price');
+        self::assertSelectorTextSame('.masthead > p', '101 oglas');
+        self::assertSelectorTextSame('.pages span', 'Stranica 1 od 2');
+        self::assertSame([...array_map(static fn (int $i): string => "Stan $i", range(1, 99)), 'Stan na Bačvicama'], $this->titles());
+        self::assertSame([null, 'true'], [$crawler->filter('a[aria-label="Prethodna stranica"]')->attr('href'), $crawler->filter('a[aria-label="Prethodna stranica"]')->attr('aria-disabled')]);
+        self::assertSame('/split?sort=price&page=2', $crawler->filter('a[aria-label="Sljedeća stranica"]')->attr('href'));
+
+        $crawler = $this->client->request('GET', '/split?sort=price&dir=desc&page=2');
+        self::assertSelectorTextSame('.pages span', 'Stranica 2 od 2');
+        self::assertSame(['Stan bez cijene'], $this->titles());
+        self::assertSame('/split?sort=price&dir=desc&page=1', $crawler->filter('a[aria-label="Prethodna stranica"]')->attr('href'));
+        self::assertSame([null, 'true'], [$crawler->filter('a[aria-label="Sljedeća stranica"]')->attr('href'), $crawler->filter('a[aria-label="Sljedeća stranica"]')->attr('aria-disabled')]);
+
+        $crawler = $this->client->request('GET', '/split?page=3');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextSame('.pages span', 'Stranica 3 od 2');
+        self::assertSame([], $this->titles());
+        self::assertSame('/split?page=2', $crawler->filter('a[aria-label="Prethodna stranica"]')->attr('href'));
+
+        $this->client->request('GET', '/split?page=0');
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testTheListingOfAnotherCityLinksBackToItsCity(): void
     {
         $crawler = $this->client->request('GET', '/oglas/oglasnik/'.$this->bacvice->externalId);
