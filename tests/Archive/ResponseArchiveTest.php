@@ -49,7 +49,7 @@ final class ResponseArchiveTest extends KernelTestCase
 
         self::assertSame([$raw->url, $raw->status, $raw->headers], [$read->url, $read->status, $read->headers]);
         self::assertTrue($page === $read->body, 'The body reads back byte for byte.');
-        self::assertTrue($page === gzdecode((string) file_get_contents($this->path('2026-12-13', $page))), 'The file is the body, gzipped.');
+        self::assertTrue($page === gzdecode((string) file_get_contents($this->bodyPath('2026-12-13', $page))), 'The file is the body, gzipped.');
     }
 
     public function testSetCookieIsNotStored(): void
@@ -71,7 +71,7 @@ final class ResponseArchiveTest extends KernelTestCase
         $this->store(new RawResponse('https://example.invalid/', 200, [], 'body'), '2026-12-13 15:00 UTC');
 
         $mode = static fn (string $path): string => substr(\sprintf('%o', fileperms($path)), -4);
-        self::assertSame('0600', $mode($this->path('2026-12-13', 'body')));
+        self::assertSame('0600', $mode($this->bodyPath('2026-12-13', 'body')));
         self::assertSame(['0700', '0700', '0700'], array_map($mode, [$this->dir, $this->dir.'/oglasnik', $this->dir.'/oglasnik/2026-12-13']));
     }
 
@@ -84,18 +84,18 @@ final class ResponseArchiveTest extends KernelTestCase
 
     public function testADamagedFileIsReplacedWhenItsBodyComesAgain(): void
     {
-        new Filesystem()->dumpFile($this->path('2026-12-13', 'body'), (string) gzencode('not that body'));
+        new Filesystem()->dumpFile($this->bodyPath('2026-12-13', 'body'), (string) gzencode('not that body'));
 
         $response = $this->store(new RawResponse('https://example.invalid/', 200, [], 'body'), '2026-12-13 15:00 UTC');
 
-        self::assertSame('body', gzdecode((string) file_get_contents($this->path('2026-12-13', 'body'))));
+        self::assertSame('body', gzdecode((string) file_get_contents($this->bodyPath('2026-12-13', 'body'))));
         self::assertSame('body', $this->archive->read($response)->body);
     }
 
     public function testABodyDamagedAfterStoringCannotBeRead(): void
     {
         $response = $this->store(new RawResponse('https://example.invalid/', 200, [], 'body'), '2026-12-13 15:00 UTC');
-        new Filesystem()->dumpFile($this->path('2026-12-13', 'body'), 'damaged');
+        new Filesystem()->dumpFile($this->bodyPath('2026-12-13', 'body'), 'damaged');
 
         $this->expectException(UnreadableBodyException::class);
 
@@ -109,7 +109,7 @@ final class ResponseArchiveTest extends KernelTestCase
         $response = $this->find($response);
 
         self::assertSame('2026-12-14 23:25:00 UTC', $response->fetchedAt->format('Y-m-d H:i:s T'));
-        self::assertFileExists($this->path('2026-12-14', 'night'));
+        self::assertFileExists($this->bodyPath('2026-12-14', 'night'));
         self::assertSame('night', $this->archive->read($response)->body);
     }
 
@@ -128,8 +128,8 @@ final class ResponseArchiveTest extends KernelTestCase
             [[$old->id, '2027-01-14 12:00:00'], [$night->id, '2027-01-14 12:00:00'], [$kept->id, null]],
             $this->em->getConnection()->fetchAllNumeric('SELECT id, purged_at FROM fetch_response ORDER BY id'),
         );
-        self::assertFileDoesNotExist($this->path('2026-12-13', 'old'));
-        self::assertFileDoesNotExist($this->path('2026-12-14', 'night'));
+        self::assertFileDoesNotExist($this->bodyPath('2026-12-13', 'old'));
+        self::assertFileDoesNotExist($this->bodyPath('2026-12-14', 'night'));
         self::assertSame('kept', $this->archive->read($this->find($kept))->body);
         $this->expectException(UnreadableBodyException::class);
         $this->archive->read($this->find($old));
@@ -159,7 +159,7 @@ final class ResponseArchiveTest extends KernelTestCase
         return $this->em->find(FetchResponse::class, $response->id) ?? throw new \LogicException("No response {$response->id}.");
     }
 
-    private function path(string $day, string $body): string
+    private function bodyPath(string $day, string $body): string
     {
         return \sprintf('%s/oglasnik/%s/%s.gz', $this->dir, $day, hash('sha256', $body));
     }

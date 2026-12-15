@@ -412,7 +412,7 @@ final readonly class DetailFetcher
      * @return ?FetchRun null when no request can be due: the site has no DetailAdapterInterface, a run of the site ended
      *                   Blocked within the cooldown, or the place has no boundary yet. No run row is written then.
      */
-    public function fetchNew(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun;
+    public function fetchForNewListings(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun;
 }
 ```
 
@@ -522,7 +522,7 @@ one), and Njuškalo's token costs one more request when the cache is cold. Both 
 New command `app:fetch:details <source> <city> [--limit=N] [--until=<time>]` (`--limit` default 1, so a manual
 run asks for one detail unless told; `--until` any date that `DateTimeImmutable` reads, default `+1 hour`). It
 finds the watched place as `app:fetch` does, takes the same lock `app:fetch:<place id>` without waiting (another
-run of the place makes it fail, as `app:fetch` does), and calls `DetailFetcher::fetchNew()`. It prints one
+run of the place makes it fail, as `app:fetch` does), and calls `DetailFetcher::fetchForNewListings()`. It prints one
 summary line, or "no detail request due" for null, and fails when the run ended `Blocked` or `Failed`.
 `app:fetch` does not change.
 

@@ -57,7 +57,7 @@ final readonly class DetailFetcher
      *                   Blocked within the cooldown, or no run of the place has set a watermark yet. No run row is
      *                   written then.
      */
-    public function fetchNew(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
+    public function fetchForNewListings(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
     {
         $adapter = $this->adapters->get($place->source->value);
         if (!$adapter instanceof DetailAdapterInterface) {

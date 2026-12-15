@@ -60,7 +60,7 @@ final readonly class FetchDetailsCommand
             return Command::FAILURE;
         }
         try {
-            $run = $this->fetcher->fetchNew($place, $limit, $deadline);
+            $run = $this->fetcher->fetchForNewListings($place, $limit, $deadline);
         } finally {
             $lock->release();
         }

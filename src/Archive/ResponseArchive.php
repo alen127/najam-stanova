@@ -39,7 +39,7 @@ final readonly class ResponseArchive
         $headers = array_filter($raw->headers, static fn (string $name): bool => 'set-cookie' !== strtolower($name), \ARRAY_FILTER_USE_KEY);
         $sha = hash('sha256', $raw->body);
         $response = new FetchResponse($run, $raw->url, $raw->status, $headers, $sha, $now, $detailOf);
-        $path = $this->path($response);
+        $path = $this->bodyPath($response);
         if (null === $this->verifiedBody($path, $sha)) {
             $this->filesystem->mkdir(\dirname($path), 0700);
             $this->filesystem->chmod([$this->dir, \dirname($path, 2), \dirname($path)], 0700);
@@ -59,7 +59,7 @@ final readonly class ResponseArchive
         if (null !== $response->purgedAt) {
             throw new UnreadableBodyException(\sprintf('The body of response %d was removed by retention.', $response->id));
         }
-        $body = $this->verifiedBody($this->path($response), $response->bodySha256)
+        $body = $this->verifiedBody($this->bodyPath($response), $response->bodySha256)
             ?? throw new UnreadableBodyException(\sprintf('The body of response %d is missing or damaged.', $response->id));
 
         return new RawResponse($response->url, $response->status, $response->headers, $body);
@@ -77,7 +77,7 @@ final readonly class ResponseArchive
 
         $responses = $this->responses->findWithBodyFetchedBefore($before);
         foreach ($responses as $response) {
-            $this->filesystem->remove($this->path($response));
+            $this->filesystem->remove($this->bodyPath($response));
             $response->markPurged($now);
         }
         $this->em->flush();
@@ -92,7 +92,7 @@ final readonly class ResponseArchive
         return false !== $body && hash('sha256', $body) === $sha ? $body : null;
     }
 
-    private function path(FetchResponse $response): string
+    private function bodyPath(FetchResponse $response): string
     {
         return \sprintf('%s/%s/%s/%s.gz', $this->dir, $response->run->place->source->value, $response->fetchedAt->format('Y-m-d'), $response->bodySha256);
     }
