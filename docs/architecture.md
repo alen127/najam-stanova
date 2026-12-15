@@ -129,10 +129,12 @@ the whole ad, so `OglasnikAdapter::parse()` gives the detail of every ad of the 
   a detail. At most once wins over a retry, because a retry is one more request to a site that blocks.
 - A detail response is a `fetch_response` of a run in the mode `detail`, with the listing's external id in
   `detail_of`. A claim without such a response is a request that got no answer.
-- **Only new listings.** `listing.first_response_id` is the first response that had the listing. A listing of a
-  watched place is new when that id is above the place's boundary: the last response of the first list run of the
-  place that set its watermark. Ids, not times, because responses of the same second cannot be ordered by time.
-  Listings from before the column have no first response id and never get a detail.
+- **Only new listings.** `listing.first_response_id` is the first response that had the listing. A listing is new
+  when that id is above the boundary of the place whose run got that response: the last response of the first
+  list run of that place that set its watermark. So a listing that a place's first run held stays held when it
+  appears in another place. Ids, not times, because responses of the same second cannot be ordered by time.
+  Listings from before the column have no first response id and never get a detail. A place sends no detail
+  request before one of its own runs has set its watermark.
 - The queue is not stored. It is a query: the new listings of a place without a claim, the newest first. When more
   listings arrive than a run can ask for, the newest get their detail first and the rest wait.
 - **The schedule.** Each hourly batch of `FetchSchedule` runs `app:fetch` for every watched place first, then

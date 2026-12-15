@@ -147,6 +147,20 @@ final class FetchDetailsCommandTest extends KernelTestCase
         self::assertSame(['https://example.invalid/new'], $this->requested);
     }
 
+    public function testAListingInTheBoundaryResponseOfAnotherPlaceIsNeverAsked(): void
+    {
+        $other = SourcePlaceFactory::createOne(['source' => Source::Index]);
+        $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
+        $this->listRun(RunOutcome::Baseline, [['id' => 'held-elsewhere', 'price' => 750]], $other);
+        $this->listRun(RunOutcome::CaughtUp, [['id' => 'new-elsewhere', 'price' => 760]], $other);
+        $this->listRun(RunOutcome::CaughtUp, [['id' => 'held-elsewhere', 'price' => 750], ['id' => 'new-elsewhere', 'price' => 760]]);
+        $this->answers = [$this->detail('new-elsewhere')];
+
+        $this->details(['--limit' => 5]);
+
+        self::assertSame(['https://example.invalid/new-elsewhere'], $this->requested);
+    }
+
     public function testABlockOfAnotherSiteDoesNotPauseTheDetails(): void
     {
         $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
@@ -375,11 +389,11 @@ final class FetchDetailsCommandTest extends KernelTestCase
     }
 
     /** @param list<JsonAd> $ads */
-    private function listRun(RunOutcome $outcome, array $ads): void
+    private function listRun(RunOutcome $outcome, array $ads, ?SourcePlace $place = null): void
     {
         $container = self::getContainer();
         $em = $container->get(EntityManagerInterface::class);
-        $em->persist($run = new FetchRun($this->place, FetchMode::Newest, 1, $this->clock->now()));
+        $em->persist($run = new FetchRun($place ?? $this->place, FetchMode::Newest, 1, $this->clock->now()));
         $em->flush();
         $response = $container->get(ResponseArchive::class)->store($run, new RawResponse('https://example.invalid/list', 200, [], JsonAdapter::body($ads)), $this->clock->now());
         $container->get(ResponseParser::class)->parse($response, $this->clock->now());

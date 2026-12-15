@@ -8,7 +8,6 @@ use App\Archive\ResponseArchive;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Repository\DetailClaimRepository;
-use App\Repository\FetchResponseRepository;
 use App\Repository\FetchRunRepository;
 use App\Repository\ListingRepository;
 use App\Source\DeadlineReached;
@@ -31,7 +30,6 @@ final readonly class DetailFetcher
         private ResponseArchive $archive,
         private ResponseParser $parser,
         private FetchRunRepository $runs,
-        private FetchResponseRepository $responses,
         private ListingRepository $listings,
         private DetailClaimRepository $claims,
         private ClockInterface $clock,
@@ -57,7 +55,8 @@ final readonly class DetailFetcher
      * @param int<1, max> $limit
      *
      * @return ?FetchRun null when no request can be due: the site has no DetailAdapter, a run of the site ended
-     *                   Blocked within the cooldown, or the place has no boundary yet. No run row is written then.
+     *                   Blocked within the cooldown, or no run of the place has set a watermark yet. No run row is
+     *                   written then.
      */
     public function fetchNew(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
     {
@@ -70,14 +69,13 @@ final readonly class DetailFetcher
 
             return null;
         }
-        $boundary = $this->responses->detailBoundary($place);
-        if (null === $boundary) {
+        if (null === $this->runs->watermark($place)) {
             return null;
         }
         $this->em->persist($run = new FetchRun($place, FetchMode::Detail, 0, $this->clock->now()));
         $this->em->flush();
 
-        $queue = $this->listings->findDetailQueue($place, $boundary, $limit + 1);
+        $queue = $this->listings->findDetailQueue($place, $limit + 1);
         $outcome = \count($queue) > $limit ? RunOutcome::Capped : RunOutcome::CaughtUp;
         $error = null;
         try {

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\DetailClaim;
+use App\Entity\FetchResponse;
+use App\Entity\FetchRun;
 use App\Entity\Listing;
 use App\Entity\ListingDetail;
 use App\Entity\LocationPrecision;
@@ -15,6 +17,7 @@ use App\Listing\ListingView;
 use App\Listing\SortDirection;
 use App\Source\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\Persistence\ManagerRegistry;
 
 /** @extends ServiceEntityRepository<Listing> */
@@ -63,23 +66,28 @@ final class ListingRepository extends ServiceEntityRepository
     }
 
     /**
+     * The listings last seen in a run of $watched that have no claim and whose first response came after the
+     * boundary of the place that the response's run searched: the last response of the first run of that place
+     * that set a watermark.
+     *
      * @param int<1, max> $limit
      *
      * @return list<array{externalId: string, url: string}> the newest first
      */
-    public function findDetailQueue(SourcePlace $watched, int $boundary, int $limit): array
+    public function findDetailQueue(SourcePlace $watched, int $limit): array
     {
         /** @var list<array{externalId: string, url: string}> $queue */
         $queue = $this->createQueryBuilder('l')
             ->select('l.externalId', 'l.url')
             ->join('l.lastResponse', 'lr')
             ->join('lr.run', 'lrun')
+            ->join(FetchResponse::class, 'fr', Join::WITH, 'fr.id = l.firstResponseId')
+            ->join('fr.run', 'frun')
             ->where('lrun.place = :watched')
-            ->andWhere('l.firstResponseId > :boundary')
+            ->andWhere(\sprintf('l.firstResponseId > (SELECT MAX(b.id) FROM %s b WHERE b.run = (SELECT MIN(w.id) FROM %s w WHERE w.place = frun.place AND w.newestBumpedAt IS NOT NULL))', FetchResponse::class, FetchRun::class))
             ->andWhere(\sprintf('NOT EXISTS (SELECT c.id FROM %s c WHERE c.source = l.source AND c.externalId = l.externalId)', DetailClaim::class))
             ->orderBy('l.firstResponseId', 'DESC')
             ->setParameter('watched', $watched)
-            ->setParameter('boundary', $boundary)
             ->setMaxResults($limit)
             ->getQuery()
             ->getArrayResult();
