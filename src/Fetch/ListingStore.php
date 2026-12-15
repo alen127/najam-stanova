@@ -36,23 +36,23 @@ final readonly class ListingStore
     public function save(FetchResponse $response, ParsedPage $page): array
     {
         $searched = $response->run->place;
-        $known = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData|DetailData $data): string => $data->externalId, [...$page->items, ...$page->details]));
+        $known = $this->listings->findByExternalIds($searched->source, array_map(static fn (ListingData|DetailData $data): string => $data->externalId, [...$page->listings, ...$page->details]));
         $details = [] === $page->details ? [] : $this->details->findByListings(array_values($known));
         [$byId, $byName] = $this->placesOf($searched->source);
 
-        foreach ($page->items as $item) {
+        foreach ($page->listings as $data) {
             $place = $searched;
-            foreach ($item->places as $ref) {
+            foreach ($data->places as $ref) {
                 $parent = $place;
                 $place = null === $ref->externalId
                     ? $byName[$parent][$ref->name] ??= SourcePlace::discovered($parent, $ref)
                     : $byId[$ref->externalId] ??= SourcePlace::discovered($parent, $ref);
                 $this->em->persist($place);
             }
-            if (isset($known[$item->externalId])) {
-                $known[$item->externalId]->observe($place, $item, $response);
+            if (isset($known[$data->externalId])) {
+                $known[$data->externalId]->observe($place, $data, $response);
             } else {
-                $known[$item->externalId] = $listing = new Listing($place, $item, $response);
+                $known[$data->externalId] = $listing = new Listing($place, $data, $response);
                 $this->em->persist($listing);
             }
         }

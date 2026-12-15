@@ -97,16 +97,16 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         foreach ($document->included as $resource) {
             $included[$resource->type.' '.$resource->id] = $resource;
         }
-        $items = $skipped = [];
+        $listings = $skipped = [];
         foreach ($document->data as $ad) {
             try {
-                $items[] = self::item($ad, $included, $place);
+                $listings[] = self::item($ad, $included, $place);
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad %s: %s', $ad->id, $e->getMessage());
             }
         }
 
-        return new ParsedPage($items, null === $document->links->next, $skipped);
+        return new ParsedPage($listings, null === $document->links->next, $skipped);
     }
 
     /**
@@ -162,9 +162,9 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         }
         $photos = [];
         foreach ($included['media-gallery-display-element gallery-'.$externalId]->relationships->mediaItems['data'] ?? [] as $id) {
-            $item = $included['mediaItem '.$id->id]->attributes ?? null;
-            if (isset($item->mediaType, $item->href) && 'image' === $item->mediaType) {
-                $photos[] = $item->href;
+            $media = $included['mediaItem '.$id->id]->attributes ?? null;
+            if (isset($media->mediaType, $media->href) && 'image' === $media->mediaType) {
+                $photos[] = $media->href;
             }
         }
         $map = $included['map-classified-list-item '.$externalId]->attributes ?? null;
@@ -255,8 +255,8 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
 
     private function token(?\DateTimeImmutable $deadline): string
     {
-        $item = $this->cache->getItem('njuskalo.token');
-        if ($item->isHit() && \is_string($token = $item->get())) {
+        $cached = $this->cache->getItem('njuskalo.token');
+        if ($cached->isHit() && \is_string($token = $cached->get())) {
             return $token;
         }
         if ('' === $this->clientId || '' === $this->clientSecret) {
@@ -278,7 +278,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         if (!isset($token->accessToken, $token->expiresIn)) {
             throw new SourceBlockedException(\sprintf('The token request got HTTP %d, %s.', $response->getStatusCode(), $response->getHeaders(false)['content-type'][0] ?? 'no content type'));
         }
-        $this->cache->save($item->set($token->accessToken)->expiresAfter($token->expiresIn - self::SECONDS_BEFORE_TOKEN_EXPIRY));
+        $this->cache->save($cached->set($token->accessToken)->expiresAfter($token->expiresIn - self::SECONDS_BEFORE_TOKEN_EXPIRY));
 
         return $token->accessToken;
     }
@@ -290,7 +290,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
      */
     private function send(string $method, string $url, array $headers, ?string $body = null, ?\DateTimeImmutable $deadline = null): ResponseInterface
     {
-        $bounds = Deadline::wait($this->njuskaloRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
+        $deadlineOptions = Deadline::waitForLimiter($this->njuskaloRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
         $jar = $this->cache->getItem('njuskalo.cookies');
         /** @var array<string, string> $cookies */
         $cookies = $jar->isHit() ? $jar->get() : [];
@@ -300,7 +300,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         if ([] !== $cookies) {
             $headers['Cookie'] = implode('; ', array_map(static fn (string $name, string $value): string => $name.'='.$value, array_keys($cookies), $cookies));
         }
-        $response = $this->client->request($method, $url, ['headers' => $headers, 'max_redirects' => 0, 'timeout' => self::TIMEOUT] + $bounds + (null === $body ? [] : ['body' => $body]));
+        $response = $this->client->request($method, $url, ['headers' => $headers, 'max_redirects' => 0, 'timeout' => self::TIMEOUT] + $deadlineOptions + (null === $body ? [] : ['body' => $body]));
         foreach ($response->getHeaders(false)['set-cookie'] ?? [] as $setCookie) {
             if (1 === preg_match('/^([^=;\s]+)=([^;]*)/', $setCookie, $m)) {
                 $cookies[$m[1]] = $m[2];

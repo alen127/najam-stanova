@@ -98,18 +98,18 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
             throw new \UnexpectedValueException('No listing with ads in the response.');
         }
 
-        $items = $skipped = [];
+        $listings = $skipped = [];
         foreach (array_values($ads) as $i => $ad) {
             try {
                 /** @var Ad $read */
                 $read = $this->reader->read(json_encode($ad, \JSON_THROW_ON_ERROR), Type::object(Ad::class));
-                $items[] = $this->item($read, $place);
+                $listings[] = $this->item($read, $place);
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad %d of the page: %s', $i + 1, $e->getMessage());
             }
         }
 
-        return new ParsedPage($items, null === $listing['nextPage'], $skipped);
+        return new ParsedPage($listings, null === $listing['nextPage'], $skipped);
     }
 
     public function fetchDetail(string $externalId, string $url, \DateTimeImmutable $deadline): RawResponse
@@ -190,13 +190,13 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
 
     private function get(string $path, ?RawResponse $redirectedFrom = null, ?\DateTimeImmutable $deadline = null): RawResponse
     {
-        $bound = Deadline::wait($this->indexRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
+        $deadlineOptions = Deadline::waitForLimiter($this->indexRequestLimiter->create(), $this->clock, $deadline, self::TIMEOUT);
         $url = self::BASE.$path;
         $response = $this->client->request('GET', $url, [
             'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
             'max_redirects' => 0,
             'timeout' => self::TIMEOUT,
-        ] + $bound);
+        ] + $deadlineOptions);
 
         return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false), $redirectedFrom);
     }

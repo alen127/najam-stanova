@@ -53,7 +53,7 @@ final class IndexAdapterTest extends KernelTestCase
         $first = self::parse('zagreb.data', self::zagreb());
         $second = self::parse('zagreb-page-2.data', self::zagreb());
 
-        self::assertSame([[], [], false, false], [$first->skipped, $second->skipped, $first->last, $second->last]);
+        self::assertSame([[], [], false, false], [$first->skipped, $second->skipped, $first->isLastPage, $second->isLastPage]);
         self::assertSame([
             'all' => [24, 24],
             'two places' => [24, 24],
@@ -69,8 +69,8 @@ final class IndexAdapterTest extends KernelTestCase
             'private' => [23, 12],
             'promoted' => [24, 3],
         ], array_map(static fn (\Closure $has): array => [
-            \count(array_filter($first->items, $has)),
-            \count(array_filter($second->items, $has)),
+            \count(array_filter($first->listings, $has)),
+            \count(array_filter($second->listings, $has)),
         ], [
             'all' => static fn (): bool => true,
             'two places' => static fn (ListingData $d): bool => 2 === \count($d->places),
@@ -111,22 +111,22 @@ final class IndexAdapterTest extends KernelTestCase
             publishedAt: null,
             bumpedAt: new \DateTimeImmutable('2026-12-13T20:00:11.248Z'),
             promoted: false,
-        ), $page->items[5]);
+        ), $page->listings[5]);
     }
 
     public function testARentForAnotherPeriodThanAMonthHasNoPrice(): void
     {
         $page = self::parseChanged('zagreb-page-2.data', 5, ['rentPriceType' => 2]);
 
-        self::assertSame([null, null], [$page->items[5]->priceEur, $page->items[5]->previousPriceEur]);
-        self::assertSame(1000, self::parse('zagreb-page-2.data', self::zagreb())->items[5]->priceEur);
+        self::assertSame([null, null], [$page->listings[5]->priceEur, $page->listings[5]->previousPriceEur]);
+        self::assertSame(1000, self::parse('zagreb-page-2.data', self::zagreb())->listings[5]->priceEur);
     }
 
     public function testAPointOutsideCroatiaAndPlaceholderNumbersAreNull(): void
     {
         $page = self::parseChanged('zagreb-page-2.data', 5, ['latitude' => 1, 'longitude' => 1, 'price' => 1, 'summary' => ['area' => 1, 'numberOfRooms' => null]]);
 
-        $item = $page->items[5];
+        $item = $page->listings[5];
         self::assertSame([null, null, null, null, null, null], [$item->lat, $item->lon, $item->precision, $item->priceEur, $item->areaM2, $item->rooms]);
     }
 
@@ -134,8 +134,8 @@ final class IndexAdapterTest extends KernelTestCase
     {
         $page = self::parseChanged('zagreb-page-2.data', 5, ['legalEntity' => 'yes']);
 
-        self::assertCount(23, $page->items);
-        self::assertNotContains('7324870', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
+        self::assertCount(23, $page->listings);
+        self::assertNotContains('7324870', array_map(static fn (ListingData $d): string => $d->externalId, $page->listings));
         self::assertCount(1, $page->skipped);
         self::assertStringStartsWith('ad 6 of the page: ', $page->skipped[0]);
         self::assertStringContainsString('App\Source\Index\Json\Ad::$legalEntity', $page->skipped[0]);
@@ -146,15 +146,15 @@ final class IndexAdapterTest extends KernelTestCase
         $page = self::parseChanged('zagreb-page-2.data', 5, ['settlementId' => null, 'settlementName' => null]);
 
         self::assertSame([], $page->skipped);
-        self::assertCount(24, $page->items);
-        self::assertCount(1, $page->items[5]->places);
+        self::assertCount(24, $page->listings);
+        self::assertCount(1, $page->listings[5]->places);
     }
 
     public function testThePageOfOsijekParsedAsZagrebGivesNoListingAndNamesEveryRefusedRecord(): void
     {
         $page = self::parse('osijek.data', self::zagreb());
 
-        self::assertSame([], $page->items);
+        self::assertSame([], $page->listings);
         self::assertCount(24, $page->skipped);
         self::assertStringContainsString('not in the place that was searched', $page->skipped[0]);
     }
@@ -166,10 +166,10 @@ final class IndexAdapterTest extends KernelTestCase
 
         $page = self::parse('makarska.data', $makarska);
 
-        self::assertCount(8, $page->items);
-        self::assertTrue($page->last);
-        self::assertEquals([new PlaceRef('6dd65e24-b049-4b02-991d-0db08b0206ac', 'Makarska')], $page->items[0]->places);
-        self::assertSame([null, 7], [$page->items[1]->areaM2, \count(array_filter($page->items, static fn (ListingData $d): bool => null !== $d->photoUrl))]);
+        self::assertCount(8, $page->listings);
+        self::assertTrue($page->isLastPage);
+        self::assertEquals([new PlaceRef('6dd65e24-b049-4b02-991d-0db08b0206ac', 'Makarska')], $page->listings[0]->places);
+        self::assertSame([null, 7], [$page->listings[1]->areaM2, \count(array_filter($page->listings, static fn (ListingData $d): bool => null !== $d->photoUrl))]);
     }
 
     public function testABlockPageThrowsSourceBlockedException(): void
@@ -224,7 +224,7 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertSame([self::SEARCH.self::QUERY.'%7D', 202], [$first->redirectedFrom?->url, $first->redirectedFrom?->status]);
         self::assertNull($second->redirectedFrom);
         self::assertFalse($limiter->create()->consume()->isAccepted(), 'Each of the three requests took a token of the limiter.');
-        self::assertCount(24, $adapter->parse($first, self::zagreb())->items);
+        self::assertCount(24, $adapter->parse($first, self::zagreb())->listings);
     }
 
     public function testADetailRequestAsksForThePathOfTheListingWithDataAndEndsByTheDeadline(): void

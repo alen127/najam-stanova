@@ -120,7 +120,7 @@ final class JsonAdapter implements SourceAdapterInterface, DetailAdapterInterfac
     private function get(string $url, \DateTimeImmutable $deadline): RawResponse
     {
         $client = $this->client ?? throw new \LogicException('Give the adapter an HTTP client to fetch details.');
-        $response = $client->request('GET', $url, Deadline::wait(new NoLimiter(), $this->clock, $deadline, 30));
+        $response = $client->request('GET', $url, Deadline::waitForLimiter(new NoLimiter(), $this->clock, $deadline, 30));
 
         return new RawResponse($url, $response->getStatusCode(), $response->getHeaders(false), $response->getContent(false));
     }

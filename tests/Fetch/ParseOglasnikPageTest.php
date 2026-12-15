@@ -31,7 +31,7 @@ final class ParseOglasnikPageTest extends KernelTestCase
 
         $page = $parser->parse($response, new \DateTimeImmutable('2026-12-13 15:00:01 UTC'));
         self::assertInstanceOf(ParsedPage::class, $page);
-        self::assertCount(100, $page->items);
+        self::assertCount(100, $page->listings);
 
         // The adapter's counts for this page: 98 listings name two places below Zagreb, 1 names one and 1 none.
         self::assertSame(

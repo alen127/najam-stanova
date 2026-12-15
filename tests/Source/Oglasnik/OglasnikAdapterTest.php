@@ -33,9 +33,9 @@ final class OglasnikAdapterTest extends KernelTestCase
     {
         $page = self::parse('zagreb.html', self::zagreb());
 
-        $count = static fn (callable $has): int => \count(array_filter($page->items, $has));
+        $count = static fn (callable $has): int => \count(array_filter($page->listings, $has));
         self::assertSame([], $page->skipped);
-        self::assertFalse($page->last);
+        self::assertFalse($page->isLastPage);
         self::assertSame([
             'all' => 100,
             'no place' => 1,
@@ -51,7 +51,7 @@ final class OglasnikAdapterTest extends KernelTestCase
             'private' => 1,
             'promoted' => 0,
         ], [
-            'all' => \count($page->items),
+            'all' => \count($page->listings),
             'no place' => $count(static fn (ListingData $d): bool => 0 === \count($d->places)),
             'one place' => $count(static fn (ListingData $d): bool => 1 === \count($d->places)),
             'two places' => $count(static fn (ListingData $d): bool => 2 === \count($d->places)),
@@ -90,7 +90,7 @@ final class OglasnikAdapterTest extends KernelTestCase
             publishedAt: null,
             bumpedAt: new \DateTimeImmutable('2026-12-13 12:19:26 UTC'),
             promoted: false,
-        ), $page->items[0]);
+        ), $page->listings[0]);
     }
 
     public function testEveryListingGetsADetailWithItsDescriptionAllPhotosAndTheAttributesOfTheSite(): void
@@ -98,7 +98,7 @@ final class OglasnikAdapterTest extends KernelTestCase
         $page = self::parse('zagreb.html', self::zagreb());
 
         self::assertSame(
-            array_map(static fn (ListingData $d): string => $d->externalId, $page->items),
+            array_map(static fn (ListingData $d): string => $d->externalId, $page->listings),
             array_map(static fn (DetailData $d): string => $d->externalId, $page->details),
         );
         $detail = $page->details[0];
@@ -192,7 +192,7 @@ final class OglasnikAdapterTest extends KernelTestCase
 
         $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], $body), self::zagreb());
 
-        self::assertSame([99, 99], [\count($page->items), \count($page->details)]);
+        self::assertSame([99, 99], [\count($page->listings), \count($page->details)]);
         self::assertNotContains('7149254', array_map(static fn (DetailData $d): string => $d->externalId, $page->details));
         self::assertCount(1, $page->skipped);
         self::assertStringContainsString('No text row 1a7 in the page.', $page->skipped[0]);
@@ -205,7 +205,7 @@ final class OglasnikAdapterTest extends KernelTestCase
 
         $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
 
-        self::assertSame([true, false], [$page->items[0]->promoted, $page->items[1]->promoted]);
+        self::assertSame([true, false], [$page->listings[0]->promoted, $page->listings[1]->promoted]);
     }
 
     public function testAnAdWithAFieldOfAnotherTypeIsSkippedAndTheFieldIsNamed(): void
@@ -216,8 +216,8 @@ final class OglasnikAdapterTest extends KernelTestCase
 
         $page = self::adapter()->parse(new RawResponse(self::url(1), 200, [], (string) $body), self::zagreb());
 
-        self::assertCount(99, $page->items);
-        self::assertNotContains('4401265', array_map(static fn (ListingData $d): string => $d->externalId, $page->items));
+        self::assertCount(99, $page->listings);
+        self::assertNotContains('4401265', array_map(static fn (ListingData $d): string => $d->externalId, $page->listings));
         self::assertCount(1, $page->skipped);
         self::assertStringContainsString('App\Source\Oglasnik\Json\Location::$id', $page->skipped[0]);
     }
@@ -228,9 +228,9 @@ final class OglasnikAdapterTest extends KernelTestCase
         $second = self::parse('zagreb-page-2.html', self::zagreb(), page: 2);
         $eleventh = self::parse('zagreb-page-2.html', self::zagreb(), page: 11);
 
-        self::assertCount(100, $second->items);
+        self::assertCount(100, $second->listings);
         self::assertSame([], $second->skipped);
-        self::assertSame([false, true], [$second->last, $eleventh->last]);
+        self::assertSame([false, true], [$second->isLastPage, $eleventh->isLastPage]);
     }
 
     public function testTheLastPageOfAPlaceIsMarkedLast(): void
@@ -239,15 +239,15 @@ final class OglasnikAdapterTest extends KernelTestCase
 
         $page = self::parse('osijek.html', $osijek);
 
-        self::assertCount(54, $page->items);
-        self::assertTrue($page->last);
+        self::assertCount(54, $page->listings);
+        self::assertTrue($page->isLastPage);
     }
 
     public function testThePageOfOsijekParsedAsZagrebGivesNoListingAndNamesEveryRefusedRecord(): void
     {
         $page = self::parse('osijek.html', self::zagreb());
 
-        self::assertSame([], $page->items);
+        self::assertSame([], $page->listings);
         self::assertCount(54, $page->skipped);
         self::assertStringContainsString('not in the place that was searched', $page->skipped[0]);
     }

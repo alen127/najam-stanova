@@ -66,13 +66,13 @@ final readonly class ListFetcher
                     continue;
                 }
                 $bumped = array_map(
-                    static fn (ListingData $item): \DateTimeImmutable => $item->bumpedAt,
-                    array_filter($parsed->items, static fn (ListingData $item): bool => !$item->promoted),
+                    static fn (ListingData $listing): \DateTimeImmutable => $listing->bumpedAt,
+                    array_filter($parsed->listings, static fn (ListingData $listing): bool => !$listing->promoted),
                 );
                 if ([] !== $bumped && (null === $newest || max($bumped) > $newest)) {
                     $newest = max($bumped);
                 }
-                if ($parsed->last) {
+                if ($parsed->isLastPage) {
                     $outcome = RunOutcome::Exhausted;
                     break;
                 }

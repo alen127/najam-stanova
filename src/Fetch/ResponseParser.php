@@ -65,6 +65,6 @@ final readonly class ResponseParser
         $response->markParsed($now, [] === $skipped ? null : implode("\n", $skipped));
         $this->em->flush();
 
-        return new ParsedPage($page->items, $page->last, $skipped, $page->details);
+        return new ParsedPage($page->listings, $page->isLastPage, $skipped, $page->details);
     }
 }

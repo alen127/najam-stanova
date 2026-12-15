@@ -311,7 +311,7 @@ function listed(string $id, ?string $city): array
         : new SourcePlace(Source::Njuskalo, '1', $names[0], new SourcePlace(Source::Njuskalo, '2', 'County', null, $county), $county, watched: true);
     $parsed = adapter()->parse(new RawResponse('https://iapi.njuskalo.hr/', 200, ['content-type' => ['application/vnd.api+json']], $page), $place);
 
-    return [$parsed->items[0] ?? null, $ad['attributes']];
+    return [$parsed->listings[0] ?? null, $ad['attributes']];
 }
 
 /** "13.12.2026." or "13.12.2026. u 21:02", Zagreb time. */

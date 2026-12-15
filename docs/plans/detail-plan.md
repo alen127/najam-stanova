@@ -140,7 +140,7 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 - [x] **U5 Perf:** one `parseDetail()` takes 0.7 ms (median) and 2.4 ms (max) over the 55 responses.
 - [x] **U6 Result:** `NjuskaloAdapter` implements `DetailAdapterInterface`. `fetchDetail()` asks for the classified-page
   with the list's token, headers and cookies, and each request, a cold token's included, waits through
-  `Deadline::wait()`. `parseDetail()` gives a detail with rooms, point, photos, description and attributes; gone
+  `Deadline::waitForLimiter()`. `parseDetail()` gives a detail with rooms, point, photos, description and attributes; gone
   with the same columns for `inactive`, `sold` and `deleted`; `SourceBlockedException` for a captcha, a body that is not
   JSON, a 401, a 403 or a 429; and throws on any other status, an unknown state or another listing's id.
 - [x] **U6 Unit:** 14 new tests (22 cases) in `NjuskaloAdapterTest`, on the fixtures `tests/fixtures/njuskalo/detail/`, with the

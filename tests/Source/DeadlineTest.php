@@ -34,7 +34,7 @@ final class DeadlineTest extends TestCase
     {
         $clock = new MockClock('2026-12-13 12:00:00 UTC');
 
-        self::assertSame([], Deadline::wait($this->limiter($clock), $clock, null, 30));
+        self::assertSame([], Deadline::waitForLimiter($this->limiter($clock), $clock, null, 30));
         self::assertEquals(new \DateTimeImmutable('2026-12-13 12:00:29 UTC'), $clock->now());
     }
 
@@ -42,7 +42,7 @@ final class DeadlineTest extends TestCase
     {
         $clock = new MockClock('2026-12-13 12:00:00 UTC');
 
-        $options = Deadline::wait($this->limiter($clock), $clock, $clock->now()->modify('+100 seconds'), 30);
+        $options = Deadline::waitForLimiter($this->limiter($clock), $clock, $clock->now()->modify('+100 seconds'), 30);
 
         self::assertEqualsWithDelta(71.0, $options['max_duration'] ?? null, 0.001);
     }
@@ -52,7 +52,7 @@ final class DeadlineTest extends TestCase
         $clock = new MockClock('2026-12-13 12:00:00 UTC');
 
         try {
-            Deadline::wait($this->limiter($clock), $clock, $clock->now()->modify('+50 seconds'), 30);
+            Deadline::waitForLimiter($this->limiter($clock), $clock, $clock->now()->modify('+50 seconds'), 30);
             self::fail('The wait does not fit.');
         } catch (DeadlineReachedException) {
         }
@@ -66,6 +66,6 @@ final class DeadlineTest extends TestCase
         $free->method('reserve')->willReturn(new NoLimiter()->reserve());
 
         $this->expectException(DeadlineReachedException::class);
-        Deadline::wait($free, $clock, $clock->now()->modify('+10 seconds'), 30);
+        Deadline::waitForLimiter($free, $clock, $clock->now()->modify('+10 seconds'), 30);
     }
 }

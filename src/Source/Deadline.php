@@ -17,7 +17,7 @@ final class Deadline
      *
      * @throws DeadlineReachedException before the wait or after it, when the request and its timeout do not fit
      */
-    public static function wait(LimiterInterface $limiter, ClockInterface $clock, ?\DateTimeImmutable $deadline, int $timeout): array
+    public static function waitForLimiter(LimiterInterface $limiter, ClockInterface $clock, ?\DateTimeImmutable $deadline, int $timeout): array
     {
         if (null === $deadline) {
             $limiter->reserve()->wait();
@@ -25,11 +25,11 @@ final class Deadline
             return [];
         }
         try {
-            $limiter->reserve(maxTime: self::left($clock, $deadline) - $timeout)->wait();
+            $limiter->reserve(maxTime: self::secondsLeft($clock, $deadline) - $timeout)->wait();
         } catch (MaxWaitDurationExceededException $e) {
             throw new DeadlineReachedException('The limiter would wait past the deadline.', previous: $e);
         }
-        $left = self::left($clock, $deadline);
+        $left = self::secondsLeft($clock, $deadline);
         if ($left < $timeout) {
             throw new DeadlineReachedException(sprintf('%.0f s left, a request needs %d.', $left, $timeout));
         }
@@ -37,7 +37,7 @@ final class Deadline
         return ['max_duration' => $left];
     }
 
-    private static function left(ClockInterface $clock, \DateTimeImmutable $deadline): float
+    private static function secondsLeft(ClockInterface $clock, \DateTimeImmutable $deadline): float
     {
         return (float) $deadline->format('U.u') - (float) $clock->now()->format('U.u');
     }

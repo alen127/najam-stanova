@@ -48,7 +48,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     public function testTheZagrebPagesGiveThirtyListingsEachWithTheFieldsTheSiteFills(): void
     {
         $count = static fn (ParsedPage $page): array => [
-            'all' => \count($page->items),
+            'all' => \count($page->listings),
             'two places' => self::matching($page, static fn (ListingData $d): bool => 2 === \count($d->places)),
             'price' => self::matching($page, static fn (ListingData $d): bool => null !== $d->priceEur),
             'area' => self::matching($page, static fn (ListingData $d): bool => null !== $d->areaM2),
@@ -62,7 +62,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         $first = self::parse('zagreb.json', self::zagreb());
         $second = self::parse('zagreb-page-2.json', self::zagreb());
 
-        self::assertSame([[], [], false, false], [$first->skipped, $second->skipped, $first->last, $second->last]);
+        self::assertSame([[], [], false, false], [$first->skipped, $second->skipped, $first->isLastPage, $second->isLastPage]);
         // Rooms are a guess from the title, except one "Soba: 4+" on page 1.
         self::assertSame([
             ['all' => 30, 'two places' => 30, 'price' => 30, 'area' => 30, 'rooms' => 23, 'floor' => 30, 'photo' => 30, 'published' => 30, 'private' => 6, 'promoted' => 0],
@@ -93,14 +93,14 @@ final class NjuskaloAdapterTest extends KernelTestCase
             publishedAt: new \DateTimeImmutable('2026-12-02 10:35:08 UTC'),
             bumpedAt: new \DateTimeImmutable('2026-12-13 20:58:05 UTC'),
             promoted: false,
-        ), $page->items[0]);
+        ), $page->listings[0]);
     }
 
     public function testTheRoomCountOfTheCardWinsOverTheTitle(): void
     {
         $page = self::parse('zagreb.json', self::zagreb());
 
-        $ad = array_values(array_filter($page->items, static fn (ListingData $d): bool => '52132542' === $d->externalId))[0];
+        $ad = array_values(array_filter($page->listings, static fn (ListingData $d): bool => '52132542' === $d->externalId))[0];
         self::assertSame(['NAJAM STANA, TREŠNJEVKA, KRANJČEVIĆEVA, 4S, 138 m2, lift, parking', 4.0], [$ad->title, $ad->rooms]);
     }
 
@@ -108,16 +108,16 @@ final class NjuskaloAdapterTest extends KernelTestCase
     {
         $page = self::parse('osijek.json', self::osijek('1451', 'Osijek'));
 
-        self::assertCount(30, $page->items);
+        self::assertCount(30, $page->listings);
         self::assertSame([], $page->skipped);
-        self::assertEquals([new PlaceRef(null, 'Jug II')], $page->items[0]->places);
+        self::assertEquals([new PlaceRef(null, 'Jug II')], $page->listings[0]->places);
     }
 
     public function testThePageOfOsijekParsedAsAnotherCityGivesNoListingAndNamesEveryRefusedRecord(): void
     {
         $page = self::parse('osijek.json', self::osijek('1452', 'Split'));
 
-        self::assertSame([], $page->items);
+        self::assertSame([], $page->listings);
         self::assertCount(30, $page->skipped);
         self::assertStringContainsString('not in the place that was searched', $page->skipped[0]);
     }
@@ -126,14 +126,14 @@ final class NjuskaloAdapterTest extends KernelTestCase
     {
         $page = self::parseEdited('zagreb.json', ['links.next' => null]);
 
-        self::assertTrue($page->last);
+        self::assertTrue($page->isLastPage);
     }
 
     public function testAnEmptyRelationIsNoUserAndNoPhoto(): void
     {
         $page = self::parseEdited('zagreb.json', ['data.0.relationships.user' => [], 'data.0.relationships.mainImage' => ['data' => null]]);
 
-        self::assertSame([false, null], [$page->items[0]->privateSeller, $page->items[0]->photoUrl]);
+        self::assertSame([false, null], [$page->listings[0]->privateSeller, $page->listings[0]->photoUrl]);
     }
 
     public function testAFieldOfAnotherTypeFailsThePageAndNamesTheField(): void
@@ -523,7 +523,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     /** @param callable(ListingData): bool $has */
     private static function matching(ParsedPage $page, callable $has): int
     {
-        return \count(array_filter($page->items, $has));
+        return \count(array_filter($page->listings, $has));
     }
 
     private static function sent(MockResponse $response, string $header): ?string

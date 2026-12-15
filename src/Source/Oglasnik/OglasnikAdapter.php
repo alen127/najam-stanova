@@ -65,27 +65,27 @@ final class OglasnikAdapter implements SourceAdapterInterface
         preg_match_all('#href="(/stanovi-najam/[^"]*-oglas-(\d+))"#', $response->body, $links);
         $urls = array_combine($links[2], $links[1]);
 
-        $items = $details = $skipped = [];
+        $listings = $details = $skipped = [];
         for ($at = 0; false !== $start = strpos($flight, '"ad":{"id":', $at); $at = $end) {
             $end = self::endOfObject($flight, $start + 5);
             try {
                 /** @var Ad $ad */
                 $ad = $this->reader->read(substr($flight, $start + 5, $end - $start - 5), Type::object(Ad::class));
-                $item = $this->item($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
+                $listing = $this->item($ad, $urls[$ad->id] ?? throw new \UnexpectedValueException('No link to the ad in the page.'), $place);
                 $details[] = self::detail($ad, $flight);
-                $items[] = $item;
+                $listings[] = $listing;
             } catch (\Throwable $e) {
                 $skipped[] = \sprintf('ad at byte %d: %s', $start, $e->getMessage());
             }
         }
-        if ([] === $items && [] === $skipped) {
+        if ([] === $listings && [] === $skipped) {
             throw new \UnexpectedValueException('No "ad" object in the page.');
         }
         preg_match('/"total":(\d+)/', $flight, $total);
         parse_str((string) parse_url($response->url, \PHP_URL_QUERY), $query);
         $page = is_numeric($query['page'] ?? null) ? (int) $query['page'] : 1;
 
-        return new ParsedPage($items, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped, $details);
+        return new ParsedPage($listings, $page * self::PAGE_SIZE >= (int) ($total[1] ?? 0), $skipped, $details);
     }
 
     private static function detail(Ad $ad, string $flight): DetailData

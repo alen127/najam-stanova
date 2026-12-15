@@ -96,7 +96,7 @@ the shape, and the `attributes` column stores it as it is.
 
 ```php
 /** @param list<DetailData> $details the details that the response carries: of its items (Oglasnik), or of one listing (a detail response) */
-public function __construct(public array $items, public bool $last, public array $skipped = [], public array $details = []);
+public function __construct(public array $listings, public bool $isLastPage, public array $skipped = [], public array $details = []);
 ```
 
 `ListingData` gains no field.
@@ -332,7 +332,7 @@ interface DetailAdapterInterface
 The callers find it through the existing `#[AutowireLocator(SourceAdapterInterface::class)]` and `instanceof
 DetailAdapterInterface`. There is no second tag and no second locator.
 
-**The deadline inside the adapter.** `App\Source\Deadline::wait(LimiterInterface $limiter, ClockInterface $clock,
+**The deadline inside the adapter.** `App\Source\Deadline::waitForLimiter(LimiterInterface $limiter, ClockInterface $clock,
 ?\DateTimeImmutable $deadline, int $timeout): array` (new, one static method, `v2-Deadline.php` beside this
 file) is the one place that bounds a request:
 
@@ -345,7 +345,7 @@ file) is the one place that bounds a request:
 - it returns `['max_duration' => <seconds left>]` for the request.
 
 The private `IndexAdapter::get()` and `NjuskaloAdapter::send()` take `?\DateTimeImmutable $deadline = null`, call
-`Deadline::wait()` instead of `reserve()->wait()`, and add its options to the request's. `NjuskaloAdapter::token()`
+`Deadline::waitForLimiter()` instead of `reserve()->wait()`, and add its options to the request's. `NjuskaloAdapter::token()`
 passes the deadline on to `send()`, so a cold token is bounded too. Both adapters take `ClockInterface`, which the
 `app.clock` rule requires for any read of the time. `$timeout` is each adapter's existing request timeout, 30 s.
 `DeadlineReachedException extends \RuntimeException` is new in `App\Source`.
@@ -579,7 +579,7 @@ $page = $adapter->parse($raw, $place);
 $detail = $adapter->parseDetail($raw, $response->detailOf);
 $page = new ParsedPage([], false, [], null === $detail ? [] : [$detail]);
 // for both, before the flush that records the parse
-$unknown = $this->store->save($response, $page);   // was: $page->items
+$unknown = $this->store->save($response, $page);   // was: $page->listings
 ```
 
 The existing `try` covers both parse calls, so a blocked or unreadable detail response is recorded and
@@ -897,7 +897,7 @@ references, and the existing outcomes describe a detail run.
 ## What grew and what shrank against design v1
 
 Grew, each for a finding of the review: the `detail_claim` table and `DetailClaimRepository::claim()` (B2),
-`listing.first_response_id` and `detailBoundary()` (B4), `Deadline::wait()`, `DeadlineReachedException`, a clock in two
+`listing.first_response_id` and `detailBoundary()` (B4), `Deadline::waitForLimiter()`, `DeadlineReachedException`, a clock in two
 adapters and the 120 s check (B3), the recognized-answer orders of 2.2 (S6, S7), the matched-title rule and
 `yearBuilt` (S8), one log line in the schedule (S9).
 

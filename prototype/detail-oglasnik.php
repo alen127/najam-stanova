@@ -96,7 +96,7 @@ foreach ($responses as $r) {
     $items = [];
     if (200 === $r['status'] && '' !== $placeId) {
         $page = $adapter->parse(new RawResponse($r['url'], $r['status'], [], $r['body']), new SourcePlace(Source::Oglasnik, $placeId, 'x', null, $location));
-        foreach ($page->items as $item) {
+        foreach ($page->listings as $item) {
             $items[$item->externalId] = $item;
         }
         $skipped += count($page->skipped);
