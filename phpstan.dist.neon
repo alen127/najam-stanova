@@ -76,7 +76,7 @@ parameters:
                 - 'time_nanosleep()'
                 - 'time_sleep_until()'
             message: 'a pause between requests belongs to a rate limiter'
-            errorTip: 'Add a limiter to config/packages/rate_limiter.yaml, take its Symfony\Component\RateLimiter\RateLimiterFactoryInterface and call create()->reserve()->wait(), as src/Source/Njuskalo/NjuskaloAdapter.php does.'
+            errorTip: 'Add a limiter to config/packages/rate_limiter.yaml, take its Symfony\Component\RateLimiter\RateLimiterFactoryInterface and call create()->reserve()->wait(), as src/Fetch/ListFetcher.php does.'
             errorIdentifier: app.pause
     disallowedMethodCalls:
         -
@@ -105,7 +105,7 @@ parameters:
         -
             method: 'Symfony\Component\Clock\ClockInterface::sleep()'
             message: 'a pause between requests belongs to a rate limiter'
-            errorTip: 'Add a limiter to config/packages/rate_limiter.yaml, take its Symfony\Component\RateLimiter\RateLimiterFactoryInterface and call create()->reserve()->wait(), as src/Source/Njuskalo/NjuskaloAdapter.php does.'
+            errorTip: 'Add a limiter to config/packages/rate_limiter.yaml, take its Symfony\Component\RateLimiter\RateLimiterFactoryInterface and call create()->reserve()->wait(), as src/Fetch/ListFetcher.php does.'
             errorIdentifier: app.pause
             allowIn:
                 - tests/*
