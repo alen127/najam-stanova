@@ -44,7 +44,7 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
     private const string USER_AGENT = 'Dalvik/2.1.0 (Linux; U; Android 14; Pixel 7 Build/UQ1A.240205.004)';
     private const int SECONDS_BEFORE_TOKEN_EXPIRY = 300;
     private const int TIMEOUT = 30;
-    private const array LEFT_OUT = ['Lokacija', 'Broj soba', 'Kat', 'Stambena površina', 'Iznos mjesečnog najma', 'Ulica', 'Šifra oglasa', 'Šifra objekta', 'Oglas objavljen', 'Do isteka još', 'Oglas prikazan', 'Oglas spremljen'];
+    private const array SHOWN_FROM_COLUMNS = ['Lokacija', 'Broj soba', 'Kat', 'Stambena površina', 'Iznos mjesečnog najma', 'Ulica', 'Šifra oglasa', 'Šifra objekta', 'Oglas objavljen', 'Do isteka još', 'Oglas prikazan', 'Oglas spremljen'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -149,7 +149,7 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
             foreach ($vertical ? explode("\n", $value) : [$value] as $line) {
                 $pair = $vertical ? explode(': ', trim(ltrim(trim($line), '•')), 2) : [$line];
                 [$name, $line] = 2 === \count($pair) ? $pair : [$label, $pair[0]];
-                if ('' !== $line && !\in_array($name, self::LEFT_OUT, true)) {
+                if ('' !== $line && !\in_array($name, self::SHOWN_FROM_COLUMNS, true)) {
                     $attributes[$resource->id.' '.$name]['label'] = $name;
                     $attributes[$resource->id.' '.$name]['values'][] = $line;
                 }

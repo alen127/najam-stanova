@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Command;
 
+use App\Command\FetchCommand;
 use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
@@ -243,7 +244,7 @@ final class FetchCommandTest extends KernelTestCase
 
     public function testTheRunOfAnotherCheckoutDoesNotHoldThisOne(): void
     {
-        $other = new LockFactory(new FlockStore(sys_get_temp_dir()))->createLock('app:fetch:'.ZagrebStory::oglasnik()->id);
+        $other = new LockFactory(new FlockStore(sys_get_temp_dir()))->createLock(FetchCommand::lockName(ZagrebStory::oglasnik()));
         self::assertTrue($other->acquire());
         $this->answers = [$this->page('zagreb.html')];
 

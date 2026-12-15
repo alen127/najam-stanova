@@ -53,7 +53,7 @@ final readonly class FetchDetailsCommand
 
             return Command::FAILURE;
         }
-        $lock = $this->locks->createLock(\sprintf('app:fetch:%d', $place->id));
+        $lock = $this->locks->createLock(FetchCommand::lockName($place));
         if (!$lock->acquire()) {
             $io->error(\sprintf('Another run of %s is fetching %s.', $source->value, $place->name));
 

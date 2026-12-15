@@ -17,7 +17,7 @@ final readonly class DetailData
      * @param ?string                                                    $description the site's text as it is, trimmed; null when empty
      * @param list<string>                                               $photos      https URLs in the site's order, the cover first
      * @param list<array{label: string, values: non-empty-list<string>}> $attributes  the flat's attributes as the site states them, in the
-     *                                                                                site's order, without the ones that a column shows
+     *                                                                                site's order
      * @param ?float                                                     $floor       the scale of ListingData; with $floorTo or not at all
      * @param ?float                                                     $lat         with $lon and $precision or not at all, in Croatia
      * @param ?\DateTimeImmutable                                        $publishedAt first publication, only when the detail really has it

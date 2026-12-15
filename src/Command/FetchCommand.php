@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use App\Entity\SourcePlace;
 use App\Fetch\ListFetcher;
 use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
@@ -42,7 +43,7 @@ final readonly class FetchCommand
 
             return Command::FAILURE;
         }
-        $lock = $this->locks->createLock(\sprintf('app:fetch:%d', $place->id));
+        $lock = $this->locks->createLock(self::lockName($place));
         if (!$lock->acquire()) {
             $io->error(\sprintf('Another run of %s is fetching %s.', $source->value, $place->name));
 
@@ -63,5 +64,11 @@ final readonly class FetchCommand
         $io->success($summary);
 
         return Command::SUCCESS;
+    }
+
+    /** The list run and the detail run of a place take the same lock, so they never run at the same time. */
+    public static function lockName(SourcePlace $place): string
+    {
+        return \sprintf('app:fetch:%d', $place->id);
     }
 }

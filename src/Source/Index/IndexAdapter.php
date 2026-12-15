@@ -38,7 +38,7 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
     private const int SECONDS_TO_KEEP_A_PATH = 86400;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
     private const int TIMEOUT = 30;
-    private const array LEFT_OUT = ['numberOfRooms', 'area', 'flatFloorPosition', 'propertyCode'];
+    private const array SHOWN_FROM_COLUMNS = ['numberOfRooms', 'area', 'flatFloorPosition', 'propertyCode'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -268,7 +268,7 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         $attributes = [];
         foreach ($fields as $field) {
             $value = self::at($ad, $field->field);
-            if (\in_array($field->field, self::LEFT_OUT, true) || null === $value) {
+            if (\in_array($field->field, self::SHOWN_FROM_COLUMNS, true) || null === $value) {
                 continue;
             }
             $values = [] === $field->options ? self::text($field, $value) : array_values(array_map(

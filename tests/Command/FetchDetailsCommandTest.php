@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Archive\ResponseArchive;
+use App\Command\FetchCommand;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Fetch\FetchMode;
@@ -373,7 +374,7 @@ final class FetchDetailsCommandTest extends KernelTestCase
     {
         $this->listRun(RunOutcome::Baseline, [['id' => 'held', 'price' => 700]]);
         $this->listRun(RunOutcome::CaughtUp, [['id' => 'new', 'price' => 800]]);
-        $lock = self::getContainer()->get(LockFactory::class)->createLock('app:fetch:'.$this->place->id);
+        $lock = self::getContainer()->get(LockFactory::class)->createLock(FetchCommand::lockName($this->place));
         self::assertTrue($lock->acquire());
 
         try {

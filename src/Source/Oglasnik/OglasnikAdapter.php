@@ -25,7 +25,7 @@ final class OglasnikAdapter implements SourceAdapter
     private const int PAGE_SIZE = 100;
     private const int PLACE_FILTER = 4;
     private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
-    private const array COLUMNS = ['re_flat_room_number', 're_total_area', 're_floor_number'];
+    private const array SHOWN_FROM_COLUMNS = ['re_flat_room_number', 're_total_area', 're_floor_number'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
     public function __construct(
@@ -99,7 +99,7 @@ final class OglasnikAdapter implements SourceAdapter
         foreach ($ad->details as $group) {
             foreach ($group->params as $param) {
                 $value = self::value($param);
-                if (null !== $value && str_starts_with($param->slug, 're_') && !\in_array($param->slug, self::COLUMNS, true)) {
+                if (null !== $value && str_starts_with($param->slug, 're_') && !\in_array($param->slug, self::SHOWN_FROM_COLUMNS, true)) {
                     $attributes[$param->slug]['label'] ??= $param->name;
                     $attributes[$param->slug]['values'][] = $value;
                 }

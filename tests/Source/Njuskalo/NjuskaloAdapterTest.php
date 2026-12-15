@@ -446,7 +446,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
 
         $adapter->fetchDetail('12065383', '', $deadline);
 
-        self::assertSame([['POST', 91.0], ['GET', 61.0]], $sent->getArrayCopy());
+        self::assertSame([['POST', 120.0 - 29], ['GET', 120.0 - 29 - 1 - 29]], $sent->getArrayCopy());
         self::assertSame(2, $client->getRequestsCount());
         self::assertLessThanOrEqual($deadline, $clock->now());
     }
