@@ -97,7 +97,7 @@ The bodies hold what the sites sent, so they hold names and phone numbers (Oglas
 ads, `docs/sources/oglasnik.md`). So only the owner can read the archive, it is never under `public/`, and the
 retention is short. `listing_detail.description` holds each description as the seller wrote it, with the names and
 phone numbers in it: Alen decided to keep the text whole. The page of a listing shows it to the users of the
-instance, and the row stays after retention removes the body. `docs/pravno.md` gives the limits of this.
+instance, and the row stays after retention removes the body.
 
 ## List and detail
 
