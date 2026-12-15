@@ -171,8 +171,12 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 
 ### I Interrogate
 
-- [ ] `/interrogate` on the diff of U4 to U7, skeptical, no nitpicks. Each proven finding is fixed by a fresh
+- [x] `/interrogate` on the diff of U4 to U7, skeptical, no nitpicks. Each proven finding is fixed by a fresh
   worker, test first, before D.
+- [x] Three findings, each fixed with its test: an Index detail with an unknown `ad.status` was stored as a live ad
+  (5360156); the cooldown compared UTC columns with dates in the clock's timezone (2fbe901); a listing first seen
+  in the boundary response of another place was asked for (d70bb19). 0d04731 has the cleanups of the comment
+  review.
 
 ### D Deploy and live checks (Alen's go)
 
