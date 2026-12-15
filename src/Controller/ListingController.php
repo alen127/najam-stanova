@@ -32,17 +32,13 @@ final class ListingController extends AbstractController
         $dir ??= $sort->defaultDirection();
         $cities = $locations->findWatchedCities();
         $current = array_find($cities, static fn (Location $watched): bool => $watched->slug() === $city) ?? throw $this->createNotFoundException();
-        [$listings, $total] = $repository->findInCity($current->name, $sort, $dir, $page, self::PER_PAGE);
 
         return $this->render('listing/index.html.twig', [
             'cities' => $cities,
             'city' => $current,
-            'listings' => $listings,
-            'total' => $total,
+            'listings' => $repository->findInCity($current->name, $sort, $dir, $page, self::PER_PAGE),
             'sort' => $sort,
             'dir' => $dir,
-            'page' => $page,
-            'pages' => max(1, (int) ceil($total / self::PER_PAGE)),
         ]);
     }
 

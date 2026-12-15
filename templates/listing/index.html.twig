@@ -6,6 +6,7 @@
     <main>
         <header class="masthead">
             <h1>Najam stanova u {{ city.name|locative }}</h1>
+            {%~ set total = listings.totalCount %}
             <p>{{ total|number_format }} {{ total % 10 == 1 and total % 100 != 11 ? 'oglas' : 'oglasa' }}</p>
             <nav class="cities" aria-label="Grad">
                 {% for watched in cities %}
@@ -33,11 +34,12 @@
             <twig:ListingTable :listings="listings" :sort="sort" :dir="dir" />
         {% endif %}
 
-        {% if pages > 1 %}
+        {% if listings.pageCount > 1 %}
+            {%~ set page = listings.pageNumber %}
             <nav class="pages">
-                <a aria-label="Prethodna stranica"{% if page > 1 %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page - 1})) }}"{% else %} aria-disabled="true"{% endif %}>‹</a>
-                <span>Stranica {{ page }} od {{ pages }}</span>
-                <a aria-label="Sljedeća stranica"{% if page < pages %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page + 1})) }}"{% else %} aria-disabled="true"{% endif %}>›</a>
+                <a aria-label="Prethodna stranica"{% if listings.hasPreviousPage %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page - 1})) }}"{% else %} aria-disabled="true"{% endif %}>‹</a>
+                <span>Stranica {{ page }} od {{ listings.pageCount }}</span>
+                <a aria-label="Sljedeća stranica"{% if listings.hasNextPage %} href="{{ path('listings', app.request.attributes.get('_route_params')|merge(app.request.query.all)|merge({page: page + 1})) }}"{% else %} aria-disabled="true"{% endif %}>›</a>
             </nav>
         {% endif %}
     </main>

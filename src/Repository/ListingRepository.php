@@ -18,6 +18,9 @@ use App\Listing\SortDirection;
 use App\Source\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
+use Doctrine\ORM\Tools\Pagination\OffsetPaginator;
+use Doctrine\ORM\Tools\Pagination\Window;
+use Doctrine\ORM\Tools\Pagination\WindowPage;
 use Doctrine\Persistence\ManagerRegistry;
 
 /** @extends ServiceEntityRepository<Listing> */
@@ -33,36 +36,29 @@ final class ListingRepository extends ServiceEntityRepository
     }
 
     /**
-     * One page of the listings in a city and its districts, and how many listings the city has.
+     * One page of the listings in a city and its districts.
      * A listing without the value it is sorted by comes after the others, in both directions.
      *
      * @param int<1, max> $page
      * @param int<1, max> $perPage
      *
-     * @return array{list<Listing>, int}
+     * @return WindowPage<Listing>
      */
-    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): array
+    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): WindowPage
     {
-        $inCity = $this->createQueryBuilder('l')
+        [$value, $missing] = $sort->dql();
+        $query = $this->createQueryBuilder('l')
             ->join('l.place', 'p')
             ->where('p.location IN (:locations)')
-            ->setParameter('locations', $this->locations->findIdsOfCityAndBelow($city));
-        [$value, $missing] = $sort->dql();
-        /** @var list<Listing> $listings */
-        $listings = (clone $inCity)
+            ->setParameter('locations', $this->locations->findIdsOfCityAndBelow($city))
             ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
             ->orderBy('valueMissing')
             ->addOrderBy('sortValue', $direction->native())
             ->addOrderBy('l.firstSeenAt', \SortDirection::Descending)
             ->addOrderBy('l.bumpedAt', \SortDirection::Descending)
-            ->addOrderBy('l.id', \SortDirection::Descending)
-            ->setFirstResult(($page - 1) * $perPage)
-            ->setMaxResults($perPage)
-            ->getQuery()
-            ->getResult();
-        $total = $inCity->select('COUNT(l.id)')->getQuery()->getSingleScalarResult();
+            ->addOrderBy('l.id', \SortDirection::Descending);
 
-        return [$listings, (int) $total];
+        return new OffsetPaginator(fetchJoinCollection: false, useOutputWalkers: false)->paginate($query, Window::fromPageNumberAndSize($page, $perPage));
     }
 
     /**
