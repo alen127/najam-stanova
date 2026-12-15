@@ -45,7 +45,7 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
         return new Schedule()->add(
             // Every hour, from 10 minutes before to 10 minutes after the full hour: the jitter adds 0 to 20 minutes.
             RecurringMessage::every('1 hour', new CallbackMessageProvider($this->hourlyBatch(...), 'newest', 'app:fetch, then app:fetch:details, of every watched place'), from: '2026-01-01 00:50 UTC')->withJitter(1200),
-            // 03:30 UTC: half past, between two fetches.
+            // Half past the hour, between two fetch batches.
             RecurringMessage::every('1 day', new RunCommandMessage('app:archive:purge'), from: '2026-01-01 03:30 UTC'),
         );
     }

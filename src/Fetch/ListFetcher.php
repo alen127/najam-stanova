@@ -20,7 +20,6 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
-/** Every page is stored before it is parsed. */
 final readonly class ListFetcher
 {
     public function __construct(

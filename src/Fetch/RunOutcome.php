@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Fetch;
 
-/** How a fetch run ended. A run without an outcome is still going, or its process died. */
+/** A run without an outcome is still going, or its process died. */
 enum RunOutcome: string
 {
     /** The first run of a place: there was no watermark to reach, so its newest listing becomes the watermark. */
