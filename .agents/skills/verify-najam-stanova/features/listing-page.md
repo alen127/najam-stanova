@@ -1,20 +1,23 @@
 # Listing page
 
-The listing page at `/` shows the rental listings of Zagreb and its districts, newest first, with the total count
-above the table. With no listings it shows a message that names the fetch command.
+The listing page at `/<city>` shows the rental listings of one city and its districts, newest first, with the total
+count above the table. `/` is Zagreb. Links above the table switch the city. With no listings the page shows a message
+that names the fetch command.
 
 ## Sub-features
 
 - `page-empty` shows `0 oglasa` and the message `Još nema oglasa. Pokrenite bin/console app:fetch oglasnik zagreb.`
-- `page-count` shows the number of Zagreb listings in the header, with the Croatian plural (`1 oglas`, `21 oglas`,
-  `200 oglasa`).
+- `page-count` shows the number of the city's listings in the header, with the Croatian plural (`1 oglas`,
+  `21 oglas`, `200 oglasa`).
 - `page-row` shows one row per listing: photo, title linked to the listing's page, price, area, price per m², rooms, floor,
   district, seller type, site and the time it was first seen.
-- `page-city` shows Zagreb listings only.
+- `page-city` shows the listings of one city, and its name in the heading (`Najam stanova u Splitu`). The navigation
+  `Grad` links to every city that has a watched place. A city without one, or an unknown name, is a 404.
 
 ## How to get to it (user POV)
 
-- Open the base URL, `$($V url "$RUN_ID")/`.
+- Open the base URL, `$($V url "$RUN_ID")/`, or the page of a city, `/split`.
+- Choose a city in the navigation `Grad`.
 - Choose `Svi oglasi` on the page of a listing.
 
 ## Driving it with verify
@@ -36,6 +39,9 @@ Preconditions:
   [listing detail](./listing-detail.md)). The `Izvor` cell reads `Oglasnik` (`Index oglasi` and `Njuškalo` for the
   other sites) and the `Oglašivač` cell `privatni` or `agencija`.
 - **Newest first.** The header `Prvi put viđen ▼` is the active sort.
+- **Switch city.** Run `find role link click --name "Split" --exact` and `wait --url "**/split"`. The heading is
+  `Najam stanova u Splitu`, the link `Split` has `aria-current="page"`, and a seeded run shows `0 oglasa`: the seed
+  fetches Zagreb only. A sort or a page link keeps `/split`, and a city link keeps the sort.
 - **Back from a listing.** Open a row's title, then choose `Svi oglasi`. Run `find role link click --name "Svi
   oglasi" --exact` and `wait --text "Najam stanova u Zagrebu"`. The listing page shows again, on page 1 with the
   default sort.

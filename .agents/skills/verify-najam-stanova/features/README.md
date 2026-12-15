@@ -52,7 +52,7 @@ Keep implementation details out. Name user paths, stable handles, required state
 
 ## Features
 
-- [Listing page](./listing-page.md): the Zagreb table, its columns, the count and the empty state.
+- [Listing page](./listing-page.md): the table of a city, the city links, its columns, the count and the empty state.
 - [Listing detail](./listing-detail.md): the page of one listing at `/oglas/<site>/<id>`, with and without details.
 - [Sort the listings](./sort.md): the sortable column headers and their directions.
 - [Pages of listings](./pagination.md): 100 listings a page and the links between pages.

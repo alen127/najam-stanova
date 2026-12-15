@@ -7,8 +7,8 @@ description: Start an isolated copy of Najam stanova (the Symfony listing app) i
 
 Najam stanova collects rental listings from Oglasnik, Index oglasi and Njuškalo. Users touch two surfaces:
 
-- web pages: the listing page at `/` (Zagreb only), a server-rendered table with sortable columns and pages of
-  100, and the page of one listing at `/oglas/<site>/<id>`;
+- web pages: the listing page of one city at `/<city>` (`/` is Zagreb), a server-rendered table with sortable
+  columns and pages of 100, and the page of one listing at `/oglas/<site>/<id>`;
 - `bin/console app:*` commands: fetch the lists, fetch the details, parse the archive again, seed locations, purge
   the archive.
 
@@ -82,8 +82,9 @@ $V browser "$RUN_ID" wait --url "**sort=price*"
 ```
 
 Stable handles are accessible names, in Croatian. On the listing page: the heading `Najam stanova u Zagrebu`,
-the column headers (`Cijena`, `Površina`, `€/m²`, `Sobe`, `Kat`, `Prvi put viđen`) and their links, the links
-`Sljedeća stranica` and `Prethodna stranica`, and the text `Stranica N od M`. The active sort column's header
+the city links in the navigation `Grad` (the current city has `aria-current="page"`), the column headers
+(`Cijena`, `Površina`, `€/m²`, `Sobe`, `Kat`, `Prvi put viđen`) and their links, the links `Sljedeća stranica` and
+`Prethodna stranica`, and the text `Stranica N od M`. The active sort column's header
 name ends in `▲` or `▼`. Each row's title links to the listing's page, which has the link `Svi oglasi`, the
 listing's title as its heading, and the link `Otvori izvorni oglas (<site>)`.
 

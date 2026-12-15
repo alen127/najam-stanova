@@ -59,7 +59,7 @@ Preconditions:
   (101) come after every numbered floor. A range such as `6. - 10. kat` sorts by its first floor.
 - The table sorts by the values of the list. The page of a listing shows rooms and floor from its detail when the
   detail has them, so a listing's `Sobe` or `Kat` there can differ from its row.
-- The SQL checks above read the whole `listing` table, and the page shows Zagreb only. They agree while the run
+- The SQL checks above read the whole `listing` table, and the page shows one city. They agree while the run
   fetched Zagreb only: compare the header's `N oglasa` with `SELECT COUNT(*) FROM listing` first.
 - Listing titles contain header words ("na 3. katu", "Kate Šoljić"). A `find` without `--exact` clicks the listing
   and leaves the table for the listing's page.

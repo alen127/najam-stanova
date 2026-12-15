@@ -41,7 +41,7 @@ Preconditions:
 - **Index without details.** Open an Index listing the same way, with `source='index'` and `/oglas/index/$ID`. It
   shows `Detalji ovog oglasa nisu dohvaćeni.`, the link `Otvori izvorni oglas (Index oglasi)` and no `Opis`.
 - **Back.** Run `find role link click --name "Svi oglasi" --exact` and `wait --text "Najam stanova u Zagrebu"`. The
-  listing page shows.
+  listing page of the listing's city shows.
 - **Not found.** Run `curl -s -o /dev/null -w '%{http_code}' "$($V url "$RUN_ID")/oglas/oglasnik/999999999"` and the
   same with `/oglas/bogus/1`. Both print `404`.
 - **Proof.** Save `snapshot` and `screenshot --full` of each page, named `listing-detail-<site>`, and the SQL output.
