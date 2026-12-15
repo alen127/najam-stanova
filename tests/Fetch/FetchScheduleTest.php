@@ -97,7 +97,7 @@ final class FetchScheduleTest extends KernelTestCase
         self::assertCount(5, $next);
     }
 
-    /** @return list<string> the commands of a batch whose next batch is due at $next */
+    /** @return list<string> */
     private static function batch(\DateTimeImmutable $next): array
     {
         $until = $next->modify('-1 minute')->format(\DATE_ATOM);

@@ -18,7 +18,7 @@ use PHPStan\Type\Type;
 
 /**
  * The entities store dates as UTC. Without a type, Doctrine binds a date as datetime_immutable and formats it in the
- * zone of the date, so a clock outside UTC shifts the comparison (fixed in 2fbe901).
+ * zone of the date, so a clock outside UTC shifts the comparison.
  *
  * @implements Rule<MethodCall>
  */

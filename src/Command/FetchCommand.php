@@ -66,7 +66,6 @@ final readonly class FetchCommand
         return Command::SUCCESS;
     }
 
-    /** The list run and the detail run of a place take the same lock, so they never run at the same time. */
     public static function lockName(SourcePlace $place): string
     {
         return \sprintf('app:fetch:%d', $place->id);

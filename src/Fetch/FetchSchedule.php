@@ -51,8 +51,7 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
     }
 
     /**
-     * The list runs of every watched place, then the detail runs. The worker handles them one after another, so no
-     * list run waits for a detail run, and each detail run ends a minute before the next batch.
+     * The worker handles the runs one after another, so no list run waits for a detail run.
      *
      * The watched places are read at every run, so a place seeded later is fetched without restarting the worker.
      *
@@ -67,7 +66,6 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
             'nextTriggerAt' => $next->format(\DATE_ATOM),
         ]);
         $places = $this->places->findBy(['watched' => true], ['id' => 'ASC']);
-        // The minute is for parsing the last response and writing the outcome of the run.
         $until = $next->modify('-1 minute')->format(\DATE_ATOM);
 
         $lists = array_map(static fn (SourcePlace $place): RunCommandMessage => self::command('app:fetch', $place, [
