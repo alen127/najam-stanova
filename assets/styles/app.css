@@ -32,7 +32,7 @@ a { color: var(--blue); text-underline-offset: 3px; }
 
 /* Listings */
 .masthead {
-    background: url('zagreb.svg') right center / min(42%, 510px) auto no-repeat;
+    background: url('street.svg') right center / min(42%, 510px) auto no-repeat;
     padding-block: 26px 22px;
 }
 .masthead p { margin-top: 6px; color: var(--slate); font-weight: 650; }
@@ -168,7 +168,7 @@ th span { font-size: 10px; }
 
 /* Listing detail */
 .detail { max-width: 1320px; overflow-wrap: anywhere; }
-.back { display: flex; padding-block: 26px; background: url('zagreb.svg') right center / 285px auto no-repeat; }
+.back { display: flex; padding-block: 26px; background: url('street.svg') right center / 285px auto no-repeat; }
 .back a { gap: 10px; }
 .overview, .more {
     display: grid;
