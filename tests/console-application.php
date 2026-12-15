@@ -1,7 +1,5 @@
 <?php
 
-// Gives PHPStan's Symfony extension the console application, so it knows each command's arguments and options.
-
 use App\Kernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Dotenv\Dotenv;

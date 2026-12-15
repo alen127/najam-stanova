@@ -35,7 +35,7 @@ final class FetchCommandTest extends KernelTestCase
     private const string NEWEST_ON_PAGE_2 = '2026-12-12 02:08:42';
 
     private Connection $connection;
-    /** @var list<string> the URLs that the site was asked for */
+    /** @var list<string> */
     private array $requested = [];
     /** @var list<float> */
     private array $requestedAt = [];
@@ -301,7 +301,7 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([], $this->requested);
     }
 
-    /** @return \Closure(): MockResponse a saved page as the site's answer, whatever page was asked for */
+    /** @return \Closure(): MockResponse */
     private function page(string $fixture): \Closure
     {
         return static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/oglasnik/'.$fixture));

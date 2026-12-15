@@ -42,7 +42,7 @@ final class FetchDetailsCommandTest extends KernelTestCase
     private Connection $connection;
     private MockClock $clock;
     private SourcePlace $place;
-    /** @var list<string> the URLs that the site was asked for */
+    /** @var list<string> */
     private array $requested = [];
     /** @var list<\Closure(): ResponseInterface> what the site answers next, one per request */
     private array $answers = [];

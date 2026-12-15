@@ -1,7 +1,5 @@
 <?php
 
-// Gives PHPStan's Doctrine extension the app's entity manager, for DQL validation and query result types.
-
 use App\Kernel;
 use Symfony\Component\Dotenv\Dotenv;
 

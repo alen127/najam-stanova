@@ -31,7 +31,6 @@ final readonly class ForeignKeysOffDuringReset implements OrmResetter
 
     public function resetBeforeEachTest(KernelInterface $kernel): void
     {
-        // The connection of the kernel that Foundry's reset commands run in.
         $connection = $kernel->getContainer()->get('doctrine')->getConnection();
         \assert($connection instanceof Connection);
         $connection->executeStatement('PRAGMA foreign_keys = OFF');

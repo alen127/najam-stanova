@@ -17,13 +17,7 @@ use Twig\Attribute\AsTwigFunction;
 use Twig\Attribute\AsTwigTest;
 use Twig\Extension\ExtensionInterface;
 
-/**
- * A reader learns what a class of App is from its name and its folder: Symfony's naming conventions for exceptions,
- * interfaces and abstract classes, a Twig extension ends with Extension, and the classes that JsonStreamer reads sit
- * in a Json folder beside their reader.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final readonly class ClassKindRule implements Rule
 {
     private const array TWIG_ATTRIBUTES = [AsTwigFilter::class, AsTwigFunction::class, AsTwigTest::class];
@@ -70,12 +64,7 @@ final readonly class ClassKindRule implements Rule
         return [...$errors, ...$this->jsonErrors($class)];
     }
 
-    /**
-     * A class that JsonStreamer reads, and every class of App that its properties hold, are in a Json namespace. So
-     * a reader tells the shapes of a site's JSON from the services at a glance.
-     *
-     * @return list<IdentifierRuleError>
-     */
+    /** @return list<IdentifierRuleError> */
     private function jsonErrors(ClassReflection $class): array
     {
         $inJson = str_contains($class->getName(), '\\Json\\');

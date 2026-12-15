@@ -8,7 +8,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\RetryableException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
-/** SQLite has one writer at a time. Another process that writes, such as a second fetch, holds the database. */
 final class ConnectionTest extends KernelTestCase
 {
     public function testAfterABeginThatFoundTheDatabaseBusyTheNextTransactionTakesTheWriteLock(): void

@@ -20,9 +20,6 @@ use Symfony\Component\RateLimiter\Policy\NoLimiter;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * A site whose response is JSON, one object per listing and one per detail, so that a test can write each
- * response it needs. Set $broken to make the parser throw, or $misreadPrices to make it add that much to every price.
- *
  * @phpstan-type JsonAd array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}
  * @phpstan-type JsonDetail array{id: string, description?: string, photos?: list<string>, attributes?: list<array{label: string, values: non-empty-list<string>}>, rooms?: float}
  */

@@ -28,11 +28,7 @@ final class SecondConnection
         return $other;
     }
 
-    /**
-     * Another process takes the write lock and commits after $milliseconds. It returns once the lock is taken.
-     *
-     * @return resource the process, for proc_close()
-     */
+    /** @return resource the process, for proc_close() */
     public static function lockedByAnotherProcess(Connection $connection, int $milliseconds): mixed
     {
         $code = \sprintf('$db = new PDO(%s); $db->exec("BEGIN IMMEDIATE"); echo "locked\n"; usleep(%d); $db->exec("COMMIT");', var_export('sqlite:'.self::path($connection), true), $milliseconds * 1000);

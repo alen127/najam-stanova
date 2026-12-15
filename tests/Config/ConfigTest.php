@@ -32,10 +32,6 @@ final class ConfigTest extends KernelTestCase
         }
     }
 
-    /**
-     * An option is set to its default when the bundle's processed configuration stays the same without it, in
-     * every environment that reads it. A value that only an environment block overrides is not a default.
-     */
     public function testNoOptionIsSetToItsDefaultValue(): void
     {
         $inEveryEnv = null;

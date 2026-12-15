@@ -15,12 +15,7 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
-/**
- * A class of src/ with a public __invoke() is called like a function, and its name becomes a verb. Symfony calls
- * __invoke() of the classes below, so they keep it.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final readonly class InvokableServiceRule implements Rule
 {
     private const array INVOKED_BY_SYMFONY = [AsCommand::class, AsController::class, AsEventListener::class, AsMessageHandler::class];

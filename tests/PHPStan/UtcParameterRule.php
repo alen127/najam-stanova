@@ -16,12 +16,7 @@ use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 
-/**
- * The entities store dates as UTC. Without a type, Doctrine binds a date as datetime_immutable and formats it in the
- * zone of the date, so a clock outside UTC shifts the comparison.
- *
- * @implements Rule<MethodCall>
- */
+/** @implements Rule<MethodCall> */
 final readonly class UtcParameterRule implements Rule
 {
     private const array QUERIES = [QueryBuilder::class, AbstractQuery::class, DbalQueryBuilder::class];
