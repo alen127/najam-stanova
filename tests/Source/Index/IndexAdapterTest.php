@@ -198,17 +198,12 @@ final class IndexAdapterTest extends KernelTestCase
 
     public function testTheFirstPageFollowsTheRedirectOnceAndTheNextPagesGoToThePathOfThePlace(): void
     {
-        $requests = [];
         $answers = [
             new MockResponse((string) file_get_contents(self::FIXTURES.'zagreb-redirect.data'), ['http_code' => 202]),
             new MockResponse((string) file_get_contents(self::FIXTURES.'zagreb.data')),
             new MockResponse((string) file_get_contents(self::FIXTURES.'zagreb-page-2.data')),
         ];
-        $client = new MockHttpClient(static function (string $method, string $url, array $options) use (&$requests, &$answers): MockResponse {
-            $requests[] = [$method, $url, $options['max_redirects']];
-
-            return array_shift($answers) ?? throw new \LogicException("No answer for $url.");
-        });
+        $client = new MockHttpClient($answers);
         $limiter = self::limiter(3);
         $adapter = self::adapter($client, $limiter);
 
@@ -216,10 +211,10 @@ final class IndexAdapterTest extends KernelTestCase
         $second = $adapter->fetchPage(self::zagreb(), 2);
 
         self::assertSame([
-            ['GET', self::SEARCH.self::QUERY.'%7D', 0],
-            ['GET', self::ZAGREB_PATH.self::QUERY.'%7D', 0],
-            ['GET', self::ZAGREB_PATH.self::QUERY.'%2C%22page%22%3A2%7D', 0],
-        ], $requests);
+            ['GET', self::SEARCH.self::QUERY.'%7D', 0, 0],
+            ['GET', self::ZAGREB_PATH.self::QUERY.'%7D', 0, 0],
+            ['GET', self::ZAGREB_PATH.self::QUERY.'%2C%22page%22%3A2%7D', 0, 0],
+        ], self::requests(...$answers));
         self::assertSame([self::ZAGREB_PATH.self::QUERY.'%7D', 200], [$first->url, $first->status]);
         self::assertSame([self::SEARCH.self::QUERY.'%7D', 202], [$first->redirectedFrom?->url, $first->redirectedFrom?->status]);
         self::assertNull($second->redirectedFrom);
@@ -229,13 +224,12 @@ final class IndexAdapterTest extends KernelTestCase
 
     public function testADetailRequestAsksForThePathOfTheListingWithDataAndEndsByTheDeadline(): void
     {
-        $requests = [];
-        $client = self::recording($requests, new MockResponse((string) file_get_contents(self::FIXTURES.'detail-7705703.data')));
+        $client = new MockHttpClient($answer = new MockResponse((string) file_get_contents(self::FIXTURES.'detail-7705703.data')));
         $clock = new MockClock('2026-12-14 20:00:00 UTC');
 
         $response = self::adapter($client, clock: $clock)->fetchDetail('7705703', self::DETAIL, $clock->now()->modify('+10 minutes'));
 
-        self::assertSame([['GET', self::DETAIL.'.data', 0, 600.0]], $requests);
+        self::assertSame([['GET', self::DETAIL.'.data', 0, 600.0]], self::requests($answer));
         self::assertSame([self::DETAIL.'.data', 200, null], [$response->url, $response->status, $response->redirectedFrom]);
     }
 
@@ -254,17 +248,15 @@ final class IndexAdapterTest extends KernelTestCase
 
     public function testAStaleSlugIsFollowedOnceAndTheFirstAnswerIsKept(): void
     {
-        $requests = [];
-        $client = self::recording(
-            $requests,
+        $client = new MockHttpClient($answers = [
             new MockResponse((string) file_get_contents(self::FIXTURES.'detail-redirect-7733347.data'), ['http_code' => 202]),
             new MockResponse('[]'),
-        );
+        ]);
         $clock = new MockClock('2026-12-14 20:00:00 UTC');
 
         $response = self::adapter($client, clock: $clock)->fetchDetail('7733347', self::STALE, $clock->now()->modify('+2 minutes'));
 
-        self::assertSame([['GET', self::STALE.'.data', 0, 120.0], ['GET', self::RENAMED.'.data', 0, 120.0]], $requests);
+        self::assertSame([['GET', self::STALE.'.data', 0, 120.0], ['GET', self::RENAMED.'.data', 0, 120.0]], self::requests(...$answers));
         self::assertSame([self::RENAMED.'.data', self::STALE.'.data', 202], [$response->url, $response->redirectedFrom?->url, $response->redirectedFrom?->status]);
         self::assertNull(self::adapter()->parseDetail($response->redirectedFrom ?? throw new \LogicException('The first answer is kept.'), '7733347'));
     }
@@ -272,8 +264,7 @@ final class IndexAdapterTest extends KernelTestCase
     public function testASecondRedirectOfADetailThrows(): void
     {
         $redirect = (string) file_get_contents(self::FIXTURES.'detail-redirect-7733347.data');
-        $requests = [];
-        $client = self::recording($requests, new MockResponse($redirect, ['http_code' => 202]), new MockResponse($redirect, ['http_code' => 202]));
+        $client = new MockHttpClient([new MockResponse($redirect, ['http_code' => 202]), new MockResponse($redirect, ['http_code' => 202])]);
         $clock = new MockClock('2026-12-14 20:00:00 UTC');
 
         $this->expectException(\UnexpectedValueException::class);
@@ -282,9 +273,8 @@ final class IndexAdapterTest extends KernelTestCase
 
     public function testADetailSendsNothingForAnAddressOfAnotherSiteOrAfterTheDeadline(): void
     {
-        $requests = [];
         $clock = new MockClock('2026-12-14 20:00:00 UTC');
-        $adapter = self::adapter(self::recording($requests), clock: $clock);
+        $adapter = self::adapter($client = new MockHttpClient(), clock: $clock);
 
         foreach ([
             [\InvalidArgumentException::class, 'https://www.index.hr/oglasinekretnine/7705703', '+10 minutes'],
@@ -297,7 +287,7 @@ final class IndexAdapterTest extends KernelTestCase
                 self::assertInstanceOf($exception, $e);
             }
         }
-        self::assertSame([], $requests);
+        self::assertSame(0, $client->getRequestsCount());
     }
 
     public function testADetailGivesTheFloorTheFirstPublicationAndTheFormsAttributesByTheirMatchedTitles(): void
@@ -418,14 +408,10 @@ final class IndexAdapterTest extends KernelTestCase
         return new IndexAdapter($client, self::getContainer()->get(StreamReaderInterface::class), new ArrayAdapter(), $limiter ?? self::limiter(), $clock);
     }
 
-    /** @param list<array{string, string, int, ?float}> $requests the method, the URL, max_redirects and max_duration of each request */
-    private static function recording(array &$requests, MockResponse ...$answers): MockHttpClient
+    /** @return list<array{string, string, mixed, mixed}> the method, the URL, max_redirects and max_duration of each request */
+    private static function requests(MockResponse ...$answers): array
     {
-        return new MockHttpClient(static function (string $method, string $url, array $options) use (&$requests, &$answers): MockResponse {
-            $requests[] = [$method, $url, $options['max_redirects'], $options['max_duration'] ?? null];
-
-            return array_shift($answers) ?? throw new \LogicException("No answer for $url.");
-        });
+        return array_map(static fn (MockResponse $answer): array => [$answer->getRequestMethod(), $answer->getRequestUrl(), $answer->getRequestOptions()['max_redirects'], $answer->getRequestOptions()['max_duration'] ?? null], array_values($answers));
     }
 
     private static function detail(string $body): DetailData

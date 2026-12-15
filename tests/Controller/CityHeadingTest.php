@@ -4,18 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Console\Tester\CommandTester;
 
 final class CityHeadingTest extends WebTestCase
 {
     public function testEveryCityOfTheSeedHasItsNameInTheLocative(): void
     {
         $client = self::createClient();
-        $seed = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:locations:seed'));
-        $seed->execute([]);
-        $seed->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful(self::runCommand('app:locations:seed'));
 
         $crawler = $client->request('GET', '/');
         $headings = [];

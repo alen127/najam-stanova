@@ -6,9 +6,7 @@ namespace App\Tests\Command;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\Console\Tester\CommandTester;
 
 final class SeedLocationsCommandTest extends KernelTestCase
 {
@@ -116,11 +114,10 @@ final class SeedLocationsCommandTest extends KernelTestCase
 
     private function seed(): string
     {
-        $tester = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:locations:seed'));
-        $tester->execute([]);
-        $tester->assertCommandIsSuccessful();
+        $result = self::runCommand('app:locations:seed');
+        $this->assertCommandIsSuccessful($result);
 
-        return $tester->getDisplay();
+        return $result->getDisplay();
     }
 
     /** @return list<list<mixed>> */

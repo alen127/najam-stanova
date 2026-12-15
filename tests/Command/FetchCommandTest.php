@@ -13,15 +13,11 @@ use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
-use Monolog\Handler\TestHandler;
 use Monolog\LogRecord;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -163,11 +159,10 @@ final class FetchCommandTest extends KernelTestCase
     {
         $this->answers = [static fn (): MockResponse => new MockResponse('<html>Access denied</html>', ['http_code' => 403])];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
-        self::assertStringContainsString('blocked', $tester->getDisplay());
+        $this->assertCommandFailed($result);
+        self::assertStringContainsString('blocked', $result->getDisplay());
         self::assertSame([['blocked', null]], $this->runs());
         self::assertSame([[403, 'App\Source\SourceBlockedException: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
         self::assertSame(0, $this->rows('listing'));
@@ -206,8 +201,7 @@ final class FetchCommandTest extends KernelTestCase
         $clock = self::mockTime('2026-12-13 15:00 UTC');
         \assert($clock instanceof MockClock);
         $this->answers = [static fn (): MockResponse => new MockResponse('Too many requests', ['http_code' => 429, 'response_headers' => ['Retry-After' => $retryAfter]])];
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
         self::assertSame([['blocked', null]], $this->runs());
 
         $clock->sleep(7199);
@@ -226,13 +220,11 @@ final class FetchCommandTest extends KernelTestCase
     {
         $this->answers = [static fn (): MockResponse => new MockResponse('', ['error' => 'Connection refused'])];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertSame([['failed', null]], $this->runs());
-        $log = self::getContainer()->get('monolog.handler.records'); // @phpstan-ignore symfonyContainer.serviceNotFound (only `when@test` in config/packages/monolog.yaml has this handler)
-        \assert($log instanceof TestHandler);
+        $log = self::getContainer()->get('monolog.handler.records');
         self::assertTrue($log->hasErrorThatPasses(static fn (LogRecord $record): bool => 'Run 1 of oglasnik Grad Zagreb failed.' === $record->message
             && $record->context['exception'] instanceof TransportExceptionInterface));
     }
@@ -243,10 +235,9 @@ final class FetchCommandTest extends KernelTestCase
         $places = $this->rows('source_place');
         $this->answers = [$this->page('zagreb.html')];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertSame([['failed', null]], $this->runs());
         $error = $this->connection->fetchOne('SELECT error FROM fetch_run');
         self::assertIsString($error);
@@ -266,10 +257,9 @@ final class FetchCommandTest extends KernelTestCase
             return $this->page('zagreb.html')();
         }];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertIsResource($other);
         self::assertSame(0, proc_close($other));
         self::assertSame([['failed', null]], $this->runs(), 'The run is recorded after the other process commits.');
@@ -283,8 +273,7 @@ final class FetchCommandTest extends KernelTestCase
     {
         $second = null;
         $this->answers = [function () use (&$second): MockResponse {
-            $second = $this->tester();
-            $second->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+            $second = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
             return $this->page('zagreb.html')();
         }];
@@ -292,7 +281,7 @@ final class FetchCommandTest extends KernelTestCase
         $this->fetch();
 
         self::assertNotNull($second);
-        self::assertSame(Command::FAILURE, $second->getStatusCode());
+        $this->assertCommandFailed($second);
         self::assertStringContainsString('Another run', $second->getDisplay());
         self::assertCount(1, $this->requested);
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_1]], $this->runs());
@@ -319,11 +308,10 @@ final class FetchCommandTest extends KernelTestCase
         $index = static fn (string $fixture, int $status = 200): \Closure => static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/index/'.$fixture), ['http_code' => $status]);
         $this->answers = [$index('zagreb-redirect.data', 202), $index('zagreb.data'), $index('zagreb-page-2.data')];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--pages' => 2]);
+        $result = self::runCommand('app:fetch', ['source' => 'index', 'city' => 'zagreb', '--pages' => 2]);
 
-        $tester->assertCommandIsSuccessful();
-        self::assertStringContainsString('baseline, pages 1 to 2', $tester->getDisplay());
+        $this->assertCommandIsSuccessful($result);
+        self::assertStringContainsString('baseline, pages 1 to 2', $result->getDisplay());
         self::assertSame(['/pretraga.data', '/grad-zagreb/pretraga.data', '/grad-zagreb/pretraga.data'], array_map(static fn (string $url): string => substr((string) parse_url($url, \PHP_URL_PATH), 32), $this->requested));
         self::assertSame(
             [[202, '2026-12-14 02:00:00', null], [200, '2026-12-14 02:00:00', null], [200, '2026-12-14 02:00:00', null]],
@@ -340,20 +328,18 @@ final class FetchCommandTest extends KernelTestCase
         $redirect = static fn (): MockResponse => new MockResponse((string) file_get_contents(__DIR__.'/../fixtures/index/zagreb-redirect.data'), ['http_code' => 202]);
         $this->answers = array_fill(0, 10, $redirect);
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--pages' => 5]);
+        $result = self::runCommand('app:fetch', ['source' => 'index', 'city' => 'zagreb', '--pages' => 5]);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertCount(2, $this->requested);
         self::assertSame([['failed', 'UnexpectedValueException: Index redirected the followed request to /nekretnine/najam-stanova/grad-zagreb/pretraga.']], $this->connection->fetchAllNumeric('SELECT outcome, error FROM fetch_run'));
     }
 
     public function testAnUnknownCityIsRefused(): void
     {
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'Split']);
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'Split']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertSame([], $this->requested);
     }
 
@@ -366,16 +352,10 @@ final class FetchCommandTest extends KernelTestCase
     /** @param array<string, mixed> $options */
     private function fetch(array $options = []): string
     {
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb'] + $options);
-        $tester->assertCommandIsSuccessful();
+        $result = self::runCommand('app:fetch', ['source' => 'oglasnik', 'city' => 'zagreb'] + $options);
+        $this->assertCommandIsSuccessful($result);
 
-        return $tester->getDisplay();
-    }
-
-    private function tester(): CommandTester
-    {
-        return new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:fetch'));
+        return $result->getDisplay();
     }
 
     /** @return list<list<mixed>> the outcome and the watermark of each run */

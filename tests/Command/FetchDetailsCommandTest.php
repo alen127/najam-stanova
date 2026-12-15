@@ -22,12 +22,9 @@ use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -78,9 +75,7 @@ final class FetchDetailsCommandTest extends KernelTestCase
         self::assertSame([['new', 'Opis stana new']], $this->connection->fetchAllNumeric('SELECT l.external_id, d.description FROM listing_detail d JOIN listing l ON l.id = d.listing_id'));
         self::assertSame(['detail', 0, null, 'caught_up', null], $this->connection->fetchNumeric('SELECT mode, from_page, to_page, outcome, newest_bumped_at FROM fetch_run WHERE id = 3'));
 
-        $parse = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:responses:parse'));
-        $parse->execute(['--all' => true]);
-        $parse->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful(self::runCommand('app:responses:parse', ['--all' => true]));
         $this->details(['--limit' => 5]);
 
         self::assertCount(1, $this->requested, 'A parse of every response does not put the listing back in the queue.');
@@ -109,8 +104,7 @@ final class FetchDetailsCommandTest extends KernelTestCase
         $this->listRun(RunOutcome::CaughtUp, [['id' => 'old', 'price' => 800]]);
         $this->connection->executeStatement('UPDATE listing SET first_response_id = NULL');
         self::getContainer()->get(EntityManagerInterface::class)->clear();
-        $parse = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:responses:parse'));
-        $parse->execute(['--all' => true]);
+        self::runCommand('app:responses:parse', ['--all' => true]);
 
         $this->details(['--limit' => 5]);
 
@@ -199,10 +193,9 @@ final class FetchDetailsCommandTest extends KernelTestCase
         $this->listRun(RunOutcome::CaughtUp, [['id' => 'b', 'price' => 900]]);
         $this->answers = $answers;
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--limit' => 5]);
+        $result = self::runCommand('app:fetch:details', ['source' => 'index', 'city' => 'zagreb', '--limit' => 5]);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertSame([$outcome, $error], $this->connection->fetchNumeric("SELECT outcome, error FROM fetch_run WHERE mode = 'detail'"));
         self::assertSame($archived, $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response WHERE detail_of IS NOT NULL'));
         self::assertSame(['b'], $this->connection->fetchFirstColumn('SELECT external_id FROM detail_claim'), 'The next listing of the queue is not claimed in that run.');
@@ -223,10 +216,9 @@ final class FetchDetailsCommandTest extends KernelTestCase
         $this->connection->executeStatement("CREATE TRIGGER fail_insert BEFORE INSERT ON fetch_response BEGIN SELECT RAISE(ABORT, 'simulated write failure'); END");
         $this->answers = [$this->detail('new')];
 
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch:details', ['source' => 'index', 'city' => 'zagreb']);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($result);
         self::assertSame('failed', $this->connection->fetchOne("SELECT outcome FROM fetch_run WHERE mode = 'detail'"));
         self::assertSame(['new'], $this->connection->fetchFirstColumn('SELECT external_id FROM detail_claim'));
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM fetch_response WHERE detail_of IS NOT NULL'));
@@ -353,20 +345,18 @@ final class FetchDetailsCommandTest extends KernelTestCase
 
     public function testAnUntilThatIsNoDateIsRefused(): void
     {
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb', '--until' => 'soon']);
+        $result = self::runCommand('app:fetch:details', ['source' => 'index', 'city' => 'zagreb', '--until' => 'soon']);
 
-        self::assertSame(Command::INVALID, $tester->getStatusCode());
+        $this->assertCommandIsInvalid($result);
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM fetch_run'));
     }
 
     public function testASiteWithoutADetailRequestWritesNoRun(): void
     {
-        $tester = $this->tester();
-        $tester->execute(['source' => 'oglasnik', 'city' => 'zagreb']);
+        $result = self::runCommand('app:fetch:details', ['source' => 'oglasnik', 'city' => 'zagreb']);
 
-        $tester->assertCommandIsSuccessful();
-        self::assertStringContainsString('No detail request due for oglasnik Grad Zagreb.', $tester->getDisplay());
+        $this->assertCommandIsSuccessful($result);
+        self::assertStringContainsString('No detail request due for oglasnik Grad Zagreb.', $result->getDisplay());
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM fetch_run'));
     }
 
@@ -378,14 +368,13 @@ final class FetchDetailsCommandTest extends KernelTestCase
         self::assertTrue($lock->acquire());
 
         try {
-            $tester = $this->tester();
-            $tester->execute(['source' => 'index', 'city' => 'zagreb']);
+            $result = self::runCommand('app:fetch:details', ['source' => 'index', 'city' => 'zagreb']);
         } finally {
             $lock->release();
         }
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
-        self::assertStringContainsString('Another run', $tester->getDisplay());
+        $this->assertCommandFailed($result);
+        self::assertStringContainsString('Another run', $result->getDisplay());
         self::assertSame([], $this->requested);
     }
 
@@ -411,15 +400,9 @@ final class FetchDetailsCommandTest extends KernelTestCase
     /** @param array<string, mixed> $options */
     private function details(array $options = []): string
     {
-        $tester = $this->tester();
-        $tester->execute(['source' => 'index', 'city' => 'zagreb'] + $options);
-        $tester->assertCommandIsSuccessful();
+        $result = self::runCommand('app:fetch:details', ['source' => 'index', 'city' => 'zagreb'] + $options);
+        $this->assertCommandIsSuccessful($result);
 
-        return $tester->getDisplay();
-    }
-
-    private function tester(): CommandTester
-    {
-        return new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:fetch:details'));
+        return $result->getDisplay();
     }
 }

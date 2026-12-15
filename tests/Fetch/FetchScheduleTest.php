@@ -7,7 +7,6 @@ namespace App\Tests\Fetch;
 use App\Source\Source;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
-use Monolog\Handler\TestHandler;
 use Monolog\LogRecord;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
@@ -62,8 +61,7 @@ final class FetchScheduleTest extends KernelTestCase
         $next = $this->runFor($generator, 60);
         $context = ['triggeredAt' => $late[0][0]->format(\DATE_ATOM), 'now' => '2026-12-14T13:30:00+00:00', 'nextTriggerAt' => $next[0][0]->format(\DATE_ATOM)];
 
-        $log = self::getContainer()->get('monolog.handler.records'); // @phpstan-ignore symfonyContainer.serviceNotFound (only `when@test` in config/packages/monolog.yaml has this handler)
-        \assert($log instanceof TestHandler);
+        $log = self::getContainer()->get('monolog.handler.records');
         self::assertTrue($log->hasInfoThatPasses(static fn (LogRecord $record): bool => $context === $record->context));
     }
 
@@ -107,7 +105,6 @@ final class FetchScheduleTest extends KernelTestCase
 
     private function schedule(): Schedule
     {
-        // @phpstan-ignore symfonyContainer.serviceNotFound, return.type (PHPStan reads the dev container, which has no schedule)
         return self::getContainer()->get('scheduler.provider.default');
     }
 

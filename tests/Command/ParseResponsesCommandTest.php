@@ -15,10 +15,8 @@ use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Fetch\JsonAdapter;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Console\Tester\ExecutionResult;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -49,14 +47,14 @@ final class ParseResponsesCommandTest extends KernelTestCase
 
         $tester = $this->parse('--pending');
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        $this->assertCommandFailed($tester);
         self::assertStringContainsString("$failing: UnexpectedValueException: Undefined array key \"attributes\"", $tester->getDisplay());
         self::assertStringContainsString('0 parsed, 2 failed, 0 skipped', $tester->getDisplay());
 
         $this->site->broken = null;
         $tester = $this->parse('--failed');
 
-        $tester->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($tester);
         self::assertStringContainsString('2 parsed, 0 failed, 0 skipped', $tester->getDisplay());
         self::assertSame([['A', 850, 900], ['B', 500, null]], $this->connection->fetchAllNumeric('SELECT external_id, price_eur, previous_price_eur FROM listing ORDER BY external_id'));
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM fetch_response WHERE parsed_at IS NULL OR parse_error IS NOT NULL'));
@@ -67,13 +65,13 @@ final class ParseResponsesCommandTest extends KernelTestCase
         $this->respond('08:00', [['id' => 'A', 'price' => 900], ['id' => 'B', 'price' => 500]]);
         $this->respond('09:00', [['id' => 'A', 'price' => 800, 'bumped' => '2026-12-13 08:55 UTC'], ['id' => 'B', 'price' => null]]);
         $this->respond('10:00', [['id' => 'A', 'price' => 850], ['id' => 'C', 'price' => 600, 'previous' => 650]]);
-        $this->parse('--pending')->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($this->parse('--pending'));
         $before = $this->dump();
 
-        $this->parse('--all')->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($this->parse('--all'));
         $tester = $this->parse('--all');
 
-        $tester->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($tester);
         self::assertStringContainsString('3 parsed, 0 failed, 0 skipped', $tester->getDisplay());
         self::assertSame($before, $this->dump());
     }
@@ -86,15 +84,15 @@ final class ParseResponsesCommandTest extends KernelTestCase
 
         $tester = $this->parse('--all');
 
-        $tester->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($tester);
         self::assertStringContainsString('1 parsed, 0 failed, 1 skipped', $tester->getDisplay());
         self::assertSame(['B'], $this->connection->fetchFirstColumn('SELECT external_id FROM listing'));
     }
 
     public function testOneSelectionIsRequired(): void
     {
-        self::assertSame(Command::INVALID, $this->parse()->getStatusCode());
-        self::assertSame(Command::INVALID, $this->parse('--failed', '--all')->getStatusCode());
+        $this->assertCommandIsInvalid($this->parse());
+        $this->assertCommandIsInvalid($this->parse('--failed', '--all'));
     }
 
     /** @param list<array{id: string, price: ?int, bumped?: string, previous?: int}> $ads */
@@ -103,12 +101,9 @@ final class ParseResponsesCommandTest extends KernelTestCase
         return $this->archive->store($this->run, new RawResponse('https://example.invalid/', 200, [], JsonAdapter::body($ads)), new \DateTimeImmutable("$day $time UTC"))->id ?? throw new \LogicException();
     }
 
-    private function parse(string ...$options): CommandTester
+    private function parse(string ...$options): ExecutionResult
     {
-        $tester = new CommandTester(new Application(self::$kernel ?? throw new \LogicException())->find('app:responses:parse'));
-        $tester->execute(array_fill_keys($options, true));
-
-        return $tester;
+        return self::runCommand('app:responses:parse', array_fill_keys($options, true));
     }
 
     /** @return list<list<array<string, mixed>>> */

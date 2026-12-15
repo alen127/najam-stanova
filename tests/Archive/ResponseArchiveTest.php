@@ -13,10 +13,8 @@ use App\Source\RawResponse;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
-use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\Filesystem\Filesystem;
 
 final class ResponseArchiveTest extends KernelTestCase
@@ -141,11 +139,10 @@ final class ResponseArchiveTest extends KernelTestCase
         $this->store(new RawResponse('https://example.invalid/', 200, [], 'old'), '2026-12-14 23:59 UTC');
         $this->store(new RawResponse('https://example.invalid/', 200, [], 'new'), '2026-12-15 00:00 UTC');
 
-        $tester = new CommandTester(new Application(self::$kernel ?? self::bootKernel())->find('app:archive:purge'));
-        $tester->execute([]);
+        $result = self::runCommand('app:archive:purge');
 
-        $tester->assertCommandIsSuccessful();
-        self::assertStringContainsString('1 response bodies purged', $tester->getDisplay());
+        $this->assertCommandIsSuccessful($result);
+        self::assertStringContainsString('1 response bodies purged', $result->getDisplay());
         self::assertSame([[null], ['2027-01-14 12:00:00']], $this->em->getConnection()->fetchAllNumeric('SELECT purged_at FROM fetch_response ORDER BY fetched_at DESC'));
     }
 
