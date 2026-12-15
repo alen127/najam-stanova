@@ -1,10 +1,36 @@
-FROM dunglas/frankenphp:1-php8.6
+FROM dunglas/frankenphp:1-php8.6 AS base
 
 RUN install-php-extensions intl opcache pdo_sqlite zip
 COPY --from=composer/composer:2-bin /composer /usr/bin/composer
-
 WORKDIR /app
+
+# compose.yaml builds this one.
+FROM base AS dev
+
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-interaction --no-scripts --no-autoloader
 COPY . .
 RUN composer dump-autoload && composer run-script auto-scripts
+
+# The web server by default, the worker with `bin/console messenger:consume scheduler_default -vv`. Everything they
+# write goes to var/data/ (a volume) or /tmp, so the root filesystem can be read-only.
+FROM base AS prod
+
+ENV APP_ENV=prod \
+    SERVER_NAME=:8080 \
+    XDG_CONFIG_HOME=/tmp/caddy \
+    XDG_DATA_HOME=/tmp/caddy
+# Without the capability to bind ports below 1024, the binary also runs in a container that drops all capabilities.
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && setcap -r /usr/local/bin/frankenphp \
+    && useradd --uid 1000 --no-create-home app
+COPY composer.json composer.lock symfony.lock ./
+RUN composer install --no-interaction --no-scripts --no-autoloader --no-dev
+COPY . .
+RUN composer dump-autoload --no-dev --classmap-authoritative \
+    && composer run-script auto-scripts \
+    && bin/console asset-map:compile \
+    && mkdir -p var/data \
+    && chown app:app var/data
+USER app
+EXPOSE 8080

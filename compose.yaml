@@ -1,6 +1,8 @@
 # What the app and the worker share: one image, the data volume and the settings below.
 x-app: &app
-  build: .
+  build:
+    context: .
+    target: dev
   image: ${COMPOSE_PROJECT_NAME}-app
   # Secrets such as the Njuškalo client, kept out of the image (.dockerignore) and out of git.
   env_file:

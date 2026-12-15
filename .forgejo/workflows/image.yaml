@@ -1,0 +1,21 @@
+# Runs on git.spajza.org, whose copy of this repository is a pull mirror of GitHub: each sync that moves main is a
+# push event. The cluster deploys an image by its sha- tag (homelab, kubernetes/apps/najam-stanova).
+name: image
+on:
+  push:
+    branches: [main]
+jobs:
+  image:
+    runs-on: docker
+    steps:
+      - uses: actions/checkout@v7
+      - name: build and push
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+        run: |
+          image=git.spajza.org/alen/najam-stanova
+          tag=sha-${GITHUB_SHA::7}
+          echo "$REGISTRY_TOKEN" | docker login git.spajza.org -u alen --password-stdin
+          docker build --target prod -t "$image:$tag" -t "$image:latest" .
+          docker push "$image:$tag"
+          docker push "$image:latest"
