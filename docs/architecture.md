@@ -158,6 +158,22 @@ A trap of expressions in SQLite: DBAL binds a float as text, and `COALESCE()` ha
 `rooms = :rooms` matched no row until the parameter was made numeric (`:rooms + 0`). A plain column converts the
 text by itself.
 
+## Production
+
+Production runs the `prod` stage of the `Dockerfile` on Alen's Kubernetes cluster (homelab repository,
+`kubernetes/apps/najam-stanova`). git.spajza.org keeps a pull mirror of this repository, and its workflow
+`.forgejo/workflows/image.yaml` builds `git.spajza.org/alen/najam-stanova:sha-<commit>` from each new commit of
+`main`. A deploy is a new tag in the homelab manifest.
+
+- One pod runs the web server and the worker as two containers on one volume. SQLite and the flock locks work only
+  within one filesystem, so the two cannot run on different machines, and the deployment has one replica.
+- Two workers must never run at the same time, on the cluster and in Docker Compose. Each has its own rate
+  limiters, so the sites would get twice the requests that one limiter allows, and Njuškalo blocks at 2 to 3 a
+  minute.
+- The database of `APP_ENV=prod` is `var/data/prod.db`. A copy of the dev database becomes `prod.db`.
+- Logs go to stderr, and the cluster keeps them: errors with the records before them, and the worker's lines from
+  `-vv`. The file of warnings and errors in `var/data/log/` exists in dev only.
+
 ## Not built yet
 
 - Reconcile runs: a number of pages from where the last one stopped, whatever the watermark. They are the only
