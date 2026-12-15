@@ -4,20 +4,16 @@ doctrine:
         url: '%env(resolve:DATABASE_URL)%'
         wrapper_class: App\Doctrine\Connection
         profiling_collect_backtrace: '%kernel.debug%'
+        # PDO's busy timeout is in seconds. The transaction mode is an attribute of PHP's SQLite driver, not a
+        # pragma: a transaction takes the write lock when it begins, not at its first write. A second writer then
+        # waits for the busy timeout. Without it the writer reads first and fails at once when it comes to write.
+        options:
+            !php/const PDO::ATTR_TIMEOUT: 15
+            !php/const Pdo\Sqlite::ATTR_TRANSACTION_MODE: !php/const Pdo\Sqlite::TRANSACTION_MODE_IMMEDIATE
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
         use_schema_editor_api: true
-        auto_mapping: true
-        mappings:
-            App:
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
-
-when@test:
-    doctrine:
-        dbal:
-            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
 
 when@prod:
     doctrine:

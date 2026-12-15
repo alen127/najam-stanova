@@ -111,7 +111,7 @@ final class ConfigTest extends KernelTestCase
         $blocks = [];
         foreach (glob(\dirname(__DIR__, 2).'/config/packages/*.yaml') ?: [] as $path) {
             $file = 'config/packages/'.basename($path);
-            foreach ((array) Yaml::parseFile($path, Yaml::PARSE_CUSTOM_TAGS) as $key => $value) {
+            foreach ((array) Yaml::parseFile($path, Yaml::PARSE_CUSTOM_TAGS | Yaml::PARSE_CONSTANT) as $key => $value) {
                 $key = (string) $key;
                 if (!str_starts_with($key, 'when@')) {
                     $blocks[] = [$file, $key, (array) $value];
