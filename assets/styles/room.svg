@@ -5,7 +5,7 @@
   <path fill="#bdd8ff" d="M82 61h212v200H82z"/>
   <circle cx="142" cy="114" r="32" fill="#ffcb52"/>
   <path fill="#91b8f5" d="M82 209q51-48 103-45t109-27v124H82z"/>
-  <path fill="#648fd4" d="M82 228l26-29 26 29h32v-34l8-51 9 51 9-12 8 12 9-51 8 51v24l30-25 47 34v34H82z"/>
+  <path fill="#648fd4" d="M82 228l26-29 26 29h32v-60h22v-18h28v68l30-25 47 34v34H82z"/>
   <path stroke="white" stroke-width="9" d="M188 55v212M82 155h212M58 271h260"/>
   <path stroke="#4665a3" stroke-width="6" fill="white" d="M370 94h90v109h-90z"/>
   <circle cx="407" cy="136" r="19" fill="#ffcb52"/>
