@@ -131,6 +131,36 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame([['baseline', self::NEWEST_ON_PAGE_2], ['capped', null], ['caught_up', self::NEWEST_ON_PAGE_1]], $this->runs());
     }
 
+    /**
+     * Njuškalo Zagreb in production from 14 Dec 2026: more listings were newer than the watermark than the most pages
+     * hold, and that number only grows, so every run ended capped at the most pages.
+     */
+    public function testARunCappedAtTheMostPagesMovesTheWatermarkSoThatTheNextRunReadsOnlyTheNewListings(): void
+    {
+        $this->finished(RunOutcome::Baseline, '2026-11-01 00:00');
+        $this->finished(RunOutcome::Capped);
+        $this->finished(RunOutcome::Capped);
+        $this->answers = [$this->page('zagreb.html'), $this->page('zagreb-page-2.html'), $this->page('zagreb.html'), $this->page('zagreb-page-2.html')];
+
+        $this->fetch(['--pages' => 1]);
+        $this->fetch(['--pages' => 1]);
+
+        self::assertSame([['gave_up', self::NEWEST_ON_PAGE_1], ['caught_up', self::NEWEST_ON_PAGE_1]], \array_slice($this->runs(), 3));
+        self::assertCount(3, $this->requested, 'The run that gave up read the 2 pages that --pages 1 allows after capped runs, and the next run read page 1 only.');
+    }
+
+    public function testARunCappedAtTheMostPagesWithAPageThatTheParserFailedOnLeavesTheWatermark(): void
+    {
+        $this->finished(RunOutcome::Baseline, '2026-11-01 00:00');
+        $this->finished(RunOutcome::Capped);
+        $this->answers = [static fn (): MockResponse => new MockResponse('<html>A new layout</html>'), $this->page('zagreb-page-2.html')];
+
+        $display = $this->fetch(['--pages' => 1]);
+
+        self::assertStringContainsString('capped, pages 1 to 2', $display);
+        self::assertSame(['capped', null], $this->runs()[2]);
+    }
+
     public function testAPageThatTheParserFailsOnIsArchivedAndTheRunGoesOn(): void
     {
         $this->answers = [static fn (): MockResponse => new MockResponse('<html>A new layout</html>'), $this->page('zagreb-page-2.html')];
@@ -356,6 +386,13 @@ final class FetchCommandTest extends KernelTestCase
         $this->assertCommandIsSuccessful($result);
 
         return $result->getDisplay();
+    }
+
+    private function finished(RunOutcome $outcome, ?string $newest = null): void
+    {
+        FetchRunFactory::new(['place' => ZagrebStory::oglasnik()])
+            ->afterInstantiate(static fn (FetchRun $run) => $run->finish($outcome, new \DateTimeImmutable('2026-12-13 00:00 UTC'), 2, null === $newest ? null : new \DateTimeImmutable($newest, new \DateTimeZone('UTC'))))
+            ->create();
     }
 
     /** @return list<list<mixed>> the outcome and the watermark of each run */
