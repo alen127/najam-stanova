@@ -239,6 +239,19 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertSame([self::DETAIL.'.data', 200, null], [$response->url, $response->status, $response->redirectedFrom]);
     }
 
+    public function testARequestHasTheHeadersOfTheFetchOfFirefox(): void
+    {
+        $mock = new MockResponse((string) file_get_contents(self::FIXTURES.'detail-7705703.data'));
+        $clock = new MockClock('2026-12-14 20:00:00 UTC');
+
+        self::adapter(new MockHttpClient($mock), clock: $clock)->fetchDetail('7705703', self::DETAIL, $clock->now()->modify('+10 minutes'));
+
+        $headers = (array) $mock->getRequestOptions()['headers'];
+        self::assertContains('User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0', $headers);
+        self::assertContains('Accept: */*', $headers, 'What the page script of the site asks for with fetch().');
+        self::assertContains('Accept-Language: hr-HR,hr;q=0.8,en-US;q=0.5,en;q=0.3', $headers);
+    }
+
     public function testAStaleSlugIsFollowedOnceAndTheFirstAnswerIsKept(): void
     {
         $requests = [];

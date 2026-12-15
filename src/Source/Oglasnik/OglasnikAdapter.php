@@ -26,7 +26,8 @@ final class OglasnikAdapter implements SourceAdapterInterface
 {
     private const int PAGE_SIZE = 100;
     private const int PLACE_FILTER = 4;
-    private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
+    /** Firefox ESR 153, supported until its successor in 2027 (https://endoflife.date/firefox). A browser past its end of life looks like a bot. */
+    private const string USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0';
     private const array SHOWN_FROM_COLUMNS = ['re_flat_room_number', 're_total_area', 're_floor_number'];
 
     /** @param StreamReaderInterface<covariant array<string, mixed>> $reader */
@@ -42,7 +43,7 @@ final class OglasnikAdapter implements SourceAdapterInterface
         $query = ['f' => [self::PLACE_FILTER => [$id => 'true']], 'sort' => 'newest'] + ($page > 1 ? ['page' => $page] : []);
         $url = 'https://oglasnik.hr/stanovi-najam?'.http_build_query($query);
         $response = $this->client->request('GET', $url, [
-            'headers' => ['User-Agent' => self::USER_AGENT, 'Accept-Language' => 'hr-HR,hr;q=0.9,en;q=0.5'],
+            'headers' => ['User-Agent' => self::USER_AGENT, 'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language' => 'hr-HR,hr;q=0.8,en-US;q=0.5,en;q=0.3'],
             'max_redirects' => 0,
             'timeout' => 30,
         ]);

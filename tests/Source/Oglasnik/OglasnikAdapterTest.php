@@ -269,7 +269,10 @@ final class OglasnikAdapterTest extends KernelTestCase
         $response = self::adapter($client)->fetchPage(self::zagreb(), 2);
 
         self::assertSame(['GET', self::url(2)], [$mock->getRequestMethod(), $mock->getRequestUrl()]);
-        self::assertContains('User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0', (array) $mock->getRequestOptions()['headers']);
+        $headers = (array) $mock->getRequestOptions()['headers'];
+        self::assertContains('User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0', $headers);
+        self::assertContains('Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', $headers, 'What Firefox 132 and later sends when it opens a page.');
+        self::assertContains('Accept-Language: hr-HR,hr;q=0.8,en-US;q=0.5,en;q=0.3', $headers);
         self::assertSame(0, $mock->getRequestOptions()['max_redirects']);
         self::assertSame([self::url(2), 301, ['https://oglasnik.hr/elsewhere'], '<html>moved</html>'], [$response->url, $response->status, $response->headers['location'], $response->body]);
     }
