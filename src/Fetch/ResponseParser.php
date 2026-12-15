@@ -9,7 +9,6 @@ use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
 use App\Source\DetailAdapterInterface;
 use App\Source\ParsedPage;
-use App\Source\ParserFailed;
 use App\Source\Source;
 use App\Source\SourceAdapterInterface;
 use App\Source\SourceBlockedException;
@@ -34,7 +33,7 @@ final readonly class ResponseParser
      * @throws SourceBlockedException  after recording it on the response
      * @throws UnreadableBodyException when the body cannot be read: the response stays unparsed, and no parser is blamed
      */
-    public function parse(FetchResponse $response, \DateTimeImmutable $now): ParsedPage|ParserFailed
+    public function parse(FetchResponse $response, \DateTimeImmutable $now): ParsedPage|ParseFailure
     {
         $place = $response->run->place;
         $adapter = $this->adapters->get($place->source->value);
@@ -51,7 +50,7 @@ final readonly class ResponseParser
                 $page = new ParsedPage([], false, details: null === $detail ? [] : [$detail]);
             }
         } catch (\Throwable $e) {
-            $failed = new ParserFailed($e::class.': '.$e->getMessage());
+            $failed = new ParseFailure($e::class.': '.$e->getMessage());
             $response->parsed($now, $failed->error);
             $this->em->flush();
 

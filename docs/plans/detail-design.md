@@ -436,7 +436,7 @@ What one call does:
    3. `fetchDetail($externalId, $url, $until)`.
    4. `ResponseArchive::store($run, $raw, $now, $externalId)`, the redirect's first answer first when there is
       one, each followed by `ResponseParser::parse()`.
-   5. `parse()` gives `ParserFailed`: stop with `Failed` and the error "response <id>: <parse error>".
+   5. `parse()` gives `ParseFailure`: stop with `Failed` and the error "response <id>: <parse error>".
 7. Finish: `CaughtUp`, or `Capped` when step 5 returned `$limit + 1` rows. `DeadlineReachedException` ends the run with
    `Capped` and its message as the error. `SourceBlockedException` ends it with `Blocked`, any other throwable with
    `Failed` and a logged trace, as in `ListFetcher`.
@@ -569,7 +569,7 @@ live check (8) starts lower.
 
 ## 4. `ResponseParser`, `ListingStore` and re-parse
 
-`ResponseParser::parse()` keeps its signature and return type (`ParsedPage|ParserFailed`). Two things change
+`ResponseParser::parse()` keeps its signature and return type (`ParsedPage|ParseFailure`). Two things change
 inside:
 
 ```php

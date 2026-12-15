@@ -12,7 +12,6 @@ use App\Repository\FetchRunRepository;
 use App\Repository\ListingRepository;
 use App\Source\DeadlineReachedException;
 use App\Source\DetailAdapterInterface;
-use App\Source\ParserFailed;
 use App\Source\SourceAdapterInterface;
 use App\Source\SourceBlockedException;
 use Doctrine\ORM\EntityManagerInterface;
@@ -91,7 +90,7 @@ final readonly class DetailFetcher
                 foreach (array_filter([$raw->redirectedFrom, $raw]) as $answer) {
                     $response = $this->archive->store($run, $answer, $this->clock->now(), $externalId);
                     $parsed = $this->parser->parse($response, $this->clock->now());
-                    if ($parsed instanceof ParserFailed) {
+                    if ($parsed instanceof ParseFailure) {
                         [$outcome, $error] = [RunOutcome::Failed, \sprintf('response %d: %s', $response->id, $parsed->error)];
                         break 2;
                     }

@@ -9,7 +9,6 @@ use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Repository\FetchRunRepository;
 use App\Source\ListingData;
-use App\Source\ParserFailed;
 use App\Source\Source;
 use App\Source\SourceAdapterInterface;
 use App\Source\SourceBlockedException;
@@ -63,7 +62,7 @@ final readonly class ListFetcher
                 $response = $this->archive->store($run, $raw, $this->clock->now());
                 $to = $page;
                 $parsed = $this->parser->parse($response, $this->clock->now());
-                if ($parsed instanceof ParserFailed) {
+                if ($parsed instanceof ParseFailure) {
                     continue;
                 }
                 $bumped = array_map(

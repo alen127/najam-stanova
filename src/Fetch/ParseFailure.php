@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Source;
+namespace App\Fetch;
 
-final readonly class ParserFailed
+final readonly class ParseFailure
 {
     public function __construct(
         public string $error,

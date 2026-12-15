@@ -10,9 +10,9 @@ use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Entity\Listing;
 use App\Fetch\ListingStore;
+use App\Fetch\ParseFailure;
 use App\Fetch\ResponseParser;
 use App\Source\ParsedPage;
-use App\Source\ParserFailed;
 use App\Source\RawResponse;
 use App\Source\Source;
 use App\Source\SourceBlockedException;
@@ -205,7 +205,7 @@ final class ResponseParserTest extends KernelTestCase
         $this->site->broken = new \UnexpectedValueException('Undefined array key "attributes"');
         $response = $this->respond('10:00', [['id' => 'X', 'price' => 700, 'bumped' => '2026-12-13 09:50 UTC'], ['id' => 'Y', 'price' => 850, 'bumped' => '2026-12-13 09:55 UTC']]);
 
-        self::assertInstanceOf(ParserFailed::class, $this->parser->parse($this->response($response), new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
+        self::assertInstanceOf(ParseFailure::class, $this->parser->parse($this->response($response), new \DateTimeImmutable('2026-12-13 10:00:05 UTC')));
         $error = $this->connection->fetchOne('SELECT parse_error FROM fetch_response WHERE id = ?', [$response]);
         self::assertIsString($error);
         self::assertStringContainsString('Undefined array key "attributes"', $error);
