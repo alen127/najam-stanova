@@ -25,6 +25,7 @@ use App\Source\SourceBlockedException;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\TypeInfo\Type;
@@ -52,6 +53,7 @@ final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterfa
         private readonly HttpClientInterface $client,
         private readonly StreamReaderInterface $reader,
         private readonly CacheItemPoolInterface $redirectPaths,
+        #[Target('index_request')]
         private readonly RateLimiterFactoryInterface $indexRequestLimiter,
         private readonly ClockInterface $clock,
     ) {

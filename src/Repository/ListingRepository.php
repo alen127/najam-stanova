@@ -52,10 +52,10 @@ final class ListingRepository extends ServiceEntityRepository
         $listings = (clone $inCity)
             ->addSelect('p', "CASE WHEN $missing THEN 1 ELSE 0 END AS HIDDEN valueMissing", "$value AS HIDDEN sortValue")
             ->orderBy('valueMissing')
-            ->addOrderBy('sortValue', $direction->value)
-            ->addOrderBy('l.firstSeenAt', 'DESC')
-            ->addOrderBy('l.bumpedAt', 'DESC')
-            ->addOrderBy('l.id', 'DESC')
+            ->addOrderBy('sortValue', $direction->native())
+            ->addOrderBy('l.firstSeenAt', \SortDirection::Descending)
+            ->addOrderBy('l.bumpedAt', \SortDirection::Descending)
+            ->addOrderBy('l.id', \SortDirection::Descending)
             ->setFirstResult(($page - 1) * $perPage)
             ->setMaxResults($perPage)
             ->getQuery()
@@ -81,12 +81,12 @@ final class ListingRepository extends ServiceEntityRepository
             ->select('l.externalId', 'l.url')
             ->join('l.lastResponse', 'lr')
             ->join('lr.run', 'lrun')
-            ->join(FetchResponse::class, 'fr', Join::WITH, 'fr.id = l.firstResponseId')
+            ->join(FetchResponse::class, 'fr', Join::ON, 'fr.id = l.firstResponseId')
             ->join('fr.run', 'frun')
             ->where('lrun.place = :watched')
             ->andWhere(\sprintf('l.firstResponseId > (SELECT MAX(b.id) FROM %s b WHERE b.run = (SELECT MIN(w.id) FROM %s w WHERE w.place = frun.place AND w.newestBumpedAt IS NOT NULL))', FetchResponse::class, FetchRun::class))
             ->andWhere(\sprintf('NOT EXISTS (SELECT c.id FROM %s c WHERE c.source = l.source AND c.externalId = l.externalId)', DetailClaim::class))
-            ->orderBy('l.firstResponseId', 'DESC')
+            ->orderBy('l.firstResponseId', \SortDirection::Descending)
             ->setParameter('watched', $watched)
             ->setMaxResults($limit)
             ->getQuery()
@@ -119,7 +119,7 @@ final class ListingRepository extends ServiceEntityRepository
         /** @var ?array{0: Listing, rooms: ?float, floor: ?float, floorTo: ?float, lat: ?float, lon: ?float, locationPrecision: ?string, publishedAt: ?string} $row */
         $row = $this->createQueryBuilder('l')
             ->join('l.place', 'p')
-            ->leftJoin(ListingDetail::class, 'd', 'WITH', 'd.listing = l')
+            ->leftJoin(ListingDetail::class, 'd', Join::ON, 'd.listing = l')
             ->addSelect(
                 'p',
                 EffectiveListingDql::ROOMS.' AS rooms',

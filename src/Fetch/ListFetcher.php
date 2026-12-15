@@ -17,6 +17,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 
@@ -32,6 +33,7 @@ final readonly class ListFetcher
         /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
         #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
+        #[Target('source_page')]
         private RateLimiterFactoryInterface $sourcePageLimiter,
         private LoggerInterface $logger,
     ) {

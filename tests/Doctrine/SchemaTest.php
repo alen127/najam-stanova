@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Doctrine;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Schema\ForeignKeyConstraint;
 use Doctrine\DBAL\Schema\ForeignKeyConstraint\ReferentialAction;
+use Doctrine\DBAL\Schema\Name\UnqualifiedName;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
@@ -31,7 +33,7 @@ final class SchemaTest extends KernelTestCase
                 self::assertNotNull($key->getObjectName(), \sprintf(
                     'Name the foreign key of %s(%s) with #[ORM\\JoinColumn(foreignKeyName: ...)]. With two unnamed foreign keys, DBAL 4.6 reports the table as changed on every diff: https://github.com/doctrine/dbal/issues/7630.',
                     $table->getObjectName()->toString(),
-                    implode(', ', $key->getLocalColumns()),
+                    self::columns($key),
                 ));
             }
         }
@@ -44,7 +46,7 @@ final class SchemaTest extends KernelTestCase
                 self::assertContains($key->getOnDeleteAction(), [ReferentialAction::NO_ACTION, ReferentialAction::RESTRICT], \sprintf(
                     'Remove onDelete from the foreign key of %s(%s). DBAL changes a SQLite table by rebuilding it, and DROP TABLE runs the foreign key actions of the rows it deletes (https://www.sqlite.org/foreignkeys.html#fk_schemacommands). So a rebuild of the referenced table would empty or change this table, and the migration would report success. Delete the rows in code instead.',
                     $table->getObjectName()->toString(),
-                    implode(', ', $key->getLocalColumns()),
+                    self::columns($key),
                 ));
             }
         }
@@ -70,5 +72,10 @@ final class SchemaTest extends KernelTestCase
         $em = self::getContainer()->get(EntityManagerInterface::class);
 
         return new SchemaTool($em)->getSchemaFromMetadata($em->getMetadataFactory()->getAllMetadata());
+    }
+
+    private static function columns(ForeignKeyConstraint $key): string
+    {
+        return implode(', ', array_map(static fn (UnqualifiedName $column): string => $column->toString(), $key->getReferencingColumnNames()));
     }
 }

@@ -27,6 +27,7 @@ use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\JsonStreamer\Exception\ExceptionInterface as JsonStreamerException;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -56,6 +57,7 @@ final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInte
         private readonly HttpClientInterface $client,
         private readonly StreamReaderInterface $reader,
         private readonly CacheItemPoolInterface $cache,
+        #[Target('njuskalo_request')]
         private readonly RateLimiterFactoryInterface $njuskaloRequestLimiter,
         #[Autowire('%env(NJUSKALO_CLIENT_ID)%')]
         private readonly string $clientId,

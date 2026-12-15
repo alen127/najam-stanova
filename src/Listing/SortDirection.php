@@ -13,4 +13,9 @@ enum SortDirection: string
     {
         return self::Asc === $this ? self::Desc : self::Asc;
     }
+
+    public function native(): \SortDirection
+    {
+        return self::Asc === $this ? \SortDirection::Ascending : \SortDirection::Descending;
+    }
 }
