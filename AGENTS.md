@@ -11,75 +11,73 @@ whether a Symfony component does the job: Lock, Cache, HttpClient, Mailer,
 Messenger, Scheduler, RateLimiter, Workflow... Usually there is one, and
 `composer require` installs it.
 
-## Checks
-
-`composer check` enforces the rules that came from corrections, and each error
-names the way to take. To allow one line, write
-`// @phpstan-ignore <identifier> (the reason)` on it or on the line above.
-When the operator corrects you, fix the mistake and add a check that catches
-it: a rule in `phpstan.dist.neon`, a test, or a pattern in `bin/check-writing`.
-Add a rule to this file only when no check can catch it.
-
 ## Configuration
 
-- `config/reference.php` describes every option of the installed bundles, with
-  its default, and `config/schema.json` is their JSON schema. Both are
-  regenerated when the container is rebuilt in debug mode. Read them instead
-  of guessing an option.
+- Since Symfony 8.2, each component is configured at its own root key:
+  `messenger:`, `cache:`, `mailer:`, `validation:`... not under `framework:` as
+  in older versions.
+- `config/reference.php` describes every option of the installed bundles, and
+  `config/schema.json` is their JSON schema, which editors use and `lint:yaml`
+  checks when `opis/json-schema` is installed. Both are regenerated when the
+  container is rebuilt in debug mode. Read them instead of guessing an option.
 - Prefer attributes to configuration files: `#[Route]`, `#[IsGranted]`,
   `#[AsCommand]`, `#[AsEventListener]`, `#[AsMessageHandler]`, `#[Autowire]`,
   `#[Target]`... Services are autowired and autoconfigured, so a service
   definition in YAML is the last resort.
+- Map request data with `#[MapRequestPayload]` and `#[MapQueryString]` on the
+  arguments of an action. These attributes deserialize and validate the data,
+  unlike `json_decode()`.
 - `.env` is committed and contains default values only. Secrets go in
   `.env.local`, which is ignored by git, or in the vault
   (`bin/console secrets:set`).
 
 ## Running the app
 
-- Production runs on Kubernetes (`docs/architecture.md`, "Production"). On the
-  laptop, `symfony serve` or `docker compose up -d --wait` runs the dev
-  environment, and both use `var/data/` of the checkout: `bin/pull-prod-data`
-  fills it with a copy of production's data. README.md, "Development", says
-  how. PHPUnit and `composer check` run on the host.
-- Dev has no worker. Production's worker is the only one that fetches on its
-  own.
+- If `compose.yaml` runs services (database, mailer...), run commands through
+  the Symfony CLI: `symfony console ...`, `symfony php bin/phpunit`. The CLI
+  exposes the env vars of the running containers, and `bin/console` alone
+  doesn't see them. `symfony serve -d` starts a web server.
 - There's no need to clear the cache in dev: the kernel rebuilds what changed.
-- When something fails, read the warnings and errors in `var/data/log/` and the
-  profiler (`/_profiler` lists the
-  last requests) before changing code.
+- When something fails, read `var/log/dev.log` and the profiler (`/_profiler`
+  lists the last requests) before changing code.
 - Makers (`bin/console make:*`) ask for missing arguments, and a
   non-interactive shell then waits forever. Pass all the arguments, with
   `--no-interaction`.
 
 ## Tests
 
-Extend `WebTestCase` to test HTTP requests and `KernelTestCase` to test
-services. A message sent to an async transport isn't handled during a test:
-call `consumeQueuedMessages()` of `MessengerAssertionsTrait` and check what the
-handler did, or the handler stays untested.
+`symfony/test-pack` provides PHPUnit: run `php bin/phpunit`. Extend
+`WebTestCase` to test HTTP requests and `KernelTestCase` to test services. These
+helpers replace a lot of setup code:
+
+- `$client->loginUser($user)` instead of submitting a login form;
+- `MessengerAssertionsTrait`: a message sent to an async transport isn't handled
+  during a test. Call `consumeQueuedMessages()` and check what the handler did,
+  such as the email it sent, or the handler stays untested;
+- `#[UseRecord]` to record HTTP exchanges once and replay them, instead of
+  calling real APIs;
+- `ClockSensitiveTrait::mockTime()` to control the time.
 
 ## Writing
 
 These rules apply to comments, commit messages, docs and anything written for
 the team:
 
-- Write commit messages, docs, comments and code in English. Some older docs are
-  in Croatian; new text is English. The app's UI stays in Croatian.
 - Write plain, factual English, because many readers aren't native speakers.
   Write one idea per sentence and use verbs in their everyday sense. Repeat the
   noun instead of using a pronoun that makes the reader look back.
-- State facts, not how good they are.
+- State facts, not how good they are. Avoid words like "robust", "seamless",
+  "powerful" or "simply", exclamation marks and emoji.
 - Start with what changes for the reader, then explain why. Don't repeat what
   the code or the diff already shows.
-- Don't write when something was checked or written ("Provjereno 11.12.") in docs:
-  git history has the dates. Keep a date only when it is part of the fact, such
-  as when an external API changed.
+- Use commas, colons and parentheses, not em-dashes.
 - A commit message says what changed in one line, plus a sentence or two when
   the reason isn't obvious.
 
 ## Code
 
-- Don't pass an argument its default value, in an attribute or in a call.
+- Don't set an option to its default value. `config/reference.php` shows the
+  defaults.
 - Fix a bug by writing a test that reproduces it first.
 - Keep the diff to what the task needs: no unrelated renames, reformatting or
   refactoring.
@@ -115,9 +113,18 @@ The application can tell what exists:
 - `bin/console debug:config <root key>`: the configuration as resolved;
 - `bin/console debug:router`, `debug:container --env-vars`, `debug:messenger`,
   `debug:event-dispatcher`...;
+- `bin/console lint:container`, `lint:yaml config/`, `lint:twig templates/`: to
+  catch errors before running;
 - `vendor/symfony/<package>/CHANGELOG.md`: what each version added, deprecated
   or removed. Read the sections of the recent versions before you use a
   component;
 - the source and the docblocks in `vendor/`;
 - https://symfony.com/doc/current/, switched to the version of `composer.json`
   when it differs.
+
+## This project
+
+- `composer check` runs the tests, PHPStan and the linters.
+- Production runs on Kubernetes: `docs/architecture.md`, "Production".
+  README.md, "Development", says how to run the app on a laptop and how to copy
+  production's data.
