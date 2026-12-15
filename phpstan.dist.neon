@@ -165,13 +165,13 @@ parameters:
         -
             attribute: 'Symfony\Component\DependencyInjection\Attribute\AutowireIterator'
             message: 'the fetch finds the adapter of a site by its key'
-            errorTip: 'Take #[AutowireLocator(SourceAdapter::class)] ServiceProviderInterface $adapters and call $adapters->get($source->value), as src/Fetch/ListFetcher.php does.'
+            errorTip: 'Take #[AutowireLocator(SourceAdapterInterface::class)] ServiceProviderInterface $adapters and call $adapters->get($source->value), as src/Fetch/ListFetcher.php does.'
             errorIdentifier: app.adapters
             disallowParamsAnywhere:
                 -
                     position: 1
                     name: tag
-                    value: 'App\Source\SourceAdapter'
+                    value: 'App\Source\SourceAdapterInterface'
 
 rules:
     - App\Tests\PHPStan\InvokableServiceRule

@@ -8,7 +8,7 @@ use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
-use App\Source\DeadlineReached;
+use App\Source\DeadlineReachedException;
 use App\Source\DetailData;
 use App\Source\ListingData;
 use App\Source\Njuskalo\NjuskaloAdapter;
@@ -16,7 +16,7 @@ use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -155,9 +155,9 @@ final class NjuskaloAdapterTest extends KernelTestCase
     }
 
     #[DataProvider('blocks')]
-    public function testABlockThrowsSourceBlocked(RawResponse $block): void
+    public function testABlockThrowsSourceBlockedException(RawResponse $block): void
     {
-        $this->expectException(SourceBlocked::class);
+        $this->expectException(SourceBlockedException::class);
         self::adapter()->parse($block, self::zagreb());
     }
 
@@ -200,7 +200,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         try {
             $adapter->fetchPage(self::zagreb(), 1);
             self::fail('The block was not reported.');
-        } catch (SourceBlocked $e) {
+        } catch (SourceBlockedException $e) {
             self::assertSame('The token request got HTTP 403, text/html.', $e->getMessage());
         }
         $adapter->fetchPage(self::zagreb(), 1);
@@ -213,7 +213,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
     {
         $adapter = self::adapter(new MockHttpClient([new MockResponse($body, ['response_headers' => ['Content-Type: '.$type]])]));
 
-        $this->expectExceptionObject(new SourceBlocked('The token request got HTTP 200, '.$type.'.'));
+        $this->expectExceptionObject(new SourceBlockedException('The token request got HTTP 200, '.$type.'.'));
         $adapter->fetchPage(self::zagreb(), 1);
     }
 
@@ -240,7 +240,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         try {
             $adapter->parse($rejected, self::zagreb());
             self::fail('The 401 was not reported as a block.');
-        } catch (SourceBlocked $e) {
+        } catch (SourceBlockedException $e) {
             self::assertStringStartsWith('HTTP 401', $e->getMessage());
         }
         $adapter->fetchPage(self::zagreb(), 1);
@@ -356,9 +356,9 @@ final class NjuskaloAdapterTest extends KernelTestCase
     }
 
     #[DataProvider('blocks')]
-    public function testABlockOfADetailThrowsSourceBlocked(RawResponse $block): void
+    public function testABlockOfADetailThrowsSourceBlockedException(RawResponse $block): void
     {
-        $this->expectException(SourceBlocked::class);
+        $this->expectException(SourceBlockedException::class);
         self::adapter()->parseDetail($block, '12065383');
     }
 
@@ -420,7 +420,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         try {
             $adapter->fetchDetail('12065383', '', $clock->now()->modify('+1 second'));
             self::fail('The deadline was not reached.');
-        } catch (DeadlineReached) {
+        } catch (DeadlineReachedException) {
         }
         self::assertSame(0, $client->getRequestsCount());
     }
@@ -433,7 +433,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
         try {
             $adapter->fetchDetail('12065383', '', $deadline);
             self::fail('The deadline was not reached.');
-        } catch (DeadlineReached) {
+        } catch (DeadlineReachedException) {
         }
         self::assertSame(1, $client->getRequestsCount());
         self::assertLessThanOrEqual($deadline, $clock->now());

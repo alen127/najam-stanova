@@ -12,15 +12,15 @@ use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Component\TypeInfo\Type;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 #[AsTaggedItem(Source::Oglasnik->value)]
-final class OglasnikAdapter implements SourceAdapter
+final class OglasnikAdapter implements SourceAdapterInterface
 {
     private const int PAGE_SIZE = 100;
     private const int PLACE_FILTER = 4;
@@ -51,7 +51,7 @@ final class OglasnikAdapter implements SourceAdapter
     public function parse(RawResponse $response, SourcePlace $place): ParsedPage
     {
         if (200 !== $response->status) {
-            throw new SourceBlocked('HTTP '.$response->status);
+            throw new SourceBlockedException('HTTP '.$response->status);
         }
         // The data is in React "flight" chunks, each a JavaScript string literal.
         $flight = '';

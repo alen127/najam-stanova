@@ -14,7 +14,7 @@ use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -252,11 +252,11 @@ final class OglasnikAdapterTest extends KernelTestCase
         self::assertStringContainsString('not in the place that was searched', $page->skipped[0]);
     }
 
-    public function testABlockPageThrowsSourceBlocked(): void
+    public function testABlockPageThrowsSourceBlockedException(): void
     {
         $block = new RawResponse(self::url(1), 403, ['server' => ['cloudflare']], '<!DOCTYPE html><title>Just a moment...</title>');
 
-        $this->expectException(SourceBlocked::class);
+        $this->expectException(SourceBlockedException::class);
         $this->expectExceptionMessage('HTTP 403');
         self::adapter()->parse($block, self::zagreb());
     }

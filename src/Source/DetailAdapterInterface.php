@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Source;
 
-/** A second interface of a SourceAdapter whose site gives the detail of a listing on a request of its own. */
-interface DetailAdapter
+/** A second interface of a SourceAdapterInterface whose site gives the detail of a listing on a request of its own. */
+interface DetailAdapterInterface
 {
     /**
      * I/O only. The detail of one listing as it came: any status, not parsed. Paces each request with the
@@ -14,7 +14,7 @@ interface DetailAdapter
      *
      * @param string $url Listing::$url
      *
-     * @throws DeadlineReached           before a request, the token's included, that cannot end by $deadline
+     * @throws DeadlineReachedException  before a request, the token's included, that cannot end by $deadline
      * @throws \UnexpectedValueException when the followed request redirects again, as fetchPage() does
      * @throws \Throwable                when there is no response at all
      */
@@ -25,9 +25,9 @@ interface DetailAdapter
      *
      * @return ?DetailData null when the response is the site's redirect to another address
      *
-     * @throws SourceBlocked when the response is a block or a captcha
-     * @throws \Throwable    when the response cannot be read, is an answer that the parser does not know, or is
-     *                       the detail of another listing
+     * @throws SourceBlockedException when the response is a block or a captcha
+     * @throws \Throwable             when the response cannot be read, is an answer that the parser does not know, or is
+     *                                the detail of another listing
      */
     public function parseDetail(RawResponse $response, string $externalId): ?DetailData;
 }

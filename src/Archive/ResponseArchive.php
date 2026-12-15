@@ -53,14 +53,14 @@ final readonly class ResponseArchive
         return $response;
     }
 
-    /** @throws ArchiveUnreadable */
+    /** @throws UnreadableBodyException */
     public function read(FetchResponse $response): RawResponse
     {
         if (null !== $response->purgedAt) {
-            throw new ArchiveUnreadable(\sprintf('The body of response %d was removed by retention.', $response->id));
+            throw new UnreadableBodyException(\sprintf('The body of response %d was removed by retention.', $response->id));
         }
         $body = $this->verifiedBody($this->path($response), $response->bodySha256)
-            ?? throw new ArchiveUnreadable(\sprintf('The body of response %d is missing or damaged.', $response->id));
+            ?? throw new UnreadableBodyException(\sprintf('The body of response %d is missing or damaged.', $response->id));
 
         return new RawResponse($response->url, $response->status, $response->headers, $body);
     }

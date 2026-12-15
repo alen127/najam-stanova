@@ -6,8 +6,8 @@ namespace App\Fetch;
 
 use App\Entity\SourcePlace;
 use App\Repository\SourcePlaceRepository;
-use App\Source\DetailAdapter;
-use App\Source\SourceAdapter;
+use App\Source\DetailAdapterInterface;
+use App\Source\SourceAdapterInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Console\Input\ArrayInput;
@@ -32,8 +32,8 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
 
     public function __construct(
         private SourcePlaceRepository $places,
-        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
-        #[AutowireLocator(SourceAdapter::class)]
+        /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
+        #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
         private ClockInterface $clock,
         private LoggerInterface $logger,
@@ -74,7 +74,7 @@ final readonly class FetchSchedule implements ScheduleProviderInterface
         $details = array_map(static fn (SourcePlace $place): RunCommandMessage => self::command('app:fetch:details', $place, [
             '--limit' => self::DETAILS,
             '--until' => $until,
-        ]), array_filter($places, fn (SourcePlace $place): bool => $this->adapters->get($place->source->value) instanceof DetailAdapter));
+        ]), array_filter($places, fn (SourcePlace $place): bool => $this->adapters->get($place->source->value) instanceof DetailAdapterInterface));
 
         return [...$lists, ...$details];
     }

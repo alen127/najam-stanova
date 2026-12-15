@@ -7,7 +7,7 @@ namespace App\Source\Njuskalo;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
 use App\Source\Deadline;
-use App\Source\DetailAdapter;
+use App\Source\DetailAdapterInterface;
 use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
@@ -16,8 +16,8 @@ use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
@@ -34,7 +34,7 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  * for the list and classified-page for the detail.
  */
 #[AsTaggedItem(Source::Njuskalo->value)]
-final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
+final class NjuskaloAdapter implements SourceAdapterInterface, DetailAdapterInterface
 {
     private const string API = 'https://iapi.njuskalo.hr/ccapi';
     private const int PAGE_SIZE = 30;
@@ -84,7 +84,7 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
     {
         $type = $response->headers['content-type'][0] ?? '';
         if (200 !== $response->status || !str_contains($type, 'json') || 1 === preg_match('/captcha|perfdrive/i', $response->body)) {
-            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
+            throw new SourceBlockedException(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
         }
         /** @var Page $document */
         $document = $this->reader->read($response->body, Type::object(Page::class));
@@ -112,7 +112,7 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
     {
         $type = $response->headers['content-type'][0] ?? '';
         if (!str_contains($type, 'json') || 1 === preg_match('/captcha|perfdrive/i', $response->body) || \in_array($response->status, [401, 403, 429], true)) {
-            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
+            throw new SourceBlockedException(\sprintf('HTTP %d, %s', $response->status, '' === $type ? 'no content type' : $type));
         }
         if (200 !== $response->status) {
             throw new \UnexpectedValueException(\sprintf('HTTP %d is not a known answer to a detail request.', $response->status));
@@ -271,7 +271,7 @@ final class NjuskaloAdapter implements SourceAdapter, DetailAdapter
             }
         }
         if (!isset($token->accessToken, $token->expiresIn)) {
-            throw new SourceBlocked(\sprintf('The token request got HTTP %d, %s.', $response->getStatusCode(), $response->getHeaders(false)['content-type'][0] ?? 'no content type'));
+            throw new SourceBlockedException(\sprintf('The token request got HTTP %d, %s.', $response->getStatusCode(), $response->getHeaders(false)['content-type'][0] ?? 'no content type'));
         }
         $this->cache->save($item->set($token->accessToken)->expiresAfter($token->expiresIn - self::SECONDS_BEFORE_TOKEN_EXPIRY));
 

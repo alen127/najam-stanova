@@ -7,15 +7,15 @@ namespace App\Source\Index;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
 use App\Source\Deadline;
-use App\Source\DetailAdapter;
+use App\Source\DetailAdapterInterface;
 use App\Source\DetailData;
 use App\Source\Labels;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
@@ -29,7 +29,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * with ".data", in the turbo-stream format. docs/sources/index.md has the details.
  */
 #[AsTaggedItem(Source::Index->value)]
-final class IndexAdapter implements SourceAdapter, DetailAdapter
+final class IndexAdapter implements SourceAdapterInterface, DetailAdapterInterface
 {
     private const string BASE = 'https://www.index.hr/oglasi';
     /** The search without a place in its path. For a place it answers with a redirect to the path of the place. */
@@ -84,7 +84,7 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         }
         // Cloudflare answers a block or a challenge with an HTML page, mostly with 403, 429 or 503.
         if (200 !== $response->status || !str_starts_with($response->body, '[')) {
-            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));
+            throw new SourceBlockedException(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));
         }
         $listing = self::at(TurboStream::decode($response->body), 'routes/seo-page', 'data', 'data', 'listing');
         $ads = self::at($listing, 'ads');
@@ -131,7 +131,7 @@ final class IndexAdapter implements SourceAdapter, DetailAdapter
         }
         // The site's own app can refuse with a turbo-stream body, so a 403 or a 429 is a block whatever it says.
         if (\in_array($response->status, [403, 429], true) || !str_starts_with($response->body, '[')) {
-            throw new SourceBlocked(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));
+            throw new SourceBlockedException(\sprintf('HTTP %d, %s', $response->status, $response->headers['content-type'][0] ?? 'no content type'));
         }
         if (404 === $response->status && \is_array(self::at(TurboStream::decode($response->body), 'routes/ad-detail', 'error', 'args', 0, 'adNotFound'))) {
             return new DetailData($externalId, gone: true);

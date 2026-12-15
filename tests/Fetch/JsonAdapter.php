@@ -6,14 +6,14 @@ namespace App\Tests\Fetch;
 
 use App\Entity\SourcePlace;
 use App\Source\Deadline;
-use App\Source\DetailAdapter;
+use App\Source\DetailAdapterInterface;
 use App\Source\DetailData;
 use App\Source\ListingData;
 use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Symfony\Component\Clock\Clock;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\RateLimiter\Policy\NoLimiter;
@@ -26,7 +26,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * @phpstan-type JsonAd array{id: string, price: ?int, bumped?: string, title?: string, previous?: int, places?: list<array{?string, string}>}
  * @phpstan-type JsonDetail array{id: string, description?: string, photos?: list<string>, attributes?: list<array{label: string, values: non-empty-list<string>}>, rooms?: float}
  */
-final class JsonAdapter implements SourceAdapter, DetailAdapter
+final class JsonAdapter implements SourceAdapterInterface, DetailAdapterInterface
 {
     public ?\Throwable $broken = null;
     public int $misreadPrices = 0;
@@ -103,7 +103,7 @@ final class JsonAdapter implements SourceAdapter, DetailAdapter
             return null;
         }
         if (403 === $response->status) {
-            throw new SourceBlocked('HTTP 403');
+            throw new SourceBlockedException('HTTP 403');
         }
         if (404 === $response->status) {
             return new DetailData($externalId, gone: true);

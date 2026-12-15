@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Source;
 
 use App\Source\Deadline;
-use App\Source\DeadlineReached;
+use App\Source\DeadlineReachedException;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\RateLimiter\Exception\MaxWaitDurationExceededException;
@@ -54,7 +54,7 @@ final class DeadlineTest extends TestCase
         try {
             Deadline::wait($this->limiter($clock), $clock, $clock->now()->modify('+50 seconds'), 30);
             self::fail('The wait does not fit.');
-        } catch (DeadlineReached) {
+        } catch (DeadlineReachedException) {
         }
         self::assertEquals(new \DateTimeImmutable('2026-12-13 12:00:00 UTC'), $clock->now());
     }
@@ -65,7 +65,7 @@ final class DeadlineTest extends TestCase
         $free = $this->createStub(LimiterInterface::class);
         $free->method('reserve')->willReturn(new NoLimiter()->reserve());
 
-        $this->expectException(DeadlineReached::class);
+        $this->expectException(DeadlineReachedException::class);
         Deadline::wait($free, $clock, $clock->now()->modify('+10 seconds'), 30);
     }
 }

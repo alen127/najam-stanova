@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Command;
 
-use App\Archive\ArchiveUnreadable;
+use App\Archive\UnreadableBodyException;
 use App\Fetch\ReparseScope;
 use App\Fetch\ResponseParser;
 use App\Repository\FetchResponseRepository;
 use App\Source\ParsedPage;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -62,7 +62,7 @@ final readonly class ParseResponsesCommand
                 } else {
                     ++$parsed;
                 }
-            } catch (SourceBlocked|ArchiveUnreadable $e) {
+            } catch (SourceBlockedException|UnreadableBodyException $e) {
                 $errors[$response['id']] = $e::class.': '.$e->getMessage();
             }
             // As messenger:consume does between messages. Without it every flush checks all the listings loaded so far, and

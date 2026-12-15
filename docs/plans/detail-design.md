@@ -295,13 +295,13 @@ is left without a claim. `Capped`, the request limit or the deadline ended the r
 
 ## 2. Adapter side
 
-### 2.1 `App\Source\DetailAdapter` (new)
+### 2.1 `App\Source\DetailAdapterInterface` (new)
 
 A second interface on the same service. `IndexAdapter` and `NjuskaloAdapter` implement it. `OglasnikAdapter`
 does not: it fills `ParsedPage::$details` in `parse()`.
 
 ```php
-interface DetailAdapter
+interface DetailAdapterInterface
 {
     /**
      * I/O only. The detail of one listing as it came: any status, not parsed. Paces each request with the
@@ -310,7 +310,7 @@ interface DetailAdapter
      *
      * @param string $url Listing::$url
      *
-     * @throws DeadlineReached          before a request, the token's included, that cannot end by $deadline
+     * @throws DeadlineReachedException          before a request, the token's included, that cannot end by $deadline
      * @throws \UnexpectedValueException when the followed request redirects again, as fetchPage() does
      * @throws \Throwable               when there is no response at all
      */
@@ -321,7 +321,7 @@ interface DetailAdapter
      *
      * @return ?DetailData null when the response is the site's redirect to another address
      *
-     * @throws SourceBlocked when the response is a block or a captcha
+     * @throws SourceBlockedException when the response is a block or a captcha
      * @throws \Throwable    when the response cannot be read, is an answer that the parser does not know, or is
      *                       the detail of another listing
      */
@@ -329,8 +329,8 @@ interface DetailAdapter
 }
 ```
 
-The callers find it through the existing `#[AutowireLocator(SourceAdapter::class)]` and `instanceof
-DetailAdapter`. There is no second tag and no second locator.
+The callers find it through the existing `#[AutowireLocator(SourceAdapterInterface::class)]` and `instanceof
+DetailAdapterInterface`. There is no second tag and no second locator.
 
 **The deadline inside the adapter.** `App\Source\Deadline::wait(LimiterInterface $limiter, ClockInterface $clock,
 ?\DateTimeImmutable $deadline, int $timeout): array` (new, one static method, `v2-Deadline.php` beside this
@@ -339,8 +339,8 @@ file) is the one place that bounds a request:
 - no deadline: `reserve()->wait()` and no options, so `fetchPage()` behaves as today;
 - else `reserve(maxTime: <seconds left> - $timeout)->wait()`. The limiter refuses a longer wait with
   `MaxWaitDurationExceededException` without taking a token (`TokenBucketLimiter::reserve()`), and that becomes
-  `DeadlineReached`;
-- after the wait, fewer than `$timeout` seconds left is `DeadlineReached`. The check is needed because the
+  `DeadlineReachedException`;
+- after the wait, fewer than `$timeout` seconds left is `DeadlineReachedException`. The check is needed because the
   limiter does not compare `maxTime` when a token is free;
 - it returns `['max_duration' => <seconds left>]` for the request.
 
@@ -348,7 +348,7 @@ The private `IndexAdapter::get()` and `NjuskaloAdapter::send()` take `?\DateTime
 `Deadline::wait()` instead of `reserve()->wait()`, and add its options to the request's. `NjuskaloAdapter::token()`
 passes the deadline on to `send()`, so a cold token is bounded too. Both adapters take `ClockInterface`, which the
 `app.clock` rule requires for any read of the time. `$timeout` is each adapter's existing request timeout, 30 s.
-`DeadlineReached extends \RuntimeException` is new in `App\Source`.
+`DeadlineReachedException extends \RuntimeException` is new in `App\Source`.
 
 ### 2.2 Per site
 
@@ -364,9 +364,9 @@ reads it with `app:responses:parse --failed`.
   `SingleFetchRedirect` (a stale slug) is followed once with the same deadline, as `fetchPage()` does, and a
   second redirect throws `UnexpectedValueException`, as `fetchPage()` does. `parseDetail()`, in this order:
   1. 202 `SingleFetchRedirect` → null (the first answer of a followed redirect);
-  2. HTTP 403 or 429 → `SourceBlocked`, whatever the body. The site's own app can refuse with a turbo-stream
+  2. HTTP 403 or 429 → `SourceBlockedException`, whatever the body. The site's own app can refuse with a turbo-stream
      body, which starts with `[` like a detail;
-  3. a body that does not start with `[` (Cloudflare's HTML) → `SourceBlocked`;
+  3. a body that does not start with `[` (Cloudflare's HTML) → `SourceBlockedException`;
   4. HTTP 404 whose `routes/ad-detail.error` holds `adNotFound` → gone;
   5. any other status than 200 → `UnexpectedValueException` (not a known answer);
   6. else the DTO `Index\DetailAd` (`code`, `description`, `images`, `flatFloorPosition`, `postedTime`,
@@ -377,8 +377,8 @@ reads it with `app:responses:parse --failed`.
   private `send()` with the headers of `fetchPage()` and the deadline. So the token, the cookies and
   `njuskalo_request` (30 s) are the ones the list uses. A 401 drops the cached token, as in `fetchPage()`.
   `parseDetail()`, in this order:
-  1. a content type without `json`, or `captcha` or `perfdrive` in the body → `SourceBlocked`;
-  2. HTTP 401, 403 or 429 → `SourceBlocked`;
+  1. a content type without `json`, or `captcha` or `perfdrive` in the body → `SourceBlockedException`;
+  2. HTTP 401, 403 or 429 → `SourceBlockedException`;
   3. any other status than 200, 404 and 410 included → `UnexpectedValueException`. No sample has a 404
      (`docs/sources/njuskalo.md`), so no 404 body is known yet;
   4. else the DTOs `Njuskalo\Detail\Document`, `Resource`, `ResourceAttributes` (`label`, `contentMode`, `href`,
@@ -409,7 +409,7 @@ final readonly class DetailFetcher
      * Asks for the detail of the new listings of a watched place that have no claim, the newest first, $limit
      * requests at most, each ending before $until. Every response is stored before it is parsed.
      *
-     * @return ?FetchRun null when no request can be due: the site has no DetailAdapter, a run of the site ended
+     * @return ?FetchRun null when no request can be due: the site has no DetailAdapterInterface, a run of the site ended
      *                   Blocked within the cooldown, or the place has no boundary yet. No run row is written then.
      */
     public function fetchNew(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun;
@@ -423,7 +423,7 @@ list pages only.
 
 What one call does:
 
-1. The adapter is no `DetailAdapter`: return null.
+1. The adapter is no `DetailAdapterInterface`: return null.
 2. `FetchRunRepository::blockedSince($place->source, $now->modify(self::COOLDOWN))` is true: log it and return
    null. No run row is written, because a row would be a new block and extend the cooldown forever.
 3. `$boundary = FetchResponseRepository::detailBoundary($place)` is null: return null.
@@ -437,12 +437,12 @@ What one call does:
    4. `ResponseArchive::store($run, $raw, $now, $externalId)`, the redirect's first answer first when there is
       one, each followed by `ResponseParser::parse()`.
    5. `parse()` gives `ParserFailed`: stop with `Failed` and the error "response <id>: <parse error>".
-7. Finish: `CaughtUp`, or `Capped` when step 5 returned `$limit + 1` rows. `DeadlineReached` ends the run with
-   `Capped` and its message as the error. `SourceBlocked` ends it with `Blocked`, any other throwable with
+7. Finish: `CaughtUp`, or `Capped` when step 5 returned `$limit + 1` rows. `DeadlineReachedException` ends the run with
+   `Capped` and its message as the error. `SourceBlockedException` ends it with `Blocked`, any other throwable with
    `Failed` and a logged trace, as in `ListFetcher`.
 
 Step 6.1 is why the adapter's deadline is a backstop. With 120 s left at the claim, the two requests fit even
-with full limiter waits and full timeouts. `DeadlineReached` inside the adapter then means that a limiter waited
+with full limiter waits and full timeouts. `DeadlineReachedException` inside the adapter then means that a limiter waited
 longer than its interval, for example because another process used the site's limiter. The claim of that
 listing stays unanswered, and the listing loses its detail: at most once wins over a retry.
 
@@ -531,7 +531,7 @@ summary line, or "no detail request due" for null, and fails when the run ended 
 
 1. `app:fetch <source> <city> --pages=5` for every place, as today;
 2. then `app:fetch:details <source> <city> --limit=30 --until=<$context->nextTriggerAt - 1 minute>` for every
-   place whose adapter is a `DetailAdapter` (`FetchSchedule` takes the adapter locator).
+   place whose adapter is a `DetailAdapterInterface` (`FetchSchedule` takes the adapter locator).
 
 `MessageGenerator::getMessages()` computes `nextTriggerAt` with the trigger's own `getNextRunDate()` before it
 yields the batch, so it is the jittered time of the next hourly batch, 40 to 80 minutes later. The callback runs
@@ -583,7 +583,7 @@ $unknown = $this->store->save($response, $page);   // was: $page->items
 ```
 
 The existing `try` covers both parse calls, so a blocked or unreadable detail response is recorded and
-reported as a list page is. A response with `detailOf` whose adapter is no `DetailAdapter` is a `LogicException`.
+reported as a list page is. A response with `detailOf` whose adapter is no `DetailAdapterInterface` is a `LogicException`.
 The lines of `$unknown` join `$page->skipped` in `parse_error` and in the returned page, so
 `ParseResponsesCommand` counts them with no change.
 
@@ -753,9 +753,9 @@ structured personal fields are replaced by made-up values that the tests look fo
 | 1. `DetailData`, `ListingData::checkFlat()`, `ParsedPage::$details`, `ListingDetail`, `ListingStore`, the migration's `listing_detail` | `DetailDataTest`: a half floor range or a point outside Croatia throws. `ResponseParserTest` with `JsonAdapter` giving details: one page creates a listing and its detail (the lookup of items and details together); a detail response with no item finds a listing created by an earlier response; twice is once; two responses in both orders leave the later one's values; a detail of an unknown listing is a line in `parse_error` and no row. `SchemaTest` stays green, with every foreign key named | On a copy of the live database: migrate, `doctrine:schema:validate`, `doctrine:migrations:diff` reports no change, row counts kept, `PRAGMA foreign_key_check` empty |
 | 2. Oglasnik fills details | `OglasnikAdapterTest` on the saved page: a description behind a `$<id>` reference, all photos, `re_flat_extra` as one attribute with several values; no attribute labelled "Broj soba", "Površina" or "Kat"; no value `[object Object]`, `1` (a CHECKBOX) or `,none`; no `parameter_4` or `parameter_5`; the made-up `phones[]` numbers, user name and street of the fixture are in no attribute label or value | `docker compose exec app bin/console app:responses:parse --all`, then `SELECT COUNT(*) FROM listing_detail d JOIN listing l ...` equals the Oglasnik listings in kept pages, and `SELECT COUNT(*) FROM listing WHERE first_response_id IS NOT NULL` is 0. No request is sent |
 | 3. `Effective`, `findView()`, `findForListing()`, route, template, `source_label`, row link | `ListingRepositoryTest`: detail rooms win; a floor comes whole from one side; the list's point when the detail has none; the earlier publication; the scalars are `float`, `LocationPrecision`, `DateTimeImmutable`; the prices come oldest first with the site's own earlier price before ours. `ListingControllerTest`: the row links to `/oglas/<source>/<id>` and shows the site's label; the page shows description, attributes, photos, the effective rooms and the price history; a listing without a detail shows the notice; an unknown id or site is 404 | Open an Oglasnik listing from `/` in the browser |
-| 4. `detail_of`, `first_response_id`, `detail_claim`, `FetchMode::Detail`, `cappedInARow()` by mode, `DetailAdapter`, `Deadline`, the `ResponseParser` branch, `DetailFetcher`, the queue, `app:fetch:details` | **Boundary** (`v2-QueueTest.php` holds the first three): a listing first seen in the boundary response and one first seen in a later response of the same second: only the later one is queued; a listing with `first_response_id` null is never queued, also after `app:responses:parse --all`; a place whose first run is Blocked has no boundary and sends 0 requests, its next run sets the watermark and its listings are held, and the listings of the run after are queued; all of this with no detail run in between; a Blocked run of the site within the hour makes the detail run send 0 requests and write no run row, and after the hour the listings first seen during it are queued. **Claims and requests**, with `MockHttpClient` counting every request, token and redirect included, as `FetchCommandTest` does: a listing first seen after the boundary gets 1 request, a claim, a response with `detail_of` and a detail row; the next run sends 0, also after a parser failure, a block, a network error from `MockResponse`, an archive that fails to store (a trigger on `fetch_response`, as in the review's test) and a second redirect; a cold Njuškalo token adds exactly 1 request for the run; an Index 202 adds exactly 1; a listing claimed by another place of the site is not asked again; `claim()` twice gives true, then false. **Unknown answers**: a Njuškalo JSON 404, a Njuškalo 200 with an unknown `state` and an Index 500 turbo-stream are archived with `parse_error`, end the run `Failed`, and the next queued listing gets no request in that run; an Index 403 or 429 with a turbo-stream body is `Blocked`. **Deadline**: an `--until` under 120 s away sends 0 requests, takes no claim and ends `capped`; with a stub limiter that waits 29 s on a `MockClock` (`v2-DeadlineTest.php`), a deadline 1 s away sends nothing, a deadline 80 s away sends the cold token and not the detail, a deadline 120 s away sends both, and the clock never passes the deadline; `max_duration` of each request is the time left. **Mode**: a capped detail run does not raise `pagesFor()`, and a detail run that caught up does not end a chain of capped list runs. Oglasnik writes no detail run | The migration on a copy of the live database, as in unit 1 |
-| 5. `IndexAdapter` detail | `IndexAdapterTest` on fixtures from `prototype/out/details/index/`: `fetchDetail()` requests `https://www.index.hr/oglasi/nekretnine/najam-stanova/oglas/<slug>/<code>.data` (one `/oglasi`); 200 (floor from `flatFloorPosition`, `postedTime`, attributes with matched option titles: "Fiksna cijena: Ne", "Agencijska provizija: Ne naplaćuje se", a `ValueOnly` group with only its `true` fields, "Godina izgradnje" from `yearBuilt`; no rooms, area, floor or `numberOfFloors` attribute); 404 `adNotFound` (`gone/7727451.data`) → gone, not `SourceBlocked`; 202 → null; an HTML page → `SourceBlocked`; another listing's code → throws; the made-up `seller.username` is in no attribute | Alen runs `app:fetch:details index zagreb --limit=2` after a list run that brought a new listing: at most 2 requests, 6 s apart in `fetched_at`, `caught_up`, the page shows the detail |
-| 6. `NjuskaloAdapter` detail | `NjuskaloAdapterTest` on fixtures from `prototype/out/details/njuskalo/`: rooms, point and precision; floor and `published_at` null; the second "Grijanje:" gives (Broj kupaonica s WC-om, 1) and no "Grijanje" attribute holds a bathroom line; "Troškovi:" gives (Iznos pologa, 850 EUR); no "Ulica", "Šifra oglasa", "Kat" or "Broj soba" attribute; "Dostupno od: 01.12.2026." stays; `inactive` → gone with its data; a captcha body → `SourceBlocked`; the made-up street and contact name of the fixture are in no attribute | In the app's container (the home IP of the worker): `app:fetch:details njuskalo zagreb --limit=2` twice as above: HTTP 200, 30 s apart, then the next hourly list run is not blocked |
+| 4. `detail_of`, `first_response_id`, `detail_claim`, `FetchMode::Detail`, `cappedInARow()` by mode, `DetailAdapterInterface`, `Deadline`, the `ResponseParser` branch, `DetailFetcher`, the queue, `app:fetch:details` | **Boundary** (`v2-QueueTest.php` holds the first three): a listing first seen in the boundary response and one first seen in a later response of the same second: only the later one is queued; a listing with `first_response_id` null is never queued, also after `app:responses:parse --all`; a place whose first run is Blocked has no boundary and sends 0 requests, its next run sets the watermark and its listings are held, and the listings of the run after are queued; all of this with no detail run in between; a Blocked run of the site within the hour makes the detail run send 0 requests and write no run row, and after the hour the listings first seen during it are queued. **Claims and requests**, with `MockHttpClient` counting every request, token and redirect included, as `FetchCommandTest` does: a listing first seen after the boundary gets 1 request, a claim, a response with `detail_of` and a detail row; the next run sends 0, also after a parser failure, a block, a network error from `MockResponse`, an archive that fails to store (a trigger on `fetch_response`, as in the review's test) and a second redirect; a cold Njuškalo token adds exactly 1 request for the run; an Index 202 adds exactly 1; a listing claimed by another place of the site is not asked again; `claim()` twice gives true, then false. **Unknown answers**: a Njuškalo JSON 404, a Njuškalo 200 with an unknown `state` and an Index 500 turbo-stream are archived with `parse_error`, end the run `Failed`, and the next queued listing gets no request in that run; an Index 403 or 429 with a turbo-stream body is `Blocked`. **Deadline**: an `--until` under 120 s away sends 0 requests, takes no claim and ends `capped`; with a stub limiter that waits 29 s on a `MockClock` (`v2-DeadlineTest.php`), a deadline 1 s away sends nothing, a deadline 80 s away sends the cold token and not the detail, a deadline 120 s away sends both, and the clock never passes the deadline; `max_duration` of each request is the time left. **Mode**: a capped detail run does not raise `pagesFor()`, and a detail run that caught up does not end a chain of capped list runs. Oglasnik writes no detail run | The migration on a copy of the live database, as in unit 1 |
+| 5. `IndexAdapter` detail | `IndexAdapterTest` on fixtures from `prototype/out/details/index/`: `fetchDetail()` requests `https://www.index.hr/oglasi/nekretnine/najam-stanova/oglas/<slug>/<code>.data` (one `/oglasi`); 200 (floor from `flatFloorPosition`, `postedTime`, attributes with matched option titles: "Fiksna cijena: Ne", "Agencijska provizija: Ne naplaćuje se", a `ValueOnly` group with only its `true` fields, "Godina izgradnje" from `yearBuilt`; no rooms, area, floor or `numberOfFloors` attribute); 404 `adNotFound` (`gone/7727451.data`) → gone, not `SourceBlockedException`; 202 → null; an HTML page → `SourceBlockedException`; another listing's code → throws; the made-up `seller.username` is in no attribute | Alen runs `app:fetch:details index zagreb --limit=2` after a list run that brought a new listing: at most 2 requests, 6 s apart in `fetched_at`, `caught_up`, the page shows the detail |
+| 6. `NjuskaloAdapter` detail | `NjuskaloAdapterTest` on fixtures from `prototype/out/details/njuskalo/`: rooms, point and precision; floor and `published_at` null; the second "Grijanje:" gives (Broj kupaonica s WC-om, 1) and no "Grijanje" attribute holds a bathroom line; "Troškovi:" gives (Iznos pologa, 850 EUR); no "Ulica", "Šifra oglasa", "Kat" or "Broj soba" attribute; "Dostupno od: 01.12.2026." stays; `inactive` → gone with its data; a captcha body → `SourceBlockedException`; the made-up street and contact name of the fixture are in no attribute | In the app's container (the home IP of the worker): `app:fetch:details njuskalo zagreb --limit=2` twice as above: HTTP 200, 30 s apart, then the next hourly list run is not blocked |
 | 7. `FetchSchedule` sends detail runs | `FetchScheduleTest`: each hour, every `app:fetch` message comes before every `app:fetch:details` message; detail messages go to Index and Njuškalo places only; each has `--limit=30` and `--until` one minute before the next batch's `triggeredAt`; the callback logs `triggeredAt` and `nextTriggerAt` | After a day, the queries below |
 
 The live queries of unit 7, on the `data` volume's database:
@@ -897,7 +897,7 @@ references, and the existing outcomes describe a detail run.
 ## What grew and what shrank against design v1
 
 Grew, each for a finding of the review: the `detail_claim` table and `DetailClaimRepository::claim()` (B2),
-`listing.first_response_id` and `detailBoundary()` (B4), `Deadline::wait()`, `DeadlineReached`, a clock in two
+`listing.first_response_id` and `detailBoundary()` (B4), `Deadline::wait()`, `DeadlineReachedException`, a clock in two
 adapters and the 120 s check (B3), the recognized-answer orders of 2.2 (S6, S7), the matched-title rule and
 `yearBuilt` (S8), one log line in the schedule (S9).
 

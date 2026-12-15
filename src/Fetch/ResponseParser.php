@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Fetch;
 
-use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
+use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
-use App\Source\DetailAdapter;
+use App\Source\DetailAdapterInterface;
 use App\Source\ParsedPage;
 use App\Source\ParserFailed;
 use App\Source\Source;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;
@@ -24,15 +24,15 @@ final readonly class ResponseParser
         private EntityManagerInterface $em,
         private ResponseArchive $archive,
         private ListingStore $store,
-        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
-        #[AutowireLocator(SourceAdapter::class)]
+        /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
+        #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
     ) {
     }
 
     /**
-     * @throws SourceBlocked     after recording it on the response
-     * @throws ArchiveUnreadable when the body cannot be read: the response stays unparsed, and no parser is blamed
+     * @throws SourceBlockedException  after recording it on the response
+     * @throws UnreadableBodyException when the body cannot be read: the response stays unparsed, and no parser is blamed
      */
     public function parse(FetchResponse $response, \DateTimeImmutable $now): ParsedPage|ParserFailed
     {
@@ -40,7 +40,7 @@ final readonly class ResponseParser
         $adapter = $this->adapters->get($place->source->value);
         $raw = $this->archive->read($response);
         $detailOf = $response->detailOf;
-        if (null !== $detailOf && !$adapter instanceof DetailAdapter) {
+        if (null !== $detailOf && !$adapter instanceof DetailAdapterInterface) {
             throw new \LogicException(\sprintf('Response %d is a detail, and %s gives no details.', $response->id, $place->source->value));
         }
         try {
@@ -55,7 +55,7 @@ final readonly class ResponseParser
             $response->parsed($now, $failed->error);
             $this->em->flush();
 
-            if ($e instanceof SourceBlocked) {
+            if ($e instanceof SourceBlockedException) {
                 throw $e;
             }
 

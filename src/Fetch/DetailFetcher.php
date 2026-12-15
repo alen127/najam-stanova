@@ -10,11 +10,11 @@ use App\Entity\SourcePlace;
 use App\Repository\DetailClaimRepository;
 use App\Repository\FetchRunRepository;
 use App\Repository\ListingRepository;
-use App\Source\DeadlineReached;
-use App\Source\DetailAdapter;
+use App\Source\DeadlineReachedException;
+use App\Source\DetailAdapterInterface;
 use App\Source\ParserFailed;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -33,8 +33,8 @@ final readonly class DetailFetcher
         private ListingRepository $listings,
         private DetailClaimRepository $claims,
         private ClockInterface $clock,
-        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
-        #[AutowireLocator(SourceAdapter::class)]
+        /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
+        #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
         private LoggerInterface $logger,
     ) {
@@ -54,14 +54,14 @@ final readonly class DetailFetcher
      *
      * @param int<1, max> $limit
      *
-     * @return ?FetchRun null when no request can be due: the site has no DetailAdapter, a run of the site ended
+     * @return ?FetchRun null when no request can be due: the site has no DetailAdapterInterface, a run of the site ended
      *                   Blocked within the cooldown, or no run of the place has set a watermark yet. No run row is
      *                   written then.
      */
     public function fetchNew(SourcePlace $place, int $limit, \DateTimeImmutable $until): ?FetchRun
     {
         $adapter = $this->adapters->get($place->source->value);
-        if (!$adapter instanceof DetailAdapter) {
+        if (!$adapter instanceof DetailAdapterInterface) {
             return null;
         }
         if ($this->runs->blockedSince($place->source, $this->clock->now()->modify(self::COOLDOWN))) {
@@ -97,9 +97,9 @@ final readonly class DetailFetcher
                     }
                 }
             }
-        } catch (DeadlineReached $e) {
+        } catch (DeadlineReachedException $e) {
             [$outcome, $error] = [RunOutcome::Capped, $e->getMessage()];
-        } catch (SourceBlocked $e) {
+        } catch (SourceBlockedException $e) {
             [$outcome, $error] = [RunOutcome::Blocked, $e->getMessage()];
         } catch (\Throwable $e) {
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];

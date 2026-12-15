@@ -569,7 +569,7 @@ function parse(): void
         $raw = new RawResponse('https://iapi.njuskalo.hr/', $meta['status'] ?? 200, ['content-type' => ['application/vnd.api+json']], file_get_contents($s['file']));
         try {
             $d = $adapter->parseDetail($raw, $s['id']);
-        } catch (App\Source\SourceBlocked) {
+        } catch (App\Source\SourceBlockedException) {
             $classes['blocked'][] = $s['id'];
             continue;
         } catch (UnexpectedValueException) {

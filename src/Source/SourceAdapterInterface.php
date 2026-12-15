@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 /** An adapter is #[AsTaggedItem] with the value of its Source. */
 #[AutoconfigureTag]
-interface SourceAdapter
+interface SourceAdapterInterface
 {
     /**
      * I/O only. One page of the site's list for a place, newest first, as it came: any status, not parsed.
@@ -21,8 +21,8 @@ interface SourceAdapter
      * Pure: no I/O, no clock, no database. The same response always gives the same page, today or in a year.
      * $place is the place that was searched: the page names the places of its listings below it.
      *
-     * @throws SourceBlocked when the response is a block or a captcha
-     * @throws \Throwable    when the response cannot be read at all
+     * @throws SourceBlockedException when the response is a block or a captcha
+     * @throws \Throwable             when the response cannot be read at all
      */
     public function parse(RawResponse $response, SourcePlace $place): ParsedPage;
 }

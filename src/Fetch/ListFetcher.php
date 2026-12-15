@@ -11,8 +11,8 @@ use App\Repository\FetchRunRepository;
 use App\Source\ListingData;
 use App\Source\ParserFailed;
 use App\Source\Source;
-use App\Source\SourceAdapter;
-use App\Source\SourceBlocked;
+use App\Source\SourceAdapterInterface;
+use App\Source\SourceBlockedException;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Psr\Log\LoggerInterface;
@@ -31,8 +31,8 @@ final readonly class ListFetcher
         private ResponseParser $parser,
         private FetchRunRepository $runs,
         private ClockInterface $clock,
-        /** @var ServiceProviderInterface<SourceAdapter> by the value of their Source */
-        #[AutowireLocator(SourceAdapter::class)]
+        /** @var ServiceProviderInterface<SourceAdapterInterface> by the value of their Source */
+        #[AutowireLocator(SourceAdapterInterface::class)]
         private ServiceProviderInterface $adapters,
         private RateLimiterFactoryInterface $sourcePageLimiter,
         private LoggerInterface $logger,
@@ -82,7 +82,7 @@ final readonly class ListFetcher
                     break;
                 }
             }
-        } catch (SourceBlocked $e) {
+        } catch (SourceBlockedException $e) {
             [$outcome, $error] = [RunOutcome::Blocked, $e->getMessage()];
         } catch (\Throwable $e) {
             [$outcome, $error] = [RunOutcome::Failed, $e::class.': '.$e->getMessage()];

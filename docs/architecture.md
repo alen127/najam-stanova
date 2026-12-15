@@ -120,8 +120,8 @@ place, sightings). The detail wins where it is the site's structured value and t
 floor, point. A floor and a point come whole from one side. The first publication is the earliest that either
 side has. A detail run never moves the watermark.
 
-Index and Njuškalo give the detail on a request of its own (`DetailAdapter`). Oglasnik's list page already holds
-the whole ad, so `OglasnikAdapter::parse()` gives the detail of every ad of the page with no request.
+Index and Njuškalo give the detail on a request of its own (`DetailAdapterInterface`). Oglasnik's list page
+already holds the whole ad, so `OglasnikAdapter::parse()` gives the detail of every ad of the page with no request.
 
 - **At most one request per listing.** Before the request, `DetailFetcher` commits a row of `detail_claim` with the
   unique key `(source, external_id)`, and no code deletes a claim. A crash, a network failure, a failed store or
@@ -138,8 +138,8 @@ the whole ad, so `OglasnikAdapter::parse()` gives the detail of every ad of the 
 - The queue is not stored. It is a query: the new listings of a place without a claim, the newest first. When more
   listings arrive than a run can ask for, the newest get their detail first and the rest wait.
 - **The schedule.** Each hourly batch of `FetchSchedule` runs `app:fetch` for every watched place first, then
-  `app:fetch:details --limit=30` for every place whose adapter is a `DetailAdapter`. The one worker handles the
-  messages of a batch one after another, so no list run waits for a detail request of its batch.
+  `app:fetch:details --limit=30` for every place whose adapter is a `DetailAdapterInterface`. The one worker handles
+  the messages of a batch one after another, so no list run waits for a detail request of its batch.
 - **The deadline.** Each detail run gets `--until`, one minute before the next batch is due. The deadline reaches
   every limiter wait and every request in the adapters (`Deadline`), so no detail run reaches into the next batch.
   A run takes no claim when less than 120 s are left, the time of two requests with their full limiter waits and

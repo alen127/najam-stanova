@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Archive;
 
-use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
+use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Repository\FetchResponseRepository;
@@ -97,7 +97,7 @@ final class ResponseArchiveTest extends KernelTestCase
         $response = $this->store(new RawResponse('https://example.invalid/', 200, [], 'body'), '2026-12-13 15:00 UTC');
         new Filesystem()->dumpFile($this->path('2026-12-13', 'body'), 'damaged');
 
-        $this->expectException(ArchiveUnreadable::class);
+        $this->expectException(UnreadableBodyException::class);
 
         $this->archive->read($response);
     }
@@ -131,7 +131,7 @@ final class ResponseArchiveTest extends KernelTestCase
         self::assertFileDoesNotExist($this->path('2026-12-13', 'old'));
         self::assertFileDoesNotExist($this->path('2026-12-14', 'night'));
         self::assertSame('kept', $this->archive->read($this->find($kept))->body);
-        $this->expectException(ArchiveUnreadable::class);
+        $this->expectException(UnreadableBodyException::class);
         $this->archive->read($this->find($old));
     }
 

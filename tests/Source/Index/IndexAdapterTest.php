@@ -8,7 +8,7 @@ use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\LocationPrecision;
 use App\Entity\SourcePlace;
-use App\Source\DeadlineReached;
+use App\Source\DeadlineReachedException;
 use App\Source\DetailData;
 use App\Source\Index\IndexAdapter;
 use App\Source\Index\TurboStream;
@@ -17,7 +17,7 @@ use App\Source\ParsedPage;
 use App\Source\PlaceRef;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Clock\ClockInterface;
@@ -172,11 +172,11 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertSame([null, 7], [$page->items[1]->areaM2, \count(array_filter($page->items, static fn (ListingData $d): bool => null !== $d->photoUrl))]);
     }
 
-    public function testABlockPageThrowsSourceBlocked(): void
+    public function testABlockPageThrowsSourceBlockedException(): void
     {
         $block = new RawResponse(self::ZAGREB_PATH.self::QUERY.'%7D', 403, ['content-type' => ['text/html; charset=UTF-8']], '<!DOCTYPE html><title>Just a moment...</title>');
 
-        $this->expectException(SourceBlocked::class);
+        $this->expectException(SourceBlockedException::class);
         $this->expectExceptionMessage('HTTP 403, text/html; charset=UTF-8');
         self::adapter()->parse($block, self::zagreb());
     }
@@ -185,7 +185,7 @@ final class IndexAdapterTest extends KernelTestCase
     {
         $challenge = new RawResponse(self::ZAGREB_PATH.self::QUERY.'%7D', 200, ['content-type' => ['text/html']], '<!DOCTYPE html><title>Just a moment...</title>');
 
-        $this->expectException(SourceBlocked::class);
+        $this->expectException(SourceBlockedException::class);
         self::adapter()->parse($challenge, self::zagreb());
     }
 
@@ -275,7 +275,7 @@ final class IndexAdapterTest extends KernelTestCase
 
         foreach ([
             [\InvalidArgumentException::class, 'https://www.index.hr/oglasinekretnine/7705703', '+10 minutes'],
-            [DeadlineReached::class, self::DETAIL, '+29 seconds'],
+            [DeadlineReachedException::class, self::DETAIL, '+29 seconds'],
         ] as [$exception, $url, $deadline]) {
             try {
                 $adapter->fetchDetail('7705703', $url, $clock->now()->modify($deadline));
@@ -369,9 +369,9 @@ final class IndexAdapterTest extends KernelTestCase
     {
         $turboStream = (string) file_get_contents(self::FIXTURES.'detail-gone-7727451.data');
         $answers = [
-            'HTML 200' => [200, '<!DOCTYPE html><title>Just a moment...</title>', SourceBlocked::class],
-            'turbo-stream 403' => [403, $turboStream, SourceBlocked::class],
-            'turbo-stream 429' => [429, $turboStream, SourceBlocked::class],
+            'HTML 200' => [200, '<!DOCTYPE html><title>Just a moment...</title>', SourceBlockedException::class],
+            'turbo-stream 403' => [403, $turboStream, SourceBlockedException::class],
+            'turbo-stream 429' => [429, $turboStream, SourceBlockedException::class],
             'turbo-stream 500' => [500, $turboStream, \UnexpectedValueException::class],
             '404 without adNotFound' => [404, (string) file_get_contents(self::FIXTURES.'turbo-stream-sample.data'), \UnexpectedValueException::class],
         ];

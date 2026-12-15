@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Fetch;
 
-use App\Archive\ArchiveUnreadable;
 use App\Archive\ResponseArchive;
+use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Entity\Listing;
@@ -15,7 +15,7 @@ use App\Source\ParsedPage;
 use App\Source\ParserFailed;
 use App\Source\RawResponse;
 use App\Source\Source;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use Doctrine\DBAL\Connection;
@@ -274,16 +274,16 @@ final class ResponseParserTest extends KernelTestCase
 
     public function testABlockIsRecordedOnTheResponseAndThrown(): void
     {
-        $this->site->broken = new SourceBlocked('captcha');
+        $this->site->broken = new SourceBlockedException('captcha');
         $response = $this->respond('15:00', [['id' => 'A', 'price' => 900]]);
 
         try {
             $this->parse($response);
             self::fail('A block is thrown.');
-        } catch (SourceBlocked) {
+        } catch (SourceBlockedException) {
         }
 
-        self::assertSame(SourceBlocked::class.': captcha', $this->connection->fetchOne('SELECT parse_error FROM fetch_response'));
+        self::assertSame(SourceBlockedException::class.': captcha', $this->connection->fetchOne('SELECT parse_error FROM fetch_response'));
         self::assertSame(0, $this->connection->fetchOne('SELECT COUNT(*) FROM listing'));
     }
 
@@ -297,7 +297,7 @@ final class ResponseParserTest extends KernelTestCase
         try {
             $this->parse($response);
             self::fail('A damaged body stops the parse.');
-        } catch (ArchiveUnreadable) {
+        } catch (UnreadableBodyException) {
         }
 
         self::assertSame([null, null], $this->connection->fetchNumeric('SELECT parsed_at, parse_error FROM fetch_response'), 'The response waits, unparsed and without an error.');

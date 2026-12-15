@@ -7,7 +7,7 @@ use App\Kernel;
 use App\Source\Index\IndexAdapter;
 use App\Source\Index\TurboStream;
 use App\Source\RawResponse;
-use App\Source\SourceBlocked;
+use App\Source\SourceBlockedException;
 use Symfony\Component\Dotenv\Dotenv;
 
 require __DIR__.'/../vendor/autoload.php';
@@ -41,7 +41,7 @@ foreach ($files as $file) {
         if (null !== $detail && !$detail->gone && !str_contains($file, '/gone/')) {
             $details[$code] = $detail;
         }
-    } catch (SourceBlocked $e) {
+    } catch (SourceBlockedException $e) {
         $outcome = 'blocked';
     } catch (Throwable $e) {
         $outcome = 'threw '.$e::class.': '.$e->getMessage();

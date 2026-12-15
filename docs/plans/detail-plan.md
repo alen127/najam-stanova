@@ -35,7 +35,7 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 ### U1 Contract
 
 - [x] **Depends on:** nothing.
-- [x] **Files:** `src/Source/DetailData.php`, `src/Source/DetailAdapter.php`, `src/Source/ListingData.php`
+- [x] **Files:** `src/Source/DetailData.php`, `src/Source/DetailAdapterInterface.php`, `src/Source/ListingData.php`
   (`checkFlat()`), `src/Source/ParsedPage.php`, `src/Entity/ListingDetail.php`, `src/Entity/DetailClaim.php`,
   `src/Entity/FetchResponse.php` (`detailOf`), `src/Entity/Listing.php` (`firstResponse`),
   `src/Fetch/FetchMode.php` (`Detail`), `src/Fetch/ListingStore.php`, `src/Repository/ListingDetailRepository.php`,
@@ -100,7 +100,7 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
 - [x] **Depends on:** U1. **Files:** `src/Fetch/DetailFetcher.php`,
   `src/Fetch/ResponseParser.php` (the detail branch), `src/Repository/FetchRunRepository.php`
   (`cappedInARow()` by mode, the boundary, the cooldown), the queue query, `src/Command/FetchDetailsCommand.php`,
-  their tests with a fake `DetailAdapter`.
+  their tests with a fake `DetailAdapterInterface`.
 - [x] **Change:** design sections 1.5, 3 and 4 (the detail branch).
 - [x] **Result:** `app:fetch:details <site> <city> --limit=N --until=<time>` claims and fetches the details of
   new listings, at most once each, and stops before the deadline.
@@ -128,9 +128,9 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
   through the new `parseDetail()`. Pass: every sample parses or is classed gone, unknown or blocked as its
   status says; 0 throw unexpectedly; the counts per column match the fill rates in `docs/sources/`. No request.
 - [ ] **Perf:** n/a: parsing one detail is a few milliseconds and runs once per listing.
-- [x] **U5 Result:** `IndexAdapter` implements `DetailAdapter`. `fetchDetail()` asks for `<url>.data`, follows a
+- [x] **U5 Result:** `IndexAdapter` implements `DetailAdapterInterface`. `fetchDetail()` asks for `<url>.data`, follows a
   stale slug once, and bounds each request by the deadline. `parseDetail()` gives a detail, gone for a 404
-  `adNotFound`, null for a 202, `SourceBlocked` for HTML, a 403 or a 429, and throws on any other answer.
+  `adNotFound`, null for a 202, `SourceBlockedException` for HTML, a 403 or a 429, and throws on any other answer.
 - [x] **U5 Unit:** 10 tests in `IndexAdapterTest`, on the fixtures `tests/fixtures/index/detail-*.data`.
 - [x] **U5 Live:** `php prototype/detail-index-parse.php` over the 55 saved responses: 53 HTTP 200 give a detail,
   the 202 gives null, the 404 is gone, 0 throw. On the 38 listings of `inventory.out`: description 38, photos 38,
@@ -138,10 +138,10 @@ U1 contract ──┬──> U2 Oglasnik details ──────────�
   except "Video poziv" (1, because `viewViaVideoCall` is `false` on 2). All 820 Index URLs in a copy of the live
   database start with `IndexAdapter::BASE` and end with the listing's id.
 - [x] **U5 Perf:** one `parseDetail()` takes 0.7 ms (median) and 2.4 ms (max) over the 55 responses.
-- [x] **U6 Result:** `NjuskaloAdapter` implements `DetailAdapter`. `fetchDetail()` asks for the classified-page
+- [x] **U6 Result:** `NjuskaloAdapter` implements `DetailAdapterInterface`. `fetchDetail()` asks for the classified-page
   with the list's token, headers and cookies, and each request, a cold token's included, waits through
   `Deadline::wait()`. `parseDetail()` gives a detail with rooms, point, photos, description and attributes; gone
-  with the same columns for `inactive`, `sold` and `deleted`; `SourceBlocked` for a captcha, a body that is not
+  with the same columns for `inactive`, `sold` and `deleted`; `SourceBlockedException` for a captcha, a body that is not
   JSON, a 401, a 403 or a 429; and throws on any other status, an unknown state or another listing's id.
 - [x] **U6 Unit:** 14 new tests (22 cases) in `NjuskaloAdapterTest`, on the fixtures `tests/fixtures/njuskalo/detail/`, with the
   three deadline cases of design section 8, unit 4: 1 s gives 0 requests, 80 s the token only, 120 s both, each

@@ -162,7 +162,7 @@ final class FetchCommandTest extends KernelTestCase
         self::assertSame(Command::FAILURE, $tester->getStatusCode());
         self::assertStringContainsString('blocked', $tester->getDisplay());
         self::assertSame([['blocked', null]], $this->runs());
-        self::assertSame([[403, 'App\Source\SourceBlocked: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
+        self::assertSame([[403, 'App\Source\SourceBlockedException: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
         self::assertSame(0, $this->rows('listing'));
     }
 
