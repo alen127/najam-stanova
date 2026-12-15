@@ -53,7 +53,13 @@ Preconditions:
 - Equal values fall back to newest first. Compare the sorted column only.
 - Prices print with a dot as the thousands separator (`1.450 €`), and areas and €/m² with a decimal comma. Parse
   them before comparing.
-- `Sobe` and `Kat` print words for some values: `garsonijera` is 0 rooms, and `suteren` (-1), `prizemlje` (0) and
-  `visoko prizemlje` (0.5) come before `1. kat`. A range such as `6. - 10. kat` sorts by its first floor.
+- `Sobe` and `Kat` print words for some values. `garsonijera` is 0 rooms, half rooms print as `1,5`, and 5 rooms
+  or more all print `5+`, so compare `Sobe` with SQL rather than with the cells. `suteren` (-1), `prizemlje` (0) and
+  `visoko prizemlje` (0.5) come before `1. kat`; `potkrovlje` (100), `visoko potkrovlje` (100.5) and `penthouse`
+  (101) come after every numbered floor. A range such as `6. - 10. kat` sorts by its first floor.
+- The table sorts by the values of the list. The page of a listing shows rooms and floor from its detail when the
+  detail has them, so a listing's `Sobe` or `Kat` there can differ from its row.
+- The SQL checks above read the whole `listing` table, and the page shows Zagreb only. They agree while the run
+  fetched Zagreb only: compare the header's `N oglasa` with `SELECT COUNT(*) FROM listing` first.
 - Listing titles contain header words ("na 3. katu", "Kate Šoljić"). A `find` without `--exact` clicks the listing
-  and sends a request to the site.
+  and leaves the table for the listing's page.

@@ -1,14 +1,16 @@
 ---
 name: verify-najam-stanova
-description: Start an isolated copy of Najam stanova (the Symfony listing app) in Docker and prove a change through its real surfaces, the listing page in a browser and the bin/console commands, with saved evidence. Use to verify a feature or a bug fix end to end, to reproduce a bug in the running app, or to take screenshots of the app.
+description: Start an isolated copy of Najam stanova (the Symfony listing app) in Docker and prove a change through its real surfaces, the listing and detail pages in a browser and the bin/console commands, with saved evidence. Use to verify a feature or a bug fix end to end, to reproduce a bug in the running app, or to take screenshots of the app.
 ---
 
 # Verify Najam stanova
 
 Najam stanova collects rental listings from Oglasnik, Index oglasi and Njuškalo. Users touch two surfaces:
 
-- the listing page at `/` (Zagreb only), a server-rendered table with sortable columns and pages of 100;
-- `bin/console app:*` commands: fetch, parse the archive again, seed locations, purge the archive.
+- web pages: the listing page at `/` (Zagreb only), a server-rendered table with sortable columns and pages of
+  100, and the page of one listing at `/oglas/<site>/<id>`;
+- `bin/console app:*` commands: fetch the lists, fetch the details, parse the archive again, seed locations, purge
+  the archive.
 
 Every step below goes through `scripts/verify` in this folder. Run it from anywhere in the checkout or a worktree.
 `scripts/verify` with no arguments prints its commands.
@@ -40,11 +42,15 @@ run `$V cleanup <id>` before you try again.
 
 A fresh run has 0 listings and shows the empty state. `$V seed <id> [pages]` runs `app:fetch oglasnik zagreb
 --pages 2` in the container. It sends 2 real requests to oglasnik.hr, 5 s apart, and gives about 200 Zagreb
-listings, which is enough for 2 pages. Seed only when the feature needs listings, and keep the page count low: each
+listings with their details, which is enough for 2 pages. Seed only when the feature needs listings, and keep the page count low: each
 page is a real request to a site that can block the app.
 
-`$V launch --worker` also starts the scheduler worker. It fetches every watched place of all three sites each hour
-at about :50 and purges the archive at 03:30 UTC. Start it only to verify the schedule.
+`$V launch --worker` also starts the scheduler worker. Each hour at about :50 it fetches the list of every watched
+place of all three sites, then the details of the Index and Njuškalo places, and it purges the archive at 03:30 UTC.
+Start it only to verify the schedule.
+
+Njuškalo needs `NJUSKALO_CLIENT_ID` and `NJUSKALO_CLIENT_SECRET` in `.env.local` of the checkout, which git ignores.
+A new worktree has no `.env.local`: copy it from the main checkout, or leave Njuškalo out.
 
 The image holds a copy of the code. After you change code, run `$V cleanup` and `$V launch` again: `doctor`
 fails on stale code.
@@ -76,12 +82,16 @@ $V browser "$RUN_ID" find role link click --name "Cijena" --exact
 $V browser "$RUN_ID" wait --url "**sort=price*"
 ```
 
-Stable handles on the listing page are accessible names, in Croatian: the heading `Najam stanova u Zagrebu`,
+Stable handles are accessible names, in Croatian. On the listing page: the heading `Najam stanova u Zagrebu`,
 the column headers (`Cijena`, `Površina`, `€/m²`, `Sobe`, `Kat`, `Prvi put viđen`) and their links, the links
 `Sljedeća stranica` and `Prethodna stranica`, and the text `Stranica N od M`. The active sort column's header
-name ends in `▲` or `▼`. Pass `--exact` to every `find ... --name`: without it the name matches any substring in
-any case, and `Kat` clicks a listing titled "... na 3. katu", which opens a real oglasnik.hr page. The page has no
-JavaScript behaviour of its own: every click is a full page load, so wait for the URL, then take a new snapshot.
+name ends in `▲` or `▼`. Each row's title links to the listing's page, which has the link `Svi oglasi`, the
+listing's title as its heading, and the link `Otvori izvorni oglas (<site>)`.
+
+Pass `--exact` to every `find ... --name`: without it the name matches any substring in any case, and `Kat` clicks
+a listing titled "... na 3. katu" instead of the header. The pages have no JavaScript behaviour of their own: every
+click is a full page load. Wait for the new URL with a glob (`wait --url "**sort=price*"`) or for a text of the new
+page (`wait --text "Najam stanova u Zagrebu"`), then take a new snapshot.
 
 Console and database:
 
@@ -90,8 +100,9 @@ $V console "$RUN_ID" app:fetch oglasnik zagreb --pages 1
 $V sql "$RUN_ID" "SELECT id, outcome, from_page, to_page, error FROM fetch_run"
 ```
 
-The container has no `sqlite3`; `$V sql` prints the query, then runs it with `bin/console dbal:run-sql`. `PRAGMA` statements print nothing that
-way, so use `SELECT name FROM pragma_table_info('listing')`. Commands that ask a question wait forever: pass
+The container has no `sqlite3`; `$V sql` prints the query, then runs it with `bin/console dbal:run-sql`. To read
+one value in a script, take line 5 of the output: `$V sql "$RUN_ID" "SELECT ..." | sed -n 5p | tr -d ' '`.
+`PRAGMA` statements print nothing that way, so use `SELECT name FROM pragma_table_info('listing')`. Commands that ask a question wait forever: pass
 `--no-interaction`.
 
 Each user-facing feature has a recipe in [`features/README.md`](features/README.md). Read the index before you
@@ -100,7 +111,8 @@ drive, and cover every entry point that the feature's file lists.
 ## Evidence
 
 Save every artifact in the folder that `$V evidence "$RUN_ID"` prints, `var/verify/<run id>/evidence/` in the
-checkout. git and Docker ignore `var/`, and cleanup keeps this folder.
+checkout. git and Docker ignore `var/`, and cleanup keeps this folder. `git worktree remove` deletes it with the
+worktree: copy the evidence out first when you ran in a worktree.
 
 ```bash
 E=$($V evidence "$RUN_ID")

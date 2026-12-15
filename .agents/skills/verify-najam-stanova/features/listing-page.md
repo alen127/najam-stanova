@@ -8,13 +8,14 @@ above the table. With no listings it shows a message that names the fetch comman
 - `page-empty` shows `0 oglasa` and the message `Još nema oglasa. Pokrenite bin/console app:fetch oglasnik zagreb.`
 - `page-count` shows the number of Zagreb listings in the header, with the Croatian plural (`1 oglas`, `21 oglas`,
   `200 oglasa`).
-- `page-row` shows one row per listing: photo, title linked to the site, price, area, price per m², rooms, floor,
+- `page-row` shows one row per listing: photo, title linked to the listing's page, price, area, price per m², rooms, floor,
   district, seller type, site and the time it was first seen.
 - `page-city` shows Zagreb listings only.
 
 ## How to get to it (user POV)
 
 - Open the base URL, `$($V url "$RUN_ID")/`.
+- Choose `Svi oglasi` on the page of a listing.
 
 ## Driving it with verify
 
@@ -29,11 +30,15 @@ Preconditions:
 - **Seed.** Run `$V seed "$RUN_ID"`. The output ends with `[OK] Run 1 of oglasnik Grad Zagreb: baseline, pages 1 to
   2.`
 - **Count.** Reload. Run `$V browser "$RUN_ID" reload` and `snapshot`. The banner shows `<N> oglasa`. Compare N with
-  `$V sql "$RUN_ID" "SELECT COUNT(*) FROM listing"`: they are equal, since the seed fetched Zagreb only.
+  `$V sql "$RUN_ID" "SELECT COUNT(*) FROM listing"`: they are equal while every fetch of the run was of Zagreb.
 - **Rows.** In the same snapshot, the table has 100 rows below the header row. The first row's link name is a
-  listing title, and `snapshot -i -u` shows its URL on `oglasnik.hr`. The `Izvor` cell reads `Oglasnik` and the
-  `Oglašivač` cell `privatni` or `agencija`.
+  listing title, and `snapshot -i -u` shows its URL, `<URL>/oglas/oglasnik/<id>` on the run's own port (see
+  [listing detail](./listing-detail.md)). The `Izvor` cell reads `Oglasnik` (`Index oglasi` and `Njuškalo` for the
+  other sites) and the `Oglašivač` cell `privatni` or `agencija`.
 - **Newest first.** The header `Prvi put viđen ▼` is the active sort.
+- **Back from a listing.** Open a row's title, then choose `Svi oglasi`. Run `find role link click --name "Svi
+  oglasi" --exact` and `wait --text "Najam stanova u Zagrebu"`. The listing page shows again, on page 1 with the
+  default sort.
 - **Proof.** Save `snapshot` and `screenshot` of the empty state and of the seeded page, plus the `COUNT(*)` output.
 
 ## Gotchas

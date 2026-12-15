@@ -9,7 +9,7 @@ you drive the app, then use the feature's file as the recipe.
 - `$V launch` started the instance and printed `RUN_ID`, `URL` and `EVIDENCE`.
 - `$V doctor "$RUN_ID"` prints no `FAIL` line and exits 0.
 - A fresh launch has 0 listings and the watched places that `data/locations/*.json` mark (14 at the time of
-  writing; `doctor` prints the number). `$V seed "$RUN_ID"` adds about 200 Zagreb listings from Oglasnik.
+  writing; `doctor` prints the number). `$V seed "$RUN_ID"` adds about 200 Zagreb listings from Oglasnik, each with its detail.
 - Drive only an instance that this run launched. The main instance on port 8000 holds real data.
 
 ## Driving conventions
@@ -52,10 +52,14 @@ Keep implementation details out. Name user paths, stable handles, required state
 ## Features
 
 - [Listing page](./listing-page.md): the Zagreb table, its columns, the count and the empty state.
+- [Listing detail](./listing-detail.md): the page of one listing at `/oglas/<site>/<id>`, with and without details.
 - [Sort the listings](./sort.md): the sortable column headers and their directions.
 - [Pages of listings](./pagination.md): 100 listings a page and the links between pages.
-- [Fetch listings](./fetch.md): `app:fetch` of a site and a city, the run, the archive and the listings.
+- [Fetch listings](./fetch.md): `app:fetch` of a site and a city, the run, the archive, the listings and
+  Oglasnik's details.
+- [Fetch details](./fetch-details.md): `app:fetch:details` of Index and Njuškalo, the queue of new listings and the
+  claims.
 - [Parse the archive again](./reparse.md): `app:responses:parse` with `--pending`, `--failed` and `--all`.
 
 Not mapped yet: `app:locations:seed` (each launch runs it), `app:archive:purge`, and the hourly schedule of the
-worker (`$V launch --worker`).
+worker (`$V launch --worker`), which runs `app:fetch` and then `app:fetch:details` each hour.

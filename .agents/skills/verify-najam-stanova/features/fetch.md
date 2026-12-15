@@ -8,11 +8,16 @@ for every watched place.
 
 - `fetch-baseline` is the first run of a place: it reads up to `--pages` pages and ends `baseline` (or `exhausted`
   when the site has no more pages).
-- `fetch-caught-up` is a later run: it stops at the first page with a listing older than the last run's newest one
-  and ends `caught_up`, or `capped` when it reached its page limit first.
+- `fetch-caught-up` is a run after one that set the watermark (the newest renewal it saw): it stops at the first
+  page with a listing older than the watermark and ends `caught_up`, `exhausted` when the site has no more pages,
+  or `capped` when it reached its page limit first. After capped runs the limit grows, up to twice `--pages`.
 - `fetch-archive` stores each response body as a gzip file and a `fetch_response` row before parsing it.
 - `fetch-listings` inserts new listings, updates seen ones and records a `price_point` per price.
-- `fetch-errors` refuses an unknown city, `--pages=0`, a run of the same place that is already running, and ends
+- `fetch-oglasnik-details` writes a `listing_detail` row (description, photos, attributes) for every Oglasnik ad
+  from the list page itself, with no request of its own. Index and Njuškalo details come from
+  [app:fetch:details](./fetch-details.md).
+- `fetch-errors` refuses an unknown city, `--pages=0`, a run of the same place that is already running (a list run
+  or a detail run), and ends
   `blocked` or `failed` with the reason when the site does.
 
 ## How to get to it (user POV)
@@ -33,15 +38,20 @@ Preconditions:
 - **Run row.** Run `$V sql "$RUN_ID" "SELECT id, mode, outcome, from_page, to_page, error FROM fetch_run"`. One row:
   `newest`, `baseline`, `1`, `2`, no error.
 - **Archive.** Run `$V sql "$RUN_ID" "SELECT id, run_id, status, parse_error, body_sha256 FROM fetch_response"` and
-  `$V exec "$RUN_ID" find var/data/responses -name '*.gz'`. Two rows with status 200 and no `parse_error`, and one
-  `.gz` file per `body_sha256` under `var/data/responses/oglasnik/<day>/`.
+  `$V exec "$RUN_ID" find var/data/responses -name '*.gz'`. Two rows with status 200, and one `.gz` file per
+  `body_sha256` under `var/data/responses/oglasnik/<day>/`. `parse_error` is usually empty; when it is not, it
+  names the ads that the parser skipped, and the run still ends `baseline`.
 - **Listings.** Run `$V sql "$RUN_ID" "SELECT COUNT(*), COUNT(price_eur) FROM listing"` and `SELECT COUNT(*) FROM
   price_point`. About 200 listings, and one price point per listing with a price. The listing page shows the same
   count (see [listing page](./listing-page.md)).
+- **Oglasnik details.** Run `$V sql "$RUN_ID" "SELECT (SELECT COUNT(*) FROM listing) AS listings, (SELECT COUNT(*)
+  FROM listing_detail) AS details, (SELECT COUNT(description) FROM listing_detail) AS descriptions"`. The three
+  numbers are equal. The page of any of these listings shows `Opis` (see [listing detail](./listing-detail.md)).
 - **Second run.** Run the same command again after a minute. It ends `caught_up` (or `capped`), and the number of
   listings grows only by the ads that were new on the site.
-- **Other sites.** Run `app:fetch index zagreb --pages 1`. It ends `baseline` with no error and adds listings whose
-  `Izvor` cell on the page reads `Index oglasi`. Run `app:fetch njuskalo zagreb --pages 1` only with the
+- **Other sites.** Run `app:fetch index zagreb --pages 2`. It ends `baseline` with no error and adds listings whose
+  `Izvor` cell on the page reads `Index oglasi`. Its `fetch_response` rows can start with a `202`: Index answers
+  the county's URL with a redirect, and the app archives both answers. Run `app:fetch njuskalo zagreb --pages 1` only with the
   credentials above.
 - **Errors.** Run `app:fetch oglasnik atlantis`: exit 1 and `No watched oglasnik place for the city "atlantis".
   app:locations:seed creates them.` Run `app:fetch oglasnik zagreb --pages 0`: exit 2 and `--pages must be 1 or
@@ -54,5 +64,8 @@ Preconditions:
   to 3 requests a minute. Keep `--pages` low, and never loop a fetch.
 - `blocked` or `failed` exits 1 and keeps the reason in `fetch_run.error`. It is a site's answer, not a broken
   harness. Report it.
+- An Index run of `--pages 1` can see only promoted ads, which carry no renewal time. It then sets no watermark:
+  `newest_bumped_at` stays empty, the next run is `baseline` again, and `app:fetch:details index` finds nothing due.
+  Give Index `--pages 2` or more, as the worker gives every place 5.
 - The city argument is the location's name in any case (`zagreb`, `Zagreb`), not the site's place id.
 - Each run's `.gz` files sit under the UTC day of the fetch, which can differ from the local date.
