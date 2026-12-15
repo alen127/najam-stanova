@@ -10,7 +10,10 @@ FROM base AS dev
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-interaction --no-scripts --no-autoloader
 COPY . .
-RUN composer dump-autoload && composer run-script auto-scripts
+# compose.yaml runs the app as the owner of the checkout, who must be able to rebuild the cache.
+RUN composer dump-autoload && composer run-script auto-scripts \
+    && mkdir -p var/data \
+    && chmod -R a+rwX var
 
 # The web server by default, the worker with `bin/console messenger:consume scheduler_default -vv`. Everything they
 # write goes to var/data/ (a volume) or /tmp, so the root filesystem can be read-only.

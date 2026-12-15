@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Starts, checks, drives and removes an isolated copy of the app for verification.
 # Each run is a Docker Compose project of its own, "najam-verify-<run id>", with its own image, data volume and
-# port, so it never touches the main instance on port 8000 or another worktree's instance.
+# port, so it never touches var/data/ of the checkout (the copy of production that compose.yaml mounts) or another
+# worktree's instance.
 # State and evidence of a run are in var/verify/<run id>/ of the checkout, which git and Docker ignore.
 set -euo pipefail
 
@@ -12,8 +13,8 @@ usage() {
     cat <<'EOF'
 Usage: verify <command> [run id] [arguments]
 
-  launch [--worker]          Build the checkout, start a new instance, migrate and seed the locations.
-                             Prints the run id and the URL. --worker also starts the scheduler worker.
+  launch                     Build the checkout, start a new instance, migrate and seed the locations.
+                             Prints the run id and the URL.
   seed <id> [pages]          Fetch Zagreb from Oglasnik (real network, 5 s between pages; default 2 pages).
   doctor <id>                Read-only: is this instance ours, healthy, migrated and built from the checkout?
   url <id>                   Print the base URL.
@@ -50,14 +51,13 @@ code_hash() {
 
 cmd_launch() {
     local services=(app)
-    [ "${1:-}" = --worker ] && services+=(worker)
     id=$(date +%Y%m%d-%H%M%S)-$$
     dir=$(run_dir "$id")
     project=najam-verify-$id
     export COMPOSE_PROJECT_NAME=$project
     mkdir -p "$dir/evidence"
-    # 127.0.0.1 only, on a port that Docker picks.
-    printf 'services:\n  app:\n    ports: !override\n      - "127.0.0.1::80"\n' >"$dir/compose.verify.yaml"
+    # 127.0.0.1 only, on a port that Docker picks, and a volume of the run instead of var/data/ of the checkout.
+    printf 'services:\n  app:\n    ports: !override\n      - "127.0.0.1::80"\n    volumes: !override\n      - data:/app/var/data\nvolumes:\n  data:\n' >"$dir/compose.verify.yaml"
     printf 'project=%s\nservices="%s"\n' "$project" "${services[*]}" >"$dir/instance.env"
 
     echo "Run $id: building and starting ${services[*]}..." >&2

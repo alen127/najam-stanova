@@ -21,7 +21,7 @@ The worker runs it with `--limit=30` for the Index and Njuškalo places after ea
 
 - Run `bin/console app:fetch:details index zagreb --limit 2` (or `njuskalo`). `--until` takes any time that PHP
   reads, such as `+10 minutes`; the default is `+1 hour`.
-- The worker sends it each hour (`$V launch --worker`).
+- The worker sends it each hour in production.
 
 ## Driving it with verify
 

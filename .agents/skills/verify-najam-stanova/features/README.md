@@ -10,7 +10,8 @@ you drive the app, then use the feature's file as the recipe.
 - `$V doctor "$RUN_ID"` prints no `FAIL` line and exits 0.
 - A fresh launch has 0 listings and the watched places that `data/locations/*.json` mark (14 at the time of
   writing; `doctor` prints the number). `$V seed "$RUN_ID"` adds about 200 Zagreb listings from Oglasnik, each with its detail.
-- Drive only an instance that this run launched. The main instance on port 8000 holds real data.
+- Drive only an instance that this run launched. The checkout's own `docker compose up` holds a copy of
+  production's data.
 
 ## Driving conventions
 
@@ -61,5 +62,5 @@ Keep implementation details out. Name user paths, stable handles, required state
   claims.
 - [Parse the archive again](./reparse.md): `app:responses:parse` with `--pending`, `--failed` and `--all`.
 
-Not mapped yet: `app:locations:seed` (each launch runs it), `app:archive:purge`, and the hourly schedule of the
-worker (`$V launch --worker`), which runs `app:fetch` and then `app:fetch:details` each hour.
+Not mapped yet: `app:locations:seed` (each launch runs it) and `app:archive:purge`. The hourly schedule, which runs
+`app:fetch` and then `app:fetch:details`, runs only in production's worker.

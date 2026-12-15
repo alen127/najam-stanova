@@ -21,8 +21,8 @@ V=.agents/skills/verify-najam-stanova/scripts/verify
 
 ## Isolation
 
-The main instance (`docker compose up`, port 8000, volume `najam-stanova_data`) holds the owner's real data.
-Leave it alone: drive only an instance that `$V launch` started. Each run is a Compose project of its own,
+`docker compose up` of the checkout serves `var/data/` of the checkout, which holds a copy of production's data
+(README.md, "Development"). Leave it alone: drive only an instance that `$V launch` started. Each run is a Compose project of its own,
 `najam-verify-<run id>`, with its own image, data volume and a free port on 127.0.0.1. Runs from several worktrees
 or agents can live side by side. The browser session is also per run: `$V browser` passes `--session
 najam-verify-<run id>` to agent-browser.
@@ -45,9 +45,8 @@ A fresh run has 0 listings and shows the empty state. `$V seed <id> [pages]` run
 listings with their details, which is enough for 2 pages. Seed only when the feature needs listings, and keep the page count low: each
 page is a real request to a site that can block the app.
 
-`$V launch --worker` also starts the scheduler worker. Each hour at about :50 it fetches the list of every watched
-place of all three sites, then the details of the Index and Njuškalo places, and it purges the archive at 03:30 UTC.
-Start it only to verify the schedule.
+No instance runs the scheduler worker: in dev the schedule is no service, and production's worker is the only one
+that fetches on its own. `tests/Fetch/FetchScheduleTest.php` covers the schedule.
 
 Njuškalo needs `NJUSKALO_CLIENT_ID` and `NJUSKALO_CLIENT_SECRET` in `.env.local` of the checkout, which git ignores.
 A new worktree has no `.env.local`: copy it from the main checkout, or leave Njuškalo out.

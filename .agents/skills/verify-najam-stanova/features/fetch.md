@@ -24,7 +24,7 @@ for every watched place.
 
 - Run `bin/console app:fetch oglasnik zagreb`, `app:fetch index zagreb` or `app:fetch njuskalo zagreb`, with
   `--pages=N`. The cities are the ones in `data/locations/`.
-- The worker sends the same command for every watched place each hour (`$V launch --worker`).
+- The worker sends the same command for every watched place each hour in production.
 
 ## Driving it with verify
 
