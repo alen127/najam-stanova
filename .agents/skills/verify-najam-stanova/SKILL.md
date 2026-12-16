@@ -46,7 +46,7 @@ listings with their details, which is enough for 2 pages. Seed only when the fea
 page is a real request to a site that can block the app.
 
 No instance runs the scheduler worker: in dev the schedule is no service, and production's worker is the only one
-that fetches on its own. `tests/Fetch/FetchScheduleTest.php` covers the schedule.
+that fetches on its own. `tests/Scheduler/FetchScheduleTest.php` covers the schedule.
 
 Njuškalo needs `NJUSKALO_CLIENT_ID` and `NJUSKALO_CLIENT_SECRET` in `.env.local` of the checkout, which git ignores.
 A new worktree has no `.env.local`: copy it from the main checkout, or leave Njuškalo out.
