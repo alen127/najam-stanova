@@ -18,18 +18,6 @@ Za bilo koga tko traži stan. Aplikacija od početka računa s više gradova.
 
 - Oglase s Njuškala, Index oglasa i Plavog oglasnika.
 - Novi oglasnik mora se moći lako dodati.
-- Vlastiti sustav za dohvat oglasa, bez ovisnosti o ijednom cloud servisu.
-- Oglase privatnih najmodavaca, ne samo agencija.
-- Dobar REST API.
-
-## Bonus
-
-- MCP. Možda REST API bude dovoljan.
-
-## Što ne radi
-
-- Ne prodaje se. Služi meni i prijateljima.
-- Ne čita Facebook grupe.
 
 ## Rokovi
 
