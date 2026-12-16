@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Archive\UnreadableBodyException;
-use App\Fetch\ReparseScope;
-use App\Fetch\ResponseParser;
+use App\Import\ReparseScope;
+use App\Import\ResponseParser;
 use App\Repository\FetchResponseRepository;
 use App\Scraper\Exception\SourceBlockedException;
 use App\Scraper\ParsedPage;

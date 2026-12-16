@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Fetch;
+namespace App\Import;
 
 use App\Archive\ResponseArchive;
 use App\Archive\UnreadableBodyException;

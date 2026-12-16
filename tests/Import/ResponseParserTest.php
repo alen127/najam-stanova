@@ -2,22 +2,23 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Fetch;
+namespace App\Tests\Import;
 
 use App\Archive\ResponseArchive;
 use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Entity\Listing;
-use App\Fetch\ListingStore;
-use App\Fetch\ParseFailure;
-use App\Fetch\ResponseParser;
+use App\Import\ListingStore;
+use App\Import\ParseFailure;
+use App\Import\ResponseParser;
 use App\Scraper\Exception\SourceBlockedException;
 use App\Scraper\ParsedPage;
 use App\Scraper\RawResponse;
 use App\Scraper\Source;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
+use App\Tests\Scraper\JsonAdapter;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;

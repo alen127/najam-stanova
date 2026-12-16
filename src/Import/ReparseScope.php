@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Fetch;
+namespace App\Import;
 
 enum ReparseScope
 {

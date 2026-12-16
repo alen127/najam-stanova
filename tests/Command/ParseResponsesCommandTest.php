@@ -6,13 +6,13 @@ namespace App\Tests\Command;
 
 use App\Archive\ResponseArchive;
 use App\Entity\FetchRun;
-use App\Fetch\ListingStore;
-use App\Fetch\ResponseParser;
+use App\Import\ListingStore;
+use App\Import\ResponseParser;
 use App\Scraper\RawResponse;
 use App\Scraper\Source;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
-use App\Tests\Fetch\JsonAdapter;
+use App\Tests\Scraper\JsonAdapter;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

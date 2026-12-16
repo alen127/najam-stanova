@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Fetch;
+namespace App\Import;
 
 final readonly class ParseFailure
 {

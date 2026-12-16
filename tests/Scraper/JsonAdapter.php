@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Fetch;
+namespace App\Tests\Scraper;
 
 use App\Entity\SourcePlace;
 use App\Scraper\Deadline;

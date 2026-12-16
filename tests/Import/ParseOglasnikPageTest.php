@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Fetch;
+namespace App\Tests\Import;
 
 use App\Archive\ResponseArchive;
-use App\Fetch\ResponseParser;
+use App\Import\ResponseParser;
 use App\Scraper\ParsedPage;
 use App\Scraper\RawResponse;
 use App\Tests\Factory\FetchRunFactory;

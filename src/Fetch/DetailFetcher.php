@@ -7,6 +7,8 @@ namespace App\Fetch;
 use App\Archive\ResponseArchive;
 use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
+use App\Import\ParseFailure;
+use App\Import\ResponseParser;
 use App\Repository\DetailClaimRepository;
 use App\Repository\FetchRunRepository;
 use App\Repository\ListingRepository;
