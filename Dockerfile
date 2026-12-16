@@ -19,7 +19,11 @@ RUN composer dump-autoload && composer run-script auto-scripts \
 # write goes to var/data/ (a volume) or /tmp, so the root filesystem can be read-only.
 FROM base AS prod
 
+# The build writes the container and the warmed caches to var/cache/prod/. The cache that the app writes while it
+# runs (Doctrine's query cache, the readers that JsonStreamer generates for a new type) goes to /tmp/cache/prod/.
 ENV APP_ENV=prod \
+    APP_BUILD_DIR=var/cache \
+    APP_CACHE_DIR=/tmp/cache \
     SERVER_NAME=:8080 \
     XDG_CONFIG_HOME=/tmp/caddy \
     XDG_DATA_HOME=/tmp/caddy
@@ -34,6 +38,7 @@ RUN composer dump-autoload --no-dev --classmap-authoritative \
     && composer run-script auto-scripts \
     && bin/console asset-map:compile \
     && mkdir -p var/data \
-    && chown app:app var/data
+    && chown app:app var/data \
+    && rm -rf /tmp/cache
 USER app
 EXPOSE 8080
