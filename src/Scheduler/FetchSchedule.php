@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Fetch;
+namespace App\Scheduler;
 
 use App\Entity\SourcePlace;
 use App\Repository\SourcePlaceRepository;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Fetch;
+namespace App\Tests\Scheduler;
 
 use App\Scraper\Source;
 use App\Tests\Factory\SourcePlaceFactory;
