@@ -9,7 +9,7 @@ use App\Listing\ListingSort;
 use App\Listing\SortDirection;
 use App\Repository\ListingRepository;
 use App\Repository\LocationRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;

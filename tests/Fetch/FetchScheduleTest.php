@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Fetch;
 
-use App\Source\Source;
+use App\Scraper\Source;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;
 use Monolog\LogRecord;

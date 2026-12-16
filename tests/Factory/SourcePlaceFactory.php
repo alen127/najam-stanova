@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Factory;
 
 use App\Entity\SourcePlace;
-use App\Source\Source;
+use App\Scraper\Source;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /** @extends PersistentObjectFactory<SourcePlace> */

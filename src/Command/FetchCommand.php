@@ -8,7 +8,7 @@ use App\Entity\SourcePlace;
 use App\Fetch\ListFetcher;
 use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;

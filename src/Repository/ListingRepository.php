@@ -15,7 +15,7 @@ use App\Listing\EffectiveListingDql;
 use App\Listing\ListingSort;
 use App\Listing\ListingView;
 use App\Listing\SortDirection;
-use App\Source\Source;
+use App\Scraper\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\Tools\Pagination\OffsetPaginator;

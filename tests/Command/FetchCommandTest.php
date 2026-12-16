@@ -7,7 +7,7 @@ namespace App\Tests\Command;
 use App\Command\FetchCommand;
 use App\Entity\FetchRun;
 use App\Fetch\RunOutcome;
-use App\Source\Source;
+use App\Scraper\Source;
 use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
@@ -194,7 +194,7 @@ final class FetchCommandTest extends KernelTestCase
         $this->assertCommandFailed($result);
         self::assertStringContainsString('blocked', $result->getDisplay());
         self::assertSame([['blocked', null]], $this->runs());
-        self::assertSame([[403, 'App\Source\SourceBlockedException: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
+        self::assertSame([[403, 'App\Scraper\Exception\SourceBlockedException: HTTP 403']], $this->connection->fetchAllNumeric('SELECT status, parse_error FROM fetch_response'), 'The block page is archived.');
         self::assertSame(0, $this->rows('listing'));
     }
 

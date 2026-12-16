@@ -12,9 +12,9 @@ use App\Fetch\FetchMode;
 use App\Fetch\ResponseParser;
 use App\Fetch\RunOutcome;
 use App\Repository\DetailClaimRepository;
-use App\Source\Index\IndexAdapter;
-use App\Source\RawResponse;
-use App\Source\Source;
+use App\Scraper\Index\IndexAdapter;
+use App\Scraper\RawResponse;
+use App\Scraper\Source;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Fetch\JsonAdapter;
@@ -176,7 +176,7 @@ final class FetchDetailsCommandTest extends KernelTestCase
         $answer = static fn (int $status, string $body = ''): \Closure => static fn (): MockResponse => new MockResponse($body, ['http_code' => $status]);
 
         yield 'an answer that the parser does not know' => [[$answer(500, '<html>Greška</html>')], 'failed', 'response 4: UnexpectedValueException: HTTP 500 is not a known answer.', [[500, 'UnexpectedValueException: HTTP 500 is not a known answer.']]];
-        yield 'a block' => [[$answer(403)], 'blocked', 'HTTP 403', [[403, 'App\Source\SourceBlockedException: HTTP 403']]];
+        yield 'a block' => [[$answer(403)], 'blocked', 'HTTP 403', [[403, 'App\Scraper\Exception\SourceBlockedException: HTTP 403']]];
         yield 'no response' => [[static fn (): MockResponse => new MockResponse('', ['error' => 'Connection refused'])], 'failed', 'Symfony\Component\HttpClient\Exception\TransportException: Connection refused', []];
         yield 'a second redirect' => [[$answer(202), $answer(202)], 'failed', 'UnexpectedValueException: The followed request redirected again.', []];
     }

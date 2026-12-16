@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Config;
 
 use App\Kernel;
-use App\Source\Oglasnik\OglasnikAdapter;
+use App\Scraper\Oglasnik\OglasnikAdapter;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 

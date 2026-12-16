@@ -13,7 +13,7 @@
 // Prints counts to stderr. Reads no network.
 require __DIR__ . '/../vendor/autoload.php';
 
-use App\Source\Index\TurboStream;
+use App\Scraper\Index\TurboStream;
 
 [, $site, $archive, $dbPath, $limit] = $argv + [null, null, null, null, 15];
 if (!in_array($site, ['index', 'oglasnik'], true) || !is_dir((string) $archive) || !is_file((string) $dbPath)) {

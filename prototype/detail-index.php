@@ -7,7 +7,7 @@
 // Reads out/ only, no network. Usage: php prototype/detail-index.php > prototype/out/details/index/inventory.out
 require __DIR__ . '/../vendor/autoload.php';
 
-use App\Source\Index\TurboStream;
+use App\Scraper\Index\TurboStream;
 
 const OUT = __DIR__ . '/out';
 

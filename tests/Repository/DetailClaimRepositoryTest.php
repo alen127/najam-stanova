@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Repository;
 
 use App\Repository\DetailClaimRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use App\Tests\Doctrine\SecondConnection;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;

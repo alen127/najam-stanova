@@ -21,11 +21,11 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\LabelParser;
-use App\Source\ListingData;
-use App\Source\Njuskalo\NjuskaloAdapter;
-use App\Source\RawResponse;
-use App\Source\Source;
+use App\Scraper\LabelParser;
+use App\Scraper\ListingData;
+use App\Scraper\Njuskalo\NjuskaloAdapter;
+use App\Scraper\RawResponse;
+use App\Scraper\Source;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Clock\Clock;
@@ -569,7 +569,7 @@ function parse(): void
         $raw = new RawResponse('https://iapi.njuskalo.hr/', $meta['status'] ?? 200, ['content-type' => ['application/vnd.api+json']], file_get_contents($s['file']));
         try {
             $d = $adapter->parseDetail($raw, $s['id']);
-        } catch (App\Source\SourceBlockedException) {
+        } catch (App\Scraper\Exception\SourceBlockedException) {
             $classes['blocked'][] = $s['id'];
             continue;
         } catch (UnexpectedValueException) {

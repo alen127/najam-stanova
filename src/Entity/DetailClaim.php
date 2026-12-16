@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\DetailClaimRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DetailClaimRepository::class)]

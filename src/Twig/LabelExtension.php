@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
-use App\Source\LabelParser;
-use App\Source\Source;
+use App\Scraper\LabelParser;
+use App\Scraper\Source;
 use Twig\Attribute\AsTwigFilter;
 
 final class LabelExtension

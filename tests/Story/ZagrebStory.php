@@ -7,7 +7,7 @@ namespace App\Tests\Story;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\Source;
+use App\Scraper\Source;
 use App\Tests\Factory\LocationFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use Zenstruck\Foundry\Story;

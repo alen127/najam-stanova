@@ -7,7 +7,7 @@ namespace App\Archive;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Repository\FetchResponseRepository;
-use App\Source\RawResponse;
+use App\Scraper\RawResponse;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;

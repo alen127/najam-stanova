@@ -6,7 +6,7 @@ namespace App\Repository;
 
 use App\Entity\DetailClaim;
 use App\Entity\FetchRun;
-use App\Source\Source;
+use App\Scraper\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\ListingRepository;
-use App\Source\ListingData;
-use App\Source\Source;
+use App\Scraper\ListingData;
+use App\Scraper\Source;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;

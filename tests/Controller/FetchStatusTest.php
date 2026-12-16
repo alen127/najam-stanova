@@ -8,7 +8,7 @@ use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
-use App\Source\Source;
+use App\Scraper\Source;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Factory\SourcePlaceFactory;
 use App\Tests\Story\ZagrebStory;

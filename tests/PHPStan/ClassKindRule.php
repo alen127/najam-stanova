@@ -72,7 +72,7 @@ final readonly class ClassKindRule implements Rule
         if (!$inJson && !$streamable) {
             return [];
         }
-        $tip = 'Move the class to the Json folder beside the class that reads it, as src/Source/Njuskalo/Json/ holds what NjuskaloAdapter reads.';
+        $tip = 'Move the class to the Json folder beside the class that reads it, as src/Scraper/Njuskalo/Json/ holds what NjuskaloAdapter reads.';
         if (!$inJson) {
             return [self::error('app.jsonNamespace', \sprintf('%s is #[JsonStreamable], and it is outside a Json namespace.', $class->getName()), $tip)];
         }

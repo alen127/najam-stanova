@@ -6,9 +6,9 @@ namespace App\Twig;
 
 use App\Fetch\RunOutcome;
 use App\Repository\FetchRunRepository;
-use App\Source\DetailAdapterInterface;
-use App\Source\Source;
-use App\Source\SourceAdapterInterface;
+use App\Scraper\DetailAdapterInterface;
+use App\Scraper\Source;
+use App\Scraper\SourceAdapterInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;

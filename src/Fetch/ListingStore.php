@@ -11,10 +11,10 @@ use App\Entity\SourcePlace;
 use App\Repository\ListingDetailRepository;
 use App\Repository\ListingRepository;
 use App\Repository\SourcePlaceRepository;
-use App\Source\DetailData;
-use App\Source\ListingData;
-use App\Source\ParsedPage;
-use App\Source\Source;
+use App\Scraper\DetailData;
+use App\Scraper\ListingData;
+use App\Scraper\ParsedPage;
+use App\Scraper\Source;
 use Doctrine\ORM\EntityManagerInterface;
 
 final readonly class ListingStore

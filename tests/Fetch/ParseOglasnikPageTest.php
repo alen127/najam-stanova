@@ -6,8 +6,8 @@ namespace App\Tests\Fetch;
 
 use App\Archive\ResponseArchive;
 use App\Fetch\ResponseParser;
-use App\Source\ParsedPage;
-use App\Source\RawResponse;
+use App\Scraper\ParsedPage;
+use App\Scraper\RawResponse;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\DBAL\Connection;

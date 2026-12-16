@@ -9,7 +9,7 @@ use App\Archive\UnreadableBodyException;
 use App\Entity\FetchResponse;
 use App\Entity\FetchRun;
 use App\Repository\FetchResponseRepository;
-use App\Source\RawResponse;
+use App\Scraper\RawResponse;
 use App\Tests\Factory\FetchRunFactory;
 use App\Tests\Story\ZagrebStory;
 use Doctrine\ORM\EntityManagerInterface;

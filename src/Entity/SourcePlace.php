@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repository\SourcePlaceRepository;
-use App\Source\PlaceRef;
-use App\Source\Source;
+use App\Scraper\PlaceRef;
+use App\Scraper\Source;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

@@ -6,8 +6,8 @@ namespace App\Fetch;
 
 use App\Entity\SourcePlace;
 use App\Repository\SourcePlaceRepository;
-use App\Source\DetailAdapterInterface;
-use App\Source\SourceAdapterInterface;
+use App\Scraper\DetailAdapterInterface;
+use App\Scraper\SourceAdapterInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Console\Input\ArrayInput;

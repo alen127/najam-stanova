@@ -7,8 +7,8 @@ namespace App\Tests\Entity;
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\PlaceRef;
-use App\Source\Source;
+use App\Scraper\PlaceRef;
+use App\Scraper\Source;
 use PHPUnit\Framework\TestCase;
 
 final class SourcePlaceTest extends TestCase

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Factory;
 
-use App\Source\ListingData;
+use App\Scraper\ListingData;
 use Zenstruck\Foundry\ObjectFactory;
 
 /** @extends ObjectFactory<ListingData> */

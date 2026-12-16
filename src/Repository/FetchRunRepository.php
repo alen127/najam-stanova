@@ -9,7 +9,7 @@ use App\Entity\FetchRun;
 use App\Entity\SourcePlace;
 use App\Fetch\FetchMode;
 use App\Fetch\RunOutcome;
-use App\Source\Source;
+use App\Scraper\Source;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Persistence\ManagerRegistry;

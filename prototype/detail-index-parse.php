@@ -4,10 +4,10 @@
 // against inventory.out, and the time of one parse. Reads out/ only, no network.
 // Usage: php prototype/detail-index-parse.php
 use App\Kernel;
-use App\Source\Index\IndexAdapter;
-use App\Source\Index\TurboStream;
-use App\Source\RawResponse;
-use App\Source\SourceBlockedException;
+use App\Scraper\Index\IndexAdapter;
+use App\Scraper\Index\TurboStream;
+use App\Scraper\RawResponse;
+use App\Scraper\Exception\SourceBlockedException;
 use Symfony\Component\Dotenv\Dotenv;
 
 require __DIR__.'/../vendor/autoload.php';

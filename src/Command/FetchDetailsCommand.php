@@ -7,7 +7,7 @@ namespace App\Command;
 use App\Fetch\DetailFetcher;
 use App\Fetch\RunOutcome;
 use App\Repository\SourcePlaceRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use Symfony\Component\Clock\ClockInterface;
 use Symfony\Component\Clock\DatePoint;
 use Symfony\Component\Console\Attribute\Argument;

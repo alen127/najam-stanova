@@ -12,7 +12,7 @@ use App\Location\Json\OsmElement;
 use App\Location\Json\SitePlace;
 use App\Repository\LocationRepository;
 use App\Repository\SourcePlaceRepository;
-use App\Source\Source;
+use App\Scraper\Source;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;

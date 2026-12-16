@@ -19,11 +19,11 @@
 use App\Entity\Location;
 use App\Entity\LocationKind;
 use App\Entity\SourcePlace;
-use App\Source\LabelParser;
-use App\Source\ListingData;
-use App\Source\Oglasnik\OglasnikAdapter;
-use App\Source\RawResponse;
-use App\Source\Source;
+use App\Scraper\LabelParser;
+use App\Scraper\ListingData;
+use App\Scraper\Oglasnik\OglasnikAdapter;
+use App\Scraper\RawResponse;
+use App\Scraper\Source;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\JsonStreamer\JsonStreamReader;
 
