@@ -39,7 +39,7 @@ final class ListingControllerTest extends WebTestCase
         $osijek = SourcePlaceFactory::createOne(['location' => LocationFactory::new(['kind' => LocationKind::City, 'name' => 'Osijek', 'parent' => LocationFactory::new()])]);
         $earlier = FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-13 08:00 UTC')]);
         $later = FetchResponseFactory::createOne(['fetchedAt' => new \DateTimeImmutable('2026-12-13 20:00 UTC')]);
-        $this->listing($centar, $earlier, ['title' => 'Stan u centru', 'priceEur' => 900]);
+        $this->listing($centar, $earlier, ['title' => 'Stan u centru', 'priceEur' => 900, 'rooms' => 2.0]);
         $this->tresnjevka = $this->listing($tresnjevka, $later, [
             'title' => 'Garsonijera na Trešnjevci',
             'url' => 'https://oglasnik.hr/stanovi-najam/oglas-2',
@@ -52,7 +52,7 @@ final class ListingControllerTest extends WebTestCase
             'photoUrl' => 'https://media.oglasnik.hr/2.jpg',
             'bumpedAt' => new \DateTimeImmutable('2026-12-13 19:00 UTC'),
         ]);
-        $this->listing($zagreb, $later, ['title' => 'Stan bez cijene', 'priceEur' => null, 'floor' => 101.0, 'floorTo' => 101.0, 'bumpedAt' => new \DateTimeImmutable('2026-12-13 07:00 UTC')]);
+        $this->listing($zagreb, $later, ['title' => 'Stan bez cijene', 'priceEur' => null, 'rooms' => null, 'floor' => 101.0, 'floorTo' => 101.0, 'bumpedAt' => new \DateTimeImmutable('2026-12-13 07:00 UTC')]);
         $this->listing($osijek, $later, ['title' => 'Stan u Osijeku']);
         $splitCity = LocationFactory::createOne(['kind' => LocationKind::City, 'name' => 'Split', 'parent' => LocationFactory::new()]);
         $this->split = SourcePlaceFactory::createOne(['name' => 'Split', 'location' => $splitCity, 'watched' => true]);
@@ -181,6 +181,102 @@ final class ListingControllerTest extends WebTestCase
         $this->client->request('GET', '/?sort=title');
 
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testEachFilterAloneLeavesOutTheListingsWithoutItsValue(): void
+    {
+        $this->client->request('GET', '/?max_price=900');
+        self::assertSame(['Garsonijera na Trešnjevci', 'Stan u centru'], $this->titles());
+        self::assertSelectorTextSame('.masthead > p', '2 oglasa');
+
+        $this->client->request('GET', '/?max_price=500');
+        self::assertSame(['Garsonijera na Trešnjevci'], $this->titles());
+
+        $this->client->request('GET', '/?rooms=1');
+        self::assertSame(['Stan u centru'], $this->titles());
+        self::assertSelectorTextSame('.masthead > p', '1 oglas');
+
+        $this->client->request('GET', '/?private=1');
+        self::assertSame(['Garsonijera na Trešnjevci'], $this->titles());
+    }
+
+    public function testAllThreeFiltersTogether(): void
+    {
+        $tresnjevka = $this->tresnjevka->place;
+        $response = FetchResponseFactory::createOne();
+        $this->listing($tresnjevka, $response, ['title' => 'Privatni trosoban', 'priceEur' => 700, 'rooms' => 3.0, 'privateSeller' => true]);
+        $this->listing($tresnjevka, $response, ['title' => 'Privatni skupi', 'priceEur' => 1200, 'rooms' => 3.0, 'privateSeller' => true]);
+        $this->listing($tresnjevka, $response, ['title' => 'Agencijski dvosoban', 'priceEur' => 600, 'rooms' => 2.0, 'privateSeller' => false]);
+
+        $this->client->request('GET', '/?max_price=800&rooms=2&private=1');
+
+        self::assertSame(['Privatni trosoban'], $this->titles());
+        self::assertSelectorTextSame('.masthead > p', '1 oglas');
+    }
+
+    public function testTheFormShowsTheCurrentFilters(): void
+    {
+        $crawler = $this->client->request('GET', '/?max_price=900&rooms=2&private=1');
+
+        $form = $crawler->filter('form.filters');
+        self::assertSame('900', $form->filter('input[name=max_price]')->attr('value'));
+        self::assertSame(['2'], $form->filter('select[name=rooms] option[selected]')->each(static fn ($option): ?string => $option->attr('value')));
+        self::assertSame(['sve', '1+', '2+', '3+', '4+'], $form->filter('select[name=rooms] option')->each(static fn ($option): string => $option->text()));
+        self::assertNotNull($form->filter('input[name=private]')->attr('checked'));
+    }
+
+    public function testSubmittingTheFormKeepsTheCityAndTheSortAndGoesToTheFirstPage(): void
+    {
+        ListingFactory::createMany(101, ['place' => $this->split, 'data' => ListingDataFactory::new(['priceEur' => 500, 'rooms' => 2.0])]);
+        $crawler = $this->client->request('GET', '/split?sort=price&dir=desc&page=2');
+
+        $this->client->submit($crawler->selectButton('Filtriraj')->form(['max_price' => '600']));
+
+        self::assertSame('/split', $this->client->getRequest()->getPathInfo());
+        self::assertSame(['sort' => 'price', 'dir' => 'desc', 'max_price' => '600', 'rooms' => ''], $this->client->getRequest()->query->all());
+        self::assertSelectorTextSame('h1', 'Najam stanova u Splitu');
+        self::assertSelectorTextSame('.masthead > p', '101 oglas');
+        self::assertSelectorTextSame('.pages span', 'Stranica 1 od 2');
+        self::assertNotContains('Stan na Bačvicama', $this->titles());
+    }
+
+    public function testSortAndPageLinksKeepTheFilters(): void
+    {
+        ListingFactory::createMany(101, ['place' => $this->split, 'data' => ListingDataFactory::new(['priceEur' => 500, 'rooms' => 2.0])]);
+
+        $crawler = $this->client->request('GET', '/split?max_price=600&page=2');
+        $price = $crawler->filter('thead a')->first();
+        self::assertSame('/split?max_price=600&sort=price&dir=asc', $price->attr('href'));
+        self::assertSame('/split?max_price=600&page=1', $crawler->filter('a[aria-label="Prethodna stranica"]')->attr('href'));
+
+        $this->client->click($price->link());
+        self::assertSelectorTextSame('.masthead > p', '101 oglas');
+        self::assertSelectorTextSame('.pages span', 'Stranica 1 od 2');
+
+        $this->client->click($this->client->getCrawler()->filter('a[aria-label="Sljedeća stranica"]')->link());
+        self::assertSame(['max_price' => '600', 'sort' => 'price', 'dir' => 'asc', 'page' => '2'], $this->client->getRequest()->query->all());
+        self::assertCount(1, $this->titles());
+        self::assertNotContains('Stan na Bačvicama', $this->titles());
+    }
+
+    public function testAnEmptyOrInvalidPriceOrRoomsIsIgnoredAndAnInvalidPrivateIsNotFound(): void
+    {
+        foreach (['max_price=&rooms=', 'max_price=-5', 'max_price=abc', 'rooms=abc', 'rooms=0'] as $query) {
+            $this->client->request('GET', "/?$query");
+            self::assertSame(['Garsonijera na Trešnjevci', 'Stan bez cijene', 'Stan u centru'], $this->titles(), $query);
+        }
+
+        $this->client->request('GET', '/?private=abc');
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testAFilterThatMatchesNothingSaysSo(): void
+    {
+        $this->client->request('GET', '/?rooms=3');
+
+        self::assertSame([], $this->titles());
+        self::assertSelectorTextSame('.masthead > p', '0 oglasa');
+        self::assertSelectorTextSame('.notice', 'Nijedan oglas ne odgovara filtrima.');
     }
 
     public function testARowOpensThePageOfTheListingWithItsDetail(): void

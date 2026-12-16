@@ -46,6 +46,23 @@ a { color: var(--blue); text-underline-offset: 3px; }
 }
 .cities a:hover { background: #d5e3fb; }
 .cities a[aria-current] { color: white; background: var(--blue); }
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+    color: var(--slate);
+    font-size: 13px;
+    font-weight: 700;
+}
+.filters label:not(.check) { display: grid; gap: 4px; }
+.filters input, .filters select, .filters button { height: 40px; border-radius: 10px; font: inherit; font-size: 15px; }
+.filters input[type=number], .filters select { width: 130px; padding: 0 10px; border: 1px solid var(--line); color: var(--ink); background: white; }
+.check { display: flex; align-items: center; gap: 8px; height: 40px; color: var(--ink); font-size: 15px; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+.filters button { padding: 0 20px; border: 0; border-radius: 18px; color: white; background: var(--blue); font-weight: 750; cursor: pointer; }
+.filters button:hover { background: #11389a; }
 .freshness {
     display: flex;
     gap: 20px;

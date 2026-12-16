@@ -28,7 +28,24 @@
                 {{ status.warnings|join(' ') }}
             </p>
         {% endfor %}
-        {% if listings is empty %}
+        <form class="filters" action="{{ path('listings', app.request.attributes.get('_route_params')) }}" aria-label="Filtri">
+            <input type="hidden" name="sort" value="{{ sort.value }}">
+            <input type="hidden" name="dir" value="{{ dir.value }}">
+            <label>Cijena do (€) <input type="number" name="max_price" min="0" step="1" value="{{ maxPrice }}"></label>
+            <label>Sobe
+                <select name="rooms">
+                    <option value="">sve</option>
+                    {% for count in 1..4 %}
+                        <option value="{{ count }}"{% if count == rooms %} selected{% endif %}>{{ count }}+</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="check"><input type="checkbox" name="private" value="1"{% if private %} checked{% endif %}> Samo privatni</label>
+            <button>Filtriraj</button>
+        </form>
+        {% if listings is empty and (maxPrice is not null or rooms is not null or private) %}
+            <p class="notice">Nijedan oglas ne odgovara filtrima.</p>
+        {% elseif listings is empty %}
             <p class="notice">Još nema oglasa. Pokrenite <code>bin/console app:fetch oglasnik {{ city.name|lower }}</code>.</p>
         {% else %}
             <twig:ListingTable :listings="listings" :sort="sort" :dir="dir" />

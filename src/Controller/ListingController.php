@@ -28,6 +28,9 @@ final class ListingController extends AbstractController
         #[MapQueryParameter] ListingSort $sort = ListingSort::FirstSeen,
         #[MapQueryParameter] ?SortDirection $dir = null,
         #[MapQueryParameter(options: ['min_range' => 1])] int $page = 1,
+        #[MapQueryParameter('max_price', options: ['min_range' => 0], flags: \FILTER_NULL_ON_FAILURE)] ?int $maxPrice = null,
+        #[MapQueryParameter(options: ['min_range' => 1], flags: \FILTER_NULL_ON_FAILURE)] ?int $rooms = null,
+        #[MapQueryParameter] bool $private = false,
     ): Response {
         $dir ??= $sort->defaultDirection();
         $cities = $locations->findWatchedCities();
@@ -36,9 +39,12 @@ final class ListingController extends AbstractController
         return $this->render('listing/index.html.twig', [
             'cities' => $cities,
             'city' => $current,
-            'listings' => $repository->findInCity($current->name, $sort, $dir, $page, self::PER_PAGE),
+            'listings' => $repository->findInCity($current->name, $sort, $dir, $page, self::PER_PAGE, $maxPrice, $rooms, $private),
             'sort' => $sort,
             'dir' => $dir,
+            'maxPrice' => $maxPrice,
+            'rooms' => $rooms,
+            'private' => $private,
         ]);
     }
 

@@ -38,13 +38,14 @@ final class ListingRepository extends ServiceEntityRepository
     /**
      * One page of the listings in a city and its districts.
      * A listing without the value it is sorted by comes after the others, in both directions.
+     * A listing without the value of a filter that is set is left out.
      *
      * @param int<1, max> $page
      * @param int<1, max> $perPage
      *
      * @return WindowPage<Listing>
      */
-    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage): WindowPage
+    public function findInCity(string $city, ListingSort $sort, SortDirection $direction, int $page, int $perPage, ?int $maxPrice, ?int $minRooms, bool $privateOnly): WindowPage
     {
         [$value, $missing] = $sort->dql();
         $query = $this->createQueryBuilder('l')
@@ -57,6 +58,15 @@ final class ListingRepository extends ServiceEntityRepository
             ->addOrderBy('l.firstSeenAt', \SortDirection::Descending)
             ->addOrderBy('l.bumpedAt', \SortDirection::Descending)
             ->addOrderBy('l.id', \SortDirection::Descending);
+        if (null !== $maxPrice) {
+            $query->andWhere('l.priceEur <= :maxPrice')->setParameter('maxPrice', $maxPrice);
+        }
+        if (null !== $minRooms) {
+            $query->andWhere('l.rooms >= :minRooms')->setParameter('minRooms', $minRooms);
+        }
+        if ($privateOnly) {
+            $query->andWhere('l.privateSeller = true');
+        }
 
         return new OffsetPaginator(fetchJoinCollection: false, useOutputWalkers: false)->paginate($query, Window::fromPageNumberAndSize($page, $perPage));
     }
