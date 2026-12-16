@@ -31,8 +31,8 @@ class FetchRun
 
     /**
      * The watermark: the newest bumpedAt among the listings of this run that are not promoted. Null unless the
-     * outcome of the run says that nothing between the old watermark and that listing was left out
-     * (RunOutcome::movesWatermark()). The next run stops at a listing older than the newest watermark of its place.
+     * outcome of the run moves the watermark (RunOutcome::movesWatermark()). The next run stops at a listing older
+     * than the newest watermark of its place.
      */
     #[ORM\Column(type: Types::DATETIME_UTC_IMMUTABLE, nullable: true)]
     public private(set) ?\DateTimeImmutable $newestBumpedAt = null;

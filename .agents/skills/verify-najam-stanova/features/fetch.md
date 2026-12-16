@@ -10,7 +10,8 @@ for every watched place.
   when the site has no more pages).
 - `fetch-caught-up` is a run after one that set the watermark (the newest renewal it saw): it stops at the first
   page with a listing older than the watermark and ends `caught_up`, `exhausted` when the site has no more pages,
-  or `capped` when it reached its page limit first. After capped runs the limit grows, up to twice `--pages`.
+  or `capped` when it reached its page limit first. After capped runs the limit grows, up to twice `--pages`. A run
+  that this limit ends before the watermark ends `gave_up` and moves the watermark to its newest listing.
 - `fetch-archive` stores each response body as a gzip file and a `fetch_response` row before parsing it.
 - `fetch-listings` inserts new listings, updates seen ones and records a `price_point` per price.
 - `fetch-oglasnik-details` writes a `listing_detail` row (description, photos, attributes) for every Oglasnik ad

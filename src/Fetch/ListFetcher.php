@@ -54,7 +54,8 @@ final readonly class ListFetcher
 
             return null;
         }
-        $pageLimit = $this->runs->pageLimitFor($place, $pages, self::MOST_PAGES_PER_LIMIT * $pages);
+        $mostPages = self::MOST_PAGES_PER_LIMIT * $pages;
+        $pageLimit = $this->runs->pageLimitFor($place, $pages, $mostPages);
         $watermark = $this->runs->findWatermark($place);
         $this->em->persist($run = new FetchRun($place, FetchMode::Newest, 1, $this->clock->now()));
         $this->em->flush();
@@ -63,6 +64,7 @@ final readonly class ListFetcher
         $limiter = $this->sourcePageLimiter->create($place->source->value);
         $outcome = null === $watermark ? RunOutcome::Baseline : RunOutcome::Capped;
         $newestBumpedAt = $lastPage = $error = null;
+        $failedPage = false;
         try {
             for ($page = 1; $page <= $pageLimit; ++$page) {
                 $limiter->reserve()->wait();
@@ -74,6 +76,7 @@ final readonly class ListFetcher
                 $lastPage = $page;
                 $parsed = $this->parser->parse($response, $this->clock->now());
                 if ($parsed instanceof ParseFailure) {
+                    $failedPage = true;
                     continue;
                 }
                 $bumped = array_map(
@@ -102,6 +105,10 @@ final readonly class ListFetcher
             // resetManager() resets the lazy manager in place, so $this->em and the repositories get the new one.
             $this->registry->resetManager();
             $run = $this->em->find(FetchRun::class, $run->id) ?? throw new \LogicException('The run is not saved.');
+        }
+        // A page that the parser failed on may hold the watermark, so the run does not know that it is out of reach.
+        if (RunOutcome::Capped === $outcome && $pageLimit === $mostPages && !$failedPage) {
+            $outcome = RunOutcome::GaveUp;
         }
 
         $run->finish($outcome, $this->clock->now(), $lastPage, $newestBumpedAt, $error);

@@ -32,6 +32,12 @@ request. `ResponseArchive` receives a response and nothing else, so a request he
   `sort_date` within the same 9 seconds.
 - What was on a site before the baseline, and a price that changes without a renewal, never come back to page 1.
   Reconcile runs are meant for that (see "Not built yet").
+- After a capped run, the next run may read up to twice `--pages`. A run that this limit ends before the watermark
+  ends `gave_up`, and its newest listing becomes the watermark. No later run could reach the old watermark,
+  because the listings newer than it only grow in number. Njuškalo Zagreb shows it: on 14 Dec 2026 a bulk renewal
+  of at least 120 listings within two minutes left the watermark out of reach, and every run for the next 35 hours
+  ended capped. The listings between the old watermark and the oldest listing of the run that gave up stay unread,
+  as they did while the runs were capped.
 
 ## Locations
 

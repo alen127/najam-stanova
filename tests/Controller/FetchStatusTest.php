@@ -103,6 +103,14 @@ final class FetchStatusTest extends WebTestCase
         self::assertSelectorTextContains('.freshness', 'Njuškalo prije 5 min');
     }
 
+    public function testARunThatGaveUpOnOlderListingsIsASuccessfulList(): void
+    {
+        $this->runAt(Source::Njuskalo, '11:58', RunOutcome::GaveUp);
+        $this->client->request('GET', '/');
+
+        self::assertSelectorTextContains('.freshness', 'Njuškalo prije 2 min');
+    }
+
     private function runAt(Source|SourcePlace $place, string $time, ?RunOutcome $outcome, FetchMode $mode = FetchMode::Newest): void
     {
         $at = new \DateTimeImmutable("2026-12-15 $time UTC");
