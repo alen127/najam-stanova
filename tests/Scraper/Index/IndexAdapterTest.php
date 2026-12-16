@@ -31,8 +31,9 @@ use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * The fixtures are responses that Index sent on 13 and 14 December 2026, saved as they came. In the detail of
- * 7705703 the seller's name, id and registration are made up.
+ * The fixtures are responses that Index sent on 13 and 14 December 2026. The descriptions of the details and the
+ * promoted seller of the list pages are made up, and in the detail of 7705703 so are the seller's name, id and
+ * registration.
  */
 final class IndexAdapterTest extends KernelTestCase
 {
@@ -297,7 +298,7 @@ final class IndexAdapterTest extends KernelTestCase
         self::assertSame([4.0, 4.0, null, null], [$detail->floor, $detail->floorTo, $detail->rooms, $detail->lat]);
         self::assertEquals(new \DateTimeImmutable('2026-12-01T05:12:48.128Z'), $detail->publishedAt);
         self::assertFalse($detail->gone);
-        self::assertStringStartsWith('Veliki, komforni stan na Svetom Duhu', $detail->description ?? '');
+        self::assertStringStartsWith('Moguć je samo dugoročni najam.', $detail->description ?? '');
         self::assertCount(11, $detail->photos);
         self::assertSame('https://www.index.hr/oglasi/api/image/direct/00000000-0000-4000-8000-000000000001/0e0dc535-0243-40da-ac67-c97d838a538e.jpg', $detail->photos[0]);
         self::assertSame([

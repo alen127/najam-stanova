@@ -35,9 +35,9 @@ use Symfony\Component\RateLimiter\Storage\InMemoryStorage;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * The fixtures are ad-browse pages that Njuškalo's app API sent on 13 December 2026, saved as they came, and in
- * detail/ three classified-page responses of 14 December 2026. In those, the seller's name, id, phone numbers and
- * location and the street are replaced with made-up values. The descriptions are as the sellers wrote them.
+ * The fixtures are ad-browse pages that Njuškalo's app API sent on 13 December 2026, with made-up names and logos
+ * of the sellers, and in detail/ three classified-page responses of 14 December 2026. In those, the seller's name,
+ * id, phone numbers and location, the street and the description are replaced with made-up values.
  */
 final class NjuskaloAdapterTest extends KernelTestCase
 {
@@ -270,7 +270,7 @@ final class NjuskaloAdapterTest extends KernelTestCase
             ['12065383', 3.0, 45.76172, 15.947072, LocationPrecision::Exact, null, null, null, false],
             [$detail->externalId, $detail->rooms, $detail->lat, $detail->lon, $detail->precision, $detail->floor, $detail->floorTo, $detail->publishedAt, $detail->gone],
         );
-        self::assertStringStartsWith('Iznajmljuje se lijep i udoban stan površine 73 m2 u visokom prizemlju urbane vile', (string) $detail->description);
+        self::assertStringStartsWith('Najam je moguć studentima i zaposlenima.', (string) $detail->description);
         self::assertCount(20, $detail->photos);
         self::assertSame('https://www.njuskalo.hr/image-xlsize/nekretnine/stan-zagreb-remetinec-73-m2-novogradnja-vrt-70m2-parking-slika-227893926.jpg', $detail->photos[0]);
         self::assertSame([

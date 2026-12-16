@@ -1,5 +1,5 @@
 # Decompiled apps and APKs: large, and only needed to read the apps' code again.
 /*-apk/
-# The research scripts also left credentials and cookies here. Git keeps tracking the files it has; a new one
-# needs `git add -f`.
+# The research scripts write the sites' responses here, with credentials, cookies and personal data. Never commit
+# them.
 /out/

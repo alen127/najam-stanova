@@ -2,6 +2,9 @@
 
 The app reads Njuškalo, Index Oglasi and Oglasnik. Each file here is the reference for one site: the requests, the fields and what was measured in them.
 
+The measurements were made on responses saved in `prototype/out/`. They hold personal data, so the repository does not
+have them.
+
 No existing service does what the app does:
 
 - najam.hr searches 8 sites, but it does not read them. It builds filtered links to the sites and shows only the

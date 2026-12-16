@@ -22,8 +22,10 @@ use Symfony\Component\JsonStreamer\StreamReaderInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
- * The fixtures are list pages that Oglasnik sent on 13 December 2026, saved as they came, except that the seller's
- * name, phone, street and house number of ad 4401265 in zagreb.html are made up.
+ * The fixtures are list pages that Oglasnik sent on 13 December 2026, with the personal data made up: every
+ * description and text row (each row keeps its length), the sellers' names and phones, the streets and house numbers,
+ * and the phones and e-mail addresses of the shops that the pages advertise. The tests look for the made-up name,
+ * phone, street and house number of ad 4401265 in zagreb.html.
  */
 final class OglasnikAdapterTest extends KernelTestCase
 {
@@ -102,7 +104,7 @@ final class OglasnikAdapterTest extends KernelTestCase
             array_map(static fn (DetailData $d): string => $d->externalId, $page->details),
         );
         $detail = $page->details[0];
-        self::assertSame('Jednosoban stan na Malešnici. Iznajmljujem na duže vrijeme. Cijena najma 500 € + režije. Polog u iznosu od 300 €.', $detail->description);
+        self::assertSame('Za razgledavanje se javite porukom kroz oglas. Stan je svijetao i tih, okrenut prema jugu. Sastoji se od.', $detail->description);
         self::assertCount(11, $detail->photos);
         self::assertSame('https://media.oglasnik.hr/ads/0d1967d2-6a2d-4548-927a-22218aff814a-fullscreen.jpg', $detail->photos[0]);
         self::assertSame([
@@ -138,8 +140,8 @@ final class OglasnikAdapterTest extends KernelTestCase
         $description = (string) $page->details[2]->description;
         self::assertSame('7149254', $page->details[2]->externalId);
         self::assertSame(0x4A9, \strlen($description));
-        self::assertStringStartsWith('VRBIK- VESELKE TENŽERE, STAN ZA NAJAM', $description);
-        self::assertStringEndsWith('uštedjeli vrijeme.', $description);
+        self::assertStringStartsWith("Stan je svijetao i tih, okrenut.\nSastoji se od", $description);
+        self::assertStringEndsWith('jednu mjesečnu. stan', $description);
     }
 
     public function testNoAttributeHoldsAColumnAPlaceholderOrThePersonalDataOfTheAd(): void
